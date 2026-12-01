@@ -4,6 +4,34 @@
 
 ### Bug Fixes
 
+- [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/reference/txt_from_cat_mesos_plots.md)
+  no longer reports the opposite of the data for a single-variable plot
+  made with `add_n_to_dep_label = TRUE`. Under the default
+  `hide_axis_text_if_single_variable = TRUE`, hiding the label copied
+  the N-suffixed label over `.variable_label_original`, the key the
+  crowds are joined on, so `"Bejing (N = 66)"` in the target matched
+  nothing among `"Bejing (N = 234)"` in the others: their proportion was
+  read as 0 and the text said the target was higher where it was lower.
+  Hiding now keeps the pre-suffix label that `add_n_to_label()` stored,
+  as [\#554](https://github.com/NIFU-NO/saros/issues/554) intended.
+  Relatedly,
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/reference/fig_height_h_barchart2.md)
+  took the mere presence of that column to mean the label was hidden, so
+  `add_n_to_dep_label = TRUE` alone shrank single-variable figures whose
+  label was drawn. Whether the label is drawn is now recorded on the
+  plot by
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) and
+  read from there, overriding the `hide_axis_text_if_single_variable`
+  setting of
+  [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/reference/fig_height_h_barchart.md),
+  which need not match the one the plot was made with. **This changes
+  the height of single-variable `cat_plot_html` and `cat_plot_docx`
+  figures with an independent variable under the package defaults**:
+  their label strip is left out, and they are now sized that way, as
+  NIFU’s shared settings already did. Conversely, `int_plot_html` with
+  an independent variable always draws the label and is no longer shrunk
+  when the setting says otherwise
+  ([\#624](https://github.com/NIFU-NO/saros/issues/624))
 - `crowd = c("target", "others")` no longer shows a variable for the
   others when it is hidden for the target. Each crowd was filtered on
   its own, so a variable the `hide_for_crowd_if_*` rules removed for a

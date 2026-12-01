@@ -151,6 +151,14 @@ fig_height_h_barchart2.default(plot_obj, ...)
 
 Numeric value representing the estimated height of the figure.
 
+## Details
+
+Whether the dependent variable's label is drawn is read from the plot
+itself, which records what
+[`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) did
+with `hide_axis_text_if_single_variable`. The argument of the same name
+is used only for plots that carry no such record.
+
 ## Examples
 
 ``` r
