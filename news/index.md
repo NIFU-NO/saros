@@ -45,6 +45,22 @@
   that was previously shown**: in a target-and-others report, a variable
   the target could not show no longer appears for the others either
   ([\#622](https://github.com/NIFU-NO/saros/issues/622))
+- `totals = TRUE` no longer doubles the N of the dependent variable.
+  `crosstable_add_totals()` copies every respondent into the total
+  group, and `.count_per_dep` summed the counts of all groups, the
+  copies included, so 300 respondents became `"(N = 600)"` in the
+  `add_n_to_dep_label` suffix and, since
+  [\#621](https://github.com/NIFU-NO/saros/issues/621) made
+  [`n_range2()`](https://nifu-no.github.io/saros/reference/n_range2.md)
+  read `.count_per_dep`, `N = 600` in the figure caption. With several
+  independent variables, as `sigtest_table_*` allows, the data are
+  copied once per variable and the count multiplied accordingly. The
+  copies are now marked and left out, so `totals` adds a bar without
+  changing the N, which again matches what
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)
+  reports for the same data. The per-group counts, and with them the
+  “Total (N)” column of `cat_table_*`, were always right
+  ([\#625](https://github.com/NIFU-NO/saros/issues/625))
 - [`n_range2()`](https://nifu-no.github.io/saros/reference/n_range2.md),
   and with it the captions that
   [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/reference/get_fig_title_suffix_from_ggplot.md)
