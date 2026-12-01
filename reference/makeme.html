@@ -198,9 +198,13 @@ itself, whereas list with multiple elements will return the list.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-all-na">hide_for_crowd_if_all_na<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-all-na"></a></dt>
-<dd><p><em>Hide variable from output if containing all NA</em></p>
+<dd><p><em>Deprecated</em></p>
 <p><code>scalar&lt;boolean&gt;</code> // <em>default:</em> <code>TRUE</code></p>
-<p>Whether to remove all variables (in particular useful for mesos) if all values are NA</p></dd>
+<p>No longer has any effect, and never reliably had one: a variable that is
+all <code>NA</code> for a crowd has nothing to show and is always hidden for that
+crowd. Supplying the argument, or setting it to <code>FALSE</code> through
+<code><a href="global_settings_set.html">global_settings_set()</a></code>, gives a deprecation warning. It will be removed in
+a future version.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-valid-n-below">hide_for_crowd_if_valid_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-valid-n-below"></a></dt>
@@ -236,11 +240,12 @@ Cells with a 0 count is not considered as these are usually not a problem for an
 <p>Select one of the <code>crowd</code> output groups. If selected, will hide a variable across
 all <code>crowd</code>-outputs if it for some reason is not displayed for that crowd.
 For instance, say:</p>
-<p><code>crowd = c("target", "others", "all"), hide_for_crowd_if_all_na = TRUE,</code>
+<p><code>crowd = c("target", "others", "all"), hide_for_crowd_if_valid_n_below = 10,</code>
 <code>hide_for_all_crowds_if_hidden_for_crowd = "target"</code></p>
-<p>will hide variables from the others- and all-outputs if all are NA in
-the target-group. The others-output follows the target-output in this
-respect even when this argument is <code>NULL</code>; see <code>crowd</code>.</p></dd>
+<p>will hide variables from the others- and all-outputs if fewer than 10 in
+the target-group answered them. The others-output follows the
+target-output in this respect even when this argument is <code>NULL</code>; see
+<code>crowd</code>.</p></dd>
 
 
 <dt id="arg-hide-indep-cat-for-all-crowds-if-hidden-for-crowd">hide_indep_cat_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-indep-cat-for-all-crowds-if-hidden-for-crowd"></a></dt>

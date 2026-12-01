@@ -96,6 +96,11 @@
 <code><a href="../reference/get_dep_label_prefix.html">get_dep_label_prefix()</a></code> now returns <code>""</code> when the <code>dep_label_prefix</code> attribute is <code>NA_character_</code> or has more than one element, as its documentation promises. Previously it returned <code>NA</code> in that case, because <code>nzchar(NA)</code> is <code>TRUE</code> (<a href="https://github.com/NIFU-NO/saros/issues/585" class="external-link">#585</a>)</li>
 </ul></div>
 <div class="section level3">
+<h3 id="deprecations-1-6-3">Deprecations<a class="anchor" aria-label="anchor" href="#deprecations-1-6-3"></a></h3>
+<ul><li>
+<code>makeme(hide_for_crowd_if_all_na = )</code> is deprecated. <code>FALSE</code> never took effect: a variable that is all <code>NA</code> for a crowd has nothing to show, and it was dropped regardless – once by <code>keep_cols()</code>, which required at least one non-empty category whatever the argument said, and again by the per-crowd processing, which drops every all-<code>NA</code> dependent variable with a warning. Passing the argument, or setting it to <code>FALSE</code> through <code><a href="../reference/global_settings_set.html">global_settings_set()</a></code>, now warns that it is deprecated and has no effect. Output is unchanged. It will be removed in a future version (<a href="https://github.com/NIFU-NO/saros/issues/626" class="external-link">#626</a>)</li>
+</ul></div>
+<div class="section level3">
 <h3 id="documentation-1-6-3">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-6-3"></a></h3>
 <ul><li>Corrected the documented default of <code>crowd</code> in <code><a href="../reference/makeme.html">?makeme</a></code>, which is <code>"all"</code> rather than <code>c("target", "others", "all")</code>, and the argument names in the <code>hide_for_all_crowds_if_hidden_for_crowd</code> example, which referred to <code>hide_variable_if_all_na</code> and <code>hide_for_all_if_hidden_for_crowd</code> – neither of which exists (<a href="https://github.com/NIFU-NO/saros/issues/622" class="external-link">#622</a>)</li>
 <li>

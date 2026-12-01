@@ -277,6 +277,20 @@
   `nzchar(NA)` is `TRUE`
   ([\#585](https://github.com/NIFU-NO/saros/issues/585))
 
+### Deprecations
+
+- `makeme(hide_for_crowd_if_all_na = )` is deprecated. `FALSE` never
+  took effect: a variable that is all `NA` for a crowd has nothing to
+  show, and it was dropped regardless – once by `keep_cols()`, which
+  required at least one non-empty category whatever the argument said,
+  and again by the per-crowd processing, which drops every all-`NA`
+  dependent variable with a warning. Passing the argument, or setting it
+  to `FALSE` through
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  now warns that it is deprecated and has no effect. Output is
+  unchanged. It will be removed in a future version
+  ([\#626](https://github.com/NIFU-NO/saros/issues/626))
+
 ### Documentation
 
 - Corrected the documented default of `crowd` in

@@ -173,12 +173,15 @@ makeme(
 
 - hide_for_crowd_if_all_na:
 
-  *Hide variable from output if containing all NA*
+  *Deprecated*
 
   `scalar<boolean>` // *default:* `TRUE`
 
-  Whether to remove all variables (in particular useful for mesos) if
-  all values are NA
+  No longer has any effect, and never reliably had one: a variable that
+  is all `NA` for a crowd has nothing to show and is always hidden for
+  that crowd. Supplying the argument, or setting it to `FALSE` through
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  gives a deprecation warning. It will be removed in a future version.
 
 - hide_for_crowd_if_valid_n_below:
 
@@ -230,12 +233,13 @@ makeme(
   variable across all `crowd`-outputs if it for some reason is not
   displayed for that crowd. For instance, say:
 
-  `crowd = c("target", "others", "all"), hide_for_crowd_if_all_na = TRUE,`
+  `crowd = c("target", "others", "all"), hide_for_crowd_if_valid_n_below = 10,`
   `hide_for_all_crowds_if_hidden_for_crowd = "target"`
 
-  will hide variables from the others- and all-outputs if all are NA in
-  the target-group. The others-output follows the target-output in this
-  respect even when this argument is `NULL`; see `crowd`.
+  will hide variables from the others- and all-outputs if fewer than 10
+  in the target-group answered them. The others-output follows the
+  target-output in this respect even when this argument is `NULL`; see
+  `crowd`.
 
 - hide_indep_cat_for_all_crowds_if_hidden_for_crowd:
 
