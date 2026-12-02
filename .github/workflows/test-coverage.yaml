@@ -34,6 +34,11 @@ jobs:
           needs: coverage
 
       - name: Test coverage
+        env:
+          # covr >= 4 uploads through Codecov's current API, which rejects a
+          # tokenless upload from a branch of this repository. Pull requests
+          # from forks cannot read the secret; covr then uploads without it.
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run: |
           covr::codecov(
             quiet = FALSE,
