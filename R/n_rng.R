@@ -26,18 +26,85 @@ glue_together_range <- function(
   glue::glue(template)
 }
 
+#' Decide which crowd `n_rng()` counts
+#'
+#' `crowd = NULL` follows `mesos_group`: the target group when one is given,
+#' every row otherwise. A crowd that needs a group it cannot identify is an
+#' error rather than a count of everyone, which is what made `mesos_var` and
+#' `mesos_group` silently ineffective in `n_range()` (#634).
+#'
+#' @inheritParams n_rng
+#' @return String, one of `"all"`, `"target"` or `"others"`.
+#' @keywords internal
+resolve_n_rng_crowd <- function(
+  data,
+  crowd = NULL,
+  mesos_var = NULL,
+  mesos_group = NULL,
+  call = rlang::caller_env()
+) {
+  crowds <- c("all", "target", "others")
+  inferred <- is.null(crowd)
+  if (inferred) {
+    crowd <- if (is.null(mesos_group)) "all" else "target"
+  }
+  if (!rlang::is_string(crowd) || !crowd %in% crowds) {
+    # A single crowd: the result is one string, unlike makeme()'s list of
+    # outputs, so there is nothing to return several counts in
+    cli::cli_abort(
+      c(
+        "{.arg crowd} must be {.code NULL} or one of {.or {.val {crowds}}}.",
+        "x" = if (rlang::is_string(crowd)) {
+          "It is {.val {crowd}}."
+        } else {
+          "It is {.obj_type_friendly {crowd}}."
+        }
+      ),
+      call = call
+    )
+  }
+  if (crowd == "all") {
+    return(crowd)
+  }
+
+  if (!rlang::is_string(mesos_var) || !rlang::is_string(mesos_group)) {
+    cli::cli_abort(
+      c(
+        "{.arg mesos_var} and {.arg mesos_group} must both be strings when {.arg crowd} is {.val {crowd}}.",
+        "i" = if (inferred) {
+          "{.arg crowd} was not given, and is {.val target} whenever {.arg mesos_group} is."
+        }
+      ),
+      call = call
+    )
+  }
+  if (!mesos_var %in% colnames(data)) {
+    cli::cli_abort(
+      "{.arg mesos_var}: {.val {mesos_var}} not found in {.arg data}.",
+      call = call
+    )
+  }
+  crowd
+}
+
 #' Obtain range of N for a given data set and other settings.
 #'
 #'
 #' @param data Dataset
 #' @param dep,indep Character vector, names of (in)dependent variables
-#' @param crowd String, one of "all", "target" or "others".
+#' @param crowd `NULL` (default) or a string, one of `"all"`, `"target"` or
+#'   `"others"`: whose rows to count. `"target"` counts the rows where
+#'   `mesos_var` equals `mesos_group`, `"others"` the rows where it does not,
+#'   and `"all"` every row whatever `mesos_var` and `mesos_group` are. `NULL`
+#'   means `"target"` when `mesos_group` is given and `"all"` when it is not.
+#'   `"target"` and `"others"` need both `mesos_var` and `mesos_group`.
 #' @param mesos_var Optional, NULL or string specifying name of variable used to
 #'   split dataset.
 #' @param mesos_group Optional, NULL or string specifying value in `mesos_var`
 #' indicating the target group.
 #' @param glue_template_1,glue_template_2 String, for the case of a single
 #' value (1) or a range with minimum-maximum of values (2).
+#' @param call Environment of the function to name in error messages.
 #'
 #' @return Always a string.
 #' @keywords internal
@@ -45,13 +112,14 @@ n_rng <- function(
   data,
   dep,
   indep = NULL,
-  crowd = "all",
+  crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
   glue_template_1 = "{n}",
-  glue_template_2 = "[{n[1]}-{n[2]}]"
+  glue_template_2 = "[{n[1]}-{n[2]}]",
+  call = rlang::caller_env()
 ) {
-  # Should always return a string, no matter the inputs
+  # Returns a string for any valid input; an invalid crowd is an error
   # args <- check_options(call = match.call(),
   #                       ignore_args = .saros.env$ignore_args,
   #                       defaults_env = global_settings_get(fn_name = "n_rng"),
@@ -62,16 +130,24 @@ n_rng <- function(
   indeps <- as.character(unique(indep))
   indeps <- indeps[!is.na(indeps)]
 
-  data <- data[
-    makeme_keep_rows(
-      data = data,
-      crwd = crowd,
-      mesos_var = mesos_var,
-      mesos_group = mesos_group
-    ),
-    ,
-    drop = FALSE
-  ]
+  crowd <- resolve_n_rng_crowd(
+    data = data,
+    crowd = crowd,
+    mesos_var = mesos_var,
+    mesos_group = mesos_group,
+    call = call
+  )
+
+  keep_rows <- makeme_keep_rows(
+    data = data,
+    crwd = crowd,
+    mesos_var = mesos_var,
+    mesos_group = mesos_group
+  )
+  # A row with no value for mesos_var is in neither the target nor the others,
+  # as in makeme(), which subsets with dplyr::filter()
+  keep_rows[is.na(keep_rows)] <- FALSE
+  data <- data[keep_rows, , drop = FALSE]
 
   n <-
     lapply(deps, function(d) {
@@ -113,18 +189,39 @@ n_rng <- function(
 
 #' Provides a range (or single value) for N in data, given dep and indep
 #'
+#' @description
+#' Counts the respondents behind each dependent variable -- those with a value
+#' for it and for `indep`, if given -- and returns the count as a string, or
+#' the smallest and largest count when the dependent variables differ.
+#'
+#' With `mesos_var` and `mesos_group` the count is that of the target group,
+#' as [makeme()] draws it for `crowd = "target"`. Set `crowd` to count the
+#' others, or everyone, instead.
+#'
 #' @inheritParams n_rng
 #' @param dep,indep Tidyselect syntax
 #' @return String.
 #' @export
 #'
-#' @examples n_range(data = ex_survey, dep = b_1:b_3, indep = x1_sex)
+#' @examples
+#' n_range(data = ex_survey, dep = b_1:b_3, indep = x1_sex)
+#'
+#' # The target group, and everyone else
+#' n_range(
+#'   data = ex_survey, dep = b_1:b_3,
+#'   mesos_var = "f_uni", mesos_group = "Uni of A"
+#' )
+#' n_range(
+#'   data = ex_survey, dep = b_1:b_3,
+#'   mesos_var = "f_uni", mesos_group = "Uni of A", crowd = "others"
+#' )
 n_range <- function(
   data,
   dep,
   indep = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
+  crowd = NULL,
   glue_template_1 = "{n}",
   glue_template_2 = "[{n[1]}-{n[2]}]"
 ) {
@@ -147,6 +244,7 @@ n_range <- function(
     data = data,
     dep = args$dep,
     indep = args$indep,
+    crowd = args$crowd,
     mesos_var = args$mesos_var,
     mesos_group = args$mesos_group,
     glue_template_1 = args$glue_template_1,
