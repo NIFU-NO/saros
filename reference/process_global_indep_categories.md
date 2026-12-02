@@ -22,7 +22,8 @@ process_global_indep_categories(
 - hide_for_all_crowds_if_hidden_for_crowd:
 
   Character vector of crowd identifiers that determine global category
-  exclusions
+  exclusions. Only those that are also among the computed crowds, the
+  names of `kept_indep_cats_list`, take part (#628).
 
 ## Value
 
@@ -32,3 +33,5 @@ Modified kept_indep_cats_list with global hiding logic applied:
   categories that were kept in the priority crowds are retained
 
 - For priority crowds: original category lists are preserved
+
+- When none of the named crowds was computed, every list is preserved

@@ -79,6 +79,20 @@
   `add_n_to_indep_label = TRUE`, usable again now that
   [\#620](https://github.com/NIFU-NO/saros/issues/620) is fixed
   ([\#621](https://github.com/NIFU-NO/saros/issues/621))
+- `hide_for_all_crowds_if_hidden_for_crowd` is now validated.
+  `validate_makeme_options()` checked an argument called
+  `hide_for_all_if_hidden_for_crowd`, which does not exist, so any value
+  was accepted – a number, or a typo such as `"targte"` that silently
+  turned the rule off. The value must now be `NULL` or name crowds among
+  `"target"`, `"others"` and `"all"`; anything else warns and falls back
+  to `NULL`, as other invalid
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  arguments do. Passing the misspelled name itself, which the
+  [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md)
+  example used until
+  [\#623](https://github.com/NIFU-NO/saros/issues/623) and which `...`
+  swallowed without a trace, now warns and points to the right one
+  ([\#627](https://github.com/NIFU-NO/saros/issues/627))
 - `add_n_to_indep_label = TRUE` no longer drops the independent variable
   out of `cat_plot_html` and `cat_plot_docx`. `add_n_to_label()` keeps
   the pre-suffix labels in a `<indep>_original` companion column, and
@@ -93,6 +107,19 @@
   is now the one place that identifies the independent variable, and it
   leaves out the `_original` companions and `.value`
   ([\#620](https://github.com/NIFU-NO/saros/issues/620))
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) no
+  longer returns empty output when
+  `hide_for_all_crowds_if_hidden_for_crowd` names a crowd that is not in
+  `crowd` while
+  `hide_indep_cat_for_all_crowds_if_hidden_for_crowd = TRUE`. The
+  categories of the independent variable that the named crowd kept
+  decide what the other crowds may show, and a crowd that was never
+  computed kept none, so every category was hidden. The likeliest way to
+  meet this is a report that sets the flag to `"target"` globally for
+  its mesos chunks and uses the default `crowd = "all"` elsewhere. Named
+  crowds that were not computed are now ignored, as
+  [`reorder_crowd_array()`](https://nifu-no.github.io/saros/reference/reorder_crowd_array.md)
+  already did ([\#628](https://github.com/NIFU-NO/saros/issues/628))
 - `sort_indep_by = ".variable_label"` now orders the categories of the
   independent variable alphabetically, as
   [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md) and

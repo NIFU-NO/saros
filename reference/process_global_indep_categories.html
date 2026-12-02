@@ -76,7 +76,8 @@ variable categories based on the hide_for_all_crowds_if_hidden_for_crowd setting
 
 <dt id="arg-hide-for-all-crowds-if-hidden-for-crowd">hide_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-for-all-crowds-if-hidden-for-crowd"></a></dt>
 <dd><p>Character vector of crowd identifiers
-that determine global category exclusions</p></dd>
+that determine global category exclusions. Only those that are also among
+the computed crowds, the names of <code>kept_indep_cats_list</code>, take part (#628).</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -84,6 +85,7 @@ that determine global category exclusions</p></dd>
     <p>Modified kept_indep_cats_list with global hiding logic applied:</p><ul><li><p>For crowds not in hide_for_all_crowds_if_hidden_for_crowd: only categories
 that were kept in the priority crowds are retained</p></li>
 <li><p>For priority crowds: original category lists are preserved</p></li>
+<li><p>When none of the named crowds was computed, every list is preserved</p></li>
 </ul></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
