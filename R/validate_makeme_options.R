@@ -7,7 +7,10 @@
 validate_makeme_options <- function(params, call = rlang::caller_env()) {
   unwanted_args <- names(params)[!names(params) %in% c(names(formals(makeme)))]
   if (length(unwanted_args) > 0) {
-    cli::cli_abort("{.arg {unwanted_args}} are not recognized valid arguments.")
+    cli::cli_abort(
+      "{.arg {unwanted_args}} are not recognized valid arguments.",
+      call = call
+    )
   }
 
   # Safely evaluate defaults for makeme() formals.
@@ -188,18 +191,23 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         rlang::is_string(params$mesos_group))
   ) {
     cli::cli_abort(
-      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'} or {.val 'others'}."
+      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'} or {.val 'others'}.",
+      call = call
     )
   }
 
   if (rlang::is_string(params$mesos_var)) {
     if (!any(colnames(params$data) == params$mesos_var)) {
       cli::cli_abort(
-        "{.arg mesos_var}: {.arg {params$mesos_var}} not found in data."
+        "{.arg mesos_var}: {.arg {params$mesos_var}} not found in data.",
+        call = call
       )
     }
     if (all(is.na(params$data[[params$mesos_var]]))) {
-      cli::cli_abort("{.arg mesos_var}: All mesos_var entries are NA.")
+      cli::cli_abort(
+        "{.arg mesos_var}: All mesos_var entries are NA.",
+        call = call
+      )
     }
     if (
       !rlang::is_string(params$mesos_group) ||
@@ -207,7 +215,8 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
           as.character(unique(params$data[[params$mesos_var]]))
     ) {
       cli::cli_abort(
-        "{.arg mesos_group} ({.val {params$mesos_group}}) must be a value found in {params$mesos_var}."
+        "{.arg mesos_group} ({.val {params$mesos_group}}) must be a value found in {params$mesos_var}.",
+        call = call
       )
     }
   }

@@ -72,6 +72,19 @@ testthat::test_that("the error says what was supplied and where it may come from
   testthat::expect_identical(rlang::call_name(cnd$call), "makeme")
 })
 
+testthat::test_that("the other checks of the function are attributed to makeme() too", {
+  cnd <- rlang::catch_cnd(uni_table(crowd = "target"), classes = "error")
+  testthat::expect_match(conditionMessage(cnd), "must be specified")
+  testthat::expect_identical(rlang::call_name(cnd$call), "makeme")
+
+  cnd <- rlang::catch_cnd(
+    uni_table(crowd = "target", mesos_var = "f_uni", mesos_group = "Uni of Z"),
+    classes = "error"
+  )
+  testthat::expect_match(conditionMessage(cnd), "must be a value found in")
+  testthat::expect_identical(rlang::call_name(cnd$call), "makeme")
+})
+
 testthat::test_that("the first thing signalled is the error, not a warning", {
   cnd <- rlang::catch_cnd(uni_table(digits = 1.5), classes = "condition")
   testthat::expect_s3_class(cnd, "error")
