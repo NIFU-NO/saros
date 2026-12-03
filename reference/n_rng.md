@@ -9,11 +9,12 @@ n_rng(
   data,
   dep,
   indep = NULL,
-  crowd = "all",
+  crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
   glue_template_1 = "{n}",
-  glue_template_2 = "[{n[1]}-{n[2]}]"
+  glue_template_2 = "[{n[1]}-{n[2]}]",
+  call = rlang::caller_env()
 )
 ```
 
@@ -29,7 +30,13 @@ n_rng(
 
 - crowd:
 
-  String, one of "all", "target" or "others".
+  `NULL` (default) or a string, one of `"all"`, `"target"` or
+  `"others"`: whose rows to count. `"target"` counts the rows where
+  `mesos_var` equals `mesos_group`, `"others"` the rows where it does
+  not, and `"all"` every row whatever `mesos_var` and `mesos_group` are.
+  `NULL` means `"target"` when `mesos_group` is given and `"all"` when
+  it is not. `"target"` and `"others"` need both `mesos_var` and
+  `mesos_group`.
 
 - mesos_var:
 
@@ -45,6 +52,10 @@ n_rng(
 
   String, for the case of a single value (1) or a range with
   minimum-maximum of values (2).
+
+- call:
+
+  Environment of the function to name in error messages.
 
 ## Value
 

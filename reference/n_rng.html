@@ -61,11 +61,12 @@
 <span>  <span class="va">data</span>,</span>
 <span>  <span class="va">dep</span>,</span>
 <span>  indep <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  crowd <span class="op">=</span> <span class="st">"all"</span>,</span>
+<span>  crowd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  glue_template_1 <span class="op">=</span> <span class="st">"{n}"</span>,</span>
-<span>  glue_template_2 <span class="op">=</span> <span class="st">"[{n[1]}-{n[2]}]"</span></span>
+<span>  glue_template_2 <span class="op">=</span> <span class="st">"[{n[1]}-{n[2]}]"</span>,</span>
+<span>  call <span class="op">=</span> <span class="fu">rlang</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -82,7 +83,12 @@
 
 
 <dt id="arg-crowd">crowd<a class="anchor" aria-label="anchor" href="#arg-crowd"></a></dt>
-<dd><p>String, one of "all", "target" or "others".</p></dd>
+<dd><p><code>NULL</code> (default) or a string, one of <code>"all"</code>, <code>"target"</code> or
+<code>"others"</code>: whose rows to count. <code>"target"</code> counts the rows where
+<code>mesos_var</code> equals <code>mesos_group</code>, <code>"others"</code> the rows where it does not,
+and <code>"all"</code> every row whatever <code>mesos_var</code> and <code>mesos_group</code> are. <code>NULL</code>
+means <code>"target"</code> when <code>mesos_group</code> is given and <code>"all"</code> when it is not.
+<code>"target"</code> and <code>"others"</code> need both <code>mesos_var</code> and <code>mesos_group</code>.</p></dd>
 
 
 <dt id="arg-mesos-var">mesos_var<a class="anchor" aria-label="anchor" href="#arg-mesos-var"></a></dt>
@@ -98,6 +104,10 @@ indicating the target group.</p></dd>
 <dt id="arg-glue-template-glue-template-">glue_template_1, glue_template_2<a class="anchor" aria-label="anchor" href="#arg-glue-template-glue-template-"></a></dt>
 <dd><p>String, for the case of a single
 value (1) or a range with minimum-maximum of values (2).</p></dd>
+
+
+<dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
+<dd><p>Environment of the function to name in error messages.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -4,6 +4,31 @@
 
 ### Bug Fixes
 
+- [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md) no
+  longer ignores `mesos_var` and `mesos_group`. It passed them on to the
+  internal
+  [`n_rng()`](https://nifu-no.github.io/saros/reference/n_rng.md) but
+  never a crowd, and
+  [`n_rng()`](https://nifu-no.github.io/saros/reference/n_rng.md)
+  counted `crowd = "all"` by default, so every row was counted whatever
+  the two arguments said: the N for one institution’s figure was that of
+  all institutions.
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)
+  now has a `crowd` argument, one of `"target"`, `"others"` and `"all"`.
+  Left at its default `NULL`, it is `"target"` when `mesos_group` is
+  given and `"all"` when it is not, so a call that names a group now
+  counts that group, as `makeme(crowd = "target")` draws it, and a call
+  without one is unchanged. A crowd that cannot be identified is an
+  error instead of a count of everyone, or of no one: `mesos_group`
+  without `mesos_var`, `"target"` or `"others"` without both, a
+  `mesos_var` that is not in the data (which used to return `"0"`), or a
+  `crowd` that is none of the three. `crowd` can also be set with
+  `global_settings_set(fn_name = "n_rng")`. **This changes the result
+  for anyone already passing `mesos_var` and `mesos_group` to
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)**,
+  from the N of the whole data to the N of the target group; pass
+  `crowd = "all"` to keep the former
+  ([\#634](https://github.com/NIFU-NO/saros/issues/634))
 - [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/reference/txt_from_cat_mesos_plots.md)
   no longer reports the opposite of the data for a single-variable plot
   made with `add_n_to_dep_label = TRUE`. Under the default
