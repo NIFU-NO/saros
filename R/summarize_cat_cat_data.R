@@ -390,6 +390,8 @@ apply_legacy_sorting_adjustments <- function(
 #' Summarize a survey dataset for use in tables and graphs
 #'
 #' @inheritParams makeme
+#' @param translations List of translations, as resolved by [makeme()].
+#'   Nothing is filled in here: an entry that is not in the list is `NULL`.
 #' @param full_category_levels Optional character vector of all category levels across crowds (for consistent colors)
 #' @param call *Internal call*
 #'

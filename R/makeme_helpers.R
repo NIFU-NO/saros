@@ -970,6 +970,40 @@ process_output_results <- function(out, args) {
   }
 }
 
+#' Merge Translations
+#'
+#' Internal helper function that fills in the entries of `translations` the
+#' caller did not name. The layers are, from the bottom: the package default,
+#' the global setting, the list given in the call. Each is merged the way
+#' [global_settings_set()] merges, so a list in the call behaves like the same
+#' list set globally.
+#'
+#' @param translations The resolved `translations` argument: the list given in
+#'   the call if there was one, otherwise the global setting or the default.
+#' @param global The `translations` of the global settings, or `NULL`.
+#' @param default The default `translations` of [makeme()].
+#'
+#' @return `default` with the entries of `global` and then of `translations`
+#'   laid over it:
+#'   - Entries without a name cannot be looked up, and are left out
+#'   - A `NULL` entry is kept, so that the validation reports it
+#'   - A `translations` that is not a bare list is returned unchanged, also
+#'     for the validation to report
+#'
+#' @keywords internal
+merge_translations <- function(translations, global = NULL, default = list()) {
+  if (!rlang::is_bare_list(translations)) {
+    return(translations)
+  }
+  out <- default
+  for (layer in list(global, translations)) {
+    if (rlang::is_bare_list(layer)) {
+      out <- utils::modifyList(out, layer, keep.null = TRUE)
+    }
+  }
+  out
+}
+
 #' Rename Crowd Outputs
 #'
 #' Internal helper function that renames crowd identifiers in the output
