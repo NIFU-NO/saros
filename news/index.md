@@ -4,6 +4,18 @@
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) now
+  uses `mesos_var` and `mesos_group` when they are set with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md).
+  Both passed validation, and the `hide_for_crowd_if_*` rules were
+  computed from them, but the rows were filtered with the arguments as
+  written in the call. With the group set globally those were `NULL`, so
+  every call with `crowd = "target"` or `crowd = "others"` stopped with
+  `Invalid argument combination` from the internal `makeme_keep_rows()`.
+  A report for one institution can now set its group once, from the
+  document’s `params`, instead of repeating it in every chunk. A value
+  given in the call still takes precedence over the global one
+  ([\#638](https://github.com/NIFU-NO/saros/issues/638))
 - [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md) no
   longer ignores `mesos_var` and `mesos_group`. It passed them on to the
   internal
