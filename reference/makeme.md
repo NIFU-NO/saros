@@ -743,7 +743,10 @@ makeme(
   `list<character>`
 
   A list of translations where the name is the code and the value is the
-  translation. See the examples.
+  translation. See the examples. The list only needs the entries you
+  want to change: an entry you leave out keeps its value from
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  or else its default.
 
 - plot_height:
 
@@ -988,4 +991,17 @@ makeme(
 #> $Others
 
 #> 
+# Change one entry of `translations`; the others keep their defaults
+makeme(
+  data = ex_survey,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  translations = list(table_heading_N = "N")
+)
+#> # A tibble: 3 × 6
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)`     N
+#>   <ord>           <chr>            <chr>       <chr>       <chr>    <int>
+#> 1 Budapest        46.33            46.00       7.67        ""         300
+#> 2 Brussels        48.00            42.00       10.00       ""         300
+#> 3 Bejing          43.00            47.67       9.33        ""         300
 ```

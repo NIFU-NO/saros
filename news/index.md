@@ -4,6 +4,27 @@
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) no
+  longer drops the entries of `translations` that a call leaves out. A
+  list given in the call replaced the whole default list, so every entry
+  it did not name became `NULL`. Depending on the output type that was
+  an error that did not mention `translations`
+  (`` `.fn` must return a character vector, not NULL `` for a table,
+  `` `level` must be a single string or `NA`, not `NULL` `` with
+  `totals = TRUE`), or text that went missing (`Budapest300` instead of
+  `Budapest (N = 300)` with `add_n_to_dep_label = TRUE`). The list in
+  the call is now laid over the one set with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  and that over the defaults, entry by entry, so it only needs the
+  entries you want to change. This is how
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  has always merged the same list. **A call that named some entries and
+  did not fail now gets the defaults for the rest.** In particular, with
+  several crowds, a crowd left out of the list is named `Target`,
+  `Others` or `All` in the output rather than `target`, `others` or
+  `all`; name it in `translations` to keep the lower-case name. A call
+  that gives the whole list is unchanged
+  ([\#637](https://github.com/NIFU-NO/saros/issues/637))
 - [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) now
   uses `mesos_var` and `mesos_group` when they are set with
   [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md).

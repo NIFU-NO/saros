@@ -459,12 +459,11 @@ summarize_cat_cat_data(
 
 - translations:
 
-  *Localize your output*
-
-  `list<character>`
-
-  A list of translations where the name is the code and the value is the
-  translation. See the examples.
+  List of translations.
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  passes its own, with the defaults already filled in. This function
+  fills in nothing itself: called directly with a partial list, the
+  entries left out are `NULL`.
 
 - full_category_levels:
 
