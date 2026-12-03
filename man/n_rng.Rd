@@ -8,11 +8,12 @@ n_rng(
   data,
   dep,
   indep = NULL,
-  crowd = "all",
+  crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
   glue_template_1 = "{n}",
-  glue_template_2 = "[{n[1]}-{n[2]}]"
+  glue_template_2 = "[{n[1]}-{n[2]}]",
+  call = rlang::caller_env()
 )
 }
 \arguments{
@@ -20,7 +21,12 @@ n_rng(
 
 \item{dep, indep}{Character vector, names of (in)dependent variables}
 
-\item{crowd}{String, one of "all", "target" or "others".}
+\item{crowd}{\code{NULL} (default) or a string, one of \code{"all"}, \code{"target"} or
+\code{"others"}: whose rows to count. \code{"target"} counts the rows where
+\code{mesos_var} equals \code{mesos_group}, \code{"others"} the rows where it does not,
+and \code{"all"} every row whatever \code{mesos_var} and \code{mesos_group} are. \code{NULL}
+means \code{"target"} when \code{mesos_group} is given and \code{"all"} when it is not.
+\code{"target"} and \code{"others"} need both \code{mesos_var} and \code{mesos_group}.}
 
 \item{mesos_var}{Optional, NULL or string specifying name of variable used to
 split dataset.}
@@ -30,6 +36,8 @@ indicating the target group.}
 
 \item{glue_template_1, glue_template_2}{String, for the case of a single
 value (1) or a range with minimum-maximum of values (2).}
+
+\item{call}{Environment of the function to name in error messages.}
 }
 \value{
 Always a string.
