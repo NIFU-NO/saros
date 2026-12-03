@@ -487,7 +487,9 @@ which otherwise gains a set of columns per category of \code{indep}.}
 
 \verb{list<character>}
 
-A list of translations where the name is the code and the value is the translation. See the examples.}
+A list of translations where the name is the code and the value is the translation. See the examples.
+The list only needs the entries you want to change: an entry you leave out
+keeps its value from \code{\link[=global_settings_set]{global_settings_set()}}, or else its default.}
 
 \item{plot_height}{\emph{DOCX-setting}
 
@@ -576,5 +578,12 @@ makeme(
   crowd = c("target", "others"),
   mesos_var = "f_uni",
   mesos_group = "Uni of A"
+)
+# Change one entry of `translations`; the others keep their defaults
+makeme(
+  data = ex_survey,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  translations = list(table_heading_N = "N")
 )
 }

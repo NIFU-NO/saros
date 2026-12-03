@@ -228,6 +228,8 @@
 #'   `list<character>`
 #'
 #'   A list of translations where the name is the code and the value is the translation. See the examples.
+#'   The list only needs the entries you want to change: an entry you leave out
+#'   keeps its value from [global_settings_set()], or else its default.
 #'
 #' @param add_n_to_dep_label,add_n_to_indep_label *Add N= to the variable label*
 #'
@@ -505,6 +507,13 @@
 #'   mesos_var = "f_uni",
 #'   mesos_group = "Uni of A"
 #' )
+#' # Change one entry of `translations`; the others keep their defaults
+#' makeme(
+#'   data = ex_survey,
+#'   dep = b_1:b_3,
+#'   type = "cat_table_html",
+#'   translations = list(table_heading_N = "N")
+#' )
 makeme <-
   function(
     data,
@@ -631,6 +640,15 @@ makeme <-
       ignore_args = .saros.env$ignore_args,
       defaults_env = global_settings_get(fn_name = "makeme"),
       default_values = formals(makeme)
+    )
+
+    # check_options() takes each argument as a whole: from the call, else the
+    # global setting, else the default. `translations` is the one list among
+    # them, so a list in the call dropped every entry it did not name (#637).
+    args$translations <- merge_translations(
+      args$translations,
+      global = global_settings_get(fn_name = "makeme")$translations,
+      default = eval(formals(makeme)$translations)
     )
 
     # Handle sort_by parameter logic

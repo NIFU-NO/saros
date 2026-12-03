@@ -266,11 +266,9 @@ See \code{arrange_section_by} for sorting of report sections.}
 
 Column names in \code{data} that should always be placed at the top or bottom of figures/tables.}
 
-\item{translations}{\emph{Localize your output}
-
-\verb{list<character>}
-
-A list of translations where the name is the code and the value is the translation. See the examples.}
+\item{translations}{List of translations. \code{\link[=makeme]{makeme()}} passes its own, with
+the defaults already filled in. This function fills in nothing itself:
+called directly with a partial list, the entries left out are \code{NULL}.}
 
 \item{full_category_levels}{Optional character vector of all category levels across crowds (for consistent colors)}
 
