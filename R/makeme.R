@@ -699,14 +699,16 @@ makeme <-
       args$hide_for_all_crowds_if_hidden_for_crowd
     )
 
-    # Process all crowds and generate final output
+    # Process all crowds and generate final output. The mesos arguments are
+    # taken from `args`, not from the call: `args` is where a value set with
+    # global_settings_set() ends up, and what was validated above (#638).
     out <- process_all_crowds(
       args,
       omitted_cols_list,
       kept_indep_cats_list,
       data,
-      mesos_var,
-      mesos_group,
+      args$mesos_var,
+      args$mesos_group,
       ...
     )
     process_output_results(out, args)
