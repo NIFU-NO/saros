@@ -296,9 +296,10 @@ Whether to hide text on the y-axis label if just a single variable.}
 
 \item{hide_label_if_prop_below}{\emph{Hide label threshold}
 
-\verb{scalar<numeric>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{scalar<numeric>} // \emph{default:} \code{0.01} (\code{optional})
 
-Whether to hide label if below this value.}
+Hide the data label of a category whose proportion is below this value,
+a number from 0 to 1. \code{0} hides none.}
 
 \item{inverse}{\emph{Flag to swap x-axis and faceting}
 

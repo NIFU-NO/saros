@@ -220,9 +220,10 @@ Whether it is \code{N} or \code{N_valid} depends on your \code{showNA}-setting. 
 
 \item{hide_label_if_prop_below}{\emph{Hide label threshold}
 
-\verb{scalar<numeric>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{scalar<numeric>} // \emph{default:} \code{0.01} (\code{optional})
 
-Whether to hide label if below this value.}
+Hide the data label of a category whose proportion is below this value,
+a number from 0 to 1. \code{0} hides none.}
 
 \item{data_label_decimal_symbol}{\emph{Decimal symbol}
 
