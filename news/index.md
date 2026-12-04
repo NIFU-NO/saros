@@ -5,6 +5,28 @@
 ### Bug Fixes
 
 - [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) now
+  returns a list whenever it is asked for several crowds. It used to
+  return the plot or table itself when the `hide_for_crowd_if_*` rules
+  left a single crowd with something to show, so the shape of the result
+  depended on the data. Code written for a list of crowds then failed
+  for some groups and not for others:
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
+  stopped with `` `plot_list` must be a list ``,
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_tables_as_tabset.md)
+  wrote one tab per column of the table, and a loop over
+  [`names()`](https://rdrr.io/r/base/names.html) of the result ran over
+  the columns of a table, or over nothing for a plot. The chunks that
+  saros.base drafts for a mesos report ask for the target and the others
+  and expect a list, so the chapter of a group whose comparison group
+  fell under a threshold stopped in Quarto, or lost its figures without
+  a message. **A call for several crowds that used to return a single
+  plot or table now returns a list with that one element**, named after
+  its crowd as in a list of several. `simplify_output = TRUE` still
+  returns the output itself for a call that asks for one crowd, which is
+  the default `crowd = "all"`. A call that leaves no crowd with anything
+  to show returns an empty data frame, as before
+  ([\#645](https://github.com/NIFU-NO/saros/issues/645))
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) now
   stops when an argument fails validation. It used to warn
   `` `digits` is invalid (...). Using default: 0 `` and then use the
   invalid value all the same: `validate_makeme_options()` returned the

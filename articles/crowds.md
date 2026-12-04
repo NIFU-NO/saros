@@ -87,9 +87,9 @@ tbls
 #> 3 Bejing          41               47          11          ""               234
 ```
 
-With several crowds the result is a named list with one output per
-crowd, in the order they have in `crowd`. With a single crowd it is the
-output itself.
+A call for several crowds returns a named list with one output per
+crowd, in the order they have in `crowd`. A call for a single crowd
+returns the output itself.
 
 `"target"` and `"others"` need both `mesos_var` and `mesos_group`.
 Without them the call stops:
@@ -191,8 +191,7 @@ headings into tabs:
 plots <- makeme(
   data = ex_survey,
   dep = b_1:b_3,
-  crowd = c("target", "others"),
-  simplify_output = FALSE
+  crowd = c("target", "others")
 )
 crowd_plots_as_tabset(plots)
 ```
@@ -200,9 +199,7 @@ crowd_plots_as_tabset(plots)
 
 Each tab holds the interactive plot, at a height that fits its content,
 followed by a line with its N. `save = TRUE` adds links to that line for
-downloading the plot and the data behind it. `simplify_output = FALSE`
-keeps the result a list whatever the data hold; the last section shows
-when that matters.
+downloading the plot and the data behind it.
 
 This site cannot show Quarto tabs, so here are the two plots that the
 tabs would hold.
@@ -212,8 +209,7 @@ tabs would hold.
 plots <- makeme(
   data = ex_survey,
   dep = b_1:b_3,
-  crowd = c("target", "others"),
-  simplify_output = FALSE
+  crowd = c("target", "others")
 )
 ```
 
@@ -295,7 +291,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "Fewer respondents answered A lot for Bejing in the target group (0.03) than in other groups (0.11)."
+#> [1] "For Bejing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -420,9 +416,9 @@ categories from the other crowds.
 
 ## When a crowd has nothing left to show
 
-A crowd for which every variable is hidden is left out of the result.
-The shape of the result then depends on the data: a list while two
-crowds remain, a single plot or table when one does.
+A crowd for which every variable is hidden is left out of the result. A
+call for several crowds still returns a list, which then holds the
+crowds that are left:
 
 ``` r
 
@@ -432,30 +428,20 @@ one_left <- makeme(
   crowd = c("target", "all"),
   hide_for_crowd_if_valid_n_below = 100
 )
-class(one_left)
-#> [1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      
-#> [5] "gg"
-```
-
-Uni of A has 66 respondents, so only the plot for everyone remains, and
-the result is that plot.
-[`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
-needs a list and stops when it is given a plot. In a document rendered
-for many groups, add `simplify_output = FALSE` so that the result stays
-a list:
-
-``` r
-
-one_left <- makeme(
-  data = ex_survey,
-  dep = b_1:b_3,
-  crowd = c("target", "all"),
-  hide_for_crowd_if_valid_n_below = 100,
-  simplify_output = FALSE
-)
 names(one_left)
 #> [1] "All"
 ```
+
+Uni of A has 66 respondents, so only the plot for everyone remains, and
+[`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
+makes a single tab for it. A document rendered for many groups therefore
+needs no special case for the groups in which a crowd is hidden.
+
+This needs saros 1.6.3 or later. Earlier versions return the plot itself
+when one crowd is left, and
+[`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
+stops when it is given a plot and not a list. Adding
+`simplify_output = FALSE` to the call gives the list in every version.
 
 When no crowd has anything to show, the result is an empty data frame.
 [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)

@@ -167,9 +167,12 @@ makeme(
 
   `scalar<logical>` // *default:* `TRUE`
 
-  If TRUE, a list output with a single output element will return the
-  element itself, whereas list with multiple elements will return the
-  list.
+  If TRUE, a call that asks for a single crowd returns the output
+  itself, not a list that holds it. A call that asks for several crowds
+  always returns a named list with one element for each crowd that has
+  something to show, also when the `hide_for_crowd_if_*` rules leave a
+  single crowd. If no crowd has anything to show, the result is an empty
+  data frame.
 
 - hide_for_crowd_if_all_na:
 

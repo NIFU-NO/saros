@@ -18,8 +18,8 @@ process_output_results(out, args)
 
 - args:
 
-  List of makeme function arguments (for translations and
-  simplify_output)
+  List of makeme function arguments (for translations, simplify_output
+  and crowd)
 
 ## Value
 
@@ -29,8 +29,9 @@ Processed output in final form:
 
 - NULL results removed
 
-- Single element extracted if simplify_output=TRUE and length=1
-
 - Empty data.frame returned if no valid results
 
-- Otherwise returns the full named list
+- Single element extracted if simplify_output=TRUE and a single crowd
+  was asked for
+
+- Otherwise returns the named list, also when it holds one element

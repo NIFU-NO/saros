@@ -73,16 +73,18 @@ including crowd renaming, NULL removal, and output simplification.</p>
 
 
 <dt id="arg-args">args<a class="anchor" aria-label="anchor" href="#arg-args"></a></dt>
-<dd><p>List of makeme function arguments (for translations and simplify_output)</p></dd>
+<dd><p>List of makeme function arguments (for translations,
+simplify_output and crowd)</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Processed output in final form:</p><ul><li><p>Crowds renamed according to translations if provided</p></li>
 <li><p>NULL results removed</p></li>
-<li><p>Single element extracted if simplify_output=TRUE and length=1</p></li>
 <li><p>Empty data.frame returned if no valid results</p></li>
-<li><p>Otherwise returns the full named list</p></li>
+<li><p>Single element extracted if simplify_output=TRUE and a single crowd
+was asked for</p></li>
+<li><p>Otherwise returns the named list, also when it holds one element</p></li>
 </ul></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
