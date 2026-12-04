@@ -4,6 +4,26 @@
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) now
+  stops when an argument fails validation. It used to warn
+  `` `digits` is invalid (...). Using default: 0 `` and then use the
+  invalid value all the same: `validate_makeme_options()` returned the
+  arguments with the default filled in, and its only caller discarded
+  them. The result was wrong output behind a warning that claimed
+  otherwise, or an unrelated error further on. `digits = 1.5` printed
+  141.2 for 46 %, `hide_for_crowd_if_valid_n_below = "ten"` returned an
+  empty data frame, `hide_label_if_prop_below = 5` drew a plot without
+  data labels, and `digits = "two"` stopped with
+  `invalid format '%.two'`. The error names the argument, says what it
+  must be and what was supplied, and points to
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  in case the value is not in the call. **A call with an invalid
+  argument that still returned something now fails.** That includes a
+  value that only just misses its rule, such as a font size of `8.5`
+  where a whole number is required. The documented default of
+  `hide_label_if_prop_below` is corrected from `NULL`, which was never
+  accepted, to `0.01`
+  ([\#641](https://github.com/NIFU-NO/saros/issues/641))
 - [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) no
   longer drops the entries of `translations` that a call leaves out. A
   list given in the call replaced the whole default list, so every entry
@@ -142,10 +162,11 @@
   `hide_for_all_if_hidden_for_crowd`, which does not exist, so any value
   was accepted – a number, or a typo such as `"targte"` that silently
   turned the rule off. The value must now be `NULL` or name crowds among
-  `"target"`, `"others"` and `"all"`; anything else warns and falls back
-  to `NULL`, as other invalid
+  `"target"`, `"others"` and `"all"`; anything else is an error, as for
+  other invalid
   [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
-  arguments do. Passing the misspelled name itself, which the
+  arguments ([\#641](https://github.com/NIFU-NO/saros/issues/641)).
+  Passing the misspelled name itself, which the
   [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md)
   example used until
   [\#623](https://github.com/NIFU-NO/saros/issues/623) and which `...`

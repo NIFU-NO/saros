@@ -397,9 +397,10 @@ summarize_cat_cat_data(
 
   *Hide label threshold*
 
-  `scalar<numeric>` // *default:* `NULL` (`optional`)
+  `scalar<numeric>` // *default:* `0.01` (`optional`)
 
-  Whether to hide label if below this value.
+  Hide the data label of a category whose proportion is below this
+  value, a number from 0 to 1. `0` hides none.
 
 - data_label_decimal_symbol:
 
