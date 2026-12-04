@@ -9,16 +9,18 @@ process_output_results(out, args)
 \arguments{
 \item{out}{Named list of crowd outputs from process_all_crowds}
 
-\item{args}{List of makeme function arguments (for translations and simplify_output)}
+\item{args}{List of makeme function arguments (for translations,
+simplify_output and crowd)}
 }
 \value{
 Processed output in final form:
 \itemize{
 \item Crowds renamed according to translations if provided
 \item NULL results removed
-\item Single element extracted if simplify_output=TRUE and length=1
 \item Empty data.frame returned if no valid results
-\item Otherwise returns the full named list
+\item Single element extracted if simplify_output=TRUE and a single crowd
+was asked for
+\item Otherwise returns the named list, also when it holds one element
 }
 }
 \description{

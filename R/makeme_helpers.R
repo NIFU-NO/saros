@@ -937,14 +937,16 @@ process_all_crowds <- function(
 #' including crowd renaming, NULL removal, and output simplification.
 #'
 #' @param out Named list of crowd outputs from process_all_crowds
-#' @param args List of makeme function arguments (for translations and simplify_output)
+#' @param args List of makeme function arguments (for translations,
+#'   simplify_output and crowd)
 #'
 #' @return Processed output in final form:
 #'   - Crowds renamed according to translations if provided
 #'   - NULL results removed
-#'   - Single element extracted if simplify_output=TRUE and length=1
 #'   - Empty data.frame returned if no valid results
-#'   - Otherwise returns the full named list
+#'   - Single element extracted if simplify_output=TRUE and a single crowd
+#'     was asked for
+#'   - Otherwise returns the named list, also when it holds one element
 #'
 #' @keywords internal
 process_output_results <- function(out, args) {
@@ -961,8 +963,13 @@ process_output_results <- function(out, args) {
   # Remove NULL results
   out <- out[!vapply(out, is.null, logical(1))]
 
-  # Simplify output if requested
-  if (isTRUE(args$simplify_output) && length(out) == 1) {
+  # Simplify output if requested, and only for a call that asked for a single
+  # crowd. A call for several crowds keeps its list also when the hiding
+  # rules leave one crowd, so that the shape of the result does not depend on
+  # the data (#645). `out` cannot tell the two apart: a crowd with nothing to
+  # show is already gone from it.
+  several_crowds <- length(unique(args$crowd)) > 1
+  if (isTRUE(args$simplify_output) && !several_crowds && length(out) == 1) {
     out[[1]]
   } else if (length(out) == 0) {
     invisible(data.frame())
