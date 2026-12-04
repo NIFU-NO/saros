@@ -1,7 +1,16 @@
-validate_makeme_options <- function(params) {
+# Stops on the first argument of makeme() that fails its rule. Checks only:
+# `params` is returned as it came, invisibly.
+#
+# Until #641 a failed rule raised a warning that promised the default, and the
+# function returned `params` with the default filled in. Its only caller threw
+# the return value away, so the invalid value was used all the same.
+validate_makeme_options <- function(params, call = rlang::caller_env()) {
   unwanted_args <- names(params)[!names(params) %in% c(names(formals(makeme)))]
   if (length(unwanted_args) > 0) {
-    cli::cli_abort("{.arg {unwanted_args}} are not recognized valid arguments.")
+    cli::cli_abort(
+      "{.arg {unwanted_args}} are not recognized valid arguments.",
+      call = call
+    )
   }
 
   # Safely evaluate defaults for makeme() formals.
@@ -19,24 +28,53 @@ validate_makeme_options <- function(params) {
       )
     }
   )
-  check_and_set_default <- function(target, param_name, validation_fun) {
-    if (!validation_fun(target[[param_name]])) {
-      default <- env[[param_name]]
-      cli::cli_warn(paste0(
-        "{.arg {param_name}} is invalid (it is {.obj_type_friendly {target[[param_name]]}}, and specified as {target[[param_name]]}). Using default: {default}"
-      ))
-      default
-    } else {
-      target[[param_name]]
+  # A rule is `fun`, a predicate, and `expected`, the words that complete
+  # "<argument> must be ...". The rule builders in checks.R carry their own
+  # `expected`, as an attribute of the predicate.
+  check_param <- function(param_name, rule) {
+    value <- params[[param_name]]
+    # isTRUE(): a predicate that compares an NA gives NA, which is not a pass
+    if (isTRUE(rule$fun(value))) {
+      return(invisible())
     }
+    expected <- rule$expected %||% attr(rule$fun, "expected")
+    # Show the value itself when it is short enough to help
+    supplied <- if (
+      is.atomic(value) &&
+        !is.logical(value) &&
+        !anyNA(value) &&
+        length(value) >= 1 &&
+        length(value) <= 5
+    ) {
+      cli::format_inline(": {.val {value}}")
+    } else {
+      ""
+    }
+    cli::cli_abort(
+      c(
+        "{.arg {param_name}} must be {expected}.",
+        "x" = "You supplied {.obj_type_friendly {value}}{supplied}.",
+        "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
+      ),
+      call = call
+    )
   }
+  one_of <- function(values) {
+    cli::format_inline("one of {.or {.val {values}}}")
+  }
+  crowds <- c("target", "others", "all")
+  some_crowds <- cli::format_inline("one or more of {.and {.val {crowds}}}")
+  colours <- "`NULL`, a function, or a character vector of colours"
 
   arg_params <-
     list(
       # Data frames
-      data = list(fun = function(x) {
-        inherits(x, "data.frame") || inherits(x, "survey")
-      }),
+      data = list(
+        fun = function(x) {
+          inherits(x, "data.frame") || inherits(x, "survey")
+        },
+        expected = "a data frame or a survey object"
+      ),
 
       # Character vectors (not enums)
       type = list(fun = validate_string_rule()),
@@ -47,12 +85,15 @@ validate_makeme_options <- function(params) {
       # Keyed on a misspelling, `hide_for_all_if_hidden_for_crowd`, until
       # #627, so the argument was never checked and a typo silently turned
       # the rule off.
-      hide_for_all_crowds_if_hidden_for_crowd = list(fun = function(x) {
-        is.null(x) ||
-          (is.character(x) &&
-            length(x) > 0 &&
-            all(x %in% c("target", "others", "all")))
-      }),
+      hide_for_all_crowds_if_hidden_for_crowd = list(
+        fun = function(x) {
+          is.null(x) ||
+            (is.character(x) &&
+              length(x) > 0 &&
+              all(x %in% crowds))
+        },
+        expected = paste0("`NULL`, or ", some_crowds)
+      ),
       path = list(fun = validate_string_rule(null_allowed = TRUE)),
       label_separator = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_top = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
@@ -89,45 +130,60 @@ validate_makeme_options <- function(params) {
       hide_for_crowd_if_cell_n_below = list(fun = validate_integerish_rule()),
 
       # Enums
-      crowd = list(fun = function(x) {
-        is.character(x) && all(x %in% c("target", "others", "all"))
-      }),
-      data_label = list(fun = function(x) {
-        is.character(x) && any(env$data_label == x[1])
-      }),
-      data_label_position = list(fun = function(x) {
-        is.character(x) && any(env$data_label_position == x[1])
-      }),
-      showNA = list(fun = function(x) {
-        is.character(x) && any(env$showNA == x[1])
-      }),
-      colour_palette = list(fun = function(x) {
-        (is.character(x) && all(is_colour(x))) || is.null(x) || is.function(x)
-      }),
-      colour_na = list(fun = function(x) {
-        (is.character(x) && all(is_colour(x))) || is.null(x) || is.function(x)
-      }),
+      crowd = list(
+        fun = function(x) {
+          is.character(x) && all(x %in% crowds)
+        },
+        expected = some_crowds
+      ),
+      data_label = list(
+        fun = function(x) {
+          is.character(x) && any(env$data_label == x[1])
+        },
+        expected = one_of(env$data_label)
+      ),
+      data_label_position = list(
+        fun = function(x) {
+          is.character(x) && any(env$data_label_position == x[1])
+        },
+        expected = one_of(env$data_label_position)
+      ),
+      showNA = list(
+        fun = function(x) {
+          is.character(x) && any(env$showNA == x[1])
+        },
+        expected = one_of(env$showNA)
+      ),
+      colour_palette = list(
+        fun = function(x) {
+          (is.character(x) && all(is_colour(x))) ||
+            is.null(x) ||
+            is.function(x)
+        },
+        expected = colours
+      ),
+      colour_na = list(
+        fun = function(x) {
+          (is.character(x) && all(is_colour(x))) ||
+            is.null(x) ||
+            is.function(x)
+        },
+        expected = colours
+      ),
 
       # List
-      translations = list(fun = function(x) {
-        rlang::is_bare_list(x) &&
-          all(vapply(x, is.character, logical(1)))
-      }) ### SHOULD BE MORE SPECIFIC FOR EACH ITEM?
+      translations = list(
+        fun = function(x) {
+          rlang::is_bare_list(x) &&
+            all(vapply(x, is.character, logical(1)))
+        },
+        expected = "a list in which every entry is a character string"
+      ) ### SHOULD BE MORE SPECIFIC FOR EACH ITEM?
     )
 
   for (par in names(arg_params)) {
-    params[[par]] <-
-      check_and_set_default(
-        target = params,
-        param_name = par,
-        validation_fun = arg_params[[par]]$fun
-      )
+    check_param(par, arg_params[[par]])
   }
-
-  params$type <- params$type[1]
-  params$showNA <- params$showNA[1]
-  params$data_label <- params$data_label[1]
-  params$data_label_position <- params$data_label_position[1]
 
   if (
     any(c("target", "others") %in% params$crowd) &&
@@ -135,18 +191,23 @@ validate_makeme_options <- function(params) {
         rlang::is_string(params$mesos_group))
   ) {
     cli::cli_abort(
-      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'} or {.val 'others'}."
+      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'} or {.val 'others'}.",
+      call = call
     )
   }
 
   if (rlang::is_string(params$mesos_var)) {
     if (!any(colnames(params$data) == params$mesos_var)) {
       cli::cli_abort(
-        "{.arg mesos_var}: {.arg {params$mesos_var}} not found in data."
+        "{.arg mesos_var}: {.arg {params$mesos_var}} not found in data.",
+        call = call
       )
     }
     if (all(is.na(params$data[[params$mesos_var]]))) {
-      cli::cli_abort("{.arg mesos_var}: All mesos_var entries are NA.")
+      cli::cli_abort(
+        "{.arg mesos_var}: All mesos_var entries are NA.",
+        call = call
+      )
     }
     if (
       !rlang::is_string(params$mesos_group) ||
@@ -154,10 +215,11 @@ validate_makeme_options <- function(params) {
           as.character(unique(params$data[[params$mesos_var]]))
     ) {
       cli::cli_abort(
-        "{.arg mesos_group} ({.val {params$mesos_group}}) must be a value found in {params$mesos_var}."
+        "{.arg mesos_group} ({.val {params$mesos_group}}) must be a value found in {params$mesos_var}.",
+        call = call
       )
     }
   }
 
-  params
+  invisible(params)
 }

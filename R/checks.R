@@ -112,6 +112,26 @@ check_double <- validate_double
 check_string <- validate_string
 
 # Validation Rule Builders (for declarative validation) ----
+#
+# Each builder returns a predicate with an `expected` attribute: the words that
+# complete "<argument> must be ..." when the predicate fails (#641).
+
+# " from 0 to 72", ", 0 or larger", ", 72 or smaller" or ""
+describe_rule_range <- function(min = -Inf, max = Inf) {
+  if (is.finite(min) && is.finite(max)) {
+    paste0(" from ", min, " to ", max)
+  } else if (is.finite(min)) {
+    paste0(", ", min, " or larger")
+  } else if (is.finite(max)) {
+    paste0(", ", max, " or smaller")
+  } else {
+    ""
+  }
+}
+
+describe_rule_null <- function(null_allowed = FALSE) {
+  if (isTRUE(null_allowed)) ", or `NULL`" else ""
+}
 
 #' Create integerish validation rule
 #'
@@ -120,10 +140,17 @@ check_string <- validate_string
 #' @param null_allowed Whether NULL is an acceptable value (default FALSE)
 #' @keywords internal
 validate_integerish_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE) {
-  function(x) {
-    if (null_allowed && is.null(x)) return(TRUE)
-    rlang::is_integerish(x, n = 1) && x >= min && x <= max
-  }
+  structure(
+    function(x) {
+      if (null_allowed && is.null(x)) return(TRUE)
+      rlang::is_integerish(x, n = 1) && x >= min && x <= max
+    },
+    expected = paste0(
+      "a whole number",
+      describe_rule_range(min, max),
+      describe_rule_null(null_allowed)
+    )
+  )
 }
 
 #' Create double validation rule
@@ -133,18 +160,28 @@ validate_integerish_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE
 #' @param null_allowed Whether NULL is an acceptable value (default FALSE)
 #' @keywords internal
 validate_double_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE) {
-  function(x) {
-    if (null_allowed && is.null(x)) return(TRUE)
-    is.numeric(x) && length(x) == 1 && x >= min && x <= max
-  }
+  structure(
+    function(x) {
+      if (null_allowed && is.null(x)) return(TRUE)
+      is.numeric(x) && length(x) == 1 && x >= min && x <= max
+    },
+    expected = paste0(
+      "a number",
+      describe_rule_range(min, max),
+      describe_rule_null(null_allowed)
+    )
+  )
 }
 
 #' Create boolean validation rule
 #' @keywords internal
 validate_bool_rule <- function() {
-  function(x) {
-    is.logical(x) && length(x) == 1 && !is.na(x)
-  }
+  structure(
+    function(x) {
+      is.logical(x) && length(x) == 1 && !is.na(x)
+    },
+    expected = "`TRUE` or `FALSE`"
+  )
 }
 
 #' Create string validation rule
@@ -152,10 +189,13 @@ validate_bool_rule <- function() {
 #' @param null_allowed Whether NULL is an acceptable value (default FALSE)
 #' @keywords internal
 validate_string_rule <- function(null_allowed = FALSE) {
-  function(x) {
-    if (null_allowed && is.null(x)) return(TRUE)
-    rlang::is_string(x)
-  }
+  structure(
+    function(x) {
+      if (null_allowed && is.null(x)) return(TRUE)
+      rlang::is_string(x)
+    },
+    expected = paste0("a string", describe_rule_null(null_allowed))
+  )
 }
 
 #' Create character vector validation rule
@@ -163,10 +203,13 @@ validate_string_rule <- function(null_allowed = FALSE) {
 #' @param null_allowed Whether NULL is an acceptable value (default FALSE)
 #' @keywords internal
 validate_character_vector_rule <- function(null_allowed = FALSE) {
-  function(x) {
-    if (null_allowed && is.null(x)) return(TRUE)
-    is.character(x)
-  }
+  structure(
+    function(x) {
+      if (null_allowed && is.null(x)) return(TRUE)
+      is.character(x)
+    },
+    expected = paste0("a character vector", describe_rule_null(null_allowed))
+  )
 }
 
 # Batch Validation Helper ----

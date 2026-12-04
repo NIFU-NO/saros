@@ -845,7 +845,8 @@ setup_and_validate_makeme_args <- function(
   # Normalize multi-choice arguments to single values
   args <- normalize_makeme_arguments(args, data)
 
-  validate_makeme_options(params = args)
+  # Stops on an invalid argument, with the error attributed to makeme() (#641)
+  validate_makeme_options(params = args, call = rlang::caller_env())
 
   # Perform type-specific validation checks
   validate_type_specific_constraints(args, data, {{ indep }}, dep_pos)

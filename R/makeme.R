@@ -285,9 +285,10 @@
 #'
 #' @param hide_label_if_prop_below *Hide label threshold*
 #'
-#'   `scalar<numeric>` // *default:* `NULL` (`optional`)
+#'   `scalar<numeric>` // *default:* `0.01` (`optional`)
 #'
-#'   Whether to hide label if below this value.
+#'   Hide the data label of a category whose proportion is below this value,
+#'   a number from 0 to 1. `0` hides none.
 #'
 #' @param sort_dep_by *What to sort dependent variables by*
 #'

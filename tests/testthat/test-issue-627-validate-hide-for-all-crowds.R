@@ -4,6 +4,9 @@
 # as "targte" was accepted and silently turned the rule off. The misspelled
 # name itself, which the ?makeme example used until #623, went into `...`
 # and was ignored.
+#
+# An invalid value was a warning at first, as for every other argument. Since
+# #641 it is an error.
 
 mesos_call <- function(...) {
   makeme(
@@ -18,36 +21,27 @@ mesos_call <- function(...) {
   )
 }
 
-testthat::test_that("an invalid value warns and falls back to NULL", {
-  testthat::expect_warning(
+testthat::test_that("an invalid value stops the call", {
+  testthat::expect_error(
     mesos_call(hide_for_all_crowds_if_hidden_for_crowd = 42),
-    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*invalid"
+    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*must be"
   )
-  testthat::expect_warning(
+  testthat::expect_error(
     mesos_call(hide_for_all_crowds_if_hidden_for_crowd = "targte"),
-    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*invalid"
+    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*must be"
   )
-  testthat::expect_warning(
+  testthat::expect_error(
     mesos_call(hide_for_all_crowds_if_hidden_for_crowd = character(0)),
-    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*invalid"
+    regexp = "hide_for_all_crowds_if_hidden_for_crowd.*must be"
   )
 })
 
 testthat::test_that("valid values pass without a warning", {
   for (value in list(NULL, "target", "others", "all", c("target", "all"))) {
     testthat::expect_no_warning(
-      mesos_call(hide_for_all_crowds_if_hidden_for_crowd = value),
-      message = "invalid"
+      mesos_call(hide_for_all_crowds_if_hidden_for_crowd = value)
     )
   }
-})
-
-testthat::test_that("the fallback leaves the rule off rather than half-applied", {
-  # With a bad value replaced by NULL, the result is the same as not setting it.
-  testthat::expect_identical(
-    suppressWarnings(mesos_call(hide_for_all_crowds_if_hidden_for_crowd = "targte")),
-    mesos_call()
-  )
 })
 
 testthat::test_that("the misspelled argument name warns and points to the right one", {
