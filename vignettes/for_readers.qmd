@@ -1,4 +1,5 @@
 ---
+title: "Maximizing the fun of exploring a Saros-based report - for the readers"
 vignette: >
   %\VignetteIndexEntry{Maximizing the fun of exploring a Saros-based report - for the readers}
   %\VignetteEngine{quarto::html}

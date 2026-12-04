@@ -1,4 +1,5 @@
 ---
+title: "Understanding Saros architecture and constructing extensions"
 vignette: >
   %\VignetteIndexEntry{Understanding Saros architecture and constructing extensions}
   %\VignetteEngine{quarto::html}

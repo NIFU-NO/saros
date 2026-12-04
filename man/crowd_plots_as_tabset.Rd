@@ -24,8 +24,9 @@ Typically created with \code{makeme(crowd = c("target", "others"))}.}
 \item \code{"auto"}: Auto-detect from first non-NULL plot's data structure
 }}
 
-\item{save}{Logical. If \code{TRUE} (default), generates download links for plot
-data and images via \code{\link[=get_fig_title_suffix_from_ggplot]{get_fig_title_suffix_from_ggplot()}}.}
+\item{save}{Logical. If \code{TRUE}, generates download links for plot
+data and images via \code{\link[=get_fig_title_suffix_from_ggplot]{get_fig_title_suffix_from_ggplot()}}. Defaults to
+\code{FALSE}.}
 
 \item{fig_height}{Numeric or NULL. Manual figure height override in inches.
 If \code{NULL} (default), height is calculated automatically based on \code{plot_type}.}
@@ -82,7 +83,7 @@ plots <- makeme(
   mesos_group = "Uni of A"
 )
 
-# Create tabset with auto-detection
+# Create a tabset of categorical plots
 crowd_plots_as_tabset(plots)
 
 # Create tabset for interval plots
@@ -97,8 +98,8 @@ int_plots <- makeme(
 )
 crowd_plots_as_tabset(int_plots, plot_type = "int_plot_html")
 
-# Without download links
-crowd_plots_as_tabset(plots, save = FALSE)
+# With download links
+crowd_plots_as_tabset(plots, save = TRUE)
 
 # With manual height override
 crowd_plots_as_tabset(plots, fig_height = 8)

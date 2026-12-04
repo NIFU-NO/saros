@@ -75,6 +75,7 @@ articles:
   contents:
   - for_chapter_author
   - sorting
+  - articles/crowds
 - title: Background
   desc: Orientation for readers of a saros report, and for developers extending it.
   navbar: Background

@@ -11,8 +11,9 @@
 #'   - `"cat_plot_html"` (default): Categorical horizontal bar charts
 #'   - `"int_plot_html"`: Interval plots (violin/box plots)
 #'   - `"auto"`: Auto-detect from first non-NULL plot's data structure
-#' @param save Logical. If `TRUE` (default), generates download links for plot
-#'   data and images via [get_fig_title_suffix_from_ggplot()].
+#' @param save Logical. If `TRUE`, generates download links for plot
+#'   data and images via [get_fig_title_suffix_from_ggplot()]. Defaults to
+#'   `FALSE`.
 #' @param fig_height Numeric or NULL. Manual figure height override in inches.
 #'   If `NULL` (default), height is calculated automatically based on `plot_type`.
 #' @param fig_height_int_default Numeric. Default height for interval plots when
@@ -62,7 +63,7 @@
 #'   mesos_group = "Uni of A"
 #' )
 #'
-#' # Create tabset with auto-detection
+#' # Create a tabset of categorical plots
 #' crowd_plots_as_tabset(plots)
 #'
 #' # Create tabset for interval plots
@@ -77,8 +78,8 @@
 #' )
 #' crowd_plots_as_tabset(int_plots, plot_type = "int_plot_html")
 #'
-#' # Without download links
-#' crowd_plots_as_tabset(plots, save = FALSE)
+#' # With download links
+#' crowd_plots_as_tabset(plots, save = TRUE)
 #'
 #' # With manual height override
 #' crowd_plots_as_tabset(plots, fig_height = 8)
