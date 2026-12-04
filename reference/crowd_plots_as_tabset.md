@@ -38,9 +38,10 @@ crowd_plots_as_tabset(
 
 - save:
 
-  Logical. If `TRUE` (default), generates download links for plot data
-  and images via
+  Logical. If `TRUE`, generates download links for plot data and images
+  via
   [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/reference/get_fig_title_suffix_from_ggplot.md).
+  Defaults to `FALSE`.
 
 - fig_height:
 
@@ -121,7 +122,7 @@ plots <- makeme(
   mesos_group = "Uni of A"
 )
 
-# Create tabset with auto-detection
+# Create a tabset of categorical plots
 crowd_plots_as_tabset(plots)
 
 # Create tabset for interval plots
@@ -136,8 +137,8 @@ int_plots <- makeme(
 )
 crowd_plots_as_tabset(int_plots, plot_type = "int_plot_html")
 
-# Without download links
-crowd_plots_as_tabset(plots, save = FALSE)
+# With download links
+crowd_plots_as_tabset(plots, save = TRUE)
 
 # With manual height override
 crowd_plots_as_tabset(plots, fig_height = 8)

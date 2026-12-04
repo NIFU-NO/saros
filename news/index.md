@@ -399,6 +399,32 @@
 
 ### Documentation
 
+- New article on the website, “Reporting on one group: crowds and mesos
+  reports”. It covers `crowd`, `mesos_var` and `mesos_group` in
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md),
+  setting the group once with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  naming the crowds, showing them as tabs with
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
+  and
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_tables_as_tabset.md),
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md),
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/reference/txt_from_cat_mesos_plots.md),
+  the `hide_for_crowd_if_*` rules and what
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns when a crowd has nothing left to show. Its code is run when
+  the site is built, so an example that stops working fails the build.
+  It is an article and not a vignette, so it is not part of the
+  installed package
+  ([\#334](https://github.com/NIFU-NO/saros/issues/334))
+- The five vignettes now have a `title` in their YAML header. Without
+  one, the website listed each of them as “UNKNOWN TITLE” in the
+  Articles menu and on the article index, and their pages had an empty
+  heading ([\#334](https://github.com/NIFU-NO/saros/issues/334))
+- Corrected the documented default of `save` in
+  [`?crowd_plots_as_tabset`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md),
+  which is `FALSE` and has been since the function was added. The
+  example for it now shows `save = TRUE`
 - Corrected the documented default of `crowd` in
   [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md),
   which is `"all"` rather than `c("target", "others", "all")`, and the

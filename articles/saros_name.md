@@ -1,4 +1,4 @@
-# 
+# What’s in a name?
 
 ## Connection to the Astronomical concept of Saros
 

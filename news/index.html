@@ -20,13 +20,14 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Using saros</h6></li>
-    <li><a class="dropdown-item" href="../articles/for_chapter_author.html">UNKNOWN TITLE</a></li>
-    <li><a class="dropdown-item" href="../articles/sorting.html">UNKNOWN TITLE</a></li>
+    <li><a class="dropdown-item" href="../articles/for_chapter_author.html">Editing a Saros-drafted chapter - for chapter authors</a></li>
+    <li><a class="dropdown-item" href="../articles/sorting.html">Sorting figures and tables</a></li>
+    <li><a class="dropdown-item" href="../articles/crowds.html">Reporting on one group: crowds and mesos reports</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
-    <li><a class="dropdown-item" href="../articles/for_readers.html">UNKNOWN TITLE</a></li>
-    <li><a class="dropdown-item" href="../articles/for_developers.html">UNKNOWN TITLE</a></li>
-    <li><a class="dropdown-item" href="../articles/saros_name.html">UNKNOWN TITLE</a></li>
+    <li><a class="dropdown-item" href="../articles/for_readers.html">Maximizing the fun of exploring a Saros-based report - for the readers</a></li>
+    <li><a class="dropdown-item" href="../articles/for_developers.html">Understanding Saros architecture and constructing extensions</a></li>
+    <li><a class="dropdown-item" href="../articles/saros_name.html">What's in a name?</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -114,7 +115,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-1-6-3">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-6-3"></a></h3>
-<ul><li>Corrected the documented default of <code>crowd</code> in <code><a href="../reference/makeme.html">?makeme</a></code>, which is <code>"all"</code> rather than <code>c("target", "others", "all")</code>, and the argument names in the <code>hide_for_all_crowds_if_hidden_for_crowd</code> example, which referred to <code>hide_variable_if_all_na</code> and <code>hide_for_all_if_hidden_for_crowd</code> – neither of which exists (<a href="https://github.com/NIFU-NO/saros/issues/622" class="external-link">#622</a>)</li>
+<ul><li>New article on the website, “Reporting on one group: crowds and mesos reports”. It covers <code>crowd</code>, <code>mesos_var</code> and <code>mesos_group</code> in <code><a href="../reference/makeme.html">makeme()</a></code>, setting the group once with <code><a href="../reference/global_settings_set.html">global_settings_set()</a></code>, naming the crowds, showing them as tabs with <code><a href="../reference/crowd_plots_as_tabset.html">crowd_plots_as_tabset()</a></code> and <code><a href="../reference/crowd_tables_as_tabset.html">crowd_tables_as_tabset()</a></code>, <code><a href="../reference/n_range.html">n_range()</a></code>, <code><a href="../reference/txt_from_cat_mesos_plots.html">txt_from_cat_mesos_plots()</a></code>, the <code>hide_for_crowd_if_*</code> rules and what <code><a href="../reference/makeme.html">makeme()</a></code> returns when a crowd has nothing left to show. Its code is run when the site is built, so an example that stops working fails the build. It is an article and not a vignette, so it is not part of the installed package (<a href="https://github.com/NIFU-NO/saros/issues/334" class="external-link">#334</a>)</li>
+<li>The five vignettes now have a <code>title</code> in their YAML header. Without one, the website listed each of them as “UNKNOWN TITLE” in the Articles menu and on the article index, and their pages had an empty heading (<a href="https://github.com/NIFU-NO/saros/issues/334" class="external-link">#334</a>)</li>
+<li>Corrected the documented default of <code>save</code> in <code><a href="../reference/crowd_plots_as_tabset.html">?crowd_plots_as_tabset</a></code>, which is <code>FALSE</code> and has been since the function was added. The example for it now shows <code>save = TRUE</code>
+</li>
+<li>Corrected the documented default of <code>crowd</code> in <code><a href="../reference/makeme.html">?makeme</a></code>, which is <code>"all"</code> rather than <code>c("target", "others", "all")</code>, and the argument names in the <code>hide_for_all_crowds_if_hidden_for_crowd</code> example, which referred to <code>hide_variable_if_all_na</code> and <code>hide_for_all_if_hidden_for_crowd</code> – neither of which exists (<a href="https://github.com/NIFU-NO/saros/issues/622" class="external-link">#622</a>)</li>
 <li>
 <code>devtools::document()</code> no longer rewrites files no source change had touched. A title line left stranded above <code><a href="../reference/validate_sort_indep_by.html">validate_sort_indep_by()</a></code> when it was added in <a href="https://github.com/NIFU-NO/saros/issues/600" class="external-link">#600</a> meant <code><a href="../reference/validate_sort_column.html">validate_sort_column()</a></code>’s block had no title of its own, so roxygen promoted its description into a four-line <code>\title{}</code>. Reattaching the line restores the title, and the two <code>.Rd</code> files that had simply never been resynced – <code>man/validate_sort_indep_by.Rd</code>, never generated, and <code>man/summarize_cat_cat_data.Rd</code>, still carrying the <code>sort_dep_by</code> wording <a href="https://github.com/NIFU-NO/saros/issues/601" class="external-link">#601</a> replaced – are now in step with their sources (<a href="https://github.com/NIFU-NO/saros/issues/606" class="external-link">#606</a>)</li>
 <li>

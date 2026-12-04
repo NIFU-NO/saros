@@ -1,4 +1,4 @@
-# 
+# Editing a Saros-drafted chapter - for chapter authors
 
 ## Configuring your computer
 
