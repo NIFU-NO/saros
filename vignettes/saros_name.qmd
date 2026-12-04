@@ -1,4 +1,5 @@
 ---
+title: "What's in a name?"
 vignette: >
   %\VignetteIndexEntry{What's in a name?}
   %\VignetteEngine{quarto::html}

@@ -1,4 +1,5 @@
 ---
+title: "Editing a Saros-drafted chapter - for chapter authors"
 vignette: >
   %\VignetteIndexEntry{Editing a Saros-drafted chapter - for chapter authors}
   %\VignetteEngine{quarto::html}
