@@ -104,6 +104,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       # Boolean
       require_common_categories = list(fun = validate_bool_rule()),
       simplify_output = list(fun = validate_bool_rule()),
+      record_hidden = list(fun = validate_bool_rule()),
       descend = list(fun = validate_bool_rule()),
       vertical = list(fun = validate_bool_rule()),
       hide_for_crowd_if_all_na = list(fun = validate_bool_rule()),

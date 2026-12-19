@@ -799,13 +799,19 @@ process_crowd_data <- function(
   args_crwd$indep <- indep_crwd
 
   # Generate final output
-  suppressPackageStartupMessages(
+  out <- suppressPackageStartupMessages(
     rlang::exec(
       make_content,
       type = args_crwd$type,
       !!!args_crwd[!names(args_crwd) %in% c("type")]
     )
   )
+  # The dependent variables this crowd shows, for `record_hidden` (#668).
+  # process_all_crowds() takes the attribute off again.
+  if (isTRUE(args$record_hidden) && !is.null(out)) {
+    attr(out, "saros_dep_shown") <- dep_crwd
+  }
+  out
 }
 
 # Helper function: Process output results and apply transformations
@@ -892,6 +898,7 @@ process_all_crowds <- function(
     vector(mode = "list", length = length(args$crowd)),
     args$crowd
   )
+  shown <- out
 
   # Compute full category levels from unfiltered data for consistency across crowds
   # This ensures that all crowd plots use the same color mapping
@@ -925,9 +932,18 @@ process_all_crowds <- function(
     if (crwd == "target") {
       target_empty <- is.null(result)
     }
+    if (isTRUE(args$record_hidden) && !is.null(result)) {
+      shown[[crwd]] <- attr(result, "saros_dep_shown", exact = TRUE)
+      attr(result, "saros_dep_shown") <- NULL
+    }
     out[[crwd]] <- result
   }
 
+  # For `record_hidden`, what each crowd shows; a crowd with no output shows
+  # nothing. process_output_results() turns it into the record (#668).
+  if (isTRUE(args$record_hidden)) {
+    attr(out, "saros_dep_shown") <- shown
+  }
   out
 }
 
@@ -950,6 +966,14 @@ process_all_crowds <- function(
 #'
 #' @keywords internal
 process_output_results <- function(out, args) {
+  # The record of `record_hidden`, built before the crowds are renamed and
+  # the empty ones removed (#668).
+  record <- NULL
+  if (isTRUE(args$record_hidden)) {
+    record <- hidden_record(attr(out, "saros_dep_shown", exact = TRUE), args)
+    attr(out, "saros_dep_shown") <- NULL
+  }
+
   # Rename crowds based on translations
   for (crwd in names(out)) {
     if (rlang::is_string(args$translations[[paste0("crowd_", crwd)]])) {
@@ -970,12 +994,77 @@ process_output_results <- function(out, args) {
   # show is already gone from it.
   several_crowds <- length(unique(args$crowd)) > 1
   if (isTRUE(args$simplify_output) && !several_crowds && length(out) == 1) {
-    out[[1]]
+    add_hidden_record(out[[1]], record)
   } else if (length(out) == 0) {
-    invisible(data.frame())
+    invisible(add_hidden_record(data.frame(), record))
   } else {
-    out
+    add_hidden_record(out, record)
   }
+}
+
+#' Record of the Hidden Dependent Variables
+#'
+#' Internal helper for `makeme(record_hidden = TRUE)` (#668). Works out, for
+#' each crowd that was asked for, the dependent variables it does not show,
+#' and keeps what [hidden_note()] needs to write about them.
+#'
+#' @param shown Named list, one element per crowd identifier: the dependent
+#'   variables the crowd shows, or `NULL` when it shows nothing.
+#' @param args List of makeme function arguments.
+#'
+#' @return A list with
+#'   - `crowd`: the crowd names as in the output, named by crowd identifier
+#'   - `dep`: the dependent variables asked for
+#'   - `label`: the label of each, as the output shows it, named by variable
+#'   - `hidden`: per crowd identifier, the dependent variables not shown
+#'   - `note`, `note_some_prefix`, `note_some_suffix`: the texts from
+#'     `translations`
+#'
+#' @keywords internal
+hidden_record <- function(shown, args) {
+  crowd_ids <- unique(args$crowd)
+  crowd_names <- vapply(
+    crowd_ids,
+    function(crwd) {
+      translated <- args$translations[[paste0("crowd_", crwd)]]
+      if (rlang::is_string(translated)) translated else crwd
+    },
+    character(1)
+  )
+  labels <- get_raw_labels(data = args$data, col_pos = args$dep)
+  labels[is.na(labels)] <- args$dep[is.na(labels)]
+  labels <- as.character(keep_subitem(
+    fct = labels,
+    label_separator = args$label_separator
+  ))
+  list(
+    crowd = rlang::set_names(unname(crowd_names), crowd_ids),
+    dep = args$dep,
+    label = rlang::set_names(labels, args$dep),
+    hidden = rlang::set_names(
+      lapply(crowd_ids, function(crwd) setdiff(args$dep, shown[[crwd]])),
+      crowd_ids
+    ),
+    note = args$translations$hidden_note,
+    note_some_prefix = args$translations$hidden_note_some_prefix,
+    note_some_suffix = args$translations$hidden_note_some_suffix
+  )
+}
+
+#' Attach the Record of Hidden Variables
+#'
+#' @param x A result of [makeme()].
+#' @param record A record from [hidden_record()], or `NULL` to leave `x` as
+#'   it is.
+#'
+#' @return `x`, with the record as its `saros_hidden` attribute.
+#'
+#' @keywords internal
+add_hidden_record <- function(x, record) {
+  if (!is.null(record)) {
+    attr(x, "saros_hidden") <- record
+  }
+  x
 }
 
 #' Merge Translations
