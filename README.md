@@ -182,13 +182,28 @@ possible interest.
 
 ## Installation
 
-The development version from [GitHub](https://github.com/) with:
+The released version from CRAN:
 
 ``` r
 install.packages("pak")
 pak::pak("saros")
-# pak::pak("NIFU-NO/saros") # Alternatively, latest developer-version at GitHub
 ```
+
+## Versions
+
+saros has two release lines.
+
+- **1.x** is the released line. CRAN carries 1.6.2, which
+  `pak::pak("saros")` and `install.packages("saros")` install. Later 1.x
+  versions are released on GitHub only:
+  `pak::pak("NIFU-NO/saros@v1.6.3")` installs 1.6.3, and
+  `pak::pak("NIFU-NO/saros@v1")` installs the latest 1.x. This line
+  receives bug fixes only, on the [`v1`
+  branch](https://github.com/NIFU-NO/saros/tree/v1).
+- **2.x** is in development on `main` and has not been released.
+  `pak::pak("NIFU-NO/saros")` installs it. All new features and
+  improvements go here. It will change behaviour relative to 1.x, and
+  each such change is listed under “Breaking changes” in `NEWS.md`.
 
 ## Draft a simple report using defaults, in a temporary folder
 

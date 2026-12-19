@@ -1,3 +1,10 @@
+# saros 2.0.0.9000
+
+Development version of the 2.x line. It is not on CRAN. The 1.x line continues on the `v1` branch, which receives bug fixes only.
+
+## Breaking changes
+-   None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+
 # saros 1.6.3
 
 ## Bug Fixes
