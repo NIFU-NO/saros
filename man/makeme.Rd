@@ -17,6 +17,7 @@ makeme(
   mesos_var = NULL,
   mesos_group = NULL,
   simplify_output = TRUE,
+  record_hidden = FALSE,
   hide_for_crowd_if_all_na = TRUE,
   hide_for_crowd_if_valid_n_below = 0,
   hide_for_crowd_if_category_k_below = 2,
@@ -63,7 +64,11 @@ makeme(
     add_n_to_category_infix = ",", add_n_to_category_suffix = "])", by_total =
     "Everyone", sigtest_variable_header_1 = "Var 1", sigtest_variable_header_2 = "Var 2",
     crowd_all = "All", 
-     crowd_target = "Target", crowd_others = "Others"),
+     crowd_target = "Target", crowd_others = "Others",
+    hidden_note = "Not shown, as too few have answered or the answers vary too little.",
+    hidden_note_some_prefix =
+    "Not shown, as too few have answered or the answers vary too little: ",
+    hidden_note_some_suffix = "."),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -144,6 +149,16 @@ not a list that holds it. A call that asks for several crowds always
 returns a named list with one element for each crowd that has something
 to show, also when the \verb{hide_for_crowd_if_*} rules leave a single crowd.
 If no crowd has anything to show, the result is an empty data frame.}
+
+\item{record_hidden}{\emph{Record which questions are hidden}
+
+\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
+
+If \code{TRUE}, the result carries a record of the dependent variables that
+are not shown for each crowd, whether a \verb{hide_for_crowd_if_*} rule hid
+them or the crowd had no answers to them. \code{\link[=hidden_note]{hidden_note()}} turns the
+record into a note for the reader. The result is otherwise the same as
+without it. With \code{FALSE}, the default, the result has no record.}
 
 \item{hide_for_crowd_if_all_na}{\emph{Deprecated}
 
@@ -493,7 +508,9 @@ which otherwise gains a set of columns per category of \code{indep}.}
 
 A list of translations where the name is the code and the value is the translation. See the examples.
 The list only needs the entries you want to change: an entry you leave out
-keeps its value from \code{\link[=global_settings_set]{global_settings_set()}}, or else its default.}
+keeps its value from \code{\link[=global_settings_set]{global_settings_set()}}, or else its default.
+\code{hidden_note}, \code{hidden_note_some_prefix} and \code{hidden_note_some_suffix}
+are the texts of \code{\link[=hidden_note]{hidden_note()}}.}
 
 \item{plot_height}{\emph{DOCX-setting}
 

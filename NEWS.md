@@ -5,6 +5,9 @@ Development version of the 2.x line. It is not on CRAN. The 1.x line continues o
 ## Breaking changes
 -   None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
 
+## New Features
+-   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
+
 # saros 1.6.3
 
 ## Bug Fixes

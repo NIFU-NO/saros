@@ -41,6 +41,7 @@ reference:
   - crowd_output
   - is_rendering
   - get_fig_title_suffix_from_ggplot
+  - hidden_note
   - crowd_plots_as_tabset
   - crowd_plots_as_officer
   - crowd_plots_as_docx
