@@ -11,7 +11,11 @@ crowd_tables_as_tabset(
 )
 }
 \arguments{
-\item{tbl_list}{A named list of data frames. Names become tab labels.}
+\item{tbl_list}{A named list of data frames. Names become tab labels. A
+single data frame, which is what \code{\link[=makeme]{makeme()}} returns for one crowd, is an
+error, and so is an element without a name. An empty data frame, which
+is what \code{\link[=makeme]{makeme()}} returns when no crowd has anything to show, prints
+nothing.}
 
 \item{table_fn}{A function that converts a data frame to a printable
 table object. Defaults to \code{\link[knitr:kable]{knitr::kable()}}. Other options include
