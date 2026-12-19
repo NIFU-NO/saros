@@ -341,9 +341,9 @@ summarize_cat_cat_data(
 
   *Data label*
 
-  `scalar<character>` // *default:* `"proportion"` (`optional`)
+  `scalar<character>` // *default:* `"percentage_bare"` (`optional`)
 
-  One of "proportion", "percentage", "percentage_bare", "count", "mean",
+  One of "percentage_bare", "percentage", "proportion", "count", "mean",
   or "median".
 
 - digits:
@@ -426,6 +426,8 @@ summarize_cat_cat_data(
   `scalar<character>` // *default:* `NULL` (`optional`)
 
   Separator for main question from sub-question.
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  passes its own `label_separator`, whose default is `" - "`.
 
 - descend:
 

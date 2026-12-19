@@ -47,8 +47,9 @@ get_colour_set(
 
   `scalar<character>` // *default:* `NULL` (`optional`)
 
-  Colour as a single string for NA values, if showNA is "ifany" or
-  "always".
+  Colour as a single string for NA values.
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  passes its own `colour_na`, whose default is `"grey"`.
 
 - colour_2nd_binary_cat:
 

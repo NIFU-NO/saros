@@ -80,7 +80,11 @@ with automatic height calculation and optional download links.</p>
 
 <dl><dt id="arg-plot-list">plot_list<a class="anchor" aria-label="anchor" href="#arg-plot-list"></a></dt>
 <dd><p>A named list of ggplot2 objects. Names become tab labels.
-Typically created with <code>makeme(crowd = c("target", "others"))</code>.</p></dd>
+Typically created with <code>makeme(crowd = c("target", "others"))</code>. A single
+plot, which is what <code><a href="makeme.html">makeme()</a></code> returns for one crowd, is an error, and
+so is an element without a name. An empty data frame, which is what
+<code><a href="makeme.html">makeme()</a></code> returns when no crowd has anything to show, gives a warning
+and no output.</p></dd>
 
 
 <dt id="arg-plot-type">plot_type<a class="anchor" aria-label="anchor" href="#arg-plot-type"></a></dt>

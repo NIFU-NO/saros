@@ -317,7 +317,7 @@ makeme(
 
   *How to separate main question from sub-question*
 
-  `scalar<character>` // *default:* `NULL` (`optional`)
+  `scalar<character>` // *default:* `" - "` (`optional`)
 
   Separator for main question from sub-question.
 
@@ -343,9 +343,9 @@ makeme(
 
   *Data label*
 
-  `scalar<character>` // *default:* `"proportion"` (`optional`)
+  `scalar<character>` // *default:* `"percentage_bare"` (`optional`)
 
-  One of "proportion", "percentage", "percentage_bare", "count", "mean",
+  One of "percentage_bare", "percentage", "proportion", "count", "mean",
   or "median".
 
 - data_label_position:
@@ -370,7 +370,7 @@ makeme(
 
   *Hide y-axis text if just a single variable*
 
-  `scalar<boolean>` // *default:* `FALSE` (`optional`)
+  `scalar<boolean>` // *default:* `TRUE` (`optional`)
 
   Whether to hide text on the y-axis label if just a single variable.
 
@@ -420,7 +420,7 @@ makeme(
 
   *Label width of x-axis and strip texts in plots*
 
-  `scalar<integer>` // *default:* `20` (`optional`)
+  `scalar<integer>` // *default:* `25` (`optional`)
 
   Width of the labels used for the categorical column names in x-axis
   texts and strip texts.
@@ -716,7 +716,7 @@ makeme(
 
   *Pivot table wider*
 
-  `scalar<logical>` // *default:* `FALSE` (`optional`)
+  `scalar<logical>` // *default:* `TRUE` (`optional`)
 
   Whether to pivot table wider.
 
@@ -756,7 +756,7 @@ makeme(
 
   *DOCX-setting*
 
-  `scalar<numeric>` // *default:* `12` (`optional`)
+  `scalar<numeric>` // *default:* `15` (`optional`)
 
   DOCX plots need a height, which currently cannot be set easily with a
   Quarto chunk option.
@@ -783,21 +783,29 @@ makeme(
 
   *Colour for NA category*
 
-  `scalar<character>` // *default:* `NULL` (`optional`)
+  `scalar<character>` // *default:* `"grey"` (`optional`)
 
   Colour as a single string for NA values, if showNA is "ifany" or
   "always".
 
-- main_font_size, label_font_size, strip_font_size, legend_font_size:
+- main_font_size, label_font_size:
 
-  *Font sizes*
+  *Font sizes of general text and data labels*
 
-  `scalar<integer>` // *default:* `6` (`optional`)
+  `scalar<integer>` // *default:* `9` (`optional`)
 
   ONLY FOR DOCX-OUTPUT. Other output is adjusted using e.g.
   ggplot2::theme() or set with a global theme (ggplot2::set_theme()).
-  Font sizes for general text (6), data label text (3), strip text (6)
-  and legend text (6).
+  Font sizes for general text and for the data labels.
+
+- strip_font_size, legend_font_size:
+
+  *Font sizes of strip and legend text*
+
+  `scalar<integer>` // *default:* `6` (`optional`)
+
+  ONLY FOR DOCX-OUTPUT, as `main_font_size`. Font sizes for strip text
+  and legend text.
 
 - font_family:
 

@@ -46,6 +46,30 @@
   `hide_label_if_prop_below` is corrected from `NULL`, which was never
   accepted, to `0.01`
   ([\#641](https://github.com/NIFU-NO/saros/issues/641))
+- Twelve more arguments of
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) are
+  now checked, and a value of the wrong kind stops the call with the
+  error of [\#641](https://github.com/NIFU-NO/saros/issues/641). They
+  had no rule, so such a value was taken as `FALSE` or passed on until
+  something else failed: `add_n_to_dep_label = "yes"` drew no N,
+  `docx_return_object = "yes"` returned a Word document where a chart
+  was asked for, `x_axis_label_width = "wide"` returned a plot that
+  failed only when it was drawn, and `docx_template = 5` stopped in
+  officer with `$ operator is invalid for atomic vectors`. The eight
+  flags `add_n_to_dep_label`, `add_n_to_indep_label`, `descend_indep`,
+  `hide_indep_cat_for_all_crowds_if_hidden_for_crowd`,
+  `error_on_duplicates`, `html_interactive`, `inverse` and
+  `docx_return_object` must be `TRUE` or `FALSE`. `x_axis_label_width`
+  must be a whole number from 0 to 200, as `strip_width` already had to
+  be. `categories_treated_as_na` must be `NULL` or a character vector,
+  `colour_2nd_binary_cat` `NULL` or a single colour, and `docx_template`
+  `NULL`, a path or an rdocx object; the file is not looked for, so a
+  template set globally does not stop HTML output. `sort_dep_by`,
+  `sort_indep_by` and `sort_by` were already checked where they are
+  used. **A call with such a value that returned something now fails**,
+  as one with a value set by
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  does ([\#651](https://github.com/NIFU-NO/saros/issues/651))
 - [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) no
   longer drops the entries of `translations` that a call leaves out. A
   list given in the call replaced the whole default list, so every entry
@@ -98,12 +122,37 @@
   without `mesos_var`, `"target"` or `"others"` without both, a
   `mesos_var` that is not in the data (which used to return `"0"`), or a
   `crowd` that is none of the three. `crowd` can also be set with
-  `global_settings_set(fn_name = "n_rng")`. **This changes the result
+  `global_settings_set(fn_name = "n_range")`. **This changes the result
   for anyone already passing `mesos_var` and `mesos_group` to
   [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)**,
   from the N of the whole data to the N of the target group; pass
   `crowd = "all"` to keep the former
   ([\#634](https://github.com/NIFU-NO/saros/issues/634))
+- `global_settings_set(fn_name = "n_range")` now changes what
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)
+  does.
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)
+  reads the settings stored under the name of the internal
+  [`n_rng()`](https://nifu-no.github.io/saros/reference/n_rng.md), so
+  settings set for `"n_range"` were accepted and never read. `"n_range"`
+  and `"n_rng"` are now two names for the same settings, which
+  [`n_range()`](https://nifu-no.github.io/saros/reference/n_range.md)
+  and
+  [`n_range2()`](https://nifu-no.github.io/saros/reference/n_range2.md)
+  read; a project that set them as `"n_rng"` keeps them. A `fn_name`
+  that names no settings is now an error that lists the names there are,
+  in
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md),
+  [`global_settings_get()`](https://nifu-no.github.io/saros/reference/global_settings_get.md)
+  and
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/reference/global_settings_reset.md).
+  It used to fail in
+  [`utils::modifyList()`](https://rdrr.io/r/utils/modifyList.html) with
+  `is.list(x) is not TRUE`, to give `NULL`, and to be reported as reset,
+  in that order.
+  [`?global_settings_set`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  now lists every name; it listed three of them
+  ([\#652](https://github.com/NIFU-NO/saros/issues/652))
 - [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/reference/txt_from_cat_mesos_plots.md)
   no longer reports the opposite of the data for a single-variable plot
   made with `add_n_to_dep_label = TRUE`. Under the default
@@ -145,6 +194,36 @@
   that was previously shown**: in a target-and-others report, a variable
   the target could not show no longer appears for the others either
   ([\#622](https://github.com/NIFU-NO/saros/issues/622))
+- The crowd helpers no longer give wrong output for input they cannot
+  use. They take a named list with one output for each crowd, and
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns the output itself when it is asked for one crowd, so passing
+  that on is an easy mistake. Given one table,
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_tables_as_tabset.md)
+  made a tab for each column; given one Word chart,
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_docx.md)
+  warned once for each field of the chart and wrote an empty file, and
+  [`crowd_output()`](https://nifu-no.github.io/saros/reference/crowd_output.md)
+  took the chart for a table and stopped in officer with
+  `is.data.frame(x) is not TRUE`. A single table, data frame or chart to
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_tables_as_tabset.md),
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md),
+  [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_officer.md),
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_docx.md)
+  and
+  [`crowd_output()`](https://nifu-no.github.io/saros/reference/crowd_output.md)
+  is now an error that says how to get a list, as a single plot to
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_tabset.md)
+  already was.
+  [`crowd_output()`](https://nifu-no.github.io/saros/reference/crowd_output.md)
+  still writes a single data frame to a Word file. A list with an
+  element without a name, which the two tabset helpers printed nothing
+  for, is now an error that says which element. A name that occurs twice
+  now shows each output under its own heading, where it showed the first
+  one twice. The empty data frame that
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns when no crowd has anything to show still prints nothing
+  ([\#650](https://github.com/NIFU-NO/saros/issues/650))
 - `totals = TRUE` no longer doubles the N of the dependent variable.
   `crosstable_add_totals()` copies every respondent into the total
   group, and `.count_per_dep` summed the counts of all groups, the
@@ -468,6 +547,22 @@
   example, which referred to `hide_variable_if_all_na` and
   `hide_for_all_if_hidden_for_crowd` – neither of which exists
   ([\#622](https://github.com/NIFU-NO/saros/issues/622))
+- Corrected ten more documented defaults in
+  [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md), so
+  that each is the default of the function: `data_label`
+  (`"percentage_bare"`, not `"proportion"`),
+  `hide_axis_text_if_single_variable` (`TRUE`), `label_separator`
+  (`" - "`, not `NULL`), `colour_na` (`"grey"`, not `NULL`),
+  `table_wide` (`TRUE`), `plot_height` (`15`, not `12`),
+  `x_axis_label_width` and `strip_width` (`25`, not `20`), and
+  `main_font_size` and `label_font_size` (`9`, not `6`). The four font
+  sizes shared one description with one default, so `strip_font_size`
+  and `legend_font_size`, which are `6`, now have a description of their
+  own. The defaults themselves are unchanged. A test now compares every
+  default that
+  [`?makeme`](https://nifu-no.github.io/saros/reference/makeme.md)
+  states with the function, so the two cannot drift apart again
+  unnoticed ([\#648](https://github.com/NIFU-NO/saros/issues/648))
 - `devtools::document()` no longer rewrites files no source change had
   touched. A title line left stranded above
   [`validate_sort_indep_by()`](https://nifu-no.github.io/saros/reference/validate_sort_indep_by.md)

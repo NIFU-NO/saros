@@ -18,7 +18,13 @@ crowd_tables_as_tabset(
 
 - tbl_list:
 
-  A named list of data frames. Names become tab labels.
+  A named list of data frames. Names become tab labels. A single data
+  frame, which is what
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns for one crowd, is an error, and so is an element without a
+  name. An empty data frame, which is what
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns when no crowd has anything to show, prints nothing.
 
 - table_fn:
 

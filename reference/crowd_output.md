@@ -29,7 +29,11 @@ crowd_output(
   - A `saros_officer_plots` object (from
     [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/reference/crowd_plots_as_officer.md))
 
-  - A data.frame or list of data.frames (for tables)
+  - A named list of data.frames (for tables)
+
+  - A single data.frame, for a Word file only: it is written under the
+    heading "table". In a rendered document it is an error, as it is for
+    [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/reference/crowd_tables_as_tabset.md).
 
 - path:
 

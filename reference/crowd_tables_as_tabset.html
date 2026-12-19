@@ -76,7 +76,11 @@ Quarto document code chunk with <code>results='asis'</code>.</p>
 
 
 <dl><dt id="arg-tbl-list">tbl_list<a class="anchor" aria-label="anchor" href="#arg-tbl-list"></a></dt>
-<dd><p>A named list of data frames. Names become tab labels.</p></dd>
+<dd><p>A named list of data frames. Names become tab labels. A
+single data frame, which is what <code><a href="makeme.html">makeme()</a></code> returns for one crowd, is an
+error, and so is an element without a name. An empty data frame, which
+is what <code><a href="makeme.html">makeme()</a></code> returns when no crowd has anything to show, prints
+nothing.</p></dd>
 
 
 <dt id="arg-table-fn">table_fn<a class="anchor" aria-label="anchor" href="#arg-table-fn"></a></dt>

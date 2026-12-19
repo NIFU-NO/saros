@@ -311,8 +311,8 @@ alternatives. See <code><a href="../articles/sorting.html">vignette("sorting", p
 
 <dt id="arg-data-label">data_label<a class="anchor" aria-label="anchor" href="#arg-data-label"></a></dt>
 <dd><p><em>Data label</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"proportion"</code> (<code>optional</code>)</p>
-<p>One of "proportion", "percentage", "percentage_bare", "count", "mean", or "median".</p></dd>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"percentage_bare"</code> (<code>optional</code>)</p>
+<p>One of "percentage_bare", "percentage", "proportion", "count", "mean", or "median".</p></dd>
 
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
@@ -376,7 +376,8 @@ a number from 0 to 1. <code>0</code> hides none.</p></dd>
 <dt id="arg-label-separator">label_separator<a class="anchor" aria-label="anchor" href="#arg-label-separator"></a></dt>
 <dd><p><em>How to separate main question from sub-question</em></p>
 <p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
-<p>Separator for main question from sub-question.</p></dd>
+<p>Separator for main question from sub-question. <code><a href="makeme.html">makeme()</a></code> passes its
+own <code>label_separator</code>, whose default is <code>" - "</code>.</p></dd>
 
 
 <dt id="arg-descend">descend<a class="anchor" aria-label="anchor" href="#arg-descend"></a></dt>

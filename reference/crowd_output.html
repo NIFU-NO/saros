@@ -83,7 +83,10 @@ DOCX generation.</p>
 <dd><p>Either:</p><ul><li><p>A named list of ggplot2 objects (for HTML plots)</p></li>
 <li><p>A named list of mschart objects (for DOCX plots)</p></li>
 <li><p>A <code>saros_officer_plots</code> object (from <code><a href="crowd_plots_as_officer.html">crowd_plots_as_officer()</a></code>)</p></li>
-<li><p>A data.frame or list of data.frames (for tables)</p></li>
+<li><p>A named list of data.frames (for tables)</p></li>
+<li><p>A single data.frame, for a Word file only: it is written under the
+heading "table". In a rendered document it is an error, as it is for
+<code><a href="crowd_tables_as_tabset.html">crowd_tables_as_tabset()</a></code>.</p></li>
 </ul></dd>
 
 

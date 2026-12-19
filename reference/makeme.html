@@ -309,7 +309,7 @@ Whether it is <code>N</code> or <code>N_valid</code> depends on your <code>showN
 
 <dt id="arg-label-separator">label_separator<a class="anchor" aria-label="anchor" href="#arg-label-separator"></a></dt>
 <dd><p><em>How to separate main question from sub-question</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>" - "</code> (<code>optional</code>)</p>
 <p>Separator for main question from sub-question.</p></dd>
 
 
@@ -328,8 +328,8 @@ used across multiple variables.</p></dd>
 
 <dt id="arg-data-label">data_label<a class="anchor" aria-label="anchor" href="#arg-data-label"></a></dt>
 <dd><p><em>Data label</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"proportion"</code> (<code>optional</code>)</p>
-<p>One of "proportion", "percentage", "percentage_bare", "count", "mean", or "median".</p></dd>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"percentage_bare"</code> (<code>optional</code>)</p>
+<p>One of "percentage_bare", "percentage", "proportion", "count", "mean", or "median".</p></dd>
 
 
 <dt id="arg-data-label-position">data_label_position<a class="anchor" aria-label="anchor" href="#arg-data-label-position"></a></dt>
@@ -347,7 +347,7 @@ used across multiple variables.</p></dd>
 
 <dt id="arg-hide-axis-text-if-single-variable">hide_axis_text_if_single_variable<a class="anchor" aria-label="anchor" href="#arg-hide-axis-text-if-single-variable"></a></dt>
 <dd><p><em>Hide y-axis text if just a single variable</em></p>
-<p><code>scalar&lt;boolean&gt;</code> // <em>default:</em> <code>FALSE</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;boolean&gt;</code> // <em>default:</em> <code>TRUE</code> (<code>optional</code>)</p>
 <p>Whether to hide text on the y-axis label if just a single variable.</p></dd>
 
 
@@ -384,7 +384,7 @@ a number from 0 to 1. <code>0</code> hides none.</p></dd>
 
 <dt id="arg-x-axis-label-width-strip-width">x_axis_label_width, strip_width<a class="anchor" aria-label="anchor" href="#arg-x-axis-label-width-strip-width"></a></dt>
 <dd><p><em>Label width of x-axis and strip texts in plots</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>20</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>25</code> (<code>optional</code>)</p>
 <p>Width of the labels used for the categorical column names in x-axis texts and strip texts.</p></dd>
 
 
@@ -600,7 +600,7 @@ See <code>arrange_section_by</code> for sorting of report sections.</p></dd>
 
 <dt id="arg-table-wide">table_wide<a class="anchor" aria-label="anchor" href="#arg-table-wide"></a></dt>
 <dd><p><em>Pivot table wider</em></p>
-<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>FALSE</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>TRUE</code> (<code>optional</code>)</p>
 <p>Whether to pivot table wider.</p></dd>
 
 
@@ -629,7 +629,7 @@ keeps its value from <code><a href="global_settings_set.html">global_settings_se
 
 <dt id="arg-plot-height">plot_height<a class="anchor" aria-label="anchor" href="#arg-plot-height"></a></dt>
 <dd><p><em>DOCX-setting</em></p>
-<p><code>scalar&lt;numeric&gt;</code> // <em>default:</em> <code>12</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;numeric&gt;</code> // <em>default:</em> <code>15</code> (<code>optional</code>)</p>
 <p>DOCX plots need a height, which currently cannot be set easily with a Quarto chunk option.</p></dd>
 
 
@@ -647,15 +647,22 @@ keeps its value from <code><a href="global_settings_set.html">global_settings_se
 
 <dt id="arg-colour-na">colour_na<a class="anchor" aria-label="anchor" href="#arg-colour-na"></a></dt>
 <dd><p><em>Colour for NA category</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"grey"</code> (<code>optional</code>)</p>
 <p>Colour as a single string for NA values, if showNA is "ifany" or "always".</p></dd>
 
 
-<dt id="arg-main-font-size-label-font-size-strip-font-size-legend-font-size">main_font_size, label_font_size, strip_font_size, legend_font_size<a class="anchor" aria-label="anchor" href="#arg-main-font-size-label-font-size-strip-font-size-legend-font-size"></a></dt>
-<dd><p><em>Font sizes</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>6</code> (<code>optional</code>)</p>
+<dt id="arg-main-font-size-label-font-size">main_font_size, label_font_size<a class="anchor" aria-label="anchor" href="#arg-main-font-size-label-font-size"></a></dt>
+<dd><p><em>Font sizes of general text and data labels</em></p>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>9</code> (<code>optional</code>)</p>
 <p>ONLY FOR DOCX-OUTPUT. Other output is adjusted using e.g. ggplot2::theme() or set with a global theme (ggplot2::set_theme()).
-Font sizes for general text (6), data label text (3), strip text (6) and legend text (6).</p></dd>
+Font sizes for general text and for the data labels.</p></dd>
+
+
+<dt id="arg-strip-font-size-legend-font-size">strip_font_size, legend_font_size<a class="anchor" aria-label="anchor" href="#arg-strip-font-size-legend-font-size"></a></dt>
+<dd><p><em>Font sizes of strip and legend text</em></p>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>6</code> (<code>optional</code>)</p>
+<p>ONLY FOR DOCX-OUTPUT, as <code>main_font_size</code>. Font sizes for strip text and
+legend text.</p></dd>
 
 
 <dt id="arg-font-family">font_family<a class="anchor" aria-label="anchor" href="#arg-font-family"></a></dt>

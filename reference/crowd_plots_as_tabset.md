@@ -24,7 +24,14 @@ crowd_plots_as_tabset(
 - plot_list:
 
   A named list of ggplot2 objects. Names become tab labels. Typically
-  created with `makeme(crowd = c("target", "others"))`.
+  created with `makeme(crowd = c("target", "others"))`. A single plot,
+  which is what
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns for one crowd, is an error, and so is an element without a
+  name. An empty data frame, which is what
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md)
+  returns when no crowd has anything to show, gives a warning and no
+  output.
 
 - plot_type:
 
