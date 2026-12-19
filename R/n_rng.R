@@ -284,12 +284,13 @@ n_range <- function(
     # For int_plot_html plots, check .value (and indep if present)
     if (is_int_plot_html(data)) {
       # int_plot_html - calculate N per variable, then get range
-      # Determine which columns to check for complete cases
+      # Determine which columns to check for complete cases: the value and
+      # the independent variable. get_indep_col_names() leaves out the
+      # companion columns, such as `.variable_label_original`, which is `NA`
+      # in every row for a variable without a label and so made every row
+      # incomplete (#647).
       check_cols <- ".value"
-      indep_cols <- setdiff(
-        colnames(data),
-        c(".variable_name", ".variable_label", ".value")
-      )
+      indep_cols <- get_indep_col_names(data)
       if (length(indep_cols) > 0) {
         check_cols <- c(check_cols, indep_cols)
       }
