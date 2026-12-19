@@ -98,6 +98,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       label_separator = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_top = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_bottom = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
+      categories_treated_as_na = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       font_family = list(fun = validate_string_rule()),
       data_label_decimal_symbol = list(fun = validate_string_rule()),
 
@@ -113,6 +114,16 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       table_wide = list(fun = validate_bool_rule()),
       add_n_to_label = list(fun = validate_bool_rule()),
       add_n_to_category = list(fun = validate_bool_rule()),
+      # Without a rule until #651: a value of the wrong kind, such as "yes",
+      # was taken as FALSE or passed on until something else failed.
+      add_n_to_dep_label = list(fun = validate_bool_rule()),
+      add_n_to_indep_label = list(fun = validate_bool_rule()),
+      descend_indep = list(fun = validate_bool_rule()),
+      hide_indep_cat_for_all_crowds_if_hidden_for_crowd = list(fun = validate_bool_rule()),
+      error_on_duplicates = list(fun = validate_bool_rule()),
+      html_interactive = list(fun = validate_bool_rule()),
+      inverse = list(fun = validate_bool_rule()),
+      docx_return_object = list(fun = validate_bool_rule()),
 
       # Numeric and integer with ranges
       hide_label_if_prop_below = list(fun = validate_double_rule(min = 0, max = 1)),
@@ -123,6 +134,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       strip_font_size = list(fun = validate_integerish_rule(min = 0, max = 72)),
       legend_font_size = list(fun = validate_integerish_rule(min = 0, max = 72)),
       strip_width = list(fun = validate_integerish_rule(min = 0, max = 200)),
+      x_axis_label_width = list(fun = validate_integerish_rule(min = 0, max = 200)),
       plot_height = list(fun = validate_double_rule(min = 0, max = 200)),
       hide_for_crowd_if_valid_n_below = list(fun = validate_integerish_rule()),
       hide_for_crowd_if_category_k_below = list(fun = validate_integerish_rule()),
@@ -169,6 +181,23 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
             is.function(x)
         },
         expected = colours
+      ),
+      colour_2nd_binary_cat = list(
+        fun = function(x) {
+          is.null(x) || (rlang::is_string(x) && isTRUE(is_colour(x)))
+        },
+        expected = "`NULL` or a single colour"
+      ),
+
+      # Objects
+      # The file is not looked for here: a template set globally with a
+      # relative path need not resolve from the folder of every chunk, and
+      # only Word output reads it.
+      docx_template = list(
+        fun = function(x) {
+          is.null(x) || rlang::is_string(x) || inherits(x, "rdocx")
+        },
+        expected = "`NULL`, the path to a Word file, or an rdocx object"
       ),
 
       # List

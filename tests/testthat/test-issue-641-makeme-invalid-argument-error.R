@@ -21,27 +21,6 @@ valid_params <- function() {
   params
 }
 
-# The names of the rules, read from the `arg_params <- list(...)` assignment
-rule_names <- function() {
-  found <- NULL
-  walk <- function(expr) {
-    if (!is.call(expr)) {
-      return(invisible())
-    }
-    if (
-      identical(expr[[1]], as.name("<-")) &&
-        identical(expr[[2]], as.name("arg_params"))
-    ) {
-      found <<- setdiff(names(expr[[3]]), "")
-    }
-    for (part in as.list(expr)[-1]) {
-      if (is.call(part)) walk(part)
-    }
-  }
-  walk(body(validate_makeme_options))
-  found
-}
-
 testthat::test_that("the calls of the issue stop instead of returning wrong output", {
   # Printed 141.2 for 46 %
   testthat::expect_error(uni_table(digits = 1.5), "digits.*must be a whole number")
