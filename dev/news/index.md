@@ -10,6 +10,28 @@ continues on the `v1` branch, which receives bug fixes only.
 - None yet. Every change that makes a call, default or configuration
   written for 1.x behave differently is listed here as it lands.
 
+### New Features
+
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has a new argument `record_hidden`, and saros a new function
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md).
+  With `record_hidden = TRUE` the result of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  carries a record of the dependent variables that each crowd does not
+  show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had
+  no answers to them.
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md)
+  turns the record into a note for the reader:
+  `translations$hidden_note` when nothing is shown, and a line that
+  names the questions not shown, by the part of their label after
+  `label_separator`, when some are
+  (`translations$hidden_note_some_prefix` and
+  `translations$hidden_note_some_suffix`). A report can then say why a
+  figure or table is missing or lacks some of its questions, where it
+  showed a caption with nothing under it. The note never states a number
+  of answers. With the default, `FALSE`, the result is exactly what it
+  was ([\#668](https://github.com/NIFU-NO/saros/issues/668))
+
 ## saros 1.6.3
 
 ### Bug Fixes

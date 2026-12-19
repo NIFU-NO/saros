@@ -71,6 +71,7 @@
 <span>  mesos_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  simplify_output <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  record_hidden <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  hide_for_crowd_if_all_na <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  hide_for_crowd_if_valid_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_for_crowd_if_category_k_below <span class="op">=</span> <span class="fl">2</span>,</span>
@@ -117,7 +118,11 @@
 <span>    add_n_to_category_infix <span class="op">=</span> <span class="st">","</span>, add_n_to_category_suffix <span class="op">=</span> <span class="st">"])"</span>, by_total <span class="op">=</span></span>
 <span>    <span class="st">"Everyone"</span>, sigtest_variable_header_1 <span class="op">=</span> <span class="st">"Var 1"</span>, sigtest_variable_header_2 <span class="op">=</span> <span class="st">"Var 2"</span>,</span>
 <span>    crowd_all <span class="op">=</span> <span class="st">"All"</span>, </span>
-<span>     crowd_target <span class="op">=</span> <span class="st">"Target"</span>, crowd_others <span class="op">=</span> <span class="st">"Others"</span><span class="op">)</span>,</span>
+<span>     crowd_target <span class="op">=</span> <span class="st">"Target"</span>, crowd_others <span class="op">=</span> <span class="st">"Others"</span>,</span>
+<span>    hidden_note <span class="op">=</span> <span class="st">"Not shown, as too few have answered or the answers vary too little."</span>,</span>
+<span>    hidden_note_some_prefix <span class="op">=</span></span>
+<span>    <span class="st">"Not shown, as too few have answered or the answers vary too little: "</span>,</span>
+<span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -199,6 +204,16 @@ not a list that holds it. A call that asks for several crowds always
 returns a named list with one element for each crowd that has something
 to show, also when the <code>hide_for_crowd_if_*</code> rules leave a single crowd.
 If no crowd has anything to show, the result is an empty data frame.</p></dd>
+
+
+<dt id="arg-record-hidden">record_hidden<a class="anchor" aria-label="anchor" href="#arg-record-hidden"></a></dt>
+<dd><p><em>Record which questions are hidden</em></p>
+<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>FALSE</code> (<code>optional</code>)</p>
+<p>If <code>TRUE</code>, the result carries a record of the dependent variables that
+are not shown for each crowd, whether a <code>hide_for_crowd_if_*</code> rule hid
+them or the crowd had no answers to them. <code><a href="hidden_note.html">hidden_note()</a></code> turns the
+record into a note for the reader. The result is otherwise the same as
+without it. With <code>FALSE</code>, the default, the result has no record.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-all-na">hide_for_crowd_if_all_na<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-all-na"></a></dt>
@@ -624,7 +639,9 @@ which otherwise gains a set of columns per category of <code>indep</code>.</p></
 <p><code>list&lt;character&gt;</code></p>
 <p>A list of translations where the name is the code and the value is the translation. See the examples.
 The list only needs the entries you want to change: an entry you leave out
-keeps its value from <code><a href="global_settings_set.html">global_settings_set()</a></code>, or else its default.</p></dd>
+keeps its value from <code><a href="global_settings_set.html">global_settings_set()</a></code>, or else its default.
+<code>hidden_note</code>, <code>hidden_note_some_prefix</code> and <code>hidden_note_some_suffix</code>
+are the texts of <code><a href="hidden_note.html">hidden_note()</a></code>.</p></dd>
 
 
 <dt id="arg-plot-height">plot_height<a class="anchor" aria-label="anchor" href="#arg-plot-height"></a></dt>

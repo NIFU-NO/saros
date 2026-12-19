@@ -19,6 +19,7 @@ makeme(
   mesos_var = NULL,
   mesos_group = NULL,
   simplify_output = TRUE,
+  record_hidden = FALSE,
   hide_for_crowd_if_all_na = TRUE,
   hide_for_crowd_if_valid_n_below = 0,
   hide_for_crowd_if_category_k_below = 2,
@@ -65,7 +66,11 @@ makeme(
     add_n_to_category_infix = ",", add_n_to_category_suffix = "])", by_total =
     "Everyone", sigtest_variable_header_1 = "Var 1", sigtest_variable_header_2 = "Var 2",
     crowd_all = "All", 
-     crowd_target = "Target", crowd_others = "Others"),
+     crowd_target = "Target", crowd_others = "Others",
+    hidden_note = "Not shown, as too few have answered or the answers vary too little.",
+    hidden_note_some_prefix =
+    "Not shown, as too few have answered or the answers vary too little: ",
+    hidden_note_some_suffix = "."),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -173,6 +178,20 @@ makeme(
   something to show, also when the `hide_for_crowd_if_*` rules leave a
   single crowd. If no crowd has anything to show, the result is an empty
   data frame.
+
+- record_hidden:
+
+  *Record which questions are hidden*
+
+  `scalar<logical>` // *default:* `FALSE` (`optional`)
+
+  If `TRUE`, the result carries a record of the dependent variables that
+  are not shown for each crowd, whether a `hide_for_crowd_if_*` rule hid
+  them or the crowd had no answers to them.
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md)
+  turns the record into a note for the reader. The result is otherwise
+  the same as without it. With `FALSE`, the default, the result has no
+  record.
 
 - hide_for_crowd_if_all_na:
 
@@ -750,7 +769,9 @@ makeme(
   translation. See the examples. The list only needs the entries you
   want to change: an entry you leave out keeps its value from
   [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
-  or else its default.
+  or else its default. `hidden_note`, `hidden_note_some_prefix` and
+  `hidden_note_some_suffix` are the texts of
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md).
 
 - plot_height:
 

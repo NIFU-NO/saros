@@ -15,6 +15,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/news/index.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/add_category_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/add_dep_order.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/add_hidden_record.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/add_indep_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/add_indep_order_int.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/add_sorting_order_vars.html</loc></url>
@@ -85,6 +86,8 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/global_settings_reset.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/global_settings_set.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hex_bw.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/hidden_note.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/hidden_record.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/index.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_crowd_filtering.html</loc></url>

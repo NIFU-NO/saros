@@ -74,6 +74,8 @@ specified.
 - [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
   : Generate Figure Title Suffix with N Range and Optional Download
   Links
+- [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md)
+  : Note for the Reader About Hidden Questions
 - [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
   : Convert List of Plots to Quarto Tabset
 - [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md)

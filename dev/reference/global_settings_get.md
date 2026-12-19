@@ -49,6 +49,9 @@ global_settings_get()
 #> $simplify_output
 #> [1] TRUE
 #> 
+#> $record_hidden
+#> [1] FALSE
+#> 
 #> $hide_for_crowd_if_all_na
 #> [1] TRUE
 #> 
@@ -214,6 +217,15 @@ global_settings_get()
 #> 
 #> $translations$crowd_others
 #> [1] "Others"
+#> 
+#> $translations$hidden_note
+#> [1] "Not shown, as too few have answered or the answers vary too little."
+#> 
+#> $translations$hidden_note_some_prefix
+#> [1] "Not shown, as too few have answered or the answers vary too little: "
+#> 
+#> $translations$hidden_note_some_suffix
+#> [1] "."
 #> 
 #> 
 #> $plot_height
