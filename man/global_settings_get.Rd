@@ -7,7 +7,13 @@
 global_settings_get(fn_name = "makeme")
 }
 \arguments{
-\item{fn_name}{String, one of \code{"make_link"}, \code{"fig_height_h_barchart"} and \code{"makeme"}.}
+\item{fn_name}{String, the name of the function whose settings to get, set
+or reset. One of \code{"makeme"}, \code{"make_link"}, \code{"n_range"},
+\code{"fig_height_h_barchart"}, \code{"girafe"}, \code{"ggsaver"},
+\code{"get_fig_title_suffix_from_ggplot"}, \code{"txt_from_cat_mesos_plots"},
+\code{"insert_text"} and \code{"crowd_tables_as_tabset"}. \code{"n_range"} and
+\code{"n_rng"} are two names for the same settings, which \code{\link[=n_range]{n_range()}} and
+\code{\link[=n_range2]{n_range2()}} read. Any other name is an error.}
 }
 \value{
 List with options in R

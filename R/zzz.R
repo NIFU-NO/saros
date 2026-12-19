@@ -151,8 +151,9 @@ if (!exists(".saros.env")) {
   fn_opt_list <- list(
     makeme = makeme,
     make_link = make_link,
+    # n_range() reads the settings of n_rng(): "n_range" is another name for
+    # them in global_settings_set() and friends, not a store of its own (#652)
     n_rng = n_rng,
-    n_range = n_range,
     fig_height_h_barchart = fig_height_h_barchart,
     girafe = girafe,
     ggsaver = ggsaver,
