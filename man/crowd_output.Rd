@@ -17,7 +17,10 @@ crowd_output(
 \item A named list of ggplot2 objects (for HTML plots)
 \item A named list of mschart objects (for DOCX plots)
 \item A \code{saros_officer_plots} object (from \code{\link[=crowd_plots_as_officer]{crowd_plots_as_officer()}})
-\item A data.frame or list of data.frames (for tables)
+\item A named list of data.frames (for tables)
+\item A single data.frame, for a Word file only: it is written under the
+heading "table". In a rendered document it is an error, as it is for
+\code{\link[=crowd_tables_as_tabset]{crowd_tables_as_tabset()}}.
 }}
 
 \item{path}{Character. File path for DOCX output (e.g., \code{"output.docx"}).

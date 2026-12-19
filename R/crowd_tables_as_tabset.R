@@ -5,7 +5,11 @@
 #' as a table in its own tab. Designed to be called within a
 #' Quarto document code chunk with `results='asis'`.
 #'
-#' @param tbl_list A named list of data frames. Names become tab labels.
+#' @param tbl_list A named list of data frames. Names become tab labels. A
+#'   single data frame, which is what [makeme()] returns for one crowd, is an
+#'   error, and so is an element without a name. An empty data frame, which
+#'   is what [makeme()] returns when no crowd has anything to show, prints
+#'   nothing.
 #' @param table_fn A function that converts a data frame to a printable
 #'   table object. Defaults to [knitr::kable()]. Other options include
 #'   [gt::gt()], `tinytable::tt`, etc. Can be set globally via
@@ -56,13 +60,25 @@ crowd_tables_as_tabset <- function(
     always = TRUE,
     never = FALSE
   )
-  table_names <- names(tbl_list)
+  # A single table looped as a list gave one tab per column, and a list
+  # without names printed nothing (#650)
+  check_not_single_output(tbl_list)
+  if (!is.list(tbl_list)) {
+    cli::cli_abort(
+      "{.arg tbl_list} must be a list, not {.obj_type_friendly {tbl_list}}."
+    )
+  }
+  check_all_named(tbl_list)
 
-  for (i in seq_along(table_names)) {
+  # By position: by name, a name that occurs twice gave the first table
+  # under both headings
+  table_names <- names(tbl_list)
+  for (i in seq_along(tbl_list)) {
     if (insert_pagebreak && i > 1) {
       cat("\\newpage\n\n")
     }
     cat(sprintf("##### %s\n", table_names[i]))
-    print(args$table_fn(tbl_list[[table_names[i]]]))
+    print(args$table_fn(tbl_list[[i]]))
   }
+  invisible(NULL)
 }

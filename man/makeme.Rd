@@ -270,7 +270,7 @@ Categories that should be treated as NA.}
 
 \item{label_separator}{\emph{How to separate main question from sub-question}
 
-\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{" - "} (\code{optional})
 
 Separator for main question from sub-question.}
 
@@ -289,9 +289,9 @@ Choose whether to show NA categories in the results.}
 
 \item{data_label}{\emph{Data label}
 
-\verb{scalar<character>} // \emph{default:} \code{"proportion"} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{"percentage_bare"} (\code{optional})
 
-One of "proportion", "percentage", "percentage_bare", "count", "mean", or "median".}
+One of "percentage_bare", "percentage", "proportion", "count", "mean", or "median".}
 
 \item{data_label_position}{\emph{Data label position}
 
@@ -308,7 +308,7 @@ Whether the plot is to be interactive (ggiraph) or static (ggplot2).}
 
 \item{hide_axis_text_if_single_variable}{\emph{Hide y-axis text if just a single variable}
 
-\verb{scalar<boolean>} // \emph{default:} \code{FALSE} (\code{optional})
+\verb{scalar<boolean>} // \emph{default:} \code{TRUE} (\code{optional})
 
 Whether to hide text on the y-axis label if just a single variable.}
 
@@ -345,7 +345,7 @@ Decimal marker, some might prefer a comma ',' or something else entirely.}
 
 \item{x_axis_label_width, strip_width}{\emph{Label width of x-axis and strip texts in plots}
 
-\verb{scalar<integer>} // \emph{default:} \code{20} (\code{optional})
+\verb{scalar<integer>} // \emph{default:} \code{25} (\code{optional})
 
 Width of the labels used for the categorical column names in x-axis texts and strip texts.}
 
@@ -483,7 +483,7 @@ Column names in \code{data} that should always be placed at the top or bottom of
 
 \item{table_wide}{\emph{Pivot table wider}
 
-\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
+\verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
 
 Whether to pivot table wider.}
 
@@ -514,7 +514,7 @@ are the texts of \code{\link[=hidden_note]{hidden_note()}}.}
 
 \item{plot_height}{\emph{DOCX-setting}
 
-\verb{scalar<numeric>} // \emph{default:} \code{12} (\code{optional})
+\verb{scalar<numeric>} // \emph{default:} \code{15} (\code{optional})
 
 DOCX plots need a height, which currently cannot be set easily with a Quarto chunk option.}
 
@@ -532,16 +532,23 @@ Colour for the second category in binary variables. Often useful to hide this.}
 
 \item{colour_na}{\emph{Colour for NA category}
 
-\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{"grey"} (\code{optional})
 
 Colour as a single string for NA values, if showNA is "ifany" or "always".}
 
-\item{main_font_size, label_font_size, strip_font_size, legend_font_size}{\emph{Font sizes}
+\item{main_font_size, label_font_size}{\emph{Font sizes of general text and data labels}
+
+\verb{scalar<integer>} // \emph{default:} \code{9} (\code{optional})
+
+ONLY FOR DOCX-OUTPUT. Other output is adjusted using e.g. ggplot2::theme() or set with a global theme (ggplot2::set_theme()).
+Font sizes for general text and for the data labels.}
+
+\item{strip_font_size, legend_font_size}{\emph{Font sizes of strip and legend text}
 
 \verb{scalar<integer>} // \emph{default:} \code{6} (\code{optional})
 
-ONLY FOR DOCX-OUTPUT. Other output is adjusted using e.g. ggplot2::theme() or set with a global theme (ggplot2::set_theme()).
-Font sizes for general text (6), data label text (3), strip text (6) and legend text (6).}
+ONLY FOR DOCX-OUTPUT, as \code{main_font_size}. Font sizes for strip text and
+legend text.}
 
 \item{font_family}{\emph{Font family}
 

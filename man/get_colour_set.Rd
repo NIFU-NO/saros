@@ -35,7 +35,8 @@ User-supplied default palette, excluding \code{colour_na}.}
 
 \verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Colour as a single string for NA values, if showNA is "ifany" or "always".}
+Colour as a single string for NA values. \code{\link[=makeme]{makeme()}} passes its own
+\code{colour_na}, whose default is \code{"grey"}.}
 
 \item{colour_2nd_binary_cat}{\emph{Colour for second binary category}
 

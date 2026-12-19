@@ -6,7 +6,11 @@
 #' with automatic height calculation and optional download links.
 #'
 #' @param plot_list A named list of ggplot2 objects. Names become tab labels.
-#'   Typically created with `makeme(crowd = c("target", "others"))`.
+#'   Typically created with `makeme(crowd = c("target", "others"))`. A single
+#'   plot, which is what [makeme()] returns for one crowd, is an error, and
+#'   so is an element without a name. An empty data frame, which is what
+#'   [makeme()] returns when no crowd has anything to show, gives a warning
+#'   and no output.
 #' @param plot_type Character. Type of plots in the list. One of:
 #'   - `"cat_plot_html"` (default): Categorical horizontal bar charts
 #'   - `"int_plot_html"`: Interval plots (violin/box plots)
@@ -93,11 +97,13 @@ crowd_plots_as_tabset <- function(
   pagebreak = c("never", "auto", "always")
 ) {
   # Validate inputs
+  check_not_single_output(plot_list)
   if (!is.list(plot_list)) {
     cli::cli_abort(
       "{.arg plot_list} must be a list, not {.cls {class(plot_list)}}."
     )
   }
+  check_all_named(plot_list)
 
   if (length(plot_list) == 0) {
     cli::cli_warn("{.arg plot_list} is empty. No tabset will be created.")
@@ -184,10 +190,12 @@ crowd_plots_as_tabset <- function(
     }
   }
 
-  # Generate tabset
+  # Generate tabset. The plots are taken by position: by name, a name that
+  # occurs twice gave the first plot under both headings (#650).
   out_list <-
-    lapply(names(plot_list), function(.x) {
-      plot <- plot_list[[.x]]
+    lapply(seq_along(plot_list), function(.i) {
+      plot <- plot_list[[.i]]
+      .x <- names(plot_list)[[.i]]
 
       # Skip NULL plots
       if (is.null(plot)) {
@@ -207,7 +215,7 @@ crowd_plots_as_tabset <- function(
       if (!is.null(fig_height)) {
         height_code <- sprintf("fig.height = %s", fig_height)
       } else if (plot_type == "cat_plot_html") {
-        height_code <- "fig.height = saros::fig_height_h_barchart2(plot_list[[.x]])"
+        height_code <- "fig.height = saros::fig_height_h_barchart2(plot_list[[.i]])"
       } else {
         # int_plot_html or other types use simple default
         height_code <- sprintf("fig.height = %s", fig_height_int_default)
@@ -215,7 +223,7 @@ crowd_plots_as_tabset <- function(
 
       # Caption generation code
       cap_str <- sprintf(
-        'caption <- saros::get_fig_title_suffix_from_ggplot(plot_list[[.x]],  save=%s)',
+        'caption <- saros::get_fig_title_suffix_from_ggplot(plot_list[[.i]],  save=%s)',
         save
       )
 
@@ -232,7 +240,7 @@ crowd_plots_as_tabset <- function(
           '',
           '```{r, opts.label=\'fig\'}',
           cap_str,
-          'saros::girafe(ggobj = plot_list[[.x]])',
+          'saros::girafe(ggobj = plot_list[[.i]])',
           '```',
           '',
           '`r caption`',

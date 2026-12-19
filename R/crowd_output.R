@@ -10,7 +10,10 @@
 #'   - A named list of ggplot2 objects (for HTML plots)
 #'   - A named list of mschart objects (for DOCX plots)
 #'   - A `saros_officer_plots` object (from [crowd_plots_as_officer()])
-#'   - A data.frame or list of data.frames (for tables)
+#'   - A named list of data.frames (for tables)
+#'   - A single data.frame, for a Word file only: it is written under the
+#'     heading "table". In a rendered document it is an error, as it is for
+#'     [crowd_tables_as_tabset()].
 #' @param path Character. File path for DOCX output (e.g., `"output.docx"`).
 #'   Only used when not in a knitr/Quarto rendering context.
 #'   Default: `"crowd_output.docx"`.
@@ -109,9 +112,15 @@ crowd_output <- function(
     use_html <- force_format == "html"
   }
 
-  # Detect input type
-  is_table <- is.data.frame(plot_list) ||
-              (is.list(plot_list) && length(plot_list) > 0 && is.data.frame(plot_list[[1]]))
+  # Detect input type. The first element of a chart, and of a ggplot before
+  # ggplot2 4.0, is its data frame: neither is a list of tables (#650).
+  is_single_plot <- ggplot2::is_ggplot(plot_list) ||
+    inherits(plot_list, c("ms_chart", "saros_officer_plots"))
+  is_table <- !is_single_plot &&
+    (is.data.frame(plot_list) ||
+      (is.list(plot_list) &&
+        length(plot_list) > 0 &&
+        is.data.frame(plot_list[[1]])))
 
   # Route to appropriate output function
   if (use_html) {

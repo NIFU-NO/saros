@@ -175,9 +175,9 @@ alternatives. See \code{vignette("sorting", package = "saros")}.}
 
 \item{data_label}{\emph{Data label}
 
-\verb{scalar<character>} // \emph{default:} \code{"proportion"} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{"percentage_bare"} (\code{optional})
 
-One of "proportion", "percentage", "percentage_bare", "count", "mean", or "median".}
+One of "percentage_bare", "percentage", "proportion", "count", "mean", or "median".}
 
 \item{digits}{\emph{Decimal places}
 
@@ -241,7 +241,8 @@ Categories that should be treated as NA.}
 
 \verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Separator for main question from sub-question.}
+Separator for main question from sub-question. \code{\link[=makeme]{makeme()}} passes its
+own \code{label_separator}, whose default is \code{" - "}.}
 
 \item{descend}{\emph{Sorting order}
 

@@ -530,6 +530,7 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     x_axis_label_width = 25,
     strip_width = 25,
     descend = TRUE,
+    descend_indep = FALSE,
     labels_always_at_top = NULL,
     labels_always_at_bottom = NULL,
     table_wide = TRUE,
@@ -546,7 +547,8 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     legend_font_size = 6,
     font_family = "sans",
     path = NULL,
-    docx_template = NULL
+    docx_template = NULL,
+    docx_return_object = TRUE
   )
 
   result_setup <- setup_and_validate_makeme_args(
