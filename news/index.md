@@ -179,6 +179,20 @@
   `add_n_to_indep_label = TRUE`, usable again now that
   [\#620](https://github.com/NIFU-NO/saros/issues/620) is fixed
   ([\#621](https://github.com/NIFU-NO/saros/issues/621))
+- [`n_range2()`](https://nifu-no.github.io/saros/reference/n_range2.md)
+  no longer returns `0` for an `int_plot_html` of one variable without a
+  variable label and without an independent variable, and the captions
+  built from it no longer read `N = 0`. It counted the rows that had a
+  value and a value for each column it took to be an independent
+  variable, and it took every column it did not know for one. The plot
+  of a single variable has a column `.variable_label_original`, which is
+  `NA` in every row when the variable has no label, so no row was
+  counted. Data without labels is the usual case outside a survey file:
+  `makeme(mtcars, dep = mpg, type = "int_plot_html")` was captioned
+  `N = 0` rather than `N = 32`. The independent variable is now
+  identified by the same internal function as everywhere else since
+  [\#620](https://github.com/NIFU-NO/saros/issues/620)
+  ([\#647](https://github.com/NIFU-NO/saros/issues/647))
 - `hide_for_all_crowds_if_hidden_for_crowd` is now validated.
   `validate_makeme_options()` checked an argument called
   `hide_for_all_if_hidden_for_crowd`, which does not exist, so any value
