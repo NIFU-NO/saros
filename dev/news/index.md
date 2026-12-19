@@ -1,0 +1,1401 @@
+# Changelog
+
+## saros 2.0.0.9000
+
+Development version of the 2.x line. It is not on CRAN. The 1.x line
+continues on the `v1` branch, which receives bug fixes only.
+
+### Breaking changes
+
+- None yet. Every change that makes a call, default or configuration
+  written for 1.x behave differently is listed here as it lands.
+
+## saros 1.6.3
+
+### Bug Fixes
+
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now returns a list whenever it is asked for several crowds. It used to
+  return the plot or table itself when the `hide_for_crowd_if_*` rules
+  left a single crowd with something to show, so the shape of the result
+  depended on the data. Code written for a list of crowds then failed
+  for some groups and not for others:
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  stopped with `` `plot_list` must be a list ``,
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
+  wrote one tab per column of the table, and a loop over
+  [`names()`](https://rdrr.io/r/base/names.html) of the result ran over
+  the columns of a table, or over nothing for a plot. The chunks that
+  saros.base drafts for a mesos report ask for the target and the others
+  and expect a list, so the chapter of a group whose comparison group
+  fell under a threshold stopped in Quarto, or lost its figures without
+  a message. **A call for several crowds that used to return a single
+  plot or table now returns a list with that one element**, named after
+  its crowd as in a list of several. `simplify_output = TRUE` still
+  returns the output itself for a call that asks for one crowd, which is
+  the default `crowd = "all"`. A call that leaves no crowd with anything
+  to show returns an empty data frame, as before
+  ([\#645](https://github.com/NIFU-NO/saros/issues/645))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now stops when an argument fails validation. It used to warn
+  `` `digits` is invalid (...). Using default: 0 `` and then use the
+  invalid value all the same: `validate_makeme_options()` returned the
+  arguments with the default filled in, and its only caller discarded
+  them. The result was wrong output behind a warning that claimed
+  otherwise, or an unrelated error further on. `digits = 1.5` printed
+  141.2 for 46 %, `hide_for_crowd_if_valid_n_below = "ten"` returned an
+  empty data frame, `hide_label_if_prop_below = 5` drew a plot without
+  data labels, and `digits = "two"` stopped with
+  `invalid format '%.two'`. The error names the argument, says what it
+  must be and what was supplied, and points to
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  in case the value is not in the call. **A call with an invalid
+  argument that still returned something now fails.** That includes a
+  value that only just misses its rule, such as a font size of `8.5`
+  where a whole number is required. The documented default of
+  `hide_label_if_prop_below` is corrected from `NULL`, which was never
+  accepted, to `0.01`
+  ([\#641](https://github.com/NIFU-NO/saros/issues/641))
+- Twelve more arguments of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  are now checked, and a value of the wrong kind stops the call with the
+  error of [\#641](https://github.com/NIFU-NO/saros/issues/641). They
+  had no rule, so such a value was taken as `FALSE` or passed on until
+  something else failed: `add_n_to_dep_label = "yes"` drew no N,
+  `docx_return_object = "yes"` returned a Word document where a chart
+  was asked for, `x_axis_label_width = "wide"` returned a plot that
+  failed only when it was drawn, and `docx_template = 5` stopped in
+  officer with `$ operator is invalid for atomic vectors`. The eight
+  flags `add_n_to_dep_label`, `add_n_to_indep_label`, `descend_indep`,
+  `hide_indep_cat_for_all_crowds_if_hidden_for_crowd`,
+  `error_on_duplicates`, `html_interactive`, `inverse` and
+  `docx_return_object` must be `TRUE` or `FALSE`. `x_axis_label_width`
+  must be a whole number from 0 to 200, as `strip_width` already had to
+  be. `categories_treated_as_na` must be `NULL` or a character vector,
+  `colour_2nd_binary_cat` `NULL` or a single colour, and `docx_template`
+  `NULL`, a path or an rdocx object; the file is not looked for, so a
+  template set globally does not stop HTML output. `sort_dep_by`,
+  `sort_indep_by` and `sort_by` were already checked where they are
+  used. **A call with such a value that returned something now fails**,
+  as one with a value set by
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  does ([\#651](https://github.com/NIFU-NO/saros/issues/651))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  no longer drops the entries of `translations` that a call leaves out.
+  A list given in the call replaced the whole default list, so every
+  entry it did not name became `NULL`. Depending on the output type that
+  was an error that did not mention `translations`
+  (`` `.fn` must return a character vector, not NULL `` for a table,
+  `` `level` must be a single string or `NA`, not `NULL` `` with
+  `totals = TRUE`), or text that went missing (`Budapest300` instead of
+  `Budapest (N = 300)` with `add_n_to_dep_label = TRUE`). The list in
+  the call is now laid over the one set with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  and that over the defaults, entry by entry, so it only needs the
+  entries you want to change. This is how
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  has always merged the same list. **A call that named some entries and
+  did not fail now gets the defaults for the rest.** In particular, with
+  several crowds, a crowd left out of the list is named `Target`,
+  `Others` or `All` in the output rather than `target`, `others` or
+  `all`; name it in `translations` to keep the lower-case name. A call
+  that gives the whole list is unchanged
+  ([\#637](https://github.com/NIFU-NO/saros/issues/637))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now uses `mesos_var` and `mesos_group` when they are set with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md).
+  Both passed validation, and the `hide_for_crowd_if_*` rules were
+  computed from them, but the rows were filtered with the arguments as
+  written in the call. With the group set globally those were `NULL`, so
+  every call with `crowd = "target"` or `crowd = "others"` stopped with
+  `Invalid argument combination` from the internal `makeme_keep_rows()`.
+  A report for one institution can now set its group once, from the
+  document’s `params`, instead of repeating it in every chunk. A value
+  given in the call still takes precedence over the global one
+  ([\#638](https://github.com/NIFU-NO/saros/issues/638))
+- [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  no longer ignores `mesos_var` and `mesos_group`. It passed them on to
+  the internal
+  [`n_rng()`](https://nifu-no.github.io/saros/dev/reference/n_rng.md)
+  but never a crowd, and
+  [`n_rng()`](https://nifu-no.github.io/saros/dev/reference/n_rng.md)
+  counted `crowd = "all"` by default, so every row was counted whatever
+  the two arguments said: the N for one institution’s figure was that of
+  all institutions.
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  now has a `crowd` argument, one of `"target"`, `"others"` and `"all"`.
+  Left at its default `NULL`, it is `"target"` when `mesos_group` is
+  given and `"all"` when it is not, so a call that names a group now
+  counts that group, as `makeme(crowd = "target")` draws it, and a call
+  without one is unchanged. A crowd that cannot be identified is an
+  error instead of a count of everyone, or of no one: `mesos_group`
+  without `mesos_var`, `"target"` or `"others"` without both, a
+  `mesos_var` that is not in the data (which used to return `"0"`), or a
+  `crowd` that is none of the three. `crowd` can also be set with
+  `global_settings_set(fn_name = "n_range")`. **This changes the result
+  for anyone already passing `mesos_var` and `mesos_group` to
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)**,
+  from the N of the whole data to the N of the target group; pass
+  `crowd = "all"` to keep the former
+  ([\#634](https://github.com/NIFU-NO/saros/issues/634))
+- `global_settings_set(fn_name = "n_range")` now changes what
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  does.
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  reads the settings stored under the name of the internal
+  [`n_rng()`](https://nifu-no.github.io/saros/dev/reference/n_rng.md),
+  so settings set for `"n_range"` were accepted and never read.
+  `"n_range"` and `"n_rng"` are now two names for the same settings,
+  which
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  and
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  read; a project that set them as `"n_rng"` keeps them. A `fn_name`
+  that names no settings is now an error that lists the names there are,
+  in
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  [`global_settings_get()`](https://nifu-no.github.io/saros/dev/reference/global_settings_get.md)
+  and
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md).
+  It used to fail in
+  [`utils::modifyList()`](https://rdrr.io/r/utils/modifyList.html) with
+  `is.list(x) is not TRUE`, to give `NULL`, and to be reported as reset,
+  in that order.
+  [`?global_settings_set`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  now lists every name; it listed three of them
+  ([\#652](https://github.com/NIFU-NO/saros/issues/652))
+- [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  no longer reports the opposite of the data for a single-variable plot
+  made with `add_n_to_dep_label = TRUE`. Under the default
+  `hide_axis_text_if_single_variable = TRUE`, hiding the label copied
+  the N-suffixed label over `.variable_label_original`, the key the
+  crowds are joined on, so `"Bejing (N = 66)"` in the target matched
+  nothing among `"Bejing (N = 234)"` in the others: their proportion was
+  read as 0 and the text said the target was higher where it was lower.
+  Hiding now keeps the pre-suffix label that `add_n_to_label()` stored,
+  as [\#554](https://github.com/NIFU-NO/saros/issues/554) intended.
+  Relatedly,
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  took the mere presence of that column to mean the label was hidden, so
+  `add_n_to_dep_label = TRUE` alone shrank single-variable figures whose
+  label was drawn. Whether the label is drawn is now recorded on the
+  plot by
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  and read from there, overriding the
+  `hide_axis_text_if_single_variable` setting of
+  [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md),
+  which need not match the one the plot was made with. **This changes
+  the height of single-variable `cat_plot_html` and `cat_plot_docx`
+  figures with an independent variable under the package defaults**:
+  their label strip is left out, and they are now sized that way, as
+  NIFU’s shared settings already did. Conversely, `int_plot_html` with
+  an independent variable always draws the label and is no longer shrunk
+  when the setting says otherwise
+  ([\#624](https://github.com/NIFU-NO/saros/issues/624))
+- `crowd = c("target", "others")` no longer shows a variable for the
+  others when it is hidden for the target. Each crowd was filtered on
+  its own, so a variable the `hide_for_crowd_if_*` rules removed for a
+  small target group – too few respondents, a single category used –
+  still appeared under the others: a comparison with nothing to compare
+  against, and one that, next to an `all` output, lets a reader recover
+  the target’s hidden result by subtraction. The others-output now
+  follows the target-output by itself, whether or not
+  `hide_for_all_crowds_if_hidden_for_crowd = "target"` is set; that
+  argument is still what extends the rule to `all`. **This hides output
+  that was previously shown**: in a target-and-others report, a variable
+  the target could not show no longer appears for the others either
+  ([\#622](https://github.com/NIFU-NO/saros/issues/622))
+- The crowd helpers no longer give wrong output for input they cannot
+  use. They take a named list with one output for each crowd, and
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns the output itself when it is asked for one crowd, so passing
+  that on is an easy mistake. Given one table,
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
+  made a tab for each column; given one Word chart,
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  warned once for each field of the chart and wrote an empty file, and
+  [`crowd_output()`](https://nifu-no.github.io/saros/dev/reference/crowd_output.md)
+  took the chart for a table and stopped in officer with
+  `is.data.frame(x) is not TRUE`. A single table, data frame or chart to
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md),
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md),
+  [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md),
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  and
+  [`crowd_output()`](https://nifu-no.github.io/saros/dev/reference/crowd_output.md)
+  is now an error that says how to get a list, as a single plot to
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  already was.
+  [`crowd_output()`](https://nifu-no.github.io/saros/dev/reference/crowd_output.md)
+  still writes a single data frame to a Word file. A list with an
+  element without a name, which the two tabset helpers printed nothing
+  for, is now an error that says which element. A name that occurs twice
+  now shows each output under its own heading, where it showed the first
+  one twice. The empty data frame that
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns when no crowd has anything to show still prints nothing
+  ([\#650](https://github.com/NIFU-NO/saros/issues/650))
+- `totals = TRUE` no longer doubles the N of the dependent variable.
+  `crosstable_add_totals()` copies every respondent into the total
+  group, and `.count_per_dep` summed the counts of all groups, the
+  copies included, so 300 respondents became `"(N = 600)"` in the
+  `add_n_to_dep_label` suffix and, since
+  [\#621](https://github.com/NIFU-NO/saros/issues/621) made
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  read `.count_per_dep`, `N = 600` in the figure caption. With several
+  independent variables, as `sigtest_table_*` allows, the data are
+  copied once per variable and the count multiplied accordingly. The
+  copies are now marked and left out, so `totals` adds a bar without
+  changing the N, which again matches what
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  reports for the same data. The per-group counts, and with them the
+  “Total (N)” column of `cat_table_*`, were always right
+  ([\#625](https://github.com/NIFU-NO/saros/issues/625))
+- [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md),
+  and with it the captions that
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  and
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  build, now report the number of respondents behind each dependent
+  variable (`.count_per_dep`) rather than the range of the bar-group
+  sizes (`.count_per_indep_group`). With an independent variable the
+  caption read e.g. `N = [149-151]` for a figure of 300 respondents, as
+  though half the sample were missing; it now reads `N = 300`, which is
+  what the data-based
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  has always returned for the same variables. Without an independent
+  variable the two columns coincide, so nothing changes there. The N of
+  each group belongs in the group’s label, via
+  `add_n_to_indep_label = TRUE`, usable again now that
+  [\#620](https://github.com/NIFU-NO/saros/issues/620) is fixed
+  ([\#621](https://github.com/NIFU-NO/saros/issues/621))
+- [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  no longer returns `0` for an `int_plot_html` of one variable without a
+  variable label and without an independent variable, and the captions
+  built from it no longer read `N = 0`. It counted the rows that had a
+  value and a value for each column it took to be an independent
+  variable, and it took every column it did not know for one. The plot
+  of a single variable has a column `.variable_label_original`, which is
+  `NA` in every row when the variable has no label, so no row was
+  counted. Data without labels is the usual case outside a survey file:
+  `makeme(mtcars, dep = mpg, type = "int_plot_html")` was captioned
+  `N = 0` rather than `N = 32`. The independent variable is now
+  identified by the same internal function as everywhere else since
+  [\#620](https://github.com/NIFU-NO/saros/issues/620)
+  ([\#647](https://github.com/NIFU-NO/saros/issues/647))
+- `hide_for_all_crowds_if_hidden_for_crowd` is now validated.
+  `validate_makeme_options()` checked an argument called
+  `hide_for_all_if_hidden_for_crowd`, which does not exist, so any value
+  was accepted – a number, or a typo such as `"targte"` that silently
+  turned the rule off. The value must now be `NULL` or name crowds among
+  `"target"`, `"others"` and `"all"`; anything else is an error, as for
+  other invalid
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  arguments ([\#641](https://github.com/NIFU-NO/saros/issues/641)).
+  Passing the misspelled name itself, which the
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  example used until
+  [\#623](https://github.com/NIFU-NO/saros/issues/623) and which `...`
+  swallowed without a trace, now warns and points to the right one
+  ([\#627](https://github.com/NIFU-NO/saros/issues/627))
+- `add_n_to_indep_label = TRUE` no longer drops the independent variable
+  out of `cat_plot_html` and `cat_plot_docx`. `add_n_to_label()` keeps
+  the pre-suffix labels in a `<indep>_original` companion column, and
+  the independent variable was identified by excluding the standard
+  summary columns from the data, so the companion passed for a second
+  independent variable and the plot fell back to the layout for no
+  `indep`: the item label on the axis and again in the strip, with no
+  split by group. The same miscount made
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  abort with “only supports a single indep variable”. New internal
+  [`get_indep_col_names()`](https://nifu-no.github.io/saros/dev/reference/get_indep_col_names.md)
+  is now the one place that identifies the independent variable, and it
+  leaves out the `_original` companions and `.value`
+  ([\#620](https://github.com/NIFU-NO/saros/issues/620))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  no longer returns empty output when
+  `hide_for_all_crowds_if_hidden_for_crowd` names a crowd that is not in
+  `crowd` while
+  `hide_indep_cat_for_all_crowds_if_hidden_for_crowd = TRUE`. The
+  categories of the independent variable that the named crowd kept
+  decide what the other crowds may show, and a crowd that was never
+  computed kept none, so every category was hidden. The likeliest way to
+  meet this is a report that sets the flag to `"target"` globally for
+  its mesos chunks and uses the default `crowd = "all"` elsewhere. Named
+  crowds that were not computed are now ignored, as
+  [`reorder_crowd_array()`](https://nifu-no.github.io/saros/dev/reference/reorder_crowd_array.md)
+  already did ([\#628](https://github.com/NIFU-NO/saros/issues/628))
+- `sort_indep_by = ".variable_label"` now orders the categories of the
+  independent variable alphabetically, as
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  and
+  [`vignette("sorting")`](https://nifu-no.github.io/saros/dev/articles/sorting.md)
+  have always said and as `sort_dep_by = ".variable_label"` does for the
+  dependent variables. [`rank()`](https://rdrr.io/r/base/rank.html) on a
+  factor ranks by level code, so the key had been a silent duplicate of
+  `".factor_order"`. The labels are compared as text, in the same
+  C-locale collation the dependent side gets from
+  [`dplyr::arrange()`](https://dplyr.tidyverse.org/reference/arrange.html),
+  and an `NA` category stays last as it does under every other key;
+  [`add_indep_order_int()`](https://nifu-no.github.io/saros/dev/reference/add_indep_order_int.md)
+  uses the same helper, so the categorical and numeric paths still
+  agree. **This changes the output order for anyone passing
+  `sort_indep_by = ".variable_label"` with an independent variable whose
+  levels are not already alphabetical**; `".factor_order"`, the default,
+  is unchanged and gives what that key used to
+  ([\#617](https://github.com/NIFU-NO/saros/issues/617))
+- `sort_indep_by = ".variable_label"` combined with
+  `descend_indep = TRUE` no longer returns a scrambled order instead of
+  a reversed one.
+  [`add_indep_order()`](https://nifu-no.github.io/saros/dev/reference/add_indep_order.md)
+  built the order column with `order(-rank(x))`, but `.indep_order` is
+  consumed as a per-row rank while
+  [`order()`](https://rdrr.io/r/base/order.html) returns a permutation.
+  The two coincide only when every category contributes the same number
+  of rows to the summary, so the mistake cancelled out in the common
+  case and surfaced whenever they did not – a group where nobody chose a
+  given response, or `showNA = "ifany"` with missing values in only some
+  groups. Ascending order was unaffected. That the same key ordered by
+  factor level rather than alphabetically was a separate problem, fixed
+  in this version; see the
+  [\#617](https://github.com/NIFU-NO/saros/issues/617) entry above
+  ([\#614](https://github.com/NIFU-NO/saros/issues/614))
+- `sigtest_table_*` now accepts several `indep` variables when the
+  dependent variable is numeric, as it already did for a categorical
+  one. `summarize_int_cat_data()` passed the whole `indep` vector to
+  `dplyr::bind_rows(.id = )`, which takes a single column name, and the
+  list it stacked was unnamed anyway, so the call aborted. The blocks
+  are now named and identified by a `.indep_name` column, with
+  `.indep_order` computed within each, so `sort_indep_by` resolves
+  separately per independent variable. `cat_*` and `int_*` continue to
+  reject several `indep` variables with their existing message; only
+  `sigtest_table_*` and `chr_table_html` support them
+  ([\#613](https://github.com/NIFU-NO/saros/issues/613))
+- `sort_indep_by` and `descend_indep` are no longer silently ignored
+  when the dependent variable is numeric.
+  [`generate_data_summary()`](https://nifu-no.github.io/saros/dev/reference/generate_data_summary.md)
+  passed them to
+  [`summarize_cat_cat_data()`](https://nifu-no.github.io/saros/dev/reference/summarize_cat_cat_data.md)
+  but not to `summarize_int_cat_data()`, which never called the sorting
+  machinery, so the summary carried no `.indep_order` and
+  `int_table_html`, `int_plot_html` and `sigtest_table_html` all fell
+  back to the independent variable’s factor levels – even for
+  `descend_indep`, which is not a sort key at all. Ordering by
+  `".count"`, `".count_per_indep_group"`, `".mean"` or `".median"` now
+  works there, and matches the categorical path for every key whose
+  meaning does not depend on the type of the dependent variable. The
+  keys that need response categories (`".top"`, `".bottom"`, `".upper"`,
+  `".lower"`, `".mid_upper"`, `".mid_lower"`, `".sum_value"`, and a
+  vector of category labels) now raise an error naming the offending key
+  and the supported alternatives, instead of being accepted and
+  discarded. **Code that passed one of those keys with a numeric
+  dependent variable will now stop rather than silently ignore it**
+  ([\#608](https://github.com/NIFU-NO/saros/issues/608))
+- Reordering the categories of an independent variable no longer drops
+  its variable label. [`factor()`](https://rdrr.io/r/base/factor.html)
+  returns a value carrying only `levels` and `class`, so the naive
+  reorder discarded the `label` attribute that the plot titles read –
+  the same attribute loss behind
+  [\#603](https://github.com/NIFU-NO/saros/issues/603). New internal
+  [`relevel_preserving_attributes()`](https://nifu-no.github.io/saros/dev/reference/relevel_preserving_attributes.md)
+  copies back everything
+  [`factor()`](https://rdrr.io/r/base/factor.html) does not set itself;
+  it also fixes the same latent loss in the `sigtest_table_*` ordering
+  added in [\#605](https://github.com/NIFU-NO/saros/issues/605)
+  ([\#608](https://github.com/NIFU-NO/saros/issues/608))
+- `sigtest_table_*` no longer emits
+  `` Unknown or uninitialised column: `x` `` warnings when called
+  without an `indep`. With no independent variable
+  [`tidyr::expand_grid()`](https://tidyr.tidyverse.org/reference/expand_grid.html)
+  produces no `x` column at all, and `$` warns once per access for a
+  column a tibble does not have, where `[[` returns `NULL` silently.
+  Both call sites already handled `NULL` correctly, so the output was
+  never affected – but the noise scaled with the number of dependent
+  variables, two warnings apiece
+  ([\#609](https://github.com/NIFU-NO/saros/issues/609))
+- `sigtest_table_*` now orders the categories of the independent
+  variable the way every other content type does, and respects
+  `sort_indep_by` and `descend_indep`. Previously its per-category
+  columns came out in order of appearance in the data and
+  `sort_indep_by` was ignored entirely – not even its documented default
+  `".factor_order"` had any effect – so the same variable produced a
+  different column order depending on how the input rows happened to be
+  arranged, and merely introducing an `NA` could reshuffle the table.
+  `simple_descriptives()` summarizes with `.by`, which groups in order
+  of first appearance, and nothing re-sorted the result before the wide
+  pivot took its column order from it. The order now comes from the same
+  `.indep_order` that
+  [`add_indep_order()`](https://nifu-no.github.io/saros/dev/reference/add_indep_order.md)
+  computes for the other content types, so an ordered factor still takes
+  precedence over `sort_indep_by`, an `NA` category still sorts last,
+  and the long-format fallback is ordered on the same basis. Numeric
+  dependent variables initially still fell back to the factor’s own
+  levels here; that was lifted in
+  [\#608](https://github.com/NIFU-NO/saros/issues/608), above. **This
+  changes the column order of existing `sigtest_table_*` output**, which
+  cannot be avoided while fixing the bug – the previous order was
+  whatever `.by` happened to emit rather than a deliberate layout
+  ([\#605](https://github.com/NIFU-NO/saros/issues/605))
+- `sigtest_table_html` no longer aborts with
+  `` Element `<indep>` doesn't exist `` when the independent variable
+  contains `NA`. `simple_descriptives()` silently dropped the grouping
+  variable once it had more than five distinct values, and
+  [`unique()`](https://rdrr.io/r/base/unique.html) counted `NA` as one
+  of them, so an `indep` with exactly five observed categories plus any
+  missing value tripped that limit. The drop happened inside a loop and
+  was invisible to the wide pivot that then asked for the column by
+  name, which is why the abort was identical for every `showNA` setting.
+  The limit is gone (see below), so the grouping survives however many
+  missing values `indep` has. `showNA` still decides whether the `NA`
+  group gets columns of its own
+  ([\#603](https://github.com/NIFU-NO/saros/issues/603))
+- The undocumented five-category limit on the independent variable has
+  been removed, so `sigtest_table_html`, `int_table_html` and
+  `int_plot_html` now honour an `indep` with any number of categories.
+  Previously a six-category `indep` broke all three even with no `NA`
+  present: the table types aborted and the plot failed at draw time,
+  because the descriptives were silently computed without the grouping
+  ([\#603](https://github.com/NIFU-NO/saros/issues/603))
+- `sigtest_table_*` now respects `n_categories_limit` (default 12),
+  falling back to a long-format table when the independent variable has
+  more categories than that, instead of adding a set of columns per
+  category without limit. `make_content.sigtest_table_html()` also
+  renames its `Var 1`/`Var 2` columns before attaching the descriptives,
+  so variables actually named `x` or `y` are no longer mangled into
+  `x...2`/`x...6` ([\#603](https://github.com/NIFU-NO/saros/issues/603))
+- `sort_dep_by` with a character vector of two or more category labels
+  no longer sorts in the opposite direction to `descend`.
+  [`calculate_sum_value_order()`](https://nifu-no.github.io/saros/dev/reference/calculate_sum_value_order.md)
+  negated the flag, so a multi-label sort ordered ascending under the
+  default `descend = TRUE` while the single-label form ordered
+  descending. **This changes the output order for anyone currently
+  passing a multi-element `sort_dep_by`**
+  ([\#599](https://github.com/NIFU-NO/saros/issues/599))
+- `sort_indep_by` now errors on a key it cannot honor instead of
+  silently returning unsorted output. Previously any unrecognized value
+  — including a simple typo such as `".coutn"` — was quietly ignored,
+  and any `.count`-prefixed value was treated as `.count`. Removed the
+  `.count_total_indep` key, which was whitelisted but never computed and
+  so could only ever error
+  ([\#600](https://github.com/NIFU-NO/saros/issues/600))
+- Corrected the documented basis for a character-vector `sort_dep_by`: a
+  single label sorts by `.count`, while several labels sort by summed
+  proportions (or counts when `data_label = "count"`). The 1.6.3
+  documentation described both as count-based
+  ([\#493](https://github.com/NIFU-NO/saros/issues/493))
+- `cat_plot_html` now groups hover highlighting by category: hovering
+  any bar highlights that category across every dependent variable, and
+  hovering a legend key highlights its bars. Previously `data_id` was a
+  per-row sequence, so hovering a bar highlighted only that bar and
+  hovering a legend key highlighted nothing, because the legend’s
+  `data_id` (the category) never matched the bars’ (a row number).
+  Tooltips remain per bar
+  ([\#458](https://github.com/NIFU-NO/saros/issues/458))
+- Documented the `.range`, `.count`, `.proportion`, `.mean`, `.median`
+  and `.sum_value` keys for `sort_dep_by`, and the `.factor_order`,
+  `.variable_label`, `.count`, `.count_per_indep_group`, `.mean`,
+  `.median` and `.sum_value` keys for `sort_indep_by`, none of which
+  were listed in
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+  Corrected the documented default of `descend`, which is `TRUE` rather
+  than `FALSE` ([\#493](https://github.com/NIFU-NO/saros/issues/493))
+- `ggiraph` is now required at `>= 0.9.2`, the version that fixed the
+  upstream “Failed setting attribute ‘data-id’/‘onclick’, mismatched
+  lengths of ids and values” warnings when plot data contain `NA`
+  ([\#457](https://github.com/NIFU-NO/saros/issues/457))
+- [`get_dep_label_prefix()`](https://nifu-no.github.io/saros/dev/reference/get_dep_label_prefix.md)
+  now returns `""` when the `dep_label_prefix` attribute is
+  `NA_character_` or has more than one element, as its documentation
+  promises. Previously it returned `NA` in that case, because
+  `nzchar(NA)` is `TRUE`
+  ([\#585](https://github.com/NIFU-NO/saros/issues/585))
+
+### Deprecations
+
+- `makeme(hide_for_crowd_if_all_na = )` is deprecated. `FALSE` never
+  took effect: a variable that is all `NA` for a crowd has nothing to
+  show, and it was dropped regardless – once by `keep_cols()`, which
+  required at least one non-empty category whatever the argument said,
+  and again by the per-crowd processing, which drops every all-`NA`
+  dependent variable with a warning. Passing the argument, or setting it
+  to `FALSE` through
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  now warns that it is deprecated and has no effect. Output is
+  unchanged. It will be removed in a future version
+  ([\#626](https://github.com/NIFU-NO/saros/issues/626))
+
+### Documentation
+
+- New article on the website, “Reporting on one group: crowds and mesos
+  reports”. It covers `crowd`, `mesos_var` and `mesos_group` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  setting the group once with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  naming the crowds, showing them as tabs with
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  and
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md),
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md),
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md),
+  the `hide_for_crowd_if_*` rules and what
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns when a crowd has nothing left to show. Its code is run when
+  the site is built, so an example that stops working fails the build.
+  It is an article and not a vignette, so it is not part of the
+  installed package
+  ([\#334](https://github.com/NIFU-NO/saros/issues/334))
+- The five vignettes now have a `title` in their YAML header. Without
+  one, the website listed each of them as “UNKNOWN TITLE” in the
+  Articles menu and on the article index, and their pages had an empty
+  heading ([\#334](https://github.com/NIFU-NO/saros/issues/334))
+- Corrected the documented default of `save` in
+  [`?crowd_plots_as_tabset`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md),
+  which is `FALSE` and has been since the function was added. The
+  example for it now shows `save = TRUE`
+- Corrected the documented default of `crowd` in
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  which is `"all"` rather than `c("target", "others", "all")`, and the
+  argument names in the `hide_for_all_crowds_if_hidden_for_crowd`
+  example, which referred to `hide_variable_if_all_na` and
+  `hide_for_all_if_hidden_for_crowd` – neither of which exists
+  ([\#622](https://github.com/NIFU-NO/saros/issues/622))
+- Corrected ten more documented defaults in
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  so that each is the default of the function: `data_label`
+  (`"percentage_bare"`, not `"proportion"`),
+  `hide_axis_text_if_single_variable` (`TRUE`), `label_separator`
+  (`" - "`, not `NULL`), `colour_na` (`"grey"`, not `NULL`),
+  `table_wide` (`TRUE`), `plot_height` (`15`, not `12`),
+  `x_axis_label_width` and `strip_width` (`25`, not `20`), and
+  `main_font_size` and `label_font_size` (`9`, not `6`). The four font
+  sizes shared one description with one default, so `strip_font_size`
+  and `legend_font_size`, which are `6`, now have a description of their
+  own. The defaults themselves are unchanged. A test now compares every
+  default that
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  states with the function, so the two cannot drift apart again
+  unnoticed ([\#648](https://github.com/NIFU-NO/saros/issues/648))
+- `devtools::document()` no longer rewrites files no source change had
+  touched. A title line left stranded above
+  [`validate_sort_indep_by()`](https://nifu-no.github.io/saros/dev/reference/validate_sort_indep_by.md)
+  when it was added in
+  [\#600](https://github.com/NIFU-NO/saros/issues/600) meant
+  [`validate_sort_column()`](https://nifu-no.github.io/saros/dev/reference/validate_sort_column.md)’s
+  block had no title of its own, so roxygen promoted its description
+  into a four-line `\title{}`. Reattaching the line restores the title,
+  and the two `.Rd` files that had simply never been resynced –
+  `man/validate_sort_indep_by.Rd`, never generated, and
+  `man/summarize_cat_cat_data.Rd`, still carrying the `sort_dep_by`
+  wording [\#601](https://github.com/NIFU-NO/saros/issues/601) replaced
+  – are now in step with their sources
+  ([\#606](https://github.com/NIFU-NO/saros/issues/606))
+- `_pkgdown.yml` now has an `articles:` section, grouping the vignettes
+  into “Using saros” and “Background” so they appear in the site
+  navigation. The group description cross-links to saros.base, which
+  covers project setup, drafting the report structure and rendering
+  ([\#334](https://github.com/NIFU-NO/saros/issues/334))
+- New
+  [`vignette("sorting")`](https://nifu-no.github.io/saros/dev/articles/sorting.md)
+  documents every supported `sort_dep_by` and `sort_indep_by` key
+  grouped by family, the precedence of ordered factors, the
+  `descend`/`descend_indep` defaults, the validation errors, and setting
+  a sort order once via
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  ([\#493](https://github.com/NIFU-NO/saros/issues/493))
+
+### Internal Improvements
+
+- Removed files that did not belong in the package repository: an
+  AI-assistant workflow note (`.copilot-instructions.md`), a dated
+  analysis of the sorting code (`copilot-analysis-sorting-problems.md`),
+  a generated coverage report (`coverage_report.html`) and the HTML
+  widget libraries it pulled in (`lib/`), together with their
+  `.Rbuildignore` and `.gitignore` entries. The bare `lib` pattern in
+  `.Rbuildignore` would also have kept any future file whose path
+  contains those three letters out of the built package
+- Documented, at all four call sites and with tests, that `crosstable()`
+  computes `.mean` and `.median` over the *factor level codes* of
+  ordinal scales rather than over the category labels. This is
+  deliberate – saros summarizes ordinal survey scales whose categories
+  are text – and had previously been mistaken for a bug
+  ([\#577](https://github.com/NIFU-NO/saros/issues/577))
+
+## saros 1.6.2
+
+CRAN release: 2026-04-29
+
+### Breaking Changes
+
+- **Removed deprecated `embed_*` functions**: `embed_cat_prop_plot()`,
+  `embed_cat_table()`, and `embed_chr_table_html()` have been removed.
+  These were soft-deprecated since v1.1.0. Use
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  instead (e.g., `makeme(type = "cat_prop_plot_html")`,
+  `makeme(type = "cat_table_html")`, `makeme(type = "chr_table_html")`).
+- **`cat_plot_docx` now uses girafe global settings for colors**: The
+  `colour_palette` parameter has been removed from `cat_plot_docx`.
+  Instead, colors are now controlled exclusively through
+  `global_settings_set(fn_name = "girafe")` for consistency with HTML
+  plots. This enables unified color management across all output formats
+  (HTML and DOCX). Checkbox plot support (`checked`, `not_checked`,
+  `colour_2nd_binary_cat`) is now also available for DOCX plots, with
+  automatic legend hiding and label suppression for the unchecked
+  category. Users should migrate from
+  `makeme(..., colour_palette = c(...))` to
+  `global_settings_set(fn_name = "girafe", new = list(palette_codes = list(c(...))))`.
+
+### New Features
+
+- New `sort_dep_by = ".range"` orders dependent variables by the spread
+  (max - min) of their category proportions, i.e. by how unevenly the
+  answers are distributed. Variables where one category dominates sort
+  first with the default `descend = TRUE`
+  ([\#494](https://github.com/NIFU-NO/saros/issues/494))
+- New `sort_indep_by = ".count_per_indep_group"` orders the categories
+  of the independent variable by the total number of valid responses in
+  each group, so groups can be ordered by size rather than by response
+  pattern ([\#492](https://github.com/NIFU-NO/saros/issues/492))
+- [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  and
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
+  now insert Quarto `{{< pagebreak >}}` shortcodes between items when
+  rendering to paginated formats (docx, typst, PDF). HTML-based formats
+  (including revealjs and slidy) are detected via
+  [`knitr::is_html_output()`](https://rdrr.io/pkg/knitr/man/output_type.html)
+  and are never page-broken. A new `pagebreak` parameter (`"auto"`,
+  `"always"`, `"never"`) controls this behaviour
+- Added
+  [`check_quarto_website_index()`](https://nifu-no.github.io/saros/dev/reference/check_quarto_website_index.md)
+  function to detect folders in a Quarto website project that contain
+  `.qmd` files but are missing an `index.qmd`. Missing index files often
+  cause broken navigation menus. Issues a `cli` warning listing the
+  offending folders.
+- Added
+  [`quarto_pdf_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.md)
+  function for use as a Quarto post-render script. For each rendered
+  PDF, it checks for a matching DOCX file, extracts the document title
+  from the DOCX metadata, sets it as the PDF metadata title (via
+  Ghostscript), and updates the link text in the corresponding
+  `index.html`. Defaults to reading output files from the
+  `QUARTO_PROJECT_OUTPUT_FILES` environment variable set by Quarto
+  during project render.
+- Added
+  [`make_file_links()`](https://nifu-no.github.io/saros/dev/reference/make_file_links.md)
+  function for dynamically creating markdown lists with links to files.
+  Extracts document titles from DOCX, PPTX, and PDF file metadata and
+  generates formatted markdown lists. Ideal for creating navigation
+  links in Quarto/RMarkdown documents that point to generated reports in
+  a folder. Supports glob patterns, recursive search, and customizable
+  list formatting (unordered or numbered). It appends a file extension
+  suffix to link labels when multiple file types are present for the
+  same base name, making it clear which format each link points to.
+- Enhanced
+  [`ggsaver()`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
+  to automatically apply colour palettes from
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  global settings when saving plots. This ensures saved PNG/PDF images
+  match the appearance of interactive plots displayed with
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md).
+  Palette settings can be configured via
+  `global_settings_set(fn_name = "girafe", new = list(palette_codes = ...))`
+  and will be automatically applied when saving plots through
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  or direct
+  [`ggsaver()`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
+  calls
+- Added `folder` and `file_prefix` parameters to
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  for controlling where files are saved and what prefix to use for
+  filenames
+- Enhanced
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  to support global settings inheritance via
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  consistent with other saros functions like
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  and
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+- **Unified DOCX plot types**: Merged `cat_prop_plot_docx` and
+  `cat_freq_plot_docx` into a single `cat_plot_docx` type, bringing it
+  in line with the `cat_plot_html` API. The `freq` parameter now
+  controls whether to create stacked proportion/percentage plots
+  (`freq=FALSE`, default) or dodged frequency plots (`freq=TRUE`)
+- **Added DOCX table types**: New `cat_table_docx` and `chr_table_docx`
+  output types for creating Word document tables. These types use
+  [`officer::body_add_table()`](https://davidgohel.github.io/officer/reference/body_add_table.html)
+  to embed tables in Word documents. Like HTML table types, they return
+  data.frames when `docx_return_object=TRUE`, enabling flexible table
+  composition
+- Added `docx_return_object` parameter to
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  to control return type for DOCX outputs. When `TRUE`, returns the
+  underlying object (mschart for plots, data.frame for tables) instead
+  of embedding it in an rdocx document, enabling more flexible
+  composition of Word documents
+- **Refactored
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  to S3 generic**: Now supports both `ggplot2` objects (from
+  `type="cat_plot_html"`) and `mschart` objects (from
+  `type="cat_plot_docx", docx_return_object=TRUE`). This enables
+  automatic height calculation for Word charts, making it easier to size
+  charts consistently across output formats
+- **Refactored
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  to S3 generic**: Now supports both `ggplot2` objects and `mschart`
+  objects, similar to
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md).
+  This enables consistent sample size reporting across both HTML and
+  Word chart outputs, making it easier to annotate charts with N ranges
+  regardless of output format
+
+### Bug Fixes
+
+- Updated
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  tests to use dynamic
+  [`rlang::hash()`](https://rlang.r-lib.org/reference/hash.html) values
+  instead of hardcoded hashes, preventing fragile failures when hash
+  representations change across environments or versions
+  ([\#587](https://github.com/NIFU-NO/saros/issues/587))
+- [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  now gives an informative error when passed table output (e.g. from
+  `type = "cat_table_html"`) instead of plot output, directing users to
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
+  ([\#515](https://github.com/NIFU-NO/saros/issues/515))
+- [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  now gives an informative error when passed table output instead of
+  plot output, instead of failing with a cryptic `.category_order`
+  column-not-found error
+  ([\#515](https://github.com/NIFU-NO/saros/issues/515))
+- Fixed
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  to return a static `ggplot` object instead of a `girafe` object when
+  rendering in non-HTML knitr documents (e.g. PDF, Word). Previously the
+  interactive widget was returned unconditionally, causing rendering
+  failures in non-HTML output formats
+  ([\#551](https://github.com/NIFU-NO/saros/issues/551))
+- Fixed `cat_plot_html` data labels being left-aligned instead of
+  centered. The `hjust` value for `geom_label` was corrected from 0 to
+  0.5 ([\#553](https://github.com/NIFU-NO/saros/issues/553))
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  for checkbox variables to compare on the `checked` category (or the
+  first non-NA category as fallback) rather than always using the first
+  category. This ensures the correct proportion is highlighted when the
+  variable uses `checked`/`not_checked` encoding
+  ([\#556](https://github.com/NIFU-NO/saros/issues/556))
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  color legend inconsistency across mesos groups. Category color
+  assignment now only computes full factor levels for factor/ordered
+  variables, preventing spurious extra colors from appearing in legends
+  for non-factor variables
+  ([\#552](https://github.com/NIFU-NO/saros/issues/552),
+  [\#555](https://github.com/NIFU-NO/saros/issues/555))
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  showing zero proportions due to `.variable_label_original` being
+  overwritten by the N-suffix mutation in `add_n_to_label()` before it
+  could be used for joining. The original column is now preserved before
+  any label mutation
+  ([\#554](https://github.com/NIFU-NO/saros/issues/554))
+- Fixed `int_plot_html` to always hide the fill legend (previously shown
+  for single dep without indep), and to correctly respect
+  `hide_axis_text_if_single_variable` (previously ignored for
+  `int_plot_html`, only applied to `cat_plot_html`)
+  ([\#557](https://github.com/NIFU-NO/saros/issues/557))
+- Fixed `cat_plot_docx` percentage plots to show consistent axis breaks
+  at 0%, 25%, 50%, 75%, and 100% by setting axis limits (0-1) and major
+  unit (0.25; experimental) for the y-axis. This improves readability
+  and consistency across Word document charts
+- Fixed default font sizes for `cat_plot_docx`: increased
+  `label_font_size` and `main_font_size` defaults from 6 to 9 for better
+  readability in Word documents
+- Fixed `hide_axis_text_if_single_variable` parameter not being
+  respected in `cat_plot_docx` output. The function now properly hides
+  axis labels for single-variable plots when this parameter is `TRUE`,
+  matching the behavior of `cat_plot_html`
+- Fixed `colour_palette` parameter not being applied in `cat_plot_docx`
+  output. The mschart library requires colour palettes to be named
+  vectors where names match category levels, and the length must match
+  the number of categories. The function now: (1) names the colour
+  palette vector with category levels, (2) expands the palette with
+  generated colours if user provides fewer colours than categories,
+  and (3) trims the palette if user provides more colours than needed
+- Fixed
+  [`set_pdf_metadata_title()`](https://nifu-no.github.io/saros/dev/reference/set_pdf_metadata_title.md)
+  corrupting non-ASCII characters (e.g. æøå) in PDF metadata titles. The
+  pdfmark title is now encoded as a UTF-16BE hex string with BOM instead
+  of a plain PostScript literal, avoiding locale/codepage-dependent byte
+  interpretation by Ghostscript
+- Fixed
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  where `hide_axis_text_if_single_variable=TRUE` was paradoxically
+  giving larger heights than `FALSE`. Now correctly detects when axis
+  text has been hidden (via `.variable_label_original` column) and
+  applies a reduction factor (default 0.6 via
+  `multiplier_hide_axis_single_var` parameter) plus reduced minimum
+  height, resulting in appropriately smaller plots when axis text is
+  hidden
+- Fixed
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  for `int_plot_html` plots: previously always returned `max` (12)
+  regardless of plot complexity, and errored with “only supports a
+  single indep variable” when an indep variable was present (because
+  `.value` was falsely detected as a second indep column). Height now
+  scales properly with `n_y` and `n_cats_x` via
+  [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
+  with `n_cats_y = 1` and `n_legend_lines = 0`
+- Fixed
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  for `int_plot_html` plots to report N range per dependent variable
+  instead of total count across all variables. Now correctly calculates
+  sample size separately for each variable and reports the range (e.g.,
+  \[250-299\] when variables have different amounts of missing data)
+- Fixed `guess_legend_ncols()` in
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  to properly handle fill aesthetics using expressions like
+  `fill = factor(cyl)`. The function now uses
+  [`get_fill_levels()`](https://nifu-no.github.io/saros/dev/reference/get_fill_levels.md)
+  to evaluate expressions in data context instead of direct column
+  access, preventing “no non-missing arguments to max; returning -Inf”
+  warnings
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now gives an informative error message when the requested output type
+  is incompatible with the dependent variable types (e.g., using
+  `type = "cat_table_html"` with numeric variables, or
+  `type = "int_plot_html"` with factor variables). Previously this
+  produced a cryptic error about setting an attribute on NULL.
+
+### Internal Improvements
+
+- **Optimized
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  ggplot height estimation**: The function now extracts information
+  directly from the ggplot object for more accurate height calculations:
+  - Reads the actual font size from the ggplot theme (`base_size`)
+    instead of using a fixed default, so heights scale correctly when
+    users change the global ggplot2 theme (e.g.,
+    `theme_gray(base_size = 14)`)
+  - Detects legend position from the theme — when the legend is at the
+    sides (`"right"`, `"left"`) or hidden (`"none"`), no vertical space
+    is allocated for it, producing more compact figures
+  - Simulates actual text wrapping (via
+    [`count_max_wrapped_lines()`](https://nifu-no.github.io/saros/dev/reference/count_max_wrapped_lines.md))
+    to count the true number of lines labels wrap to, instead of
+    estimating from character counts
+- Fixed
+  [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
+  strip angle condition to use `abs(strip_angle)`, so negative angles
+  (e.g., -90° from default ggplot2 strip themes) are handled identically
+  to their positive counterparts
+- Extracted shared color resolution logic into
+  [`resolve_category_colors()`](https://nifu-no.github.io/saros/dev/reference/resolve_category_colors.md)
+  helper, removing duplication across `make_content.cat_plot_html()`,
+  `make_content.cat_plot_docx()`, and related functions
+  ([\#548](https://github.com/NIFU-NO/saros/issues/548))
+- **Major refactoring of validation infrastructure** (implements
+  refactoring opportunities
+  [\#1](https://github.com/NIFU-NO/saros/issues/1) and
+  [\#4](https://github.com/NIFU-NO/saros/issues/4)):
+  - All validation functions now use consistent `validate_*` prefix for
+    better discoverability via auto-complete (e.g.,
+    [`validate_bool()`](https://nifu-no.github.io/saros/dev/reference/validate_bool.md),
+    [`validate_integerish()`](https://nifu-no.github.io/saros/dev/reference/validate_integerish.md),
+    [`validate_double()`](https://nifu-no.github.io/saros/dev/reference/validate_double.md),
+    [`validate_string()`](https://nifu-no.github.io/saros/dev/reference/validate_string.md))
+  - Added
+    [`validate_params()`](https://nifu-no.github.io/saros/dev/reference/validate_params.md)
+    helper function that consolidates multiple parameter validations
+    into a single declarative call, reducing code duplication from 30+
+    lines to ~5 lines in
+    [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
+  - Created validation rule builders
+    ([`validate_integerish_rule()`](https://nifu-no.github.io/saros/dev/reference/validate_integerish_rule.md),
+    [`validate_double_rule()`](https://nifu-no.github.io/saros/dev/reference/validate_double_rule.md),
+    [`validate_bool_rule()`](https://nifu-no.github.io/saros/dev/reference/validate_bool_rule.md),
+    [`validate_string_rule()`](https://nifu-no.github.io/saros/dev/reference/validate_string_rule.md))
+    for more expressive and maintainable validation specifications in
+    `validate_makeme_options()`
+  - Maintained backwards compatibility with `check_*` aliases for
+    existing code
+  - Improved code maintainability and readability across
+    validation-heavy functions
+- Added
+  [`is_int_plot_html()`](https://nifu-no.github.io/saros/dev/reference/is_int_plot_html.md)
+  helper function to centralize detection logic for int_plot_html data
+  structures, improving code maintainability and consistency across
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  and `n_rng2()`
+
+## saros 1.6.1
+
+CRAN release: 2026-01-28
+
+### New Features
+
+- Added `quiet` parameter to
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md)
+  to optionally suppress informational messages when resetting global
+  settings to package defaults
+- **Addressed issue
+  [\#510](https://github.com/NIFU-NO/saros/issues/510)**:
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now defaults to `type = "auto"` which intelligently detects the
+  appropriate output type based on dependent variable classes:
+  - Numeric variables -\> `int_plot_html`
+  - Single character variable -\> `chr_table_html`
+  - Factor/ordered or multiple character variables -\> `cat_plot_html`
+  - Unsupported types (Date, POSIXct, POSIXt, list, complex) produce
+    clear error messages identifying the problematic variables
+  - This eliminates the uninformative “arguments must have same length”
+    error when accidentally providing numeric variables without
+    specifying type. Mixed variable types produce a clear error message
+    suggesting the correct type to use
+
+### Bug Fixes
+
+- Fixed issue [\#518](https://github.com/NIFU-NO/saros/issues/518) where
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  with `save = NULL` produced cryptic “object ‘caption’ not found”
+  error. Added proper validation to ensure `save` parameter is a single
+  logical value (TRUE or FALSE)
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  where second group (others) proportions incorrectly became zero.
+  Refactored to process each variable separately, ensuring both groups’
+  proportions are correctly calculated per variable
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  where `n_highest_categories=2` with binary (2-category) variables
+  summed all categories to 1.0, producing uninformative results. Now
+  only applies `n_highest_categories` when the variable has more
+  categories than the threshold, otherwise uses only the single
+  highest/lowest category
+- Fixed issue [\#511](https://github.com/NIFU-NO/saros/issues/511) where
+  `x_axis_label_width` parameter had no effect in `int_plot_html` when
+  no independent variable was present. The
+  [`apply_label_wrapping()`](https://nifu-no.github.io/saros/dev/reference/apply_label_wrapping.md)
+  function now correctly wraps `.variable_label` when
+  `indep_length == 0`
+- Fixed issue [\#512](https://github.com/NIFU-NO/saros/issues/512) where
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  with multiple crowds produced identical plots instead of
+  crowd-specific filtered data. The
+  [`process_crowd_data()`](https://nifu-no.github.io/saros/dev/reference/process_crowd_data.md)
+  function now correctly passes filtered `subset_data` to
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  for each crowd, ensuring each plot displays statistics computed from
+  only that crowd’s data subset
+- Fixed
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  to handle cases where `.category_order` contains NA values by using
+  `na.rm = TRUE` when calculating max values, preventing “NA/NaN
+  argument” errors
+- Fixed `n_rng2()` to correctly calculate sample sizes for
+  `int_plot_html` plots by only checking complete cases on relevant
+  variables (`.value` and independent variables) instead of all columns
+  in the dataset. Also modified `make_content.int_plot_html()` to only
+  include necessary columns in the plot object, reducing memory
+  footprint
+
+## saros 1.6.0
+
+CRAN release: 2025-11-10
+
+### Breaking Changes
+
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns an empty data.frame instead of `NULL` when no plot or table
+  can be created, simplifying downstream code (e.g. `gt::gt()` fails if
+  served `NULL`)
+- Resolved issue [\#372](https://github.com/NIFU-NO/saros/issues/372) -
+  `descend` parameter now works correctly with ordered factors while
+  preserving their inherent level ordering. Ordered factors maintain
+  their natural order as the base, but `descend` can reverse the display
+  order
+- Enhanced `custom_palette()` to allow `priority_palette_codes` to
+  supplement base palette when insufficient colors are available
+- Improved color palette handling for explicit NA factor levels when
+  using `showNA = "always"`
+
+### New Features
+
+#### New Functions and Output Types
+
+- **New output type:** `makeme(type = "int_plot_html")` for interactive
+  interval plots with violin and box plots
+- **New function**:
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  to generate textual summaries from two categorical mesos-scale plots,
+  highlighting significant differences in selected categories between
+  groups. Supports global settings via
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  (closes [\#506](https://github.com/NIFU-NO/saros/issues/506))
+- **New function**:
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  to convert a list of ggplot2 objects (typically from
+  `makeme(crowd = ...)`) into Quarto tabsets with automatic height
+  calculation and optional download links. Supports both categorical and
+  interval plots with intelligent auto-detection based on plot layers
+- **New exported function**:
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  generates figure title suffixes with N range and optional download
+  links for plots
+
+#### Enhanced Functionality
+
+- Added support for `data_label = "mean"` and `data_label = "median"` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  for `type = "cat_*_html"` outputs (addresses issue
+  [\#460](https://github.com/NIFU-NO/saros/issues/460))
+- Added `data_label_position` argument to
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  allowing data labels to be positioned at “center”, “bottom”, “top”, or
+  “above” bars in categorical plots (addresses issue
+  [\#365](https://github.com/NIFU-NO/saros/issues/365))
+- Enhanced `chr_table_html` to support multiple independent variables
+  for displaying background context with open-ended text responses
+- Added `na_colour` parameter to
+  [`hex_bw()`](https://nifu-no.github.io/saros/dev/reference/hex_bw.md)
+  function to allow customization of text color for NA fills (default:
+  “#ffffff”)
+- Added `colour_2nd_binary_cat` parameter to
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  for checkbox plots - when set with `checked`/`not_checked`, reverses
+  category order so the second category receives the specified color
+
+### Sorting Improvements
+
+- Independent-variable ordering is now computed per dependent variable,
+  allowing indep order to vary per dep; `descend_indep` now consistently
+  reverses indep order across tables and plots; plots use centralized
+  `.indep_order` when indep is on the x-axis; ordered indep factors take
+  precedence over `sort_indep_by` (reversed only when
+  `descend_indep=TRUE`); legends preserve unused response levels in
+  `.category`
+- Implemented B1 strategy for direct column-based sorting via
+  whitelists. Allowed keys for dependent variables are now centrally
+  defined and enforced; independent variables use a similar whitelist
+  (including `.count_total_indep`). This prevents accidental sorting on
+  arbitrary or missing columns and clarifies supported behavior
+- `sort_indep_by` now explicitly defaults to `".factor_order"` and
+  accepts `NULL` (treated as `".factor_order"`). When no independent
+  variable is provided (`indep = NULL`), specifying `sort_indep_by` or
+  `descend_indep` no longer errors; they are simply ignored
+- Improved sorting stability for dependent variables with
+  missing/duplicate labels — internal joins for computing `.dep_order`
+  now key by `.variable_name` (unique) instead of `.variable_label`,
+  preventing many-to-one join errors in edge cases while preserving
+  displayed labels
+
+### Bug Fixes & Improvements
+
+#### Critical Fixes
+
+- **CRITICAL:** Resolved bug in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  where combinations of valid factor variables with all-NA factor
+  variables incorrectly threw “mix of categorical and continuous
+  variables” error. Variable type checking now uses filtered variable
+  lists instead of original lists, preventing premature type validation
+  errors
+- Resolved issue [\#464](https://github.com/NIFU-NO/saros/issues/464) -
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  failures for sigtest_table when dep and indep variables overlap. Now
+  automatically excludes indep variables from dep selection to prevent
+  conflicts
+
+#### Robustness Improvements
+
+- Added vector length validation in
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  to prevent subscript-out-of-bounds errors when vectorized parameters
+  have mismatched lengths
+- `n_rng2()` now gracefully handles plots not created by
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  by calculating N from complete cases instead of aborting, and properly
+  handles all-NA and empty `.count_per_indep_group` values by returning
+  “0” with clear warnings instead of producing infinite values
+- [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  now validates each plot individually in the loop, preventing invalid
+  objects from causing failures
+- Improved empty data frame handling throughout - using
+  [`is.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) and
+  [`nrow()`](https://rdrr.io/r/base/nrow.html) checks instead of
+  [`length()`](https://rdrr.io/r/base/length.html) for more reliable
+  validation
+
+#### Other Fixes
+
+- Resolved faceting issue in `int_plot_html` where
+  `label_separator = NULL` with independent variables caused
+  violin/boxplot and label geoms to appear in separate facets due to
+  inconsistent string wrapping
+- Removed unnecessary “multiple main questions” warning when using
+  `label_separator = NULL`, as having different main questions is
+  expected behavior
+- Corrected double NA check logic in `check_bool()` function - removed
+  redundant condition that made validation always pass for NA values
+- Improved NULL and NA handling in `glue_together_range()` to prevent
+  edge case failures with empty or invalid data ranges
+- Improved robustness of `check_no_duplicated_label_suffix()` to handle
+  empty data frames and missing columns gracefully
+- Enhanced `check_sort_by()` validation to properly handle empty
+  character vectors with clear error messages
+- Improved `keep_subitem()` to handle character inputs and use factor
+  levels for better NA handling
+- Simplified
+  [`arrange_table_data()`](https://nifu-no.github.io/saros/dev/reference/arrange_table_data.md)
+  sorting logic for better reliability
+- Updated documentation reference from
+  [`ggplot2::theme_set()`](https://ggplot2.tidyverse.org/reference/get_theme.html)
+  to
+  [`ggplot2::set_theme()`](https://ggplot2.tidyverse.org/reference/get_theme.html)
+  due to ggplot2 4.0.0
+- Fixed `custom_palette()` in
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  to properly handle unnamed elements in `priority_palette_codes` as
+  colors for “NA” category. Previously, unnamed elements were filtered
+  out, causing NA categories to receive no color assignment (appearing
+  as white fill with white text)
+
+### Performance Enhancements
+
+- Optimized
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  examples for 73.8% faster execution (6.6s → 1.7s total). Reduced
+  variable counts and crowd configurations while maintaining educational
+  value
+- Updated
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  example for consistency with optimized examples
+- Completely rewrote the `.spread` algorithm in
+  [`subset_vector()`](https://nifu-no.github.io/saros/dev/reference/subset_vector.md)
+  for better spread maximization using evenly spaced positions
+
+### Internal Refactoring
+
+- Substantially modularized internal implementation of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  into focused helper functions (argument setup, crowd processing,
+  output assembly, validation). Improves readability, testability, and
+  robustness without changing public API (closes
+  [\#368](https://github.com/NIFU-NO/saros/issues/368))
+- Split
+  [`post_process_makeme_data()`](https://nifu-no.github.io/saros/dev/reference/post_process_makeme_data.md)
+  into focused single-responsibility functions:
+  [`process_indep_factor_levels()`](https://nifu-no.github.io/saros/dev/reference/process_indep_factor_levels.md)
+  for general factor reversal and
+  [`process_binary_category_colors()`](https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.md)
+  for cat_plot_html-specific binary category processing
+- Moved
+  [`process_binary_category_colors()`](https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.md)
+  logic from `make_content.cat_plot_html()` to
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md),
+  consolidating all color-related logic in one place
+- Refactored checkbox plot handling in
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  to integrate `colour_2nd_binary_cat` parameter with
+  `convert_to_checkbox_plot()` function
+- Modularized tabular I/O functionality - renamed `pretty_tabular.R` to
+  `tabular_write.R` and extracted `tabular_read()` function into
+  separate file
+- Centralized global constants (sorting whitelists) in `zzz.R` under
+  `.saros.env` for easier maintenance
+- Extracted duplicate label wrapping logic into
+  [`apply_label_wrapping()`](https://nifu-no.github.io/saros/dev/reference/apply_label_wrapping.md)
+  helper function, improving maintainability and consistency
+- Added explicit return statement in `make_content.int_plot_html()` for
+  clarity
+- Added `.onUnload()` function to clean up global options when package
+  is unloaded, preventing option pollution in user’s R session
+- Using `air` for consistent code formatting
+- **CRAN Compliance:** Reduced string lengths in documentation for
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  and
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  functions to meet CRAN’s character limit per line requirement
+
+### Development & Testing
+
+- Added comprehensive test coverage for
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  helper functions with full roxygen2 documentation and
+  [@keywords](https://github.com/keywords) internal annotation for
+  internal API clarity
+- Added comprehensive visual regression testing for `int_plot_html`
+  using vdiffr snapshot tests covering various scenarios
+- Added comprehensive test coverage for utility validation functions and
+  edge cases including all-NA variables
+- Added test coverage for global settings support in
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  with proper cleanup using
+  [`withr::defer()`](https://withr.r-lib.org/reference/defer.html)
+- Added VS Code configuration for improved development experience
+- Added `survey` package to Suggests for enhanced testing capabilities
+- Updated build ignore patterns for coverage reports and library files
+
+## saros 1.5.4
+
+CRAN release: 2025-06-04
+
+- Fix: Corrected error introduced in 1.5.3
+
+## saros 1.5.3
+
+CRAN release: 2025-06-02
+
+- Fix: `makeme` now handles arguments in parent frame scopes correctly.
+- Fix: internal function `get_common_levels` now works with no provided
+  `col_pos`.
+
+## saros 1.5.1
+
+CRAN release: 2025-02-12
+
+- Feature: Added `".percentage"` as valid (sorting) column
+- Feature: `cat_table_html` returns NULL if nothing to display
+- Fix: `scale_x_reordered` now only sorts when needed
+- Fix: `cat_table_html` takes showNA properly
+- Minor: refactoring of `cat_plot_html`
+
+## saros 1.5.0
+
+CRAN release: 2025-01-10
+
+### Major changes
+
+- Lots of settings for
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  useful for creating plots comparing a group with all other groups
+  combined, or everyone.
+- [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
+  finally works adequately for 90 percent of figure combinations.
+- Global settings inheritance for
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md),
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md),
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md),
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+- New function `makeme(type="int_plot_html")` for violin plots
+
+### Minor changes
+
+- `makeme(type="cat_plot_html")` no longer shows a line one the y axis
+  for single variable plots.
+- Refactored `crosstable.data.frame()` and `crosstable.survey()`
+  methods.
+- Many more tests.
+- Countless bugfixes.
+
+## saros 1.2.0
+
+CRAN release: 2024-09-03
+
+### Major changes
+
+- `embed_*`-functions are replaced by `makeme(type="cat_plot")` etc
+  - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+    takes S3-methods which eases expansions.
+  - `embed_*` are thus lifecycle soft-deprecated.
+
+### New features
+
+- [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  gives the n_range for a given dataset, dependent and independent
+  variables.
+- [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  same as
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  but takes a
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)-object
+  for convenience.
+- [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  for generating downloadable figures, tables, data or anything else, on
+  the spot.
+- [`ggsaver()`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
+  is a minor wrapper to ease using make_link with ggplot2::ggsave().
+- [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
+  estimates the optimal figure height for a horizontal barchart.
+- [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  same as above, but takes a makeme()-object for convenience.
+- `makeme(type="cat_plot_html")` allows sorting within each dependent
+  variable-by-independent variable (facet-sort)
+
+### Bugfixes
+
+- Too many to list, but see saros 1.1.0 for some of them.
+
+## saros 1.1.0
+
+-feat: Removed colour_palette
+([\#328](https://github.com/NIFU-NO/saros/issues/328)) -fix: Argument
+`chapter_qmd_start_section_filepath` now has effect.
+([\#321](https://github.com/NIFU-NO/saros/issues/321)) -fix: simplified
+`create_email_credentials()`
+([\#305](https://github.com/NIFU-NO/saros/issues/305)) -fix: pkgdown for
+recode_checkbox_sets
+([\#304](https://github.com/NIFU-NO/saros/issues/304)) -fix:
+cat\_\*\_plot now displays keys for unused categories in legend
+([\#301](https://github.com/NIFU-NO/saros/issues/301)) -fix:
+`single_y_bivariates_if_deps_above()` no longer affects univariates
+([\#300](https://github.com/NIFU-NO/saros/issues/300)) -fix: More robust
+estimate_plot_height if dep only has one NA category
+([\#299](https://github.com/NIFU-NO/saros/issues/299)) -fix:
+Significance test now works in edge cases
+([\#297](https://github.com/NIFU-NO/saros/issues/297)) -feat: chr_table
+now ignores NA and empty strings.
+([\#296](https://github.com/NIFU-NO/saros/issues/296)) -fix:
+`serialized_format` now actually supports `{qs}`, if installed.
+([\#293](https://github.com/NIFU-NO/saros/issues/293)) -feat: Added
+default to replace_heading_for_group
+([\#291](https://github.com/NIFU-NO/saros/issues/291)) -feat: Removed
+flexi-app ([\#289](https://github.com/NIFU-NO/saros/issues/289)) -feat:
+Removed unnecessary rendering-assistance tools.
+([\#287](https://github.com/NIFU-NO/saros/issues/287)) -feat:
+`gen_qmd_index` has now been refactored
+([\#286](https://github.com/NIFU-NO/saros/issues/286)) - simplified to
+`gen_qmd_file`, which better handles index and report - Also allows
+separate qmd_snippets at start and end for index and - Extract formats
+from report_header_yaml which is used to create links -fix:
+insert_obj_in_qmd now uses conv_to_valid_obj_name() again
+([\#284](https://github.com/NIFU-NO/saros/issues/284)) -feat: Removed
+saving png files as it is rarely used.
+([\#283](https://github.com/NIFU-NO/saros/issues/283)) -fix:
+`crosstable3()` now handles character vectors.
+([\#278](https://github.com/NIFU-NO/saros/issues/278))
+
+## saros 1.0.5
+
+## saros 1.0.3
+
+- Added more arguments for plot text sizes, with more useful defaults
+  for Word and HTML layouts.
+- `attach_qualtrics_labels` is now more flexible.
+- Minor fix in `sanitize_labels`.
+- Internal change to accommodate ggplot2 3.5.0.
+- Improved performance for argument validation checks.
+- `setup_access_restrictions` now accepts NULL password input.
+- `setup_access_restrictions` now can warn instead of error if
+  `rel_parent_path` does not exist.
+- `sort_by` now correctly sorts with `descend=TRUE` for “.upper”, etc.
+- Fixed `list_available_element_types`
+- Set one long-running test for `draft_report` to only run on
+  maintainer’s local computer.
+- `sanitize_labels` now has option to translate ASCII HTML-escaped
+  characters to unicode.
+
+## saros 1.0.1
+
+CRAN release: 2024-01-26
+
+- Minor fixes for CRAN manual review
+
+## saros 1.0.0
+
+- Submitted to CRAN
+
+## saros 0.9.1
+
+- First version ready
