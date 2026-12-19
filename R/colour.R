@@ -111,6 +111,12 @@ get_remaining_colours <- function(
 #'
 #' @inheritParams makeme
 #' @inheritParams summarize_cat_cat_data
+#' @param colour_na *Colour for NA category*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Colour as a single string for NA values. [makeme()] passes its own
+#'   `colour_na`, whose default is `"grey"`.
 #' @param x Vector for which colours will be found.
 #' @param colour_palette_nominal,colour_palette_ordinal *User specified colour set*
 #'
@@ -214,6 +220,12 @@ get_colour_set <-
 #'
 #' @inheritParams makeme
 #' @inheritParams summarize_cat_cat_data
+#' @param colour_na *Colour for NA category*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Colour as a single string for NA values. [makeme()] passes its own
+#'   `colour_na`, whose default is `"grey"`.
 #' @param col_pos Character vector of column names for which colours will be found.
 #' @param colour_palette_nominal,colour_palette_ordinal *User specified colour set*
 #'
