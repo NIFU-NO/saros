@@ -75,7 +75,9 @@ crowd_plots_as_officer <- function(
   plot_list,
   extract_metadata = TRUE
 ) {
-  # Validate inputs
+  # Validate inputs. A single chart is a list too, and was looped over field
+  # by field, with a warning for each (#650).
+  check_not_single_output(plot_list)
   if (!is.list(plot_list)) {
     cli::cli_abort(
       "{.arg plot_list} must be a list, not {.cls {class(plot_list)}}."
