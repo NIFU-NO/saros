@@ -390,6 +390,12 @@ apply_legacy_sorting_adjustments <- function(
 #' Summarize a survey dataset for use in tables and graphs
 #'
 #' @inheritParams makeme
+#' @param label_separator *How to separate main question from sub-question*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Separator for main question from sub-question. [makeme()] passes its
+#'   own `label_separator`, whose default is `" - "`.
 #' @param translations List of translations. [makeme()] passes its own, with
 #'   the defaults already filled in. This function fills in nothing itself:
 #'   called directly with a partial list, the entries left out are `NULL`.
