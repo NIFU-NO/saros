@@ -142,7 +142,10 @@ make_content.int_plot_html <-
       na.rm = TRUE,
       label_separator = dots$label_separator
     ) |>
-      add_label_tooltip()
+      add_label_tooltip(
+        label_glue_exp = dots$translations$int_plot_label,
+        tooltip_glue_exp = dots$translations$int_plot_tooltip
+      )
 
     # Apply same label wrapping to desc_tbl
     desc_tbl <- apply_label_wrapping(

@@ -330,6 +330,21 @@
 #'   `hidden_note`, `hidden_note_some_prefix` and `hidden_note_some_suffix`
 #'   are the texts of [hidden_note()].
 #'
+#'   The entries starting with `tooltip_` are the headings of the tooltip of
+#'   `cat_plot_html`, and `onclick_dep_name` and `onclick_indep_name` two
+#'   more headings of the text shown on click. `int_plot_label` and
+#'   `int_plot_tooltip` are the label and the tooltip of `int_plot_html`,
+#'   as templates for [sprintf()]: keep the placeholders, in their order.
+#'   The entries starting with `table_heading_` are the column headings of
+#'   the tables: `table_heading_N` and `table_heading_data_label` those of
+#'   `cat_table_*`, the others those of `int_table_html`, and
+#'   `table_heading_variable` the heading of the column of the questions in
+#'   both; with its default, `NA`, that column keeps its internal name, such
+#'   as `.variable_label`. `by_total` names the total group of
+#'   `totals = TRUE` in `cat_*` output, `totals_name` in `int_table_html`.
+#'   [global_settings_set_language()] sets all of them, and the texts of
+#'   other functions, to one language.
+#'
 #' @param add_n_to_dep_label,add_n_to_indep_label *Add N= to the variable label*
 #'
 #'   `scalar<logical>` // *default:* `FALSE` (`optional`)
@@ -760,7 +775,35 @@ makeme <-
       crowd_others = "Others",
       hidden_note = "Not shown, as too few have answered or the answers vary too little.",
       hidden_note_some_prefix = "Not shown, as too few have answered or the answers vary too little: ",
-      hidden_note_some_suffix = "."
+      hidden_note_some_suffix = ".",
+      # The tooltip of cat_plot_html, and the text shown on click (#666)
+      tooltip_category = "Category",
+      tooltip_dependent = "Dependent",
+      tooltip_independent = "Independent group(s)",
+      tooltip_percentage = "Percentage",
+      tooltip_n_cell = "n (cell)",
+      tooltip_n_indep_group = "N (per independent var; valid)",
+      tooltip_n_dep = "N (total; valid)",
+      onclick_dep_name = "Dependent variable name",
+      onclick_indep_name = "Independent variable name",
+      # The label and tooltip of int_plot_html, sprintf() templates (#666)
+      int_plot_label = "Median: %.*f",
+      int_plot_tooltip = "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
+      # The column headings of the tables (#666). NA keeps the name of the
+      # column of the questions as it is.
+      table_heading_variable = NA_character_,
+      table_heading_n = "N",
+      table_heading_n_valid = "N_valid",
+      table_heading_n_missing = "N_missing",
+      table_heading_mean = "Mean",
+      table_heading_mean_se = "Mean_SE",
+      table_heading_median = "Median",
+      table_heading_sd = "SD",
+      table_heading_mad = "MAD",
+      table_heading_iqr = "IQR",
+      table_heading_min = "Min",
+      table_heading_max = "Max",
+      totals_name = "Total"
     ),
     # Only for docx, for ggplot2 it is set globally or wtih gplot2::theme()
     plot_height = 15,

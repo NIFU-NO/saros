@@ -216,10 +216,13 @@ testthat::test_that("the log is not written inside the output folder of the proj
       uni_a(hide_for_crowd_if_valid_n_below = 90, hide_log = "_site/log"),
       "must not be inside the output folder"
     )
-    testthat::expect_error(
-      uni_a(hide_for_crowd_if_valid_n_below = 90, hide_log = file.path(website, "_SITE")),
-      "must not be inside the output folder"
-    )
+    # Paths have no case on Windows only
+    if (.Platform$OS.type == "windows") {
+      testthat::expect_error(
+        uni_a(hide_for_crowd_if_valid_n_below = 90, hide_log = file.path(website, "_SITE")),
+        "must not be inside the output folder"
+      )
+    }
     testthat::expect_false(dir.exists(file.path(website, "_site")))
     # Next to it is fine
     uni_a(hide_for_crowd_if_valid_n_below = 90, hide_log = "_site_log")

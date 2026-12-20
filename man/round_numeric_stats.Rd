@@ -4,12 +4,15 @@
 \alias{round_numeric_stats}
 \title{Round numeric statistics}
 \usage{
-round_numeric_stats(data, digits)
+round_numeric_stats(data, digits, translations = NULL)
 }
 \arguments{
 \item{data}{Data frame to process}
 
 \item{digits}{Number of decimal places}
+
+\item{translations}{The \code{translations} of \code{\link[=makeme]{makeme()}}, whose headings
+name the columns to round; \code{NULL} for its defaults}
 }
 \value{
 Data frame with rounded numeric columns
