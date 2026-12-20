@@ -866,6 +866,13 @@ setup_and_validate_makeme_args <- function(
   # Stops on an invalid argument, with the error attributed to makeme() (#641)
   validate_makeme_options(params = args, call = rlang::caller_env())
 
+  # The decimal places, where they depend on the data label (#653)
+  args$digits <- resolve_digits(
+    args$digits,
+    args$data_label,
+    call = rlang::caller_env()
+  )
+
   # Perform type-specific validation checks
   validate_type_specific_constraints(args, data, {{ indep }}, dep_pos)
 
@@ -876,6 +883,37 @@ setup_and_validate_makeme_args <- function(
   )
 
   args
+}
+
+#' Decimal Places for the Data Label
+#'
+#' Internal helper for `makeme(digits = )` (#653). With `NULL`, the default,
+#' a proportion gets 2 decimal places and every other data label 0: with 0,
+#' every proportion rounded to 0 or 1. A number is used as given, with a
+#' warning when it is below 2 for a proportion.
+#'
+#' @param digits `NULL` or a whole number, as validated.
+#' @param data_label The data label, a single string.
+#' @param call The environment to attribute the warning to.
+#'
+#' @return A whole number.
+#'
+#' @keywords internal
+resolve_digits <- function(digits, data_label, call = rlang::caller_env()) {
+  is_proportion <- identical(data_label, "proportion")
+  if (is.null(digits)) {
+    return(if (is_proportion) 2 else 0)
+  }
+  if (is_proportion && digits < 2) {
+    cli::cli_warn(
+      c(
+        "{.code digits = {digits}} rounds every proportion to {if (digits == 0) 'a whole number' else 'one decimal place'}.",
+        "i" = "Leave {.arg digits} out to get 2 decimal places for {.code data_label = \"proportion\"}."
+      ),
+      call = call
+    )
+  }
+  digits
 }
 
 #' Process All Crowds and Generate Output
