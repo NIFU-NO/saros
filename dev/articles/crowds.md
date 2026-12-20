@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "The statement Bejing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
+#> [1] "Fewer respondents answered A lot for Bejing in the target group (0.03) than in other groups (0.11)."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -385,9 +385,9 @@ tbls
 
 Bejing is gone for the others as well, although 26 of them answered “A
 lot”. The others are there to be compared with the target, so a variable
-hidden for the target is always hidden for the others. It is still shown
-for everyone. `hide_for_all_crowds_if_hidden_for_crowd = "target"` hides
-it there too:
+hidden for the target is always hidden for the others, also in a call
+that asks for the others alone. It is still shown for everyone.
+`hide_for_all_crowds_if_hidden_for_crowd = "target"` hides it there too:
 
 ``` r
 

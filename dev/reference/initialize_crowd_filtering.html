@@ -87,6 +87,9 @@ crowd-based filtering and processing of variables and categories.</p>
     <p>For each crowd, this function calls keep_cols() and keep_indep_cats() to
 determine which variables and categories should be retained based on the
 various hiding criteria (NA values, sample sizes, etc.).</p>
+<p>When <code>crowd</code> has <code>"others"</code> but not <code>"target"</code>, the lists also have an
+element for the target, which the others follow (#649). The target is not
+shown for it.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

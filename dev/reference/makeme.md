@@ -150,6 +150,8 @@ makeme(
   `"target"`, so a variable hidden for the target by any of the
   `hide_for_crowd_if_*` rules is hidden for the others as well: a
   comparison group is of no use without the group it is compared with.
+  This holds whether or not `"target"` is in `crowd`: for the others
+  alone, the target is worked out but not shown.
   `hide_for_all_crowds_if_hidden_for_crowd` extends that to the
   remaining crowds.
 

@@ -182,8 +182,10 @@ detect the appropriate type based on your dependent variables:</p><ul><li><p>Num
 combinations of these. <code>"others"</code> is the complement of <code>"target"</code>, so a
 variable hidden for the target by any of the <code>hide_for_crowd_if_*</code> rules
 is hidden for the others as well: a comparison group is of no use without
-the group it is compared with. <code>hide_for_all_crowds_if_hidden_for_crowd</code>
-extends that to the remaining crowds.</p></dd>
+the group it is compared with. This holds whether or not <code>"target"</code> is
+in <code>crowd</code>: for the others alone, the target is worked out but not
+shown. <code>hide_for_all_crowds_if_hidden_for_crowd</code> extends that to the
+remaining crowds.</p></dd>
 
 
 <dt id="arg-mesos-var">mesos_var<a class="anchor" aria-label="anchor" href="#arg-mesos-var"></a></dt>

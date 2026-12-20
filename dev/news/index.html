@@ -56,7 +56,8 @@
 <p>Development version of the 2.x line. It is not on CRAN. The 1.x line continues on the <code>v1</code> branch, which receives bug fixes only.</p>
 <div class="section level3">
 <h3 id="breaking-changes-2-0-0-9000">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-0-0-9000"></a></h3>
-<ul><li>None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.</li>
+<p>Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.</p>
+<ul><li>The others now leave out what the target cannot show also when <code>crowd</code> asks for the others without the target (<a href="https://github.com/NIFU-NO/saros/issues/649" class="external-link">#649</a>). Since 1.6.3 (<a href="https://github.com/NIFU-NO/saros/issues/622" class="external-link">#622</a>) a variable hidden for the target by a <code>hide_for_crowd_if_*</code> rule was hidden for the others too, but only in a call that also asked for the target. <code>crowd = "others"</code> still showed it, and <code>crowd = c("others", "all")</code> showed it for the others and for everyone, so that the target’s result could be had by subtraction. For the others, the target is now worked out whenever <code>mesos_var</code> and <code>mesos_group</code> are given, and not shown. <strong>A call for the others without the target can show fewer variables than before, or nothing for a small group.</strong> With <code>hide_for_all_crowds_if_hidden_for_crowd = "target"</code> such a call now hides them for <code>all</code> too, since the target is now worked out.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-2-0-0-9000">New Features<a class="anchor" aria-label="anchor" href="#new-features-2-0-0-9000"></a></h3>

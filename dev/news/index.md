@@ -7,8 +7,23 @@ continues on the `v1` branch, which receives bug fixes only.
 
 ### Breaking changes
 
-- None yet. Every change that makes a call, default or configuration
-  written for 1.x behave differently is listed here as it lands.
+Every change that makes a call, default or configuration written for 1.x
+behave differently is listed here as it lands.
+
+- The others now leave out what the target cannot show also when `crowd`
+  asks for the others without the target
+  ([\#649](https://github.com/NIFU-NO/saros/issues/649)). Since 1.6.3
+  ([\#622](https://github.com/NIFU-NO/saros/issues/622)) a variable
+  hidden for the target by a `hide_for_crowd_if_*` rule was hidden for
+  the others too, but only in a call that also asked for the target.
+  `crowd = "others"` still showed it, and `crowd = c("others", "all")`
+  showed it for the others and for everyone, so that the target’s result
+  could be had by subtraction. For the others, the target is now worked
+  out whenever `mesos_var` and `mesos_group` are given, and not shown.
+  **A call for the others without the target can show fewer variables
+  than before, or nothing for a small group.** With
+  `hide_for_all_crowds_if_hidden_for_crowd = "target"` such a call now
+  hides them for `all` too, since the target is now worked out.
 
 ### New Features
 
