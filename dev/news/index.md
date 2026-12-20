@@ -36,6 +36,18 @@ behave differently is listed here as it lands.
   given in the call or with
   [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
   is used as before, with a warning when it is below 2 for proportions.
+- The mean and median of a categorical variable are now of the valid
+  answers, whatever `showNA` says
+  ([\#680](https://github.com/NIFU-NO/saros/issues/680)). With
+  `showNA = "ifany"`, the default, or `"always"`, a missing answer was
+  made the category `NA` at the end of the categories, and then counted
+  in the mean and median as the highest category plus one: 3 Low, 4
+  Some, 20 High and 13 missing gave a mean of 3.08 where the valid
+  answers give 2.63. **This changes `data_label = "mean"` and
+  `"median"`, and sorting by `.mean` and `.median`, for every variable
+  with missing answers**, unless `showNA = "never"`. The missing answers
+  are still shown, and counted in N, as before. The same holds for
+  survey data.
 
 ### New Features
 
