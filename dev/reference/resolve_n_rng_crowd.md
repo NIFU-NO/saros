@@ -15,6 +15,7 @@ resolve_n_rng_crowd(
   crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
+  mesos_parent_var = NULL,
   call = rlang::caller_env()
 )
 ```
@@ -27,13 +28,15 @@ resolve_n_rng_crowd(
 
 - crowd:
 
-  `NULL` (default) or a string, one of `"all"`, `"target"` or
-  `"others"`: whose rows to count. `"target"` counts the rows where
+  `NULL` (default) or a string, one of `"all"`, `"target"`, `"others"`
+  or `"parent"`: whose rows to count. `"target"` counts the rows where
   `mesos_var` equals `mesos_group`, `"others"` the rows where it does
-  not, and `"all"` every row whatever `mesos_var` and `mesos_group` are.
+  not, `"parent"` the rows of the target's parent unit as in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  and `"all"` every row whatever `mesos_var` and `mesos_group` are.
   `NULL` means `"target"` when `mesos_group` is given and `"all"` when
-  it is not. `"target"` and `"others"` need both `mesos_var` and
-  `mesos_group`.
+  it is not. `"target"`, `"others"` and `"parent"` need both `mesos_var`
+  and `mesos_group`, and `"parent"` also `mesos_parent_var`.
 
 - mesos_var:
 

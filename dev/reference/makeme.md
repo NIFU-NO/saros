@@ -18,6 +18,8 @@ makeme(
   crowd = c("all"),
   mesos_var = NULL,
   mesos_group = NULL,
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE,
   simplify_output = TRUE,
   record_hidden = FALSE,
   hide_log = NULL,
@@ -78,23 +80,24 @@ makeme(
     "Everyone", sigtest_variable_header_1 = "Var 1", sigtest_variable_header_2 = "Var 2",
     crowd_all = "All", 
      crowd_target = "Target", crowd_others = "Others",
-    hidden_note = "Not shown, as too few have answered or the answers vary too little.",
+    crowd_parent = "Parent", hidden_note =
+    "Not shown, as too few have answered or the answers vary too little.",
     hidden_note_some_prefix =
     "Not shown, as too few have answered or the answers vary too little: ",
     hidden_note_some_suffix = ".", tooltip_category = "Category", tooltip_dependent =
     "Dependent", tooltip_independent = "Independent group(s)", tooltip_percentage =
     "Percentage", tooltip_n_cell = "n (cell)", tooltip_n_indep_group =
-    "N (per independent var; valid)", tooltip_n_dep = "N (total; valid)", 
-    
+    "N (per independent var; valid)", 
+     tooltip_n_dep = "N (total; valid)",
     onclick_dep_name = "Dependent variable name", onclick_indep_name =
     "Independent variable name", int_plot_label = "Median: %.*f", int_plot_tooltip =
     "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
     table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
     = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean",
-    table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
-    = "SD", 
-     table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min
-    = "Min", table_heading_max = "Max", totals_name = "Total"),
+    table_heading_mean_se = "Mean_SE", 
+     table_heading_median = "Median",
+    table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
+    table_heading_min = "Min", table_heading_max = "Max", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -176,14 +179,15 @@ makeme(
   `vector<character>` // *default:* `"all"` (`optional`)
 
   Choose whether to produce results for target (mesos) group, others,
-  all, or combinations of these. `"others"` is the complement of
+  parent, all, or combinations of these. `"others"` is the complement of
   `"target"`, so a variable hidden for the target by any of the
   `hide_for_crowd_if_*` rules is hidden for the others as well: a
   comparison group is of no use without the group it is compared with.
   This holds whether or not `"target"` is in `crowd`: for the others
-  alone, the target is worked out but not shown.
-  `hide_for_all_crowds_if_hidden_for_crowd` extends that to the
-  remaining crowds.
+  alone, the target is worked out but not shown. `"parent"` is the rest
+  of the unit above the target, see `mesos_parent_var`, and follows the
+  target in the same way. `hide_for_all_crowds_if_hidden_for_crowd`
+  extends that to the remaining crowds.
 
 - mesos_var:
 
@@ -199,6 +203,28 @@ makeme(
   `scalar<character>` // *default:* `NULL` (`optional`)
 
   String, target group.
+
+- mesos_parent_var:
+
+  *Variable in `data` with the unit above each group*
+
+  `scalar<character>` // *default:* `NULL` (`optional`)
+
+  Column of `data` with the unit that each group of `mesos_var` belongs
+  to, such as the institution of a study programme. Needed for
+  `crowd = "parent"`. The parent of the target is looked up in the data,
+  so the same chunk works for every group. It is an error if the
+  target's rows have more than one parent, or none.
+
+- parent_includes_target:
+
+  *Whether the parent crowd includes the target*
+
+  `scalar<logical>` // *default:* `FALSE` (`optional`)
+
+  With `FALSE`, the default, the parent crowd is the other groups of the
+  target's parent, like `"others"` within the parent. With `TRUE`, it is
+  the parent as a whole, target included.
 
 - simplify_output:
 
@@ -1115,14 +1141,15 @@ its extension. Calls at the console write nothing. The columns are
 - `variable`, `label`: the question.
 
 - `mesos_var`, `mesos_group`, `crowd`: who it is hidden for. `crowd` is
-  `"all"`, `"target"` or `"others"`.
+  `"all"`, `"target"`, `"others"` or `"parent"`.
 
 - `rule`: why. The name of the argument whose rule hid it, such as
   `"hide_for_crowd_if_valid_n_below"`; `"no_valid_answers"` when the
-  crowd has no valid answers to it; `"others_follow_target"` when the
-  others leave out what the target leaves out; or
-  `"hide_for_all_crowds_if_hidden_for_crowd"`. A question that fails
-  several rules gets the first of them, in the order of the arguments.
+  crowd has no valid answers to it; `"others_follow_target"` or
+  `"parent_follows_target"` when the others or the parent leave out what
+  the target leaves out; or `"hide_for_all_crowds_if_hidden_for_crowd"`.
+  A question that fails several rules gets the first of them, in the
+  order of the arguments.
 
 - `threshold`, `value`: the threshold of the rule for the question and
   the value observed, such as the number of valid answers. Both are

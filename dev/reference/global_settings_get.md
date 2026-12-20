@@ -46,6 +46,12 @@ global_settings_get()
 #> $mesos_group
 #> NULL
 #> 
+#> $mesos_parent_var
+#> NULL
+#> 
+#> $parent_includes_target
+#> [1] FALSE
+#> 
 #> $simplify_output
 #> [1] TRUE
 #> 
@@ -250,6 +256,9 @@ global_settings_get()
 #> 
 #> $translations$crowd_others
 #> [1] "Others"
+#> 
+#> $translations$crowd_parent
+#> [1] "Parent"
 #> 
 #> $translations$hidden_note
 #> [1] "Not shown, as too few have answered or the answers vary too little."

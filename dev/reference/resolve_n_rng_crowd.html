@@ -72,6 +72,7 @@ error rather than a count of everyone, which is what made <code>mesos_var</code>
 <span>  crowd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  mesos_parent_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  call <span class="op">=</span> <span class="fu">rlang</span><span class="fu">::</span><span class="fu"><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">caller_env</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -85,12 +86,14 @@ error rather than a count of everyone, which is what made <code>mesos_var</code>
 
 
 <dt id="arg-crowd">crowd<a class="anchor" aria-label="anchor" href="#arg-crowd"></a></dt>
-<dd><p><code>NULL</code> (default) or a string, one of <code>"all"</code>, <code>"target"</code> or
-<code>"others"</code>: whose rows to count. <code>"target"</code> counts the rows where
-<code>mesos_var</code> equals <code>mesos_group</code>, <code>"others"</code> the rows where it does not,
+<dd><p><code>NULL</code> (default) or a string, one of <code>"all"</code>, <code>"target"</code>,
+<code>"others"</code> or <code>"parent"</code>: whose rows to count. <code>"target"</code> counts the rows
+where <code>mesos_var</code> equals <code>mesos_group</code>, <code>"others"</code> the rows where it does
+not, <code>"parent"</code> the rows of the target's parent unit as in <code><a href="makeme.html">makeme()</a></code>,
 and <code>"all"</code> every row whatever <code>mesos_var</code> and <code>mesos_group</code> are. <code>NULL</code>
 means <code>"target"</code> when <code>mesos_group</code> is given and <code>"all"</code> when it is not.
-<code>"target"</code> and <code>"others"</code> need both <code>mesos_var</code> and <code>mesos_group</code>.</p></dd>
+<code>"target"</code>, <code>"others"</code> and <code>"parent"</code> need both <code>mesos_var</code> and
+<code>mesos_group</code>, and <code>"parent"</code> also <code>mesos_parent_var</code>.</p></dd>
 
 
 <dt id="arg-mesos-var">mesos_var<a class="anchor" aria-label="anchor" href="#arg-mesos-var"></a></dt>

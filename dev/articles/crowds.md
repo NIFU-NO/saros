@@ -99,7 +99,7 @@ Without them the call stops:
 makeme(data = ex_survey, dep = b_1:b_3, crowd = "target")
 #> Error in `makeme()`:
 #> ! `mesos_var` and `mesos_group` must be specified (as strings) when
-#>   `crowd` contains "'target'" or "'others'".
+#>   `crowd` contains "'target'", "'others'" or "'parent'".
 ```
 
 ## Naming the group once

@@ -76,6 +76,24 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has a new crowd, `"parent"`: the rest of the unit above the target,
+  such as the other programmes of the target’s institution
+  ([\#658](https://github.com/NIFU-NO/saros/issues/658)).
+  `mesos_parent_var` names the column with the parent of each group of
+  `mesos_var`, and the parent of the target is looked up in the data, so
+  the same chunk works for every group. By default the parent leaves out
+  the target, like `"others"` within the parent;
+  `parent_includes_target = TRUE` makes it the parent as a whole. A
+  group whose rows have more than one parent, or none, is an error. The
+  parent follows the target as the others do: what is hidden for the
+  target is hidden for the parent, also when `crowd` does not ask for
+  the target. `makeme(crowd = c("target", "parent", "all"))` returns one
+  output for each, labelled by the new `translations` entry
+  `crowd_parent` (“Parent”; “Overordnet enhet” with
+  `global_settings_set_language("nb")`), and
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  takes `crowd = "parent"` with the same two new arguments.
 - `makeme(type = "int_table_html")` now takes ordered factors, for a
   results table of scale questions in one call
   ([\#656](https://github.com/NIFU-NO/saros/issues/656)). The statistics

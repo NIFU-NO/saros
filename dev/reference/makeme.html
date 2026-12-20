@@ -70,6 +70,8 @@
 <span>  crowd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span><span class="op">)</span>,</span>
 <span>  mesos_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mesos_group <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  mesos_parent_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  parent_includes_target <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  simplify_output <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  record_hidden <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  hide_log <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -130,23 +132,24 @@
 <span>    <span class="st">"Everyone"</span>, sigtest_variable_header_1 <span class="op">=</span> <span class="st">"Var 1"</span>, sigtest_variable_header_2 <span class="op">=</span> <span class="st">"Var 2"</span>,</span>
 <span>    crowd_all <span class="op">=</span> <span class="st">"All"</span>, </span>
 <span>     crowd_target <span class="op">=</span> <span class="st">"Target"</span>, crowd_others <span class="op">=</span> <span class="st">"Others"</span>,</span>
-<span>    hidden_note <span class="op">=</span> <span class="st">"Not shown, as too few have answered or the answers vary too little."</span>,</span>
+<span>    crowd_parent <span class="op">=</span> <span class="st">"Parent"</span>, hidden_note <span class="op">=</span></span>
+<span>    <span class="st">"Not shown, as too few have answered or the answers vary too little."</span>,</span>
 <span>    hidden_note_some_prefix <span class="op">=</span></span>
 <span>    <span class="st">"Not shown, as too few have answered or the answers vary too little: "</span>,</span>
 <span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span>, tooltip_category <span class="op">=</span> <span class="st">"Category"</span>, tooltip_dependent <span class="op">=</span></span>
 <span>    <span class="st">"Dependent"</span>, tooltip_independent <span class="op">=</span> <span class="st">"Independent group(s)"</span>, tooltip_percentage <span class="op">=</span></span>
 <span>    <span class="st">"Percentage"</span>, tooltip_n_cell <span class="op">=</span> <span class="st">"n (cell)"</span>, tooltip_n_indep_group <span class="op">=</span></span>
-<span>    <span class="st">"N (per independent var; valid)"</span>, tooltip_n_dep <span class="op">=</span> <span class="st">"N (total; valid)"</span>, </span>
-<span>    </span>
+<span>    <span class="st">"N (per independent var; valid)"</span>, </span>
+<span>     tooltip_n_dep <span class="op">=</span> <span class="st">"N (total; valid)"</span>,</span>
 <span>    onclick_dep_name <span class="op">=</span> <span class="st">"Dependent variable name"</span>, onclick_indep_name <span class="op">=</span></span>
 <span>    <span class="st">"Independent variable name"</span>, int_plot_label <span class="op">=</span> <span class="st">"Median: %.*f"</span>, int_plot_tooltip <span class="op">=</span></span>
 <span>    <span class="st">"M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"</span>,</span>
 <span>    table_heading_variable <span class="op">=</span> <span class="cn">NA_character_</span>, table_heading_n <span class="op">=</span> <span class="st">"N"</span>, table_heading_n_valid</span>
 <span>    <span class="op">=</span> <span class="st">"N_valid"</span>, table_heading_n_missing <span class="op">=</span> <span class="st">"N_missing"</span>, table_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>,</span>
-<span>    table_heading_mean_se <span class="op">=</span> <span class="st">"Mean_SE"</span>, table_heading_median <span class="op">=</span> <span class="st">"Median"</span>, table_heading_sd</span>
-<span>    <span class="op">=</span> <span class="st">"SD"</span>, </span>
-<span>     table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>, table_heading_min</span>
-<span>    <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>    table_heading_mean_se <span class="op">=</span> <span class="st">"Mean_SE"</span>, </span>
+<span>     table_heading_median <span class="op">=</span> <span class="st">"Median"</span>,</span>
+<span>    table_heading_sd <span class="op">=</span> <span class="st">"SD"</span>, table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>,</span>
+<span>    table_heading_min <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -208,14 +211,16 @@ detect the appropriate type based on your dependent variables:</p><ul><li><p>Num
 <dt id="arg-crowd">crowd<a class="anchor" aria-label="anchor" href="#arg-crowd"></a></dt>
 <dd><p><em>Which group(s) to display results for</em></p>
 <p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>"all"</code> (<code>optional</code>)</p>
-<p>Choose whether to produce results for target (mesos) group, others, all, or
-combinations of these. <code>"others"</code> is the complement of <code>"target"</code>, so a
-variable hidden for the target by any of the <code>hide_for_crowd_if_*</code> rules
-is hidden for the others as well: a comparison group is of no use without
-the group it is compared with. This holds whether or not <code>"target"</code> is
-in <code>crowd</code>: for the others alone, the target is worked out but not
-shown. <code>hide_for_all_crowds_if_hidden_for_crowd</code> extends that to the
-remaining crowds.</p></dd>
+<p>Choose whether to produce results for target (mesos) group, others,
+parent, all, or combinations of these. <code>"others"</code> is the complement of
+<code>"target"</code>, so a variable hidden for the target by any of the
+<code>hide_for_crowd_if_*</code> rules is hidden for the others as well: a
+comparison group is of no use without the group it is compared with.
+This holds whether or not <code>"target"</code> is in <code>crowd</code>: for the others alone,
+the target is worked out but not shown. <code>"parent"</code> is the rest of the
+unit above the target, see <code>mesos_parent_var</code>, and follows the target in
+the same way. <code>hide_for_all_crowds_if_hidden_for_crowd</code> extends that to
+the remaining crowds.</p></dd>
 
 
 <dt id="arg-mesos-var">mesos_var<a class="anchor" aria-label="anchor" href="#arg-mesos-var"></a></dt>
@@ -227,6 +232,24 @@ remaining crowds.</p></dd>
 <dt id="arg-mesos-group">mesos_group<a class="anchor" aria-label="anchor" href="#arg-mesos-group"></a></dt>
 <dd><p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
 <p>String, target group.</p></dd>
+
+
+<dt id="arg-mesos-parent-var">mesos_parent_var<a class="anchor" aria-label="anchor" href="#arg-mesos-parent-var"></a></dt>
+<dd><p><em>Variable in <code>data</code> with the unit above each group</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Column of <code>data</code> with the unit that each group of <code>mesos_var</code> belongs
+to, such as the institution of a study programme. Needed for
+<code>crowd = "parent"</code>. The parent of the target is looked up in the data,
+so the same chunk works for every group. It is an error if the target's
+rows have more than one parent, or none.</p></dd>
+
+
+<dt id="arg-parent-includes-target">parent_includes_target<a class="anchor" aria-label="anchor" href="#arg-parent-includes-target"></a></dt>
+<dd><p><em>Whether the parent crowd includes the target</em></p>
+<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>FALSE</code> (<code>optional</code>)</p>
+<p>With <code>FALSE</code>, the default, the parent crowd is the other groups of the
+target's parent, like <code>"others"</code> within the parent. With <code>TRUE</code>, it is
+the parent as a whole, target included.</p></dd>
 
 
 <dt id="arg-simplify-output">simplify_output<a class="anchor" aria-label="anchor" href="#arg-simplify-output"></a></dt>
@@ -911,11 +934,12 @@ Calls at the console write nothing. The columns are</p><ul><li><p><code>document
 label of the code chunk.</p></li>
 <li><p><code>variable</code>, <code>label</code>: the question.</p></li>
 <li><p><code>mesos_var</code>, <code>mesos_group</code>, <code>crowd</code>: who it is hidden for. <code>crowd</code> is
-<code>"all"</code>, <code>"target"</code> or <code>"others"</code>.</p></li>
+<code>"all"</code>, <code>"target"</code>, <code>"others"</code> or <code>"parent"</code>.</p></li>
 <li><p><code>rule</code>: why. The name of the argument whose rule hid it, such as
 <code>"hide_for_crowd_if_valid_n_below"</code>; <code>"no_valid_answers"</code> when the crowd
-has no valid answers to it; <code>"others_follow_target"</code> when the others
-leave out what the target leaves out; or
+has no valid answers to it; <code>"others_follow_target"</code> or
+<code>"parent_follows_target"</code> when the others or the parent leave out what
+the target leaves out; or
 <code>"hide_for_all_crowds_if_hidden_for_crowd"</code>. A question that fails
 several rules gets the first of them, in the order of the arguments.</p></li>
 <li><p><code>threshold</code>, <code>value</code>: the threshold of the rule for the question and the
