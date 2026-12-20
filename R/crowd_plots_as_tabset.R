@@ -9,8 +9,8 @@
 #'   Typically created with `makeme(crowd = c("target", "others"))`. A single
 #'   plot, which is what [makeme()] returns for one crowd, is an error, and
 #'   so is an element without a name. An empty data frame, which is what
-#'   [makeme()] returns when no crowd has anything to show, gives a warning
-#'   and no output.
+#'   [makeme()] returns when no crowd has anything to show, gives no output
+#'   and no warning. An empty list gives a warning.
 #' @param plot_type Character. Type of plots in the list. One of:
 #'   - `"cat_plot_html"` (default): Categorical horizontal bar charts
 #'   - `"int_plot_html"`: Interval plots (violin/box plots)
@@ -105,6 +105,12 @@ crowd_plots_as_tabset <- function(
   }
   check_all_named(plot_list)
 
+  # The empty data frame that makeme() returns when no crowd has anything to
+  # show: the hiding rules working, so no warning, as in
+  # crowd_tables_as_tabset() (#654). An empty list is still worth one.
+  if (is.data.frame(plot_list) && ncol(plot_list) == 0) {
+    return(invisible(NULL))
+  }
   if (length(plot_list) == 0) {
     cli::cli_warn("{.arg plot_list} is empty. No tabset will be created.")
     return(invisible(NULL))

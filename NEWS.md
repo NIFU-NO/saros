@@ -8,6 +8,9 @@ Development version of the 2.x line. It is not on CRAN. The 1.x line continues o
 ## New Features
 -   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
 
+## Bug Fixes
+-   `txt_from_cat_mesos_plots()` and `crowd_plots_as_tabset()` no longer warn when the `hide_for_crowd_if_*` rules leave fewer than two crowds. `makeme()` then returns a named list with the plot of the one crowd that is left, or an empty data frame, and the two have nothing to compare or lay out. That is the rules working, yet they warned that two elements were needed, or that the input was empty, for every chunk of every small group in a report. They now return `fallback_string`, or nothing, in silence, as `crowd_tables_as_tabset()` already did for the empty data frame. Other input they cannot use, such as a single plot, an unnamed list of one or an empty list, still warns. The warnings of `txt_from_cat_mesos_plots()` read `Returning .` when `fallback_string` was empty, its default, and now name `fallback_string` (#654)
+
 # saros 1.6.3
 
 ## Bug Fixes
