@@ -217,7 +217,17 @@ testthat::test_that("crosstable srvyr gives same output as regular tbl with 0 in
     expected = .43
   )
 
-  testthat::expect_equal(object = names(x_srv), expected = names(x))
+  # The survey summary also has the respondents of each cell, which without
+  # weights are its count (#685)
+  testthat::expect_equal(
+    object = setdiff(names(x_srv), ".count_respondents"),
+    expected = names(x)
+  )
+  testthat::expect_equal(
+    object = x_srv$.count_respondents,
+    expected = x_srv$.count,
+    ignore_attr = TRUE
+  )
 
   testthat::expect_equal(object = nrow(x_srv), expected = nrow(x))
 
@@ -305,7 +315,17 @@ testthat::test_that("crosstable srvyr gives same output as regular tbl with 1 in
     ) |>
     arrange(dplyr::pick(tidyselect::everything()))
 
-  testthat::expect_equal(object = names(x_srv), expected = names(x))
+  # The survey summary also has the respondents of each cell, which without
+  # weights are its count (#685)
+  testthat::expect_equal(
+    object = setdiff(names(x_srv), ".count_respondents"),
+    expected = names(x)
+  )
+  testthat::expect_equal(
+    object = x_srv$.count_respondents,
+    expected = x_srv$.count,
+    ignore_attr = TRUE
+  )
 
   testthat::expect_equal(object = nrow(x_srv), expected = nrow(x))
 
@@ -407,7 +427,17 @@ testthat::test_that("crosstable srvyr gives same output as regular tbl with 2 in
     ) |>
     arrange(dplyr::pick(tidyselect::everything()))
 
-  testthat::expect_equal(object = names(x_srv), expected = names(x))
+  # The survey summary also has the respondents of each cell, which without
+  # weights are its count (#685)
+  testthat::expect_equal(
+    object = setdiff(names(x_srv), ".count_respondents"),
+    expected = names(x)
+  )
+  testthat::expect_equal(
+    object = x_srv$.count_respondents,
+    expected = x_srv$.count,
+    ignore_attr = TRUE
+  )
 
   testthat::expect_equal(object = nrow(x_srv), expected = nrow(x))
 

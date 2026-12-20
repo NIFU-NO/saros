@@ -95,6 +95,7 @@ add_collapsed_categories <-
         ".category",
         ".count",
         ".count_se",
+        ".count_respondents",
         ".proportion",
         ".proportion_se",
         ".mean",
@@ -238,11 +239,17 @@ add_n_to_category <- function(
     add_n_to_category_suffix
   )
 
+  n_col <- if (".count_respondents" %in% names(data_summary)) {
+    ".count_respondents"
+  } else {
+    ".count"
+  }
   out <-
     data_summary |>
     dplyr::mutate(
+      # The respondents: for survey data `.count` is weighted (#685)
       .category_n_rng = paste0(
-        unique(range(.data[[".count"]], na.rm = TRUE)),
+        unique(range(.data[[n_col]], na.rm = TRUE)),
         collapse = add_n_to_category_infix
       ),
       .by = tidyselect::all_of(".category")
@@ -390,6 +397,8 @@ apply_legacy_sorting_adjustments <- function(
 #' Summarize a survey dataset for use in tables and graphs
 #'
 #' @inheritParams makeme
+#' @param data A data frame, or a survey design as a `tbl_svy`, whose summary
+#'   is then weighted. [makeme()] passes the design of survey data.
 #' @param label_separator *How to separate main question from sub-question*
 #'
 #'   `scalar<character>` // *default:* `NULL` (`optional`)
@@ -515,11 +524,13 @@ summarize_cat_cat_data <-
     # Check if all dependent variables are ordered factors
     # This determines whether sort_by and descend should be ignored
     # dep_variable_order <- NULL # Store original order for ordered factors
+    # Of a survey design, its variables: `data[[var_name]]` is NULL (#685)
+    variables <- survey_variables(data)
     dep_vars_ordered <- all(vapply(
       dep,
       function(var_name) {
-        if (var_name %in% colnames(data)) {
-          is.factor(data[[var_name]]) && is.ordered(data[[var_name]])
+        if (var_name %in% colnames(variables)) {
+          is.factor(variables[[var_name]]) && is.ordered(variables[[var_name]])
         } else {
           FALSE
         }

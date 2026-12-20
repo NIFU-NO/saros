@@ -15,11 +15,8 @@ get_colour_palette(
 )
 }
 \arguments{
-\item{data}{\emph{Your data.frame/tibble or srvyr-object (experimental)}
-
-\code{data.frame} // \emph{required}
-
-The data to be used for plotting.}
+\item{data}{A data frame, or a survey design, with the columns in
+\code{col_pos}.}
 
 \item{col_pos}{Character vector of column names for which colours will be found.}
 

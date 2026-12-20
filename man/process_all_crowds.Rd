@@ -11,7 +11,8 @@ process_all_crowds(
   data,
   mesos_var,
   mesos_group,
-  ...
+  ...,
+  survey = NULL
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ process_all_crowds(
 \item{mesos_group}{Specific mesos group identifier}
 
 \item{...}{Additional arguments passed to process_crowd_data}
+
+\item{survey}{For survey data, the design as a \code{tbl_svy}, whose rows are
+the rows of \code{data}; \code{NULL} otherwise.}
 }
 \value{
 Named list of crowd outputs:

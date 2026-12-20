@@ -62,7 +62,7 @@ Suggests:
     readr,
     scales,
     spelling,
-    srvyr,
+    srvyr (>= 1.1.1),
     survey,
     testthat (>= 3.0.0),
 	tibble,
