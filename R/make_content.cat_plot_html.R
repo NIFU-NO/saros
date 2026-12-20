@@ -22,6 +22,19 @@ make_content.cat_plot_html <-
       showna_arg_str
     }
 
+    # The values of the columns beside the bars (#657) go into the data of
+    # the figure, so that a download of it has them
+    side_columns <- if (!is.null(dots$side_values)) dots$side_columns
+    if (length(side_columns) > 0) {
+      row <- match(
+        side_key(data, get_indep_col_names(data)),
+        dots$side_values$.side_key
+      )
+      for (col in setdiff(names(dots$side_values), ".side_key")) {
+        data[[col]] <- dots$side_values[[col]][row]
+      }
+    }
+
     dep_var <- get_data_display_column(data)
     stat_col <- stringi::stri_c(
       ".",
@@ -61,6 +74,14 @@ make_content.cat_plot_html <-
       c("percentage", "percentage_bare", "proportion")
     if (prop_family) {
       stat_col <- ".proportion"
+    }
+    side <- if (length(side_columns) > 0) {
+      side_layout(
+        side_columns,
+        translations = dots$translations,
+        prop_family = prop_family,
+        max_value = suppressWarnings(max(data[[stat_col]], na.rm = TRUE))
+      )
     }
 
     x_axis_var <- dep_var
@@ -282,10 +303,30 @@ make_content.cat_plot_html <-
         show.legend = FALSE
       ) +
       ggplot2::scale_y_continuous(
-        limits = c(-.003, if (prop_family) 1.015 else NA),
+        limits = c(
+          -.003,
+          if (!is.null(side)) side$upper else if (prop_family) 1.015 else NA
+        ),
+        # With side columns, the axis and its grid stay under the bars, and
+        # the headings of the columns are on a second axis (#657)
+        breaks = if (!is.null(side)) side$breaks else ggplot2::waiver(),
+        minor_breaks = if (!is.null(side)) {
+          side$minor_breaks
+        } else {
+          ggplot2::waiver()
+        },
         expand = c(0, 0.03),
         labels = if (percentage) {
           function(x) stringi::stri_c(ignore_null = TRUE, x * 100, "%")
+        } else {
+          ggplot2::waiver()
+        },
+        sec.axis = if (!is.null(side)) {
+          ggplot2::dup_axis(
+            name = NULL,
+            breaks = side$positions,
+            labels = side$headings
+          )
         } else {
           ggplot2::waiver()
         }
@@ -359,6 +400,37 @@ make_content.cat_plot_html <-
             space = "free_y"
           )
       }
+    }
+
+    if (!is.null(side)) {
+      # From the data of the figure, whose labels of the facets are wrapped
+      # by now
+      side_by <- intersect(
+        unique(c(".variable_name", x_axis_var, dep_var, indep_vars)),
+        names(p$data)
+      )
+      p <- p +
+        ggplot2::geom_text(
+          data = side_text_data(
+            p$data,
+            side_columns,
+            positions = side$positions,
+            by = side_by,
+            decimal_symbol = dots$data_label_decimal_symbol %||% "."
+          ),
+          mapping = ggplot2::aes(
+            x = .data[[x_axis_var]],
+            y = .data$.side_y,
+            label = .data$.side_label
+          ),
+          inherit.aes = FALSE,
+          na.rm = TRUE,
+          show.legend = FALSE
+        ) +
+        ggplot2::theme(axis.ticks.x.top = ggplot2::element_blank())
+      # For fig_height_h_barchart2(): the headings take room above the bars
+      attr(p$data, "side_heading_lines") <-
+        max(stringi::stri_count_fixed(side$headings, "\n") + 1L)
     }
 
     p <- attach_dep_label_prefix(p, dots$main_question)

@@ -416,7 +416,9 @@
 #'   both; with its default, `NA`, that column keeps its internal name, such
 #'   as `.variable_label`. `theme_table_html` is headed by
 #'   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
-#'   and `table_heading_n`. `by_total` names the total group of
+#'   and `table_heading_n`. `side_heading_mean`, `side_heading_share_na` and
+#'   `side_heading_mean_crowd` head the columns of `side_columns`; the last
+#'   is a template for [sprintf()], where `%s` is the name of the crowd. `by_total` names the total group of
 #'   `totals = TRUE` in `cat_*` output, `totals_name` in `int_table_html`.
 #'   [global_settings_set_language()] sets all of them, and the texts of
 #'   other functions, to one language.
@@ -672,6 +674,17 @@
 #'   A respondent gets a score for a theme when they have given a valid
 #'   answer to at least this share of the theme's questions.
 #'
+#' @param side_columns *Columns beside the bars*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   For `type = "cat_plot_html"`: columns of numbers to the right of the
+#'   bars, one line for each bar, in the order given. `"mean"` is the mean
+#'   of the question, `"share_na"` the share of the answers in
+#'   `categories_treated_as_na`, in percent, and `"mean_all"`,
+#'   `"mean_target"`, `"mean_others"` and `"mean_parent"` the mean of that
+#'   crowd. See the section "Side columns".
+#'
 #' @param table_main_question_as_header *Table main question as header*
 #'
 #'   `scalar<logical>` // *default:* `FALSE` (`optional`)
@@ -759,6 +772,30 @@
 #'
 #'
 #' @returns ggplot-object, optionally an extended ggplot object with ggiraph features.
+#'
+#' @section Side columns:
+#' `side_columns` puts columns of numbers to the right of the bars of
+#' `cat_plot_html`, with their headings above them, so that the mean of the
+#' group, its share of "Don't know" and the means of other crowds can be read
+#' on the same line as the bars. The columns are part of the figure, so
+#' they are in the interactive figure and in a static one saved from it, and
+#' their values are columns of the figure's data, `.side_mean`,
+#' `.side_share_na`, `.side_mean_all` and so on, which
+#' `make_link(data = fig$data)` saves.
+#'
+#' * A mean is of the valid answers, as level codes, without
+#'   `categories_treated_as_na`, as in `data_label = "mean"`, with 1
+#'   decimal. A share is in percent, without decimals. Both use
+#'   `data_label_decimal_symbol`. Survey data are weighted.
+#' * `"share_na"` is the share of those who answered (not `NA`) who chose a
+#'   category of `categories_treated_as_na`, which must be set.
+#' * A comparison crowd follows the hide rules: a question hidden for it
+#'   leaves its cell empty. The crowd need not be in `crowd`; `"mean_target"`,
+#'   `"mean_others"` and `"mean_parent"` need `mesos_var` and `mesos_group`,
+#'   and `"mean_parent"` also `mesos_parent_var`.
+#' * With `indep`, there is a value for each group of the independent
+#'   variable, from the same group of the comparison crowd.
+#' * The bars must be horizontal (`vertical = FALSE`).
 #'
 #' @section Theme scores:
 #' `type = "theme_table_html"` gives a table with a row for each theme of
@@ -981,6 +1018,7 @@ makeme <-
     theme_score = c("mean", "share"),
     theme_positive = NULL,
     theme_min_answered = 0.5,
+    side_columns = NULL,
     labels_always_at_top = NULL,
     labels_always_at_bottom = NULL,
     # For tables
@@ -1041,6 +1079,11 @@ makeme <-
       # The headings of theme_table_html (#660)
       table_heading_theme = "Theme",
       table_heading_share = "Share (%)",
+      # The headings of the side columns of cat_plot_html (#657).
+      # side_heading_mean_crowd is a template for sprintf(): %s is the crowd.
+      side_heading_mean = "Mean",
+      side_heading_share_na = "Don't know (%)",
+      side_heading_mean_crowd = "Mean, %s",
       totals_name = "Total"
     ),
     # Only for docx, for ggplot2 it is set globally or wtih gplot2::theme()
@@ -1156,9 +1199,14 @@ makeme <-
     }
 
     # Initialize crowd-based filtering. The reference crowd of the sort is
-    # filtered too: a question hidden for it is not shown (#661).
+    # filtered too: a question hidden for it is not shown (#661). So are the
+    # crowds of the side columns, whose cells the hide rules empty (#657).
     crowd_filtering <- initialize_crowd_filtering(
-      unique(c(args$crowd, args$sort_dep_reference)),
+      unique(c(
+        args$crowd,
+        args$sort_dep_reference,
+        side_column_crowds(args$side_columns)
+      )),
       args
     )
     # The questions hidden, and why, to the hide log (#665)
@@ -1195,6 +1243,18 @@ makeme <-
         omitted_cols_list,
         kept_indep_cats_list,
         data,
+        survey = survey
+      )
+    }
+
+    # The means of the crowds of the side columns (#657)
+    if (length(side_column_crowds(args$side_columns)) > 0) {
+      args <- prepare_side_columns(
+        args,
+        omitted_cols_list,
+        kept_indep_cats_list,
+        data,
+        ...,
         survey = survey
       )
     }

@@ -120,6 +120,9 @@ language_settings_nb <- function() {
         table_heading_max = "Maks",
         table_heading_theme = "Tema",
         table_heading_share = "Andel (%)",
+        side_heading_mean = "Snitt",
+        side_heading_share_na = "Vet ikke (%)",
+        side_heading_mean_crowd = "Snitt, %s",
         totals_name = "Totalt"
       )
     ),
