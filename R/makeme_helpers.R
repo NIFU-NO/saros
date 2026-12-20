@@ -177,6 +177,7 @@ normalize_makeme_arguments <- function(args, data = NULL) {
   args$data_label <- args$data_label[1]
   args$data_label_position <- args$data_label_position[1]
   args$sort_dep_difference <- args$sort_dep_difference[1]
+  args$theme_score <- args$theme_score[1]
 
   # Handle type - auto-detect if "auto"
   type_value <- eval(args$type)[1]
@@ -775,36 +776,51 @@ process_crowd_data <- function(
   indep_crwd <- crowd$indep
   subset_data <- crowd$data
 
-  args$data_summary <- crowd_data_summary(
-    crowd,
-    args,
-    full_category_levels = full_category_levels,
-    ...
-  )
-  # The questions kept by `dep_first_n` and `dep_last_n`, or sorted by
-  # `sort_dep_reference`, in the order they were chosen in (#661)
-  if (!is.null(args$dep_rank)) {
-    args$data_summary <- apply_dep_rank(args$data_summary, args$dep_rank, args)
-  }
-
-  # Set main question
-  args$main_question <- get_main_question(
-    as.character(unique(args$data_summary[[".variable_label_prefix"]])),
-    label_separator = args$label_separator
-  )
-
-  # Check for duplicated label suffixes
-  check_no_duplicated_label_suffix(
-    data_summary = args$data_summary,
-    error_on_duplicates = args$error_on_duplicates
-  )
-
-  # Post-process data summary if needed
-  if (!args$type %in% .saros.env$types_skip_factor_processing) {
-    args$data_summary <- process_indep_factor_levels(
-      data = args$data_summary,
-      indep = indep_crwd
+  if (is_theme_type(args$type)) {
+    # The scores of the themes, worked out for every crowd at once so that
+    # a theme hidden for one crowd can be hidden for those that follow it
+    # (#660)
+    args$data_summary <- args$theme_summaries[[crwd]]
+    if (is.null(args$data_summary) || nrow(args$data_summary) == 0) {
+      return(NULL)
+    }
+    args$main_question <- ""
+  } else {
+    args$data_summary <- crowd_data_summary(
+      crowd,
+      args,
+      full_category_levels = full_category_levels,
+      ...
     )
+    # The questions kept by `dep_first_n` and `dep_last_n`, or sorted by
+    # `sort_dep_reference`, in the order they were chosen in (#661)
+    if (!is.null(args$dep_rank)) {
+      args$data_summary <- apply_dep_rank(
+        args$data_summary,
+        args$dep_rank,
+        args
+      )
+    }
+
+    # Set main question
+    args$main_question <- get_main_question(
+      as.character(unique(args$data_summary[[".variable_label_prefix"]])),
+      label_separator = args$label_separator
+    )
+
+    # Check for duplicated label suffixes
+    check_no_duplicated_label_suffix(
+      data_summary = args$data_summary,
+      error_on_duplicates = args$error_on_duplicates
+    )
+
+    # Post-process data summary if needed
+    if (!args$type %in% .saros.env$types_skip_factor_processing) {
+      args$data_summary <- process_indep_factor_levels(
+        data = args$data_summary,
+        indep = indep_crwd
+      )
+    }
   }
 
   # Prepare arguments for this crowd
@@ -1019,6 +1035,11 @@ setup_and_validate_makeme_args <- function(
   # Thresholds named by variable (#662)
   args <- resolve_thresholds(args, data, call = rlang::caller_env())
 
+  # The decimal places of a theme score (#660)
+  if (is_theme_type(args$type) && is.null(args$digits)) {
+    args$digits <- if (identical(args$theme_score, "share")) 0 else 1
+  }
+
   # The decimal places, where they depend on the data label (#653)
   args$digits <- resolve_digits(
     args$digits,
@@ -1033,6 +1054,9 @@ setup_and_validate_makeme_args <- function(
   # before the crowds are reordered (#661)
   check_dep_lists(args, call = rlang::caller_env())
   args$dep_lists_crowd <- dep_lists_crowd(args)
+
+  # The questions of the themes (#660)
+  args <- check_themes(args, data, call = rlang::caller_env())
 
   # Reorder crowd array and initialize crowd-based filtering
   args$crowd <- reorder_crowd_array(
