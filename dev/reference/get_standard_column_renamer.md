@@ -8,7 +8,8 @@ Standardized column renaming logic for table functions
 get_standard_column_renamer(
   main_question = "",
   use_header = FALSE,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 )
 ```
 
@@ -25,6 +26,12 @@ get_standard_column_renamer(
 - column_mappings:
 
   Named list of additional column mappings
+
+- translations:
+
+  The `translations` of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  for the headings; `NULL` for its defaults
 
 ## Value
 

@@ -122,7 +122,20 @@
 <span>    hidden_note <span class="op">=</span> <span class="st">"Not shown, as too few have answered or the answers vary too little."</span>,</span>
 <span>    hidden_note_some_prefix <span class="op">=</span></span>
 <span>    <span class="st">"Not shown, as too few have answered or the answers vary too little: "</span>,</span>
-<span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span><span class="op">)</span>,</span>
+<span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span>, tooltip_category <span class="op">=</span> <span class="st">"Category"</span>, tooltip_dependent <span class="op">=</span></span>
+<span>    <span class="st">"Dependent"</span>, tooltip_independent <span class="op">=</span> <span class="st">"Independent group(s)"</span>, tooltip_percentage <span class="op">=</span></span>
+<span>    <span class="st">"Percentage"</span>, tooltip_n_cell <span class="op">=</span> <span class="st">"n (cell)"</span>, tooltip_n_indep_group <span class="op">=</span></span>
+<span>    <span class="st">"N (per independent var; valid)"</span>, tooltip_n_dep <span class="op">=</span> <span class="st">"N (total; valid)"</span>, </span>
+<span>    </span>
+<span>    onclick_dep_name <span class="op">=</span> <span class="st">"Dependent variable name"</span>, onclick_indep_name <span class="op">=</span></span>
+<span>    <span class="st">"Independent variable name"</span>, int_plot_label <span class="op">=</span> <span class="st">"Median: %.*f"</span>, int_plot_tooltip <span class="op">=</span></span>
+<span>    <span class="st">"M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"</span>,</span>
+<span>    table_heading_variable <span class="op">=</span> <span class="cn">NA_character_</span>, table_heading_n <span class="op">=</span> <span class="st">"N"</span>, table_heading_n_valid</span>
+<span>    <span class="op">=</span> <span class="st">"N_valid"</span>, table_heading_n_missing <span class="op">=</span> <span class="st">"N_missing"</span>, table_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>,</span>
+<span>    table_heading_mean_se <span class="op">=</span> <span class="st">"Mean_SE"</span>, table_heading_median <span class="op">=</span> <span class="st">"Median"</span>, table_heading_sd</span>
+<span>    <span class="op">=</span> <span class="st">"SD"</span>, </span>
+<span>     table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>, table_heading_min</span>
+<span>    <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -672,7 +685,21 @@ which otherwise gains a set of columns per category of <code>indep</code>.</p></
 The list only needs the entries you want to change: an entry you leave out
 keeps its value from <code><a href="global_settings_set.html">global_settings_set()</a></code>, or else its default.
 <code>hidden_note</code>, <code>hidden_note_some_prefix</code> and <code>hidden_note_some_suffix</code>
-are the texts of <code><a href="hidden_note.html">hidden_note()</a></code>.</p></dd>
+are the texts of <code><a href="hidden_note.html">hidden_note()</a></code>.</p>
+<p>The entries starting with <code>tooltip_</code> are the headings of the tooltip of
+<code>cat_plot_html</code>, and <code>onclick_dep_name</code> and <code>onclick_indep_name</code> two
+more headings of the text shown on click. <code>int_plot_label</code> and
+<code>int_plot_tooltip</code> are the label and the tooltip of <code>int_plot_html</code>,
+as templates for <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf()</a></code>: keep the placeholders, in their order.
+The entries starting with <code>table_heading_</code> are the column headings of
+the tables: <code>table_heading_N</code> and <code>table_heading_data_label</code> those of
+<code>cat_table_*</code>, the others those of <code>int_table_html</code>, and
+<code>table_heading_variable</code> the heading of the column of the questions in
+both; with its default, <code>NA</code>, that column keeps its internal name, such
+as <code>.variable_label</code>. <code>by_total</code> names the total group of
+<code>totals = TRUE</code> in <code>cat_*</code> output, <code>totals_name</code> in <code>int_table_html</code>.
+<code><a href="global_settings_set_language.html">global_settings_set_language()</a></code> sets all of them, and the texts of
+other functions, to one language.</p></dd>
 
 
 <dt id="arg-plot-height">plot_height<a class="anchor" aria-label="anchor" href="#arg-plot-height"></a></dt>

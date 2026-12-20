@@ -71,6 +71,29 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- The texts that
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  shows the reader in English can now be translated. `translations` has
+  new entries for the headings of the tooltip of `cat_plot_html` and of
+  the text shown on click (`tooltip_*`, `onclick_dep_name`,
+  `onclick_indep_name`), for the label and tooltip of `int_plot_html`
+  (`int_plot_label`, `int_plot_tooltip`), for the column headings of
+  `int_table_html` (`table_heading_n`, `table_heading_mean` and so on),
+  for the total group of `int_table_html` (`totals_name`, which was read
+  but not listed) and for the heading of the column of the questions in
+  the tables (`table_heading_variable`). Their defaults are the English
+  texts used so far, and `table_heading_variable = NA` keeps that
+  column’s internal name, such as `.variable_label`, so output is
+  unchanged until a text is set. The new
+  `global_settings_set_language("nb")` sets every text for the reader to
+  Norwegian bokmål in one call: these entries and the other texts of
+  `translations`, the decimal comma, the link text of
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  and the sentences of
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md).
+  `global_settings_set_language("en")` sets the same settings back to
+  their defaults, and other global settings are kept
+  ([\#666](https://github.com/NIFU-NO/saros/issues/666))
 - The thresholds of the `hide_for_crowd_if_*` rules of
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   can now differ between questions. Each of

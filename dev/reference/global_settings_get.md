@@ -227,6 +227,78 @@ global_settings_get()
 #> $translations$hidden_note_some_suffix
 #> [1] "."
 #> 
+#> $translations$tooltip_category
+#> [1] "Category"
+#> 
+#> $translations$tooltip_dependent
+#> [1] "Dependent"
+#> 
+#> $translations$tooltip_independent
+#> [1] "Independent group(s)"
+#> 
+#> $translations$tooltip_percentage
+#> [1] "Percentage"
+#> 
+#> $translations$tooltip_n_cell
+#> [1] "n (cell)"
+#> 
+#> $translations$tooltip_n_indep_group
+#> [1] "N (per independent var; valid)"
+#> 
+#> $translations$tooltip_n_dep
+#> [1] "N (total; valid)"
+#> 
+#> $translations$onclick_dep_name
+#> [1] "Dependent variable name"
+#> 
+#> $translations$onclick_indep_name
+#> [1] "Independent variable name"
+#> 
+#> $translations$int_plot_label
+#> [1] "Median: %.*f"
+#> 
+#> $translations$int_plot_tooltip
+#> [1] "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"
+#> 
+#> $translations$table_heading_variable
+#> [1] NA
+#> 
+#> $translations$table_heading_n
+#> [1] "N"
+#> 
+#> $translations$table_heading_n_valid
+#> [1] "N_valid"
+#> 
+#> $translations$table_heading_n_missing
+#> [1] "N_missing"
+#> 
+#> $translations$table_heading_mean
+#> [1] "Mean"
+#> 
+#> $translations$table_heading_mean_se
+#> [1] "Mean_SE"
+#> 
+#> $translations$table_heading_median
+#> [1] "Median"
+#> 
+#> $translations$table_heading_sd
+#> [1] "SD"
+#> 
+#> $translations$table_heading_mad
+#> [1] "MAD"
+#> 
+#> $translations$table_heading_iqr
+#> [1] "IQR"
+#> 
+#> $translations$table_heading_min
+#> [1] "Min"
+#> 
+#> $translations$table_heading_max
+#> [1] "Max"
+#> 
+#> $translations$totals_name
+#> [1] "Total"
+#> 
 #> 
 #> $plot_height
 #> [1] 15

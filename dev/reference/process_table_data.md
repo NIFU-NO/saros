@@ -13,7 +13,8 @@ process_table_data(
   main_question = "",
   use_header = FALSE,
   stat_columns = NULL,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 )
 ```
 
@@ -50,6 +51,12 @@ process_table_data(
 - column_mappings:
 
   Additional column mappings
+
+- translations:
+
+  The `translations` of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  for the headings
 
 ## Value
 

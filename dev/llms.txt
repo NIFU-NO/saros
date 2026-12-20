@@ -295,6 +295,8 @@ specified.
   : Get Global Options for saros-functions
 - [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md)
   : Reset Global Options for saros-functions
+- [`global_settings_set_language()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set_language.md)
+  : Set Every Text for the Reader in One Language
 
 ## Gets the possible data_label and type options for the makeme()-arguments
 
