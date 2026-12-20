@@ -867,10 +867,15 @@ calculate_multiple_category_order <- function(
 #'
 #' @keywords internal
 calculate_category_order <- function(data, category_value, descend = FALSE) {
-  # Filter data to the specific category and calculate order by .count
+  # Filter data to the specific category and calculate order by .count,
+  # summed over the groups of indep: with indep there is a row for each
+  # group, and the join below takes one rank per question (#695)
   category_summary <- data |>
     dplyr::filter(.data$.category == category_value) |>
-    dplyr::select(tidyselect::all_of(c(".variable_name", ".count"))) |>
+    dplyr::summarise(
+      .count = sum(.data$.count, na.rm = TRUE),
+      .by = tidyselect::all_of(".variable_name")
+    ) |>
     arrange_with_order(.data$.count, descend = descend) |> # Asc/Desc order
     dplyr::mutate(order_rank = dplyr::row_number()) |>
     dplyr::select(tidyselect::all_of(c(".variable_name", "order_rank")))
