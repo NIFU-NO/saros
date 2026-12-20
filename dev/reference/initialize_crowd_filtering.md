@@ -21,7 +21,7 @@ initialize_crowd_filtering(crowd, args)
 
 ## Value
 
-List with three named elements:
+List with four named elements:
 
 - `kept_cols_list`: Named list of kept column information for each crowd
 
@@ -29,6 +29,10 @@ List with three named elements:
 
 - `kept_indep_cats_list`: Named list of kept independent categories for
   each crowd
+
+- `hidden_list`: Named list, for each crowd, of a data frame with the
+  rule that hides each omitted variable, its threshold and the value
+  observed, for the hide log (#665)
 
 ## Details
 

@@ -89,6 +89,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hex_bw.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hidden_note.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hidden_record.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/hide_log_rows.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/index.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_crowd_filtering.html</loc></url>
@@ -125,6 +126,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_table_data.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/rank_labels_alphabetically.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/read_hide_log.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/read_quarto_post_render_input.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/relevel_preserving_attributes.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/rename_crowd_outputs.html</loc></url>
@@ -167,5 +169,6 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_threshold_rule.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_type_specific_constraints.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_type_variable_compatibility.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/write_hide_log.html</loc></url>
 </urlset>
 

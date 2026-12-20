@@ -71,6 +71,27 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  can now keep a log of the questions that the `hide_for_crowd_if_*`
+  rules hide when a report is rendered
+  ([\#665](https://github.com/NIFU-NO/saros/issues/665)). Set a folder
+  with
+  `global_settings_set(new = list(hide_log = "logs"), fn_name = "makeme")`,
+  and every rendered document writes `logs/<document>.csv`, with a row
+  for each hidden question and crowd: the document and chunk, the
+  variable and its label, `mesos_var`, `mesos_group` and the crowd, and
+  the rule that hid it with its threshold and the value observed.
+  `hide_log_columns` adds columns of your own, such as the survey cycle.
+  The new function
+  [`read_hide_log()`](https://nifu-no.github.io/saros/dev/reference/read_hide_log.md)
+  reads the folder into one table. The first call of a render replaces
+  the document’s file, so rendering again adds no duplicates, and
+  documents rendered at the same time write to files of their own. A
+  relative folder is taken from the folder of the Quarto project, and a
+  folder inside the project’s output folder is an error, as the log has
+  the values that the rules keep from the readers. Calls at the console
+  write nothing. See the section *Hide log* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
 - The texts that
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   shows the reader in English can now be translated. `translations` has

@@ -52,6 +52,12 @@ global_settings_get()
 #> $record_hidden
 #> [1] FALSE
 #> 
+#> $hide_log
+#> NULL
+#> 
+#> $hide_log_columns
+#> NULL
+#> 
 #> $hide_for_crowd_if_all_na
 #> [1] TRUE
 #> 

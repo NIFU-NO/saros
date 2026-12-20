@@ -24,6 +24,11 @@ specified.
 - [`global_settings_set_language()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set_language.md)
   : Set Every Text for the Reader in One Language
 
+## Read the log of what the hide rules hid
+
+- [`read_hide_log()`](https://nifu-no.github.io/saros/dev/reference/read_hide_log.md)
+  : Read the Hide Log
+
 ## Gets the possible data_label and type options for the makeme()-arguments
 
 - [`get_data_label_opts()`](https://nifu-no.github.io/saros/dev/reference/get_data_label_opts.md)

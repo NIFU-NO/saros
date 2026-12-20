@@ -20,6 +20,8 @@ makeme(
   mesos_group = NULL,
   simplify_output = TRUE,
   record_hidden = FALSE,
+  hide_log = NULL,
+  hide_log_columns = NULL,
   hide_for_crowd_if_all_na = TRUE,
   hide_for_crowd_if_valid_n_below = 0,
   hide_for_crowd_if_category_k_below = 2,
@@ -213,6 +215,31 @@ makeme(
   turns the record into a note for the reader. The result is otherwise
   the same as without it. With `FALSE`, the default, the result has no
   record.
+
+- hide_log:
+
+  *Folder for a log of the hidden questions*
+
+  `scalar<character>` // *default:* `NULL` (`optional`)
+
+  A folder for a log of the questions that the `hide_for_crowd_if_*`
+  rules hide when a document is rendered: one CSV file for each
+  document, with a row for each question and crowd that is hidden, and
+  the rule, threshold and value that hid it. Set it with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  to log a whole report, and read the log with
+  [`read_hide_log()`](https://nifu-no.github.io/saros/dev/reference/read_hide_log.md).
+  See the section *Hide log*. `NULL`, the default, writes no log.
+
+- hide_log_columns:
+
+  *Extra columns for the hide log*
+
+  `named list` // *default:* `NULL` (`optional`)
+
+  Columns to add to every row that `hide_log` writes, each a single
+  value, e.g. `list(cycle = "2025", report_version = "1.2")`. The values
+  are written as text.
 
 - hide_for_crowd_if_all_na:
 
@@ -932,6 +959,51 @@ makeme(
 
 ggplot-object, optionally an extended ggplot object with ggiraph
 features.
+
+## Hide log
+
+With `hide_log` set, every call made while a document is rendered writes
+the questions it hides to `<hide_log>/<document>.csv`, where
+`<document>` is the path of the document in the Quarto project without
+its extension. Calls at the console write nothing. The columns are
+
+- `document`, `chunk`: the document, as a path in the project, and the
+  label of the code chunk.
+
+- `variable`, `label`: the question.
+
+- `mesos_var`, `mesos_group`, `crowd`: who it is hidden for. `crowd` is
+  `"all"`, `"target"` or `"others"`.
+
+- `rule`: why. The name of the argument whose rule hid it, such as
+  `"hide_for_crowd_if_valid_n_below"`; `"no_valid_answers"` when the
+  crowd has no valid answers to it; `"others_follow_target"` when the
+  others leave out what the target leaves out; or
+  `"hide_for_all_crowds_if_hidden_for_crowd"`. A question that fails
+  several rules gets the first of them, in the order of the arguments.
+
+- `threshold`, `value`: the threshold of the rule for the question and
+  the value observed, such as the number of valid answers. Both are
+  empty for the last three rules.
+
+- the columns of `hide_log_columns`.
+
+The first call of a render replaces the document's file, so a document
+rendered again does not add its rows twice, and documents rendered at
+the same time write to files of their own. A document that is not
+rendered again, such as one Quarto takes from its freeze, keeps its
+file.
+
+A relative `hide_log` is taken from the folder of the Quarto project, so
+that every document writes to the same folder. It is an error if the
+folder is inside the output folder of the project (`_site` for a
+website, `_book` for a book, or the `output-dir` of `_quarto.yml`): the
+values in the log are what the rules keep from the readers.
+
+The file is UTF-8 with a byte order mark, for spreadsheets. Its
+separator is `;` when `data_label_decimal_symbol` is `","`, as
+spreadsheets expect where the decimal mark is a comma, and `,`
+otherwise.
 
 ## Examples
 

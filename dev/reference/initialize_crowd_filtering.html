@@ -78,9 +78,12 @@ crowd-based filtering and processing of variables and categories.</p>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>List with three named elements:</p><ul><li><p><code>kept_cols_list</code>: Named list of kept column information for each crowd</p></li>
+    <p>List with four named elements:</p><ul><li><p><code>kept_cols_list</code>: Named list of kept column information for each crowd</p></li>
 <li><p><code>omitted_cols_list</code>: Named list of omitted variables for each crowd</p></li>
 <li><p><code>kept_indep_cats_list</code>: Named list of kept independent categories for each crowd</p></li>
+<li><p><code>hidden_list</code>: Named list, for each crowd, of a data frame with the
+rule that hides each omitted variable, its threshold and the value
+observed, for the hide log (#665)</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
