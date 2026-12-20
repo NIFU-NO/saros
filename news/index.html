@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,17 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.4/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.4" id="saros-164">saros 1.6.4<a class="anchor" aria-label="anchor" href="#saros-164"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-4">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-4"></a></h3>
+<ul><li>
+<code><a href="../reference/makeme.html">makeme()</a></code> no longer stops with the error <code>Each row in x must match at most 1 row in y</code> when <code>sort_dep_by</code> is a single category and <code>indep</code> is set, as in <code>makeme(ex_survey, dep = p_1:p_4, indep = x1_sex, sort_dep_by = "Strongly agree")</code>. The questions are now sorted by the count of that category summed over the groups of <code>indep</code>, as they already were for several categories and are without <code>indep</code> (<a href="https://github.com/NIFU-NO/saros/issues/695" class="external-link">#695</a>)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.3" id="saros-163">saros 1.6.3<a class="anchor" aria-label="anchor" href="#saros-163"></a></h2>
 <div class="section level3">
