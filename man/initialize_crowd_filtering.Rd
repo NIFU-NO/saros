@@ -4,12 +4,14 @@
 \alias{initialize_crowd_filtering}
 \title{Initialize Crowd-Based Filtering Data Structures}
 \usage{
-initialize_crowd_filtering(crowd, args)
+initialize_crowd_filtering(crowd, args, call = rlang::caller_env())
 }
 \arguments{
 \item{crowd}{Character vector of crowd identifiers}
 
 \item{args}{List of makeme function arguments}
+
+\item{call}{The call to name in an error}
 }
 \value{
 List with four named elements:

@@ -207,6 +207,42 @@
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
 #'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
+#' @param hide_for_crowd_if_valid_prop_below *Hide variable if too few of those who could have answered did*
+#'
+#'   `scalar<double>` or `vector<double>` named by variable // *default:* `0`
+#'
+#'   A share between 0 and 1. A variable is hidden for a crowd when the
+#'   answers to it (see `hide_prop_numerator`) divided by the number who
+#'   could have answered (see `hide_prop_denominator`) is below it. The share
+#'   is compared as it is, without rounding: with `0.5`, 3 answers of 6 are
+#'   shown. Can differ between variables, as `hide_for_crowd_if_valid_n_below`
+#'   can, e.g. to show a follow-up question only when at least half of the
+#'   group has answered it.
+#'
+#' @param hide_prop_numerator *What `hide_for_crowd_if_valid_prop_below` counts*
+#'
+#'   `scalar<character>` // *default:* `"valid"` (`optional`)
+#'
+#'   `"valid"`, the answers that are not `NA` and not in
+#'   `categories_treated_as_na`, or `"all"`, every answer that is not `NA`.
+#'
+#' @param hide_prop_denominator *Who could have answered, for `hide_for_crowd_if_valid_prop_below`*
+#'
+#'   `scalar<character>` or `data.frame` // *default:* `"asked"` (`optional`)
+#'
+#'   * `"asked"`: the respondents of the crowd who answered at least one of
+#'     the dependent variables of the call, with any answer that is not `NA`.
+#'   * `"respondents"`: all the respondents of the crowd, the rows of `data`.
+#'   * A data frame with the size of each group, which need not be in the
+#'     data, such as the number of registered students: a column named like
+#'     `mesos_var` with the groups, and a numeric column `size`. The target
+#'     has the size of `mesos_group`, the others the sum of the other groups,
+#'     and `"all"` the sum of all. Without `mesos_var`, every crowd has the
+#'     sum of `size`. It is an error if a group of `mesos_var` in the data
+#'     has no size.
+#'
+#'   Only used when `hide_for_crowd_if_valid_prop_below` is above 0.
+#'
 #' @param hide_indep_cat_for_all_crowds_if_hidden_for_crowd *Conditionally hide independent categories*
 #'
 #'   `scalar<logical>` // *default:* `FALSE`
@@ -674,6 +710,9 @@ makeme <-
     hide_for_crowd_if_category_k_below = 2,
     hide_for_crowd_if_category_n_below = 0,
     hide_for_crowd_if_cell_n_below = 0,
+    hide_for_crowd_if_valid_prop_below = 0,
+    hide_prop_numerator = "valid",
+    hide_prop_denominator = "asked",
     hide_for_all_crowds_if_hidden_for_crowd = NULL,
     hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
     add_n_to_dep_label = FALSE,

@@ -10,7 +10,11 @@ keep_cols <- function(
   hide_for_crowd_if_category_n_below = 0, # 4
   hide_for_crowd_if_cell_n_below = 0, # 5
   hide_for_all_crowds_if_hidden_for_crowd_vars = NULL, # 6
-  categories_treated_as_na = NULL
+  categories_treated_as_na = NULL,
+  hide_for_crowd_if_valid_prop_below = 0, # 7
+  hide_prop_numerator = "valid",
+  hide_prop_denominator = "asked",
+  call = rlang::caller_env()
 ) {
   out <- data[
     makeme_keep_rows(
@@ -28,12 +32,33 @@ keep_cols <- function(
   # threshold and the value observed, for the hide log (#665)
   hidden <- hidden_reasons()
 
+  # The number who could have answered, for the share rule (#663). Worked
+  # out only when the rule is on for a variable, so that a denominator set
+  # for another report does not stop this one.
+  prop_on <- any(vapply(
+    dep,
+    function(d) threshold_for(hide_for_crowd_if_valid_prop_below, d) > 0,
+    logical(1)
+  ))
+  denominator <- if (prop_on) {
+    prop_denominator(
+      denominator = hide_prop_denominator,
+      crowd_data = out,
+      dep = dep,
+      crowd = crowd,
+      mesos_var = mesos_var,
+      mesos_group = mesos_group,
+      call = call
+    )
+  }
+
   for (d in dep) {
     # The thresholds of this variable: named, or else the unnamed (#662)
     valid_n_below <- threshold_for(hide_for_crowd_if_valid_n_below, d)
     category_k_below <- threshold_for(hide_for_crowd_if_category_k_below, d)
     category_n_below <- threshold_for(hide_for_crowd_if_category_n_below, d)
     cell_n_below <- threshold_for(hide_for_crowd_if_cell_n_below, d)
+    valid_prop_below <- threshold_for(hide_for_crowd_if_valid_prop_below, d)
 
     d_char <- as.character(out[[d]])
     # The categories treated as NA are not valid answers, so the rules count
@@ -75,7 +100,22 @@ keep_cols <- function(
 
     keep_6 <- !d %in% hide_for_all_crowds_if_hidden_for_crowd_vars
 
-    if (keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6) {
+    # The share who answered, compared as it is, without rounding (#663).
+    # With nobody who could have answered there is no share; a variable
+    # without answers is hidden by keep_1.
+    keep_7 <- TRUE
+    valid_prop <- NA_real_
+    if (valid_prop_below > 0 && denominator > 0) {
+      numerator <- if (identical(hide_prop_numerator, "all")) {
+        sum(!is.na(d_char))
+      } else {
+        sum(!is_na_like)
+      }
+      valid_prop <- numerator / denominator
+      keep_7 <- valid_prop >= valid_prop_below
+    }
+
+    if (keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6 && keep_7) {
       kept_vars <- c(kept_vars, d)
     } else {
       reason <- if (!keep_1) {
@@ -107,6 +147,13 @@ keep_cols <- function(
           "hide_for_crowd_if_cell_n_below",
           cell_n_below,
           min_cell_n
+        )
+      } else if (!keep_7) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_valid_prop_below",
+          valid_prop_below,
+          valid_prop
         )
       } else {
         hidden_reasons(d, "hide_for_all_crowds_if_hidden_for_crowd_vars", NA, NA)
@@ -157,4 +204,84 @@ threshold_for <- function(thresholds, var) {
     return(unname(unnamed[[1]]))
   }
   0
+}
+
+# The number who could have answered a variable, for
+# `hide_for_crowd_if_valid_prop_below` (#663): the respondents of the crowd
+# who answered any of `dep`, all its respondents, or the sizes of the groups
+# from a data frame.
+prop_denominator <- function(
+  denominator,
+  crowd_data,
+  dep,
+  crowd,
+  mesos_var = NULL,
+  mesos_group = NULL,
+  call = rlang::caller_env()
+) {
+  if (identical(denominator, "respondents")) {
+    return(nrow(crowd_data))
+  }
+  if (identical(denominator, "asked")) {
+    answered <- !is.na(crowd_data[, dep, drop = FALSE])
+    return(sum(rowSums(answered) > 0))
+  }
+
+  sizes <- denominator
+  if (is.null(mesos_var)) {
+    return(sum(sizes$size))
+  }
+  if (!mesos_var %in% names(sizes)) {
+    cli::cli_abort(
+      c(
+        "{.arg hide_prop_denominator} must have a column {.var {mesos_var}} with the groups of {.arg mesos_var}.",
+        "i" = "Its columns are {.var {names(sizes)}}.",
+        "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
+      ),
+      call = call
+    )
+  }
+  groups <- as.character(sizes[[mesos_var]])
+  duplicated_groups <- unique(groups[duplicated(groups)])
+  if (length(duplicated_groups) > 0) {
+    cli::cli_abort(
+      "{.arg hide_prop_denominator} has more than one size for {.val {duplicated_groups}}.",
+      call = call
+    )
+  }
+  needed <- unique(as.character(crowd_data[[mesos_var]]))
+  needed <- needed[!is.na(needed)]
+  if (crowd == "target") {
+    needed <- union(as.character(mesos_group), needed)
+  }
+  missing_groups <- setdiff(needed, groups)
+  if (length(missing_groups) > 0) {
+    cli::cli_abort(
+      c(
+        "{.arg hide_prop_denominator} has no size for {cli::qty(missing_groups)} the group{?s} {.val {missing_groups}}.",
+        "i" = "Add {cli::qty(missing_groups)}{?a row/rows} with {?its size/their sizes} to the data frame, or set {.arg hide_for_crowd_if_valid_prop_below} to 0."
+      ),
+      call = call
+    )
+  }
+  in_target <- groups %in% as.character(mesos_group)
+  switch(
+    crowd,
+    target = sum(sizes$size[in_target]),
+    others = sum(sizes$size[!in_target]),
+    sum(sizes$size)
+  )
+}
+
+# The rule of `hide_prop_denominator`
+is_prop_denominator <- function(x) {
+  if (rlang::is_string(x)) {
+    return(x %in% c("asked", "respondents"))
+  }
+  is.data.frame(x) &&
+    ncol(x) >= 2 &&
+    "size" %in% names(x) &&
+    is.numeric(x$size) &&
+    !anyNA(x$size) &&
+    all(x$size >= 0)
 }
