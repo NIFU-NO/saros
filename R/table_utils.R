@@ -181,6 +181,12 @@ get_standard_column_renamer <- function(
       )
     }
 
+    # A count of a category treated as NA has the category as its heading
+    # (#656)
+    if (is_na_count_column(col)) {
+      return(sub("^\\.na_count_", "", col))
+    }
+
     # Standard statistical columns, with the headings of `translations`
     # (#666)
     standard_mappings <- table_heading_mappings(translations)
@@ -405,4 +411,62 @@ table_heading_mappings <- function(translations) {
     "min" = translations$table_heading_min,
     "max" = translations$table_heading_max
   )
+}
+
+# The keys of `table_columns` (#656), in their default order
+int_table_column_keys <- function() {
+  c(
+    "n",
+    "n_valid",
+    "n_missing",
+    "categories_treated_as_na",
+    "mean",
+    "sd",
+    "median",
+    "mad",
+    "iqr",
+    "min",
+    "max"
+  )
+}
+
+# The columns of the summary that int_table_html shows, in their order: those
+# of `table_columns`, or all of them. `data_cols` are the columns of the
+# summary, for the counts of the categories treated as NA.
+int_table_stat_columns <- function(
+  table_columns = NULL,
+  data_cols = character(),
+  categories_treated_as_na = NULL
+) {
+  na_counts <- intersect(
+    na_count_column(as.character(categories_treated_as_na)),
+    data_cols
+  )
+  if (is.null(table_columns)) {
+    return(c(
+      "n",
+      "n_valid",
+      "n_miss",
+      na_counts,
+      ".count",
+      ".mean",
+      ".mean_se",
+      ".median",
+      "mean",
+      "sd",
+      "median",
+      "mad",
+      "iqr",
+      "min",
+      "max"
+    ))
+  }
+  unlist(lapply(table_columns, function(key) {
+    switch(
+      key,
+      n_missing = "n_miss",
+      categories_treated_as_na = na_counts,
+      key
+    )
+  }))
 }

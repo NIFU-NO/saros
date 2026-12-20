@@ -5,6 +5,7 @@ summarize_int_cat_data <-
     indep = NULL,
     sort_indep_by = ".factor_order",
     descend_indep = FALSE,
+    categories_treated_as_na = NULL,
     ...,
     call = rlang::caller_env()
   ) {
@@ -41,7 +42,8 @@ summarize_int_cat_data <-
         simple_descriptives(
           data = data,
           y_var = dep,
-          x_var = i
+          x_var = i,
+          categories_treated_as_na = categories_treated_as_na
         ),
         indep = i,
         sort_by = sort_indep_by,

@@ -261,14 +261,27 @@ validate_type_variable_compatibility <- function(type, dep_types, dep_names) {
     ))
   }
 
+  # int_table_html takes ordered factors too, by their level codes (#656)
+  if (type == "int_table_html") {
+    categorical_classes <- setdiff(categorical_classes, "ordered")
+  }
   if (is_int_type && any(dep_types %in% categorical_classes)) {
     bad_vars <- dep_names[dep_types %in% categorical_classes]
     bad_types <- dep_types[dep_types %in% categorical_classes]
     n_bad <- length(bad_vars)
+    expected <- if (type == "int_table_html") {
+      "numeric variables (integer, numeric, double) or ordered factors"
+    } else {
+      "numeric variables (integer, numeric, double)"
+    }
     cli::cli_abort(c(
-      "x" = "{.arg type} = {.val {type}} expects numeric variables (integer, numeric, double), but received {cli::qty(n_bad)} categorical variable{?s}.",
+      "x" = "{.arg type} = {.val {type}} expects {expected}, but received {cli::qty(n_bad)} categorical variable{?s}.",
       "i" = "{cli::qty(n_bad)} Categorical variable{?s}: {.var {bad_vars}} ({bad_types}).",
-      "i" = "Use {.code type = 'cat_plot_html'} or {.code type = 'cat_table_html'} for categorical variables."
+      "i" = if (type == "int_table_html") {
+        "For a scale question, make it an ordered factor, e.g. with {.code factor(x, levels = ..., ordered = TRUE)}. Or use {.code type = 'cat_table_html'}."
+      } else {
+        "Use {.code type = 'cat_plot_html'} or {.code type = 'cat_table_html'} for categorical variables."
+      }
     ))
   }
 
@@ -402,8 +415,13 @@ generate_data_summary <- function(
   survey = NULL
 ) {
   # Future: switch or S3
+  # int_table_html summarises ordered factors as numbers too (#656)
+  int_classes <- c("integer", "numeric")
+  if (identical(args$type, "int_table_html")) {
+    int_classes <- c(int_classes, "ordered")
+  }
   if (
-    all(variable_types$dep %in% c("integer", "numeric")) &&
+    all(variable_types$dep %in% int_classes) &&
       (all(variable_types$indep %in% c("factor", "ordered", "character")) ||
         length(indep_crwd) == 0)
   ) {
@@ -413,6 +431,7 @@ generate_data_summary <- function(
       indep = indep_crwd,
       sort_indep_by = args$sort_indep_by,
       descend_indep = args$descend_indep,
+      categories_treated_as_na = args$categories_treated_as_na,
       ...
     )
   } else if (all(variable_types$dep %in% c("factor", "ordered", "character"))) {

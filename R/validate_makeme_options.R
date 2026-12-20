@@ -170,6 +170,20 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       ),
 
       # Enums
+      table_columns = list(
+        fun = function(x) {
+          is.null(x) ||
+            (is.character(x) &&
+              length(x) > 0 &&
+              all(x %in% int_table_column_keys()) &&
+              !anyDuplicated(x))
+        },
+        expected = paste0(
+          "`NULL`, or some of ",
+          cli::format_inline("{.val {int_table_column_keys()}}"),
+          ", each once"
+        )
+      ),
       crowd = list(
         fun = function(x) {
           is.character(x) && all(x %in% crowds)

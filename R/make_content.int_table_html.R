@@ -26,6 +26,13 @@ make_content.int_table_html <-
     main_question <- processing_result$main_question
     col_as_basis <- processing_result$col_basis
 
+    # The statistics to show, in their order (#656)
+    stat_columns <- int_table_stat_columns(
+      dots$table_columns,
+      data_cols = colnames(out),
+      categories_treated_as_na = dots$categories_treated_as_na
+    )
+
     # Process main data
     data_out <- out |>
       arrange_table_data(
@@ -39,27 +46,17 @@ make_content.int_table_html <-
         main_question = main_question,
         use_header = dots$table_main_question_as_header,
         translations = dots$translations,
-        stat_columns = c(
-          "n",
-          "n_valid",
-          "n_miss",
-          ".count",
-          ".mean",
-          ".mean_se",
-          ".median",
-          "mean",
-          "sd",
-          "median",
-          "mad",
-          "iqr",
-          "min",
-          "max"
-        )
+        stat_columns = stat_columns
       )
 
     # Add totals if requested
     if (isTRUE(dots$totals) && length(dots$indep) > 0) {
-      totals_data <- summarize_int_cat_data(dots$data, dots$dep, indep = NULL)
+      totals_data <- summarize_int_cat_data(
+        dots$data,
+        dots$dep,
+        indep = NULL,
+        categories_treated_as_na = dots$categories_treated_as_na
+      )
       totals_data[[dots$indep[1]]] <- dots$translations$totals_name %||% "Total"
 
       if (
@@ -82,22 +79,7 @@ make_content.int_table_html <-
         main_question = main_question,
         use_header = dots$table_main_question_as_header,
         translations = dots$translations,
-        stat_columns = c(
-          "n",
-          "n_valid",
-          "n_miss",
-          ".count",
-          ".mean",
-          ".mean_se",
-          ".median",
-          "mean",
-          "sd",
-          "median",
-          "mad",
-          "iqr",
-          "min",
-          "max"
-        )
+        stat_columns = stat_columns
       )
 
       data_out <- rbind(
