@@ -8,6 +8,9 @@ Development version of the 2.x line. It is not on CRAN. The 1.x line continues o
 ## New Features
 -   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
 
+## Documentation
+-   `?make_link` now states the defaults of `make_link()`: `folder` and `file_prefix` are `NULL`, `file_suffix` is `".csv"` and `link_prefix` is `"[download figure data]("`. It stated `"."`, `""`, `""` (in a description shared with `file_suffix`) and `"[download data]("`, and gave `link_prefix`'s default for `link_suffix` as well. Each argument now has a description of its own, and the page says what `NULL` does. Two internal functions, `get_colour_set()` and `summarize_cat_cat_data()`, inherited descriptions from `makeme()` for `colour_2nd_binary_cat`, `sort_by`, `sort_dep_by` and `descend`, whose defaults differ from theirs, and now describe them themselves. The test that #648 added for `?makeme` now compares the stated defaults of every help page with the function (#673)
+
 # saros 1.6.3
 
 ## Bug Fixes

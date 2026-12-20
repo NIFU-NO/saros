@@ -67,77 +67,17 @@ Whether to include totals in the output.}
 
 \item{sort_by}{\emph{What to sort output by (legacy)}
 
-\verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
+\verb{vector<character>} // \emph{default:} \code{".upper"} (\code{optional})
 
-\strong{DEPRECATED:} Use \code{sort_dep_by} and \code{sort_indep_by} instead for clearer control.
-When specified, this parameter will be used for both dependent and independent sorting.
-If \code{NULL} (default), dependent variables will be sorted by \code{.variable_position}.
-
-\describe{
-\item{NULL}{Uses \code{.variable_position} for dependent variables, no sorting for independent.}
-\item{".top"}{The proportion for the highest category available in the variable.}
-\item{".upper"}{The sum of the proportions for the categories above the middle category.}
-\item{".mid_upper"}{The sum of the proportions for the categories including and above the middle category.}
-\item{".mid_lower"}{The sum of the proportions for the categories including and below the middle category.}
-\item{".lower"}{The sum of the proportions for the categories below the middle category.}
-\item{".bottom"}{The proportions for the lowest category available in the variable.}
-\item{".variable_label"}{Sort by the variable labels.}
-\item{".variable_name"}{Sort by the variable names.}
-\item{".variable_position"}{Sort by the variable position in the supplied data frame.}
-\item{".by_group"}{The groups of the by argument.}
-\item{character()}{Character vector of category labels to sum together.}
-}}
+As in \code{\link[=makeme]{makeme()}}, which passes its own \code{sort_by}, whose default is
+\code{NULL}.}
 
 \item{sort_dep_by}{\emph{What to sort dependent variables by}
 
-\verb{vector<character>} // \emph{default:} \code{".variable_position"} (\code{optional})
+\verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Sort dependent variables in output. When using \code{indep}-argument,
-sorting differs between ordered factors and unordered factors: Ordering
-of ordered factors is always respected in output (their levels define
-the base order). Unordered factors will be reordered by \code{sort_dep_by}.
-
-\describe{
-\item{NULL or ".variable_position"}{Sort by variable position in the supplied data frame (default).}
-\item{".variable_label"}{Sort by the variable labels.}
-\item{".variable_name"}{Sort by the variable names.}
-\item{".top"}{The proportion for the highest category available in the variable.}
-\item{".upper"}{The sum of the proportions for the categories above the middle category.}
-\item{".mid_upper"}{The sum of the proportions for the categories including and above the middle category.}
-\item{".mid_lower"}{The sum of the proportions for the categories including and below the middle category.}
-\item{".lower"}{The sum of the proportions for the categories below the middle category.}
-\item{".bottom"}{The proportions for the lowest category available in the variable.}
-\item{".range"}{The spread (max - min) of the category proportions within each
-variable: a measure of consensus, not of direction. A variable where one
-category dominates has a large range; a variable whose answers are spread
-evenly across all categories has a range near zero. With the default
-\code{descend = TRUE} the most concentrated variables come first; use
-\code{descend = FALSE} to surface the most evenly split ones. It says nothing
-about which category dominates -- use \code{.top} or \code{.bottom} for that.}
-\item{".count"}{Sort by the cell count column.}
-\item{".proportion"}{Sort by the proportion column.}
-\item{".mean"}{Sort by the mean of the ordinal category codes.}
-\item{".median"}{Sort by the median of the ordinal category codes.}
-\item{".sum_value"}{Sort by the summed value column.}
-\item{character()}{Character vector of category labels. Note that the two
-forms use different bases. A \strong{single} label orders by that category's
-\code{.count}. \strong{Several} labels order by the summed \code{.sum_value}, which sums
-the proportions -- or the counts when \code{data_label = "count"}. Across
-variables with unequal numbers of respondents the count and proportion
-orderings differ, so a single label and a one-element-longer vector can
-order the same data differently.}
-}
-
-Supplying a key outside this set raises an error listing the valid
-alternatives. See \code{vignette("sorting", package = "saros")}.
-
-For a \strong{numeric} dependent variable the summary has no response categories,
-so only \code{".factor_order"}, \code{".variable_label"}, \code{".count"},
-\code{".count_per_indep_group"}, \code{".mean"} and \code{".median"} can be honored --
-\code{".mean"} and \code{".median"} then refer to the dependent variable's own values
-within each independent group, rather than to ordinal category codes. The
-category-based keys and a vector of category labels raise an error there
-rather than being silently ignored.}
+As in \code{\link[=makeme]{makeme()}}, which passes its own \code{sort_dep_by}, whose default is
+\code{".variable_position"}.}
 
 \item{sort_indep_by}{\emph{What to sort independent variable categories by}
 
@@ -246,12 +186,10 @@ own \code{label_separator}, whose default is \code{" - "}.}
 
 \item{descend}{\emph{Sorting order}
 
-\verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
+\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
 
-Reverse sorting of \code{sort_by} in figures and tables. Works with both
-ordered and unordered factors - for ordered factors, it reverses the
-display order while preserving the inherent level ordering.
-See \code{arrange_section_by} for sorting of report sections.}
+As in \code{\link[=makeme]{makeme()}}, which passes its own \code{descend}, whose default is
+\code{TRUE}.}
 
 \item{descend_indep}{\emph{Sorting order for independent variables}
 
