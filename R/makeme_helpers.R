@@ -382,6 +382,8 @@ compute_full_category_levels <- function(
 #' @param args List of makeme function arguments
 #' @param full_category_levels Optional pre-computed full category levels for consistency
 #' @param ... Additional arguments passed to summarization functions
+#' @param survey For survey data, the design as a `tbl_svy`, with the rows of
+#'   `subset_data`. The categorical summary is taken from it, weighted.
 #'
 #' @return Data summary object (type depends on variable types):
 #'   - For integer/numeric dep + factor/character indep: calls summarize_int_cat_data()
@@ -396,7 +398,8 @@ generate_data_summary <- function(
   indep_crwd,
   args,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 ) {
   # Future: switch or S3
   if (
@@ -414,7 +417,8 @@ generate_data_summary <- function(
     )
   } else if (all(variable_types$dep %in% c("factor", "ordered", "character"))) {
     summarize_cat_cat_data(
-      data = subset_data,
+      # Weighted, from the design, for survey data (#685)
+      data = survey %||% subset_data,
       dep = dep_crwd,
       indep = indep_crwd,
       ...,
@@ -677,6 +681,8 @@ process_crowd_settings <- function(args) {
 #' @param mesos_group Specific mesos group identifier
 #' @param full_category_levels Optional pre-computed full category levels for consistency
 #' @param ... Additional arguments passed to data summarization functions
+#' @param survey For survey data, the whole design as a `tbl_svy`, whose rows
+#'   are the rows of `data`. The crowd's rows are taken from it.
 #'
 #' @return Final output object for the crowd, or NULL if no data remains:
 #'   - Plot, table, or other analysis object depending on type
@@ -702,7 +708,8 @@ process_crowd_data <- function(
   mesos_var,
   mesos_group,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 ) {
   # A variable hidden for a crowd named in
   # `hide_for_all_crowds_if_hidden_for_crowd` is hidden for this one too. The
@@ -728,25 +735,31 @@ process_crowd_data <- function(
     indep_crwd <- NULL
   }
 
+  # The rows of this crowd, with the indep categories it keeps
+  keep_rows <- makeme_keep_rows(
+    data = data,
+    crwd = crwd,
+    mesos_var = mesos_var,
+    mesos_group = mesos_group
+  )
+  if (isTRUE(args$hide_indep_cat_for_all_crowds_if_hidden_for_crowd)) {
+    for (x in indep_crwd) {
+      keep_rows <- keep_rows &
+        as.character(data[[x]]) %in% kept_indep_cats_list[[crwd]][[x]]
+    }
+  }
+
   # Create subset data for this crowd
   subset_data <- dplyr::filter(
     args$data[, !colnames(args$data) %in% omitted_vars_crwd, drop = FALSE],
-    makeme_keep_rows(
-      data = data,
-      crwd = crwd,
-      mesos_var = mesos_var,
-      mesos_group = mesos_group
-    )
+    keep_rows
   )
-
-  # Apply indep category filtering if needed
-  if (isTRUE(args$hide_indep_cat_for_all_crowds_if_hidden_for_crowd)) {
-    for (x in indep_crwd) {
-      subset_data <- dplyr::filter(
-        subset_data,
-        as.character(subset_data[[x]]) %in% kept_indep_cats_list[[crwd]][[x]]
-      )
-    }
+  # The same rows of a survey design, which keeps the whole design for the
+  # standard errors (#685). srvyr::filter() and not `[`, which drops the
+  # variable labels.
+  if (!is.null(survey)) {
+    survey_rows <- rep_len(keep_rows, nrow(data)) %in% TRUE
+    survey <- srvyr::filter(survey, !!survey_rows)
   }
 
   # Check if we have data left
@@ -793,7 +806,8 @@ process_crowd_data <- function(
     indep_crwd,
     args,
     full_category_levels = full_category_levels,
-    ...
+    ...,
+    survey = survey
   )
 
   # Set main question
@@ -943,6 +957,8 @@ resolve_digits <- function(digits, data_label, call = rlang::caller_env()) {
 #' @param mesos_var Mesos-level grouping variable
 #' @param mesos_group Specific mesos group identifier
 #' @param ... Additional arguments passed to process_crowd_data
+#' @param survey For survey data, the design as a `tbl_svy`, whose rows are
+#'   the rows of `data`; `NULL` otherwise.
 #'
 #' @return Named list of crowd outputs:
 #'   - Each element corresponds to one crowd identifier
@@ -957,7 +973,8 @@ process_all_crowds <- function(
   data,
   mesos_var,
   mesos_group,
-  ...
+  ...,
+  survey = NULL
 ) {
   out <- rlang::set_names(
     vector(mode = "list", length = length(args$crowd)),
@@ -992,7 +1009,8 @@ process_all_crowds <- function(
         mesos_var,
         mesos_group,
         full_category_levels = full_category_levels,
-        ...
+        ...,
+        survey = survey
       )
     }
     if (crwd == "target") {

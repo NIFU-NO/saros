@@ -35,11 +35,8 @@ summarize_cat_cat_data(
 )
 }
 \arguments{
-\item{data}{\emph{Your data.frame/tibble or srvyr-object (experimental)}
-
-\code{data.frame} // \emph{required}
-
-The data to be used for plotting.}
+\item{data}{A data frame, or a survey design as a \code{tbl_svy}, whose summary
+is then weighted. \code{\link[=makeme]{makeme()}} passes the design of survey data.}
 
 \item{dep, indep}{\emph{Variable selections}
 

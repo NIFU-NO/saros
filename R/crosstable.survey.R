@@ -1,3 +1,46 @@
+# Survey designs and the rows outside their domain
+#
+# srvyr::filter() drops the rows of most designs, but keeps those of a
+# calibrated or PPS design, with a probability of Inf (a weight of 0): see
+# `[.survey.design2`. Such a row is outside the domain. It is not a
+# respondent, and its values must not decide whether NA is shown, nor make
+# empty groups and categories (#685).
+survey_in_domain <- function(data) {
+  prob <- data$prob
+  if (is.null(prob)) {
+    return(rep(TRUE, nrow(data$variables)))
+  }
+  is.finite(prob)
+}
+
+# A variable of a design, for the rows in its domain
+survey_pull <- function(data, var) {
+  data$variables[[var]][survey_in_domain(data)]
+}
+
+# The median with weights: the smallest value at which the cumulative share
+# of the weights reaches one half, or the mean of it and the next value when
+# the share is exactly one half. With equal weights it is stats::median().
+# srvyr::survey_median() took the lower of the two middle values, and stops
+# on a group with a single answer under the rule that does not (#685).
+weighted_median <- function(x, w) {
+  keep <- !is.na(x) & !is.na(w) & w > 0
+  x <- x[keep]
+  w <- w[keep]
+  if (length(x) == 0) {
+    return(NA_real_)
+  }
+  o <- order(x)
+  x <- x[o]
+  share <- cumsum(w[o]) / sum(w)
+  tol <- sqrt(.Machine$double.eps)
+  i <- which(share >= 0.5 - tol)[1]
+  if (abs(share[i] - 0.5) < tol && i < length(x)) {
+    return((x[i] + x[i + 1]) / 2)
+  }
+  x[i]
+}
+
 # Helper function: Prepare data for processing for tbl_svy
 crosstable_prepare_data_svy <- function(
   data,
@@ -6,13 +49,12 @@ crosstable_prepare_data_svy <- function(
   showNA,
   categories_treated_as_na = NULL
 ) {
-  out <- data
   out <- srvyr::rename(data, .category = tidyselect::all_of(dep_var))
-  col <- srvyr::pull(out, .data$.category)
+  col <- survey_pull(out, ".category")
 
   if (!is.factor(col) && dplyr::n_distinct(col, na.rm = FALSE) <= 10) {
     out <- srvyr::mutate(out, .category = factor(.data$.category))
-    col <- srvyr::pull(out, .data$.category)
+    col <- survey_pull(out, ".category")
   }
 
   # The value of each answer for the mean and median, before a missing
@@ -31,7 +73,10 @@ crosstable_prepare_data_svy <- function(
   if (showNA == "always" || (showNA == "ifany" && anyNA(col))) {
     out <- srvyr::mutate(
       out,
-      .category = forcats::fct_na_value_to_level(f = col, level = "NA")
+      .category = forcats::fct_na_value_to_level(
+        f = .data$.category,
+        level = "NA"
+      )
     )
   } else {
     out <- srvyr::filter(out, !is.na(.data$.category))
@@ -45,7 +90,7 @@ crosstable_prepare_data_svy <- function(
   }
 
   for (indep_var in indep) {
-    indep_col <- srvyr::pull(out, .data[[indep_var]])
+    indep_col <- survey_pull(out, indep_var)
     if (showNA == "always" || (showNA == "ifany" && anyNA(indep_col))) {
       out <- srvyr::mutate(
         out,
@@ -64,7 +109,10 @@ crosstable_prepare_data_svy <- function(
       )
     }
   }
-  out
+  # The weight of each row, 0 outside the domain, for the median. Taken here:
+  # within a group of srvyr::summarize(), cur_svy_wts() gives the weights of
+  # every row of the design (srvyr 1.3.1).
+  srvyr::mutate(out, .saros_weight = srvyr::cur_svy_wts())
 }
 
 # Helper function: Calculate mean values for tbl_svy
@@ -80,12 +128,14 @@ crosstable_calculate_means_svy <- function(data, indep) {
     .mean = srvyr::survey_mean(
       .data$.saros_value,
       na.rm = TRUE
-    ),
-    .count_per_dep = NA_integer_, # Placeholder
-    .count_per_indep_group = srvyr::survey_total(na.rm = TRUE)
+    )
   )
   summary_mean <- srvyr::ungroup(summary_mean)
-  srvyr::as_tibble(summary_mean)
+  # Only the mean and its standard error, joined to the proportions by the
+  # independent variables. The counts that were also here, one of them an
+  # NA placeholder, were joined on as well, matched nothing, and left every
+  # mean NA (#685).
+  as.data.frame(summary_mean)[, c(indep, ".mean", ".mean_se"), drop = FALSE]
 }
 
 
@@ -99,18 +149,22 @@ crosstable_calculate_medians_svy <- function(data, indep) {
     summary_median,
     # INTENTIONAL: see the note in crosstable_calculate_means() — the median
     # is taken over ordinal factor level codes, not over the label text (#577).
-    .median = srvyr::survey_median(
-      .data$.saros_value,
-      na.rm = TRUE
-    ),
-    .count_per_dep = NA_integer_, # Placeholder
-    .count_per_indep_group = srvyr::survey_total(na.rm = TRUE)
+    .median = srvyr::unweighted(
+      weighted_median(.data$.saros_value, .data$.saros_weight)
+    )
   )
   summary_median <- srvyr::ungroup(summary_median)
-  srvyr::as_tibble(summary_median)
+  # Only the median, as for data frames: see crosstable_calculate_means_svy()
+  as.data.frame(summary_median)[, c(indep, ".median"), drop = FALSE]
 }
 
 # Helper function: Calculate proportions for tbl_svy
+#
+# The count of each category is weighted, as the proportion is: it is the
+# estimate behind the bar. The N, `.count_per_dep` and
+# `.count_per_indep_group`, is the number of respondents, as the hide rules
+# count it, and so is `.count_respondents`, the respondents in each cell, for
+# the N in labels and tooltips. Until #685 the N were sums of weights.
 crosstable_calculate_proportions_svy <- function(
   data,
   dep_var,
@@ -122,44 +176,46 @@ crosstable_calculate_proportions_svy <- function(
     srvyr::across(tidyselect::all_of(c(indep, ".category")))
   )
 
-  # Calculate total counts and proportions
+  # Calculate total counts and proportions. survey_prop() with
+  # `proportion = FALSE`: the model of `TRUE`, which srvyr 1.3 made the
+  # default, warned on the rows outside the domain. Only its confidence
+  # interval differs, which is not used.
   summary_prop <- srvyr::summarize(
     summary_prop,
     .count = srvyr::survey_total(na.rm = TRUE),
-    .proportion = srvyr::survey_prop(proportion = TRUE)
+    .proportion = srvyr::survey_prop(proportion = FALSE),
+    .count_respondents = srvyr::unweighted(dplyr::n())
   )
-  summary_prop <- srvyr::ungroup(summary_prop)
+  summary_prop <- as.data.frame(srvyr::ungroup(summary_prop))
+  # A cell with no respondent is a group or category met only outside the
+  # domain
+  summary_prop <- summary_prop[
+    summary_prop$.count_respondents > 0,
+    ,
+    drop = FALSE
+  ]
 
-  # Summaries per dep variable (e.g. b_1, b_2)
-  summary_prop <-
-    cbind(
-      summary_prop,
-      srvyr::summarize(data, .count_per_dep = srvyr::survey_total(na.rm = TRUE))
+  # Summaries per dep variable (e.g. b_1, b_2): the respondents behind it
+  summary_prop$.count_per_dep <- sum(summary_prop$.count_respondents)
+  summary_prop$.count_per_dep_se <- NA_real_
+
+  # Summaries per indep group (e.g. males, females): its respondents
+  summary_prop$.count_per_indep_group <- if (length(indep) > 0) {
+    stats::ave(
+      summary_prop$.count_respondents,
+      summary_prop[, indep, drop = FALSE],
+      FUN = sum
     )
+  } else {
+    summary_prop$.count_per_dep
+  }
+  summary_prop$.count_per_indep_group_se <- NA_real_
 
-  # Calculate .count_per_indep_group
-  grouped_count <- srvyr::group_by(
-    data,
-    srvyr::across(tidyselect::all_of(indep))
-  )
-  grouped_count <- srvyr::summarize(
-    grouped_count,
-    .count_per_indep_group = srvyr::survey_total(na.rm = TRUE)
-  )
-  grouped_count <- srvyr::ungroup(grouped_count)
-
-  # Merge .count_per_indep_group into summary_prop
-  #  summary_prop <- dplyr::left_join(summary_prop, grouped_count, by = indep)
-  summary_prop <- merge(summary_prop, grouped_count, by = indep)
-  ###
-  summary_prop <- dplyr::mutate(
-    summary_prop,
-    .category = factor(
-      x = .data$.category,
-      levels = fct_lvls,
-      labels = fct_lvls,
-      exclude = character()
-    )
+  summary_prop$.category <- factor(
+    x = summary_prop$.category,
+    levels = fct_lvls,
+    labels = fct_lvls,
+    exclude = character()
   )
 
   summary_prop
@@ -183,15 +239,27 @@ crosstable_process_dep_svy <- function(
     showNA,
     categories_treated_as_na = categories_treated_as_na
   )
-  if (nrow(out) == 0) {
-    return(crosstable_empty_output(
+  if (!any(survey_in_domain(out))) {
+    empty <- crosstable_empty_output(
       dep_var,
       indep,
-      data = srvyr::as_tibble(data)
-    ))
+      data = survey_variables(data)
+    )
+    empty$.count_respondents <- NA_integer_
+    return(empty)
   }
-  col <- srvyr::pull(out, .data$.category)
-  fct_lvls <- if (is.factor(col)) levels(col) else sort(unique(col))
+  col <- survey_pull(out, ".category")
+  # The levels of the variable itself, as for data frames (see
+  # crosstable_process_dep()): a missing answer is then NA in the output, not
+  # the level "NA", which the figures took for a category of its own (#685)
+  dep_col <- survey_variables(data)[[dep_var]]
+  fct_lvls <- if (is.factor(dep_col)) {
+    levels(dep_col)
+  } else if (is.factor(col)) {
+    levels(col)
+  } else {
+    sort(unique(col))
+  }
   # Dropped with showNA = "never", as NA is (#655)
   if (showNA == "never") {
     fct_lvls <- setdiff(fct_lvls, categories_treated_as_na)
@@ -215,8 +283,63 @@ crosstable_process_dep_svy <- function(
   crosstable_finalize_variable_output(
     merged_output,
     dep_var,
-    srvyr::as_tibble(data)
+    survey_variables(data)
   )
+}
+
+
+# Helper function: Add the total group for tbl_svy
+#
+# For data frames the rows are copied into the total group,
+# crosstable_add_totals(), which a survey design does not allow. Here the
+# total group is estimated without the independent variable and added to the
+# rows of each group, under the name `translations$by_total`. Until #685,
+# `totals` was ignored for survey data.
+crosstable_add_totals_svy <- function(
+  out,
+  data,
+  dep_var,
+  indep,
+  showNA,
+  translations,
+  call,
+  categories_treated_as_na = NULL
+) {
+  for (indep_var in indep) {
+    total <- crosstable_process_dep_svy(
+      data,
+      dep_var,
+      setdiff(indep, indep_var),
+      showNA,
+      translations,
+      call,
+      categories_treated_as_na = categories_treated_as_na
+    )
+    if (nrow(total) == 0 || all(is.na(total$.count))) {
+      next
+    }
+    # The respondents behind the variable, as in the groups: for data frames
+    # the copies in the total group are not counted again (#625)
+    total$.count_per_dep <- out$.count_per_dep[1]
+    groups <- out[[indep_var]]
+    lvls <- c(
+      if (is.factor(groups)) levels(groups) else unique(as.character(groups)),
+      translations$by_total
+    )
+    out[[indep_var]] <- factor(
+      as.character(groups),
+      levels = lvls,
+      ordered = is.ordered(groups),
+      exclude = NULL
+    )
+    total[[indep_var]] <- factor(
+      rep(translations$by_total, nrow(total)),
+      levels = lvls,
+      ordered = is.ordered(groups)
+    )
+    out <- dplyr::bind_rows(out, total[, names(out)])
+  }
+  out
 }
 
 
@@ -249,13 +372,13 @@ crosstable.tbl_svy <- function(
   )
 
   crosstable_validate_columns(
-    data = srvyr::as_tibble(data),
+    data = survey_variables(data),
     dep = dep,
     indep = indep
   )
 
   # Prepare dependent and independent variable labels
-  indep_labels <- get_raw_labels(data = srvyr::as_tibble(data), col_pos = indep)
+  indep_labels <- get_raw_labels(data = survey_variables(data), col_pos = indep)
   dep_cols <- setdiff(dep, indep)
   if (length(dep_cols) == 0) {
     return()
@@ -263,7 +386,7 @@ crosstable.tbl_svy <- function(
 
   # Generate crosstables for each dependent variable
   output <- lapply(stats::setNames(dep_cols, dep_cols), function(dep_var) {
-    crosstable_process_dep_svy(
+    out <- crosstable_process_dep_svy(
       data,
       dep_var,
       indep,
@@ -272,6 +395,19 @@ crosstable.tbl_svy <- function(
       call,
       categories_treated_as_na = categories_treated_as_na
     )
+    if (length(indep) > 0 && isTRUE(totals)) {
+      out <- crosstable_add_totals_svy(
+        out,
+        data = data,
+        dep_var = dep_var,
+        indep = indep,
+        showNA = showNA,
+        translations = translations,
+        call = call,
+        categories_treated_as_na = categories_treated_as_na
+      )
+    }
+    out
   })
 
   # Finalize and arrange output

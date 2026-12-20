@@ -232,6 +232,8 @@ get_colour_set <-
 #'
 #' @inheritParams makeme
 #' @inheritParams summarize_cat_cat_data
+#' @param data A data frame, or a survey design, with the columns in
+#'   `col_pos`.
 #' @param colour_na *Colour for NA category*
 #'
 #'   `scalar<character>` // *default:* `NULL` (`optional`)
