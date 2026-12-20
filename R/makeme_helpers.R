@@ -488,8 +488,20 @@ reorder_crowd_array <- function(
 #' determine which variables and categories should be retained based on the
 #' various hiding criteria (NA values, sample sizes, etc.).
 #'
+#' When `crowd` has `"others"` but not `"target"`, the lists also have an
+#' element for the target, which the others follow (#649). The target is not
+#' shown for it.
+#'
 #' @keywords internal
 initialize_crowd_filtering <- function(crowd, args) {
+  # The others follow the target (#622), also when the target is not asked
+  # for (#649). Otherwise `crowd = "others"`, or `c("others", "all")`, showed
+  # the others next to a hidden target, and the two outputs together gave
+  # its result away. The target's filtering is worked out so that the others
+  # can leave out what it leaves out; it is not shown.
+  if ("others" %in% crowd && !"target" %in% crowd) {
+    crowd <- c(crowd, "target")
+  }
   kept_cols_list <- rlang::set_names(
     vector(mode = "list", length = length(crowd)),
     crowd
