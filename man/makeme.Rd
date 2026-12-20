@@ -65,6 +65,7 @@ makeme(
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
   table_main_question_as_header = FALSE,
+  table_columns = NULL,
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "\%", add_n_to_dep_label_prefix = " (N = ",
@@ -654,6 +655,24 @@ Whether to pivot table wider.}
 \verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
 
 Whether to include the main question as a header in the table.}
+
+\item{table_columns}{\emph{The columns of \code{int_table_html}}
+
+\verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+The statistics to show, in this order, from \code{"n"}, \code{"n_valid"},
+\code{"n_missing"}, \code{"categories_treated_as_na"}, \code{"mean"}, \code{"sd"},
+\code{"median"}, \code{"mad"}, \code{"iqr"}, \code{"min"} and \code{"max"}, e.g.
+\code{c("mean", "sd", "n_valid", "categories_treated_as_na")}.
+\code{"categories_treated_as_na"} is a column for each category of
+\code{categories_treated_as_na} that an ordered factor has, with the number
+of answers in it and the category as its heading. \code{NULL}, the default,
+shows them all, in the order above.
+
+\code{int_table_html} takes ordered factors as well as numbers. The
+statistics are of the level codes, 1 for the first level and so on,
+without the categories of \code{categories_treated_as_na}, which are counted
+instead. \code{n_missing} is then the answers that are \code{NA}.}
 
 \item{n_categories_limit}{\emph{Limit for table wide format}
 

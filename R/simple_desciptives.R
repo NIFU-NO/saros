@@ -17,8 +17,9 @@ simple_descriptives_int_table <- function(
         n_valid = ~ sum(!is.na(.x)),
         n_miss = ~ sum(is.na(.x)),
         n = ~ dplyr::n(),
-        min = ~ min(.x, na.rm = na.rm),
-        max = ~ max(.x, na.rm = na.rm)
+        # NA for a group without values, not Inf with a warning (#656)
+        min = ~ if (all(is.na(.x))) NA_real_ else min(.x, na.rm = na.rm),
+        max = ~ if (all(is.na(.x))) NA_real_ else max(.x, na.rm = na.rm)
       ),
       .names = "{.fn}"
     ),
@@ -48,7 +49,8 @@ simple_descriptives <- function(
   table_wide = FALSE,
   n_categories_limit = Inf,
   x_levels = NULL,
-  label_separator = NULL
+  label_separator = NULL,
+  categories_treated_as_na = NULL
 ) {
   if (length(x_var) > 1) {
     cli::cli_abort("{.arg x_var} must be of length 1 or {.code NULL}.")
@@ -71,8 +73,21 @@ simple_descriptives <- function(
           ordered = FALSE
         )
       yvar_variable_position <- which(names(data) == yvar)
+      # The categories of an ordered factor that are treated as NA are left
+      # out of the statistics and counted in a column each (#656)
+      na_categories <- character()
       if (is.ordered(data[[yvar]])) {
-        data[[yvar]] <- as.numeric(data[[yvar]])
+        na_categories <- intersect(
+          as.character(categories_treated_as_na),
+          levels(data[[yvar]])
+        )
+        for (k in seq_along(na_categories)) {
+          data[[na_count_column(na_categories[k])]] <-
+            as.integer(data[[yvar]] %in% na_categories[k])
+        }
+        y_codes <- as.numeric(data[[yvar]])
+        y_codes[data[[yvar]] %in% na_categories] <- NA
+        data[[yvar]] <- y_codes
       }
       # Grouping a variable by itself is degenerate; summarize it ungrouped.
       # Kept iteration-local rather than reassigning `x_var`, so that it is
@@ -96,6 +111,21 @@ simple_descriptives <- function(
           x_var = group_var,
           na.rm = na.rm
         )
+        if (length(na_categories) > 0) {
+          # The same groups, in the same order of appearance
+          counts <- dplyr::summarize(
+            data,
+            dplyr::across(
+              tidyselect::all_of(na_count_column(na_categories)),
+              sum
+            ),
+            .by = tidyselect::all_of(group_var)
+          )
+          counts <- counts[, na_count_column(na_categories), drop = FALSE]
+          # N_missing is the answers that are missing, not those counted
+          out$n_miss <- out$n_miss - rowSums(counts)
+          out <- cbind(out, counts)
+        }
       } else {
         out <- simplest_descriptives_table(
           data,
@@ -142,4 +172,14 @@ simple_descriptives <- function(
     names_from = tidyselect::all_of(x_var),
     values_from = -tidyselect::all_of(x_var)
   )
+}
+
+# The internal name of the column that counts a category treated as NA in
+# int_table_html (#656). The table shows the category as its heading.
+na_count_column <- function(category) {
+  paste0(".na_count_", category)
+}
+
+is_na_count_column <- function(col) {
+  startsWith(col, ".na_count_")
 }

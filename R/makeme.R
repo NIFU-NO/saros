@@ -596,6 +596,24 @@
 #'
 #'   Whether to pivot table wider.
 #'
+#' @param table_columns *The columns of `int_table_html`*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   The statistics to show, in this order, from `"n"`, `"n_valid"`,
+#'   `"n_missing"`, `"categories_treated_as_na"`, `"mean"`, `"sd"`,
+#'   `"median"`, `"mad"`, `"iqr"`, `"min"` and `"max"`, e.g.
+#'   `c("mean", "sd", "n_valid", "categories_treated_as_na")`.
+#'   `"categories_treated_as_na"` is a column for each category of
+#'   `categories_treated_as_na` that an ordered factor has, with the number
+#'   of answers in it and the category as its heading. `NULL`, the default,
+#'   shows them all, in the order above.
+#'
+#'   `int_table_html` takes ordered factors as well as numbers. The
+#'   statistics are of the level codes, 1 for the first level and so on,
+#'   without the categories of `categories_treated_as_na`, which are counted
+#'   instead. `n_missing` is then the answers that are `NA`.
+#'
 #' @param n_categories_limit *Limit for table wide format*
 #'
 #'   `scalar<integer>` // *default:* `12` (`optional`)
@@ -809,6 +827,7 @@ makeme <-
     # For tables
     table_wide = TRUE,
     table_main_question_as_header = FALSE,
+    table_columns = NULL,
     n_categories_limit = 12,
     translations = list(
       last_sep = " and ", # Not in use
