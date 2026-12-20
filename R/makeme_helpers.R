@@ -555,6 +555,11 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
         hide_for_crowd_if_valid_prop_below = args$hide_for_crowd_if_valid_prop_below,
         hide_prop_numerator = args$hide_prop_numerator,
         hide_prop_denominator = args$hide_prop_denominator,
+        hide_for_crowd_if_units_below = args$hide_for_crowd_if_units_below,
+        hide_for_crowd_if_unit_coverage_below = args$hide_for_crowd_if_unit_coverage_below,
+        hide_coverage_unit_var = args$hide_coverage_unit_var,
+        hide_coverage_units = args$hide_coverage_units,
+        hide_coverage_unit_min_n = args$hide_coverage_unit_min_n,
         call = call
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
@@ -1271,6 +1276,8 @@ threshold_args <- function() {
     "hide_for_crowd_if_category_k_below",
     "hide_for_crowd_if_category_n_below",
     "hide_for_crowd_if_cell_n_below",
-    "hide_for_crowd_if_valid_prop_below"
+    "hide_for_crowd_if_valid_prop_below",
+    "hide_for_crowd_if_units_below",
+    "hide_for_crowd_if_unit_coverage_below"
   )
 }

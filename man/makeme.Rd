@@ -28,6 +28,11 @@ makeme(
   hide_for_crowd_if_valid_prop_below = 0,
   hide_prop_numerator = "valid",
   hide_prop_denominator = "asked",
+  hide_for_crowd_if_units_below = 0,
+  hide_for_crowd_if_unit_coverage_below = 0,
+  hide_coverage_unit_var = NULL,
+  hide_coverage_units = NULL,
+  hide_coverage_unit_min_n = 1,
   hide_for_all_crowds_if_hidden_for_crowd = NULL,
   hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
   add_n_to_dep_label = FALSE,
@@ -291,6 +296,57 @@ has no size.
 }
 
 Only used when \code{hide_for_crowd_if_valid_prop_below} is above 0.}
+
+\item{hide_for_crowd_if_units_below}{\emph{Hide variable if answers come from < n units}
+
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
+
+A variable is hidden for a crowd when fewer than this many units have
+answered it, such as the study programmes of an institution. A unit
+counts when it has at least \code{hide_coverage_unit_min_n} valid answers.
+The units are in the column \code{hide_coverage_unit_var}. Can differ
+between variables, as \code{hide_for_crowd_if_valid_n_below} can, which
+limits the rule to the variables named.}
+
+\item{hide_for_crowd_if_unit_coverage_below}{\emph{Hide variable if answers come from too few of the units}
+
+\verb{scalar<double>} or \verb{vector<double>} named by variable // \emph{default:} \code{0}
+
+A share between 0 and 1. A variable is hidden for a crowd when the
+units that have answered it, as for \code{hide_for_crowd_if_units_below},
+divided by the units of the crowd, are below it, compared without
+rounding. The units of the crowd come from \code{hide_coverage_units}, which
+counts the units without any answers too. Can differ between variables.}
+
+\item{hide_coverage_unit_var}{\emph{The column of the units}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+The column of \code{data} with the units, for
+\code{hide_for_crowd_if_units_below} and
+\code{hide_for_crowd_if_unit_coverage_below}. Needed when one of them is above
+0. When it is \code{mesos_var}, the report is for the units themselves, and
+the two rules are off.}
+
+\item{hide_coverage_units}{\emph{The number of units in each group}
+
+\code{data.frame} // \emph{default:} \code{NULL} (\code{optional})
+
+A data frame with a column named like \code{mesos_var} with the groups and a
+numeric column \code{units} with the number of units in each, including
+units without any respondents, which are not in \code{data}. The target has
+the units of \code{mesos_group}, the others the sum of the other groups, and
+\code{"all"} the sum of all; without \code{mesos_var}, every crowd has the sum. It
+is an error if a group of \code{mesos_var} in the data has no number. With
+\code{NULL}, the units of a crowd are those among its respondents.}
+
+\item{hide_coverage_unit_min_n}{\emph{When a unit counts as answering}
+
+\verb{scalar<integer>} // \emph{default:} \code{1} (\code{optional})
+
+The number of valid answers to a variable a unit needs to count for
+\code{hide_for_crowd_if_units_below} and
+\code{hide_for_crowd_if_unit_coverage_below}.}
 
 \item{hide_for_all_crowds_if_hidden_for_crowd}{\emph{Conditional hiding}
 
