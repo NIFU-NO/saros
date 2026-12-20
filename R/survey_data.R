@@ -12,7 +12,10 @@ survey_types <- c(
   "cat_plot_html",
   "cat_table_html",
   "cat_plot_docx",
-  "cat_table_docx"
+  "cat_table_docx",
+  # Scored for each respondent, and weighted by the design's weights (#660)
+  "theme_table_html",
+  "theme_plot_html"
 )
 
 is_survey_data <- function(x) {

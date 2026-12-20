@@ -539,6 +539,8 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     descend = TRUE,
     descend_indep = FALSE,
     sort_dep_difference = "signed",
+    theme_score = "mean",
+    theme_min_answered = 0.5,
     labels_always_at_top = NULL,
     labels_always_at_bottom = NULL,
     table_wide = TRUE,

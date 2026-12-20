@@ -118,6 +118,8 @@ language_settings_nb <- function() {
         table_heading_iqr = "IQR",
         table_heading_min = "Min",
         table_heading_max = "Maks",
+        table_heading_theme = "Tema",
+        table_heading_share = "Andel (%)",
         totals_name = "Totalt"
       )
     ),

@@ -109,11 +109,14 @@ if (!exists(".saros.env")) {
       "chr_table_html"
     )
 
-  # Makeme output types that skip multiple indep validation
+  # Makeme output types that skip multiple indep validation. The themes of
+  # the theme types may have scales of their own (#660).
   .saros.env$types_skip_multiple_indep_validation <<-
     c(
       "sigtest_table_html",
-      "chr_table_html"
+      "chr_table_html",
+      "theme_table_html",
+      "theme_plot_html"
     )
 
   # Common column names used throughout the package

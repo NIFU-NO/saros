@@ -206,6 +206,28 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       ),
       dep_first_n = list(fun = validate_integerish_rule(min = 1, null_allowed = TRUE)),
       dep_last_n = list(fun = validate_integerish_rule(min = 1, null_allowed = TRUE)),
+      # Theme scores (#660)
+      themes = list(
+        fun = is_themes,
+        expected = paste0(
+          "`NULL`, or a data frame with the columns `theme` and `variable`, ",
+          "without `NA`"
+        )
+      ),
+      theme_score = list(
+        fun = function(x) {
+          is.character(x) && length(x) >= 1 && x[1] %in% c("mean", "share")
+        },
+        expected = one_of(c("mean", "share"))
+      ),
+      theme_positive = list(
+        fun = is_theme_positive,
+        expected = paste0(
+          "`NULL`, a character vector of categories, or a data frame with ",
+          "the columns `theme` and `category`, without `NA`"
+        )
+      ),
+      theme_min_answered = list(fun = validate_double_rule(min = 0, max = 1)),
       data_label = list(
         fun = function(x) {
           is.character(x) && any(env$data_label == x[1])
