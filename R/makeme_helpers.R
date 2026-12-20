@@ -178,6 +178,7 @@ normalize_makeme_arguments <- function(args, data = NULL) {
   args$data_label_position <- args$data_label_position[1]
   args$sort_dep_difference <- args$sort_dep_difference[1]
   args$theme_score <- args$theme_score[1]
+  args$cycle_display <- args$cycle_display[1]
 
   # Handle type - auto-detect if "auto"
   type_value <- eval(args$type)[1]
@@ -864,6 +865,7 @@ process_crowd_data <- function(
 #'   - `data`: the crowd's rows, without the omitted questions
 #'   - `survey`: for survey data, the design of the same rows, else `NULL`
 #'   - `dep`, `indep`: the dependent and independent variables
+#'   - `crowd`: the crowd
 #'
 #' @keywords internal
 crowd_subset <- function(
@@ -877,18 +879,10 @@ crowd_subset <- function(
   survey = NULL,
   quiet = FALSE
 ) {
-  # A variable hidden for a crowd named in
-  # `hide_for_all_crowds_if_hidden_for_crowd` is hidden for this one too. The
-  # others crowd is tied to the target regardless: it is the target's
-  # complement, so without the target's result there is nothing for it to be
-  # compared with (#622).
-  linked_crowds <- args$hide_for_all_crowds_if_hidden_for_crowd
-  if (
-    crwd %in% c("others", "parent") && "target" %in% names(omitted_cols_list)
-  ) {
-    linked_crowds <- c(linked_crowds, "target")
-  }
-  omitted_vars_crwd <- omitted_cols_list[c(crwd, linked_crowds)] |>
+  omitted_vars_crwd <- omitted_cols_list[c(
+    crwd,
+    linked_crowds(crwd, args, names(omitted_cols_list))
+  )] |>
     unlist() |>
     unique()
 
@@ -967,7 +961,36 @@ crowd_subset <- function(
     }
   }
 
-  list(data = subset_data, survey = survey, dep = dep_crwd, indep = indep_crwd)
+  list(
+    data = subset_data,
+    survey = survey,
+    dep = dep_crwd,
+    indep = indep_crwd,
+    crowd = crwd
+  )
+}
+
+#' The Crowds Whose Hidden Questions a Crowd Hides Too
+#'
+#' A variable hidden for a crowd named in
+#' `hide_for_all_crowds_if_hidden_for_crowd` is hidden for every crowd. The
+#' others and the parent are tied to the target regardless: without the
+#' target's result there is nothing for them to be compared with (#622,
+#' #658).
+#'
+#' @param crwd The crowd.
+#' @param args List of makeme function arguments.
+#' @param computed The crowds filtered.
+#'
+#' @return A character vector of crowds.
+#'
+#' @keywords internal
+linked_crowds <- function(crwd, args, computed) {
+  linked <- args$hide_for_all_crowds_if_hidden_for_crowd
+  if (crwd %in% c("others", "parent") && "target" %in% computed) {
+    linked <- c(linked, "target")
+  }
+  linked
 }
 
 #' The Data Summary of a Crowd
@@ -985,7 +1008,7 @@ crowd_data_summary <- function(crowd, args, full_category_levels = NULL, ...) {
   # Validate that variable types are compatible with the requested output type
   validate_type_variable_compatibility(args$type, variable_types$dep, crowd$dep)
 
-  generate_data_summary(
+  summary <- generate_data_summary(
     variable_types,
     crowd$data,
     crowd$dep,
@@ -995,6 +1018,16 @@ crowd_data_summary <- function(crowd, args, full_category_levels = NULL, ...) {
     ...,
     survey = crowd$survey
   )
+  # The previous cycle, where it cannot be compared or is hidden (#659)
+  if (cycles_on(args)) {
+    summary <- drop_previous_cycle(
+      summary,
+      args$cycle_dropped[[crowd$crowd]],
+      args
+    )
+    summary <- panel_cycle_order(summary, args)
+  }
+  summary
 }
 
 # Helper function: Process output results and apply transformations
@@ -1065,6 +1098,9 @@ setup_and_validate_makeme_args <- function(
 
   # Columns beside the bars (#657)
   check_side_columns(args, call = rlang::caller_env())
+
+  # Two survey cycles (#659)
+  check_cycles(args, call = rlang::caller_env())
 
   # Reorder crowd array and initialize crowd-based filtering
   args$crowd <- reorder_crowd_array(

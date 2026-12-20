@@ -243,6 +243,30 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
           ", each once"
         )
       ),
+      # Two survey cycles (#659). prepare_cycles() checks them against the
+      # data.
+      cycle_var = list(fun = validate_string_rule(null_allowed = TRUE)),
+      cycle_current = list(
+        fun = function(x) {
+          is.null(x) || (is.atomic(x) && length(x) == 1 && !is.na(x))
+        },
+        expected = "`NULL` or a single value"
+      ),
+      cycle_previous = list(
+        fun = function(x) {
+          is.null(x) || (is.atomic(x) && length(x) == 1 && !is.na(x))
+        },
+        expected = "`NULL` or a single value"
+      ),
+      cycle_comparable = list(
+        fun = validate_character_vector_rule(null_allowed = TRUE)
+      ),
+      cycle_display = list(
+        fun = function(x) {
+          is.character(x) && length(x) >= 1 && x[1] %in% c("bars", "panel")
+        },
+        expected = one_of(c("bars", "panel"))
+      ),
       data_label = list(
         fun = function(x) {
           is.character(x) && any(env$data_label == x[1])
