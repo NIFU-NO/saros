@@ -425,6 +425,12 @@ apply_legacy_sorting_adjustments <- function(
 #'   Categories treated as NA: left out of the mean and median, and shown
 #'   or dropped as NA is under `showNA`. [makeme()] also leaves them out
 #'   of its `hide_for_crowd_if_*` rules.
+#' @param digits *Decimal places*
+#'
+#'   `scalar<integer>` // *default:* `0` (`optional`)
+#'
+#'   Number of decimal places. [makeme()] passes its own `digits`, which it
+#'   works out from its data label when it is `NULL`.
 #' @param call *Internal call*
 #'
 #'   `obj:<call>` // *Default:* `rlang::caller_env()` (`optional`)

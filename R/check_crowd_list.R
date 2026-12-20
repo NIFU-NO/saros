@@ -60,3 +60,19 @@ check_all_named <- function(
   }
   invisible(x)
 }
+
+# Whether `x` is what makeme() returns when its hiding rules leave fewer than
+# two crowds with something to show: the empty data frame of no crowd, or a
+# named list with the plot of the one crowd that is left. The helpers that
+# compare or lay out crowds then have nothing to do, and say nothing (#654).
+fewer_than_two_crowds <- function(x) {
+  if (is.data.frame(x)) {
+    return(ncol(x) == 0)
+  }
+  is.list(x) &&
+    length(x) == 1 &&
+    !is.null(names(x)) &&
+    !is.na(names(x)) &&
+    nzchar(names(x)) &&
+    ggplot2::is_ggplot(x[[1]])
+}

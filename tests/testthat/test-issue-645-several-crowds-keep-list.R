@@ -212,9 +212,7 @@ test_that("a loop over the names of the result meets crowds, not columns", {
 
 test_that("txt_from_cat_mesos_plots() has nothing to compare with one crowd", {
   plots <- single_crowd_makeme(dep = q1, hide_for_crowd_if_valid_n_below = 25)
-  expect_warning(
-    txt <- saros::txt_from_cat_mesos_plots(plots),
-    "at least 2 elements"
-  )
+  # Without a warning since #654: the hiding rules working
+  expect_no_warning(txt <- saros::txt_from_cat_mesos_plots(plots))
   expect_identical(txt, character())
 })
