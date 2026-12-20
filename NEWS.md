@@ -3,7 +3,9 @@
 Development version of the 2.x line. It is not on CRAN. The 1.x line continues on the `v1` branch, which receives bug fixes only.
 
 ## Breaking changes
--   None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+
+-   The others now leave out what the target cannot show also when `crowd` asks for the others without the target (#649). Since 1.6.3 (#622) a variable hidden for the target by a `hide_for_crowd_if_*` rule was hidden for the others too, but only in a call that also asked for the target. `crowd = "others"` still showed it, and `crowd = c("others", "all")` showed it for the others and for everyone, so that the target's result could be had by subtraction. For the others, the target is now worked out whenever `mesos_var` and `mesos_group` are given, and not shown. **A call for the others without the target can show fewer variables than before, or nothing for a small group.** With `hide_for_all_crowds_if_hidden_for_crowd = "target"` such a call now hides them for `all` too, since the target is now worked out.
 
 ## New Features
 -   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
