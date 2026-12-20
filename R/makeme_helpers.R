@@ -176,6 +176,7 @@ normalize_makeme_arguments <- function(args, data = NULL) {
   args$showNA <- args$showNA[1]
   args$data_label <- args$data_label[1]
   args$data_label_position <- args$data_label_position[1]
+  args$sort_dep_difference <- args$sort_dep_difference[1]
 
   # Handle type - auto-detect if "auto"
   type_value <- eval(args$type)[1]
@@ -346,6 +347,11 @@ compute_full_category_levels <- function(
   showNA = "ifany",
   categories_treated_as_na = NULL
 ) {
+  # No questions, as when `dep_first_n` found none to choose from (#661)
+  if (length(dep) == 0) {
+    return(NULL)
+  }
+
   # Check if all dep variables are categorical
   dep_types <- vapply(
     dep,
@@ -752,6 +758,104 @@ process_crowd_data <- function(
   ...,
   survey = NULL
 ) {
+  crowd <- crowd_subset(
+    crwd,
+    args,
+    omitted_cols_list,
+    kept_indep_cats_list,
+    data,
+    mesos_var,
+    mesos_group,
+    survey = survey
+  )
+  if (is.null(crowd)) {
+    return(NULL)
+  }
+  dep_crwd <- crowd$dep
+  indep_crwd <- crowd$indep
+  subset_data <- crowd$data
+
+  args$data_summary <- crowd_data_summary(
+    crowd,
+    args,
+    full_category_levels = full_category_levels,
+    ...
+  )
+  # The questions kept by `dep_first_n` and `dep_last_n`, or sorted by
+  # `sort_dep_reference`, in the order they were chosen in (#661)
+  if (!is.null(args$dep_rank)) {
+    args$data_summary <- apply_dep_rank(args$data_summary, args$dep_rank, args)
+  }
+
+  # Set main question
+  args$main_question <- get_main_question(
+    as.character(unique(args$data_summary[[".variable_label_prefix"]])),
+    label_separator = args$label_separator
+  )
+
+  # Check for duplicated label suffixes
+  check_no_duplicated_label_suffix(
+    data_summary = args$data_summary,
+    error_on_duplicates = args$error_on_duplicates
+  )
+
+  # Post-process data summary if needed
+  if (!args$type %in% .saros.env$types_skip_factor_processing) {
+    args$data_summary <- process_indep_factor_levels(
+      data = args$data_summary,
+      indep = indep_crwd
+    )
+  }
+
+  # Prepare arguments for this crowd
+  args_crwd <- args
+  args_crwd$data <- subset_data # Use filtered data for this crowd
+  args_crwd$dep <- dep_crwd
+  args_crwd$indep <- indep_crwd
+
+  # Generate final output
+  out <- suppressPackageStartupMessages(
+    rlang::exec(
+      make_content,
+      type = args_crwd$type,
+      !!!args_crwd[!names(args_crwd) %in% c("type")]
+    )
+  )
+  # The dependent variables this crowd shows, for `record_hidden` (#668).
+  # process_all_crowds() takes the attribute off again.
+  if (isTRUE(args$record_hidden) && !is.null(out)) {
+    attr(out, "saros_dep_shown") <- dep_crwd
+  }
+  out
+}
+
+#' The Rows and Questions of a Crowd
+#'
+#' Internal helper of [process_crowd_data()], and of [choose_dep()], which
+#' needs the summary of a crowd before the output is made (#661).
+#'
+#' @inheritParams process_crowd_data
+#' @param quiet Whether to leave out the warnings about a crowd without
+#'   data and about questions without valid answers.
+#'
+#' @return `NULL` when the crowd has no data or no question to show, else a
+#'   list of
+#'   - `data`: the crowd's rows, without the omitted questions
+#'   - `survey`: for survey data, the design of the same rows, else `NULL`
+#'   - `dep`, `indep`: the dependent and independent variables
+#'
+#' @keywords internal
+crowd_subset <- function(
+  crwd,
+  args,
+  omitted_cols_list,
+  kept_indep_cats_list,
+  data,
+  mesos_var,
+  mesos_group,
+  survey = NULL,
+  quiet = FALSE
+) {
   # A variable hidden for a crowd named in
   # `hide_for_all_crowds_if_hidden_for_crowd` is hidden for this one too. The
   # others crowd is tied to the target regardless: it is the target's
@@ -813,10 +917,12 @@ process_crowd_data <- function(
       paste0("indep=", cli::ansi_collapse(args$indep))
     }
 
-    cli::cli_warn(c(
-      "No data left to make you {.arg {args$type}} with dep={.arg {args$dep}}, {.arg {indep_msg}}, crowd={.arg {crwd}}.",
-      i = "Skipping."
-    ))
+    if (!quiet) {
+      cli::cli_warn(c(
+        "No data left to make you {.arg {args$type}} with dep={.arg {args$dep}}, {.arg {indep_msg}}, crowd={.arg {crwd}}.",
+        i = "Skipping."
+      ))
+    }
     return(NULL)
   }
 
@@ -828,73 +934,46 @@ process_crowd_data <- function(
   )
   if (any(all_na_deps)) {
     dropped <- dep_crwd[all_na_deps]
-    cli::cli_warn(c(
-      "Dropping {cli::qty(dropped)} variable{?s} with no non-NA data: {.var {dropped}}.",
-      i = "All values are NA after applying crowd, indep, and category filters."
-    ))
+    if (!quiet) {
+      cli::cli_warn(c(
+        "Dropping {cli::qty(dropped)} variable{?s} with no non-NA data: {.var {dropped}}.",
+        i = "All values are NA after applying crowd, indep, and category filters."
+      ))
+    }
     dep_crwd <- dep_crwd[!all_na_deps]
     if (length(dep_crwd) == 0) {
       return(NULL)
     }
   }
 
+  list(data = subset_data, survey = survey, dep = dep_crwd, indep = indep_crwd)
+}
+
+#' The Data Summary of a Crowd
+#'
+#' @param crowd A list from [crowd_subset()].
+#' @inheritParams process_crowd_data
+#'
+#' @return The data summary, from [generate_data_summary()].
+#'
+#' @keywords internal
+crowd_data_summary <- function(crowd, args, full_category_levels = NULL, ...) {
   # Detect variable types and generate data summary
-  variable_types <- detect_variable_types(subset_data, dep_crwd, indep_crwd)
+  variable_types <- detect_variable_types(crowd$data, crowd$dep, crowd$indep)
 
   # Validate that variable types are compatible with the requested output type
-  validate_type_variable_compatibility(args$type, variable_types$dep, dep_crwd)
+  validate_type_variable_compatibility(args$type, variable_types$dep, crowd$dep)
 
-  args$data_summary <- generate_data_summary(
+  generate_data_summary(
     variable_types,
-    subset_data,
-    dep_crwd,
-    indep_crwd,
+    crowd$data,
+    crowd$dep,
+    crowd$indep,
     args,
     full_category_levels = full_category_levels,
     ...,
-    survey = survey
+    survey = crowd$survey
   )
-
-  # Set main question
-  args$main_question <- get_main_question(
-    as.character(unique(args$data_summary[[".variable_label_prefix"]])),
-    label_separator = args$label_separator
-  )
-
-  # Check for duplicated label suffixes
-  check_no_duplicated_label_suffix(
-    data_summary = args$data_summary,
-    error_on_duplicates = args$error_on_duplicates
-  )
-
-  # Post-process data summary if needed
-  if (!args$type %in% .saros.env$types_skip_factor_processing) {
-    args$data_summary <- process_indep_factor_levels(
-      data = args$data_summary,
-      indep = indep_crwd
-    )
-  }
-
-  # Prepare arguments for this crowd
-  args_crwd <- args
-  args_crwd$data <- subset_data # Use filtered data for this crowd
-  args_crwd$dep <- dep_crwd
-  args_crwd$indep <- indep_crwd
-
-  # Generate final output
-  out <- suppressPackageStartupMessages(
-    rlang::exec(
-      make_content,
-      type = args_crwd$type,
-      !!!args_crwd[!names(args_crwd) %in% c("type")]
-    )
-  )
-  # The dependent variables this crowd shows, for `record_hidden` (#668).
-  # process_all_crowds() takes the attribute off again.
-  if (isTRUE(args$record_hidden) && !is.null(out)) {
-    attr(out, "saros_dep_shown") <- dep_crwd
-  }
-  out
 }
 
 # Helper function: Process output results and apply transformations
@@ -949,6 +1028,11 @@ setup_and_validate_makeme_args <- function(
 
   # Perform type-specific validation checks
   validate_type_specific_constraints(args, data, {{ indep }}, dep_pos)
+
+  # The first and last questions, and the crowd that chooses them, taken
+  # before the crowds are reordered (#661)
+  check_dep_lists(args, call = rlang::caller_env())
+  args$dep_lists_crowd <- dep_lists_crowd(args)
 
   # Reorder crowd array and initialize crowd-based filtering
   args$crowd <- reorder_crowd_array(
