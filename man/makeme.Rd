@@ -18,6 +18,8 @@ makeme(
   mesos_group = NULL,
   simplify_output = TRUE,
   record_hidden = FALSE,
+  hide_log = NULL,
+  hide_log_columns = NULL,
   hide_for_crowd_if_all_na = TRUE,
   hide_for_crowd_if_valid_n_below = 0,
   hide_for_crowd_if_category_k_below = 2,
@@ -180,6 +182,25 @@ are not shown for each crowd, whether a \verb{hide_for_crowd_if_*} rule hid
 them or the crowd had no answers to them. \code{\link[=hidden_note]{hidden_note()}} turns the
 record into a note for the reader. The result is otherwise the same as
 without it. With \code{FALSE}, the default, the result has no record.}
+
+\item{hide_log}{\emph{Folder for a log of the hidden questions}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+A folder for a log of the questions that the \verb{hide_for_crowd_if_*}
+rules hide when a document is rendered: one CSV file for each document,
+with a row for each question and crowd that is hidden, and the rule,
+threshold and value that hid it. Set it with \code{\link[=global_settings_set]{global_settings_set()}} to
+log a whole report, and read the log with \code{\link[=read_hide_log]{read_hide_log()}}. See the
+section \emph{Hide log}. \code{NULL}, the default, writes no log.}
+
+\item{hide_log_columns}{\emph{Extra columns for the hide log}
+
+\verb{named list} // \emph{default:} \code{NULL} (\code{optional})
+
+Columns to add to every row that \code{hide_log} writes, each a single
+value, e.g. \code{list(cycle = "2025", report_version = "1.2")}. The values
+are written as text.}
 
 \item{hide_for_crowd_if_all_na}{\emph{Deprecated}
 
@@ -640,6 +661,46 @@ ggplot-object, optionally an extended ggplot object with ggiraph features.
 \description{
 This function allows embedding of interactive or static plots based on various types of data using tidyselect syntax for variable selection.
 }
+\section{Hide log}{
+
+With \code{hide_log} set, every call made while a document is rendered writes
+the questions it hides to \verb{<hide_log>/<document>.csv}, where \verb{<document>}
+is the path of the document in the Quarto project without its extension.
+Calls at the console write nothing. The columns are
+\itemize{
+\item \code{document}, \code{chunk}: the document, as a path in the project, and the
+label of the code chunk.
+\item \code{variable}, \code{label}: the question.
+\item \code{mesos_var}, \code{mesos_group}, \code{crowd}: who it is hidden for. \code{crowd} is
+\code{"all"}, \code{"target"} or \code{"others"}.
+\item \code{rule}: why. The name of the argument whose rule hid it, such as
+\code{"hide_for_crowd_if_valid_n_below"}; \code{"no_valid_answers"} when the crowd
+has no valid answers to it; \code{"others_follow_target"} when the others
+leave out what the target leaves out; or
+\code{"hide_for_all_crowds_if_hidden_for_crowd"}. A question that fails
+several rules gets the first of them, in the order of the arguments.
+\item \code{threshold}, \code{value}: the threshold of the rule for the question and the
+value observed, such as the number of valid answers. Both are empty
+for the last three rules.
+\item the columns of \code{hide_log_columns}.
+}
+
+The first call of a render replaces the document's file, so a document
+rendered again does not add its rows twice, and documents rendered at the
+same time write to files of their own. A document that is not rendered
+again, such as one Quarto takes from its freeze, keeps its file.
+
+A relative \code{hide_log} is taken from the folder of the Quarto project, so
+that every document writes to the same folder. It is an error if the
+folder is inside the output folder of the project (\verb{_site} for a website,
+\verb{_book} for a book, or the \code{output-dir} of \verb{_quarto.yml}): the values in
+the log are what the rules keep from the readers.
+
+The file is UTF-8 with a byte order mark, for spreadsheets. Its separator
+is \verb{;} when \code{data_label_decimal_symbol} is \code{","}, as spreadsheets expect
+where the decimal mark is a comma, and \verb{,} otherwise.
+}
+
 \examples{
 makeme(
   data = ex_survey,

@@ -24,6 +24,9 @@ keep_cols <- function(
   ]
 
   kept_vars <- c()
+  # Why each hidden variable is hidden: the first rule it fails, with the
+  # threshold and the value observed, for the hide log (#665)
+  hidden <- hidden_reasons()
 
   for (d in dep) {
     # The thresholds of this variable: named, or else the unnamed (#662)
@@ -55,29 +58,86 @@ keep_cols <- function(
       min(x, na.rm = TRUE) >= category_n_below
 
     keep_5 <- TRUE
+    min_cell_n <- NA_real_
     if (length(indep) > 0) {
-      keep_5 <-
+      # The smallest cell with something in it, over all indep; 0 when there
+      # is no such cell
+      min_cell_n <-
         lapply(indep, function(i) {
           x <- table(valid, out[[i]][!is_na_like], useNA = "no")
           x <- x[x > 0] # Only interested in cells with something in them
-          length(x) > 0 &&
-            min(x, na.rm = TRUE) >= cell_n_below
+          if (length(x) > 0) min(x) else 0
         }) |>
         unlist() |>
-        all()
+        min()
+      keep_5 <- min_cell_n > 0 && min_cell_n >= cell_n_below
     }
 
     keep_6 <- !d %in% hide_for_all_crowds_if_hidden_for_crowd_vars
 
     if (keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6) {
       kept_vars <- c(kept_vars, d)
+    } else {
+      reason <- if (!keep_1) {
+        hidden_reasons(d, "no_valid_answers", NA, 0)
+      } else if (!keep_2) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_valid_n_below",
+          valid_n_below,
+          sum(!is_na_like)
+        )
+      } else if (!keep_3) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_category_k_below",
+          category_k_below,
+          length(unique(d_char[!is_na_like]))
+        )
+      } else if (!keep_4) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_category_n_below",
+          category_n_below,
+          min(x)
+        )
+      } else if (!keep_5) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_cell_n_below",
+          cell_n_below,
+          min_cell_n
+        )
+      } else {
+        hidden_reasons(d, "hide_for_all_crowds_if_hidden_for_crowd_vars", NA, NA)
+      }
+      hidden <- rbind(hidden, reason)
     }
   }
 
   list(
     data = out[, c(kept_vars, indep, mesos_var), drop = FALSE],
     kept_vars = kept_vars,
-    omitted_vars = dep[!dep %in% kept_vars]
+    omitted_vars = dep[!dep %in% kept_vars],
+    hidden = hidden
+  )
+}
+
+# Why variables are hidden, one row each: the rule (the name of the argument
+# that sets it, or a name for a rule without one), its threshold for the
+# variable and the value observed (#665). With no arguments, no rows.
+hidden_reasons <- function(
+  variable = character(),
+  rule = character(),
+  threshold = numeric(),
+  value = numeric()
+) {
+  data.frame(
+    variable = as.character(variable),
+    rule = as.character(rule),
+    threshold = as.numeric(threshold),
+    value = as.numeric(value),
+    stringsAsFactors = FALSE
   )
 }
 
