@@ -4,10 +4,14 @@
 \alias{validate_threshold_rule}
 \title{Create a validation rule for a threshold of the hide rules}
 \usage{
-validate_threshold_rule()
+validate_threshold_rule(share = FALSE)
+}
+\arguments{
+\item{share}{Whether the threshold is a share between 0 and 1.}
 }
 \description{
 A whole number, or whole numbers named by variable with at most one
-unnamed value, the threshold of the variables not named (#662).
+unnamed value, the threshold of the variables not named (#662). With
+\code{share = TRUE}, shares between 0 and 1 instead of whole numbers (#663).
 }
 \keyword{internal}

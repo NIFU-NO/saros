@@ -143,6 +143,19 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       hide_for_crowd_if_category_k_below = list(fun = validate_threshold_rule()),
       hide_for_crowd_if_category_n_below = list(fun = validate_threshold_rule()),
       hide_for_crowd_if_cell_n_below = list(fun = validate_threshold_rule()),
+      # A share, or shares named by variable (#663)
+      hide_for_crowd_if_valid_prop_below = list(fun = validate_threshold_rule(share = TRUE)),
+      hide_prop_numerator = list(
+        fun = function(x) rlang::is_string(x) && x %in% c("valid", "all"),
+        expected = one_of(c("valid", "all"))
+      ),
+      hide_prop_denominator = list(
+        fun = is_prop_denominator,
+        expected = paste0(
+          "\"asked\", \"respondents\", or a data frame with a column of ",
+          "groups and a numeric column `size` without `NA` or negative values"
+        )
+      ),
 
       # Enums
       crowd = list(

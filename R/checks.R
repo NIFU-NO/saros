@@ -156,16 +156,22 @@ validate_integerish_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE
 #' Create a validation rule for a threshold of the hide rules
 #'
 #' A whole number, or whole numbers named by variable with at most one
-#' unnamed value, the threshold of the variables not named (#662).
+#' unnamed value, the threshold of the variables not named (#662). With
+#' `share = TRUE`, shares between 0 and 1 instead of whole numbers (#663).
+#'
+#' @param share Whether the threshold is a share between 0 and 1.
 #'
 #' @keywords internal
-validate_threshold_rule <- function() {
+validate_threshold_rule <- function(share = FALSE) {
   structure(
     function(x) {
       if (!is.numeric(x) || length(x) == 0 || anyNA(x)) {
         return(FALSE)
       }
-      if (!rlang::is_integerish(x)) {
+      if (share && any(x < 0 | x > 1)) {
+        return(FALSE)
+      }
+      if (!share && !rlang::is_integerish(x)) {
         return(FALSE)
       }
       nms <- names(x) %||% rep("", length(x))
@@ -173,10 +179,17 @@ validate_threshold_rule <- function() {
       named <- nms[nms != ""]
       sum(nms == "") <= 1 && !anyDuplicated(named)
     },
-    expected = paste(
-      "a whole number, or whole numbers named by variable",
-      "with at most one unnamed value for the other variables"
-    )
+    expected = if (share) {
+      paste(
+        "a share between 0 and 1, or shares named by variable",
+        "with at most one unnamed value for the other variables"
+      )
+    } else {
+      paste(
+        "a whole number, or whole numbers named by variable",
+        "with at most one unnamed value for the other variables"
+      )
+    }
   )
 }
 

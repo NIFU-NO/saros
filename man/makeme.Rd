@@ -25,6 +25,9 @@ makeme(
   hide_for_crowd_if_category_k_below = 2,
   hide_for_crowd_if_category_n_below = 0,
   hide_for_crowd_if_cell_n_below = 0,
+  hide_for_crowd_if_valid_prop_below = 0,
+  hide_prop_numerator = "valid",
+  hide_prop_denominator = "asked",
   hide_for_all_crowds_if_hidden_for_crowd = NULL,
   hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
   add_n_to_dep_label = FALSE,
@@ -238,6 +241,43 @@ Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
 Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
+
+\item{hide_for_crowd_if_valid_prop_below}{\emph{Hide variable if too few of those who could have answered did}
+
+\verb{scalar<double>} or \verb{vector<double>} named by variable // \emph{default:} \code{0}
+
+A share between 0 and 1. A variable is hidden for a crowd when the
+answers to it (see \code{hide_prop_numerator}) divided by the number who
+could have answered (see \code{hide_prop_denominator}) is below it. The share
+is compared as it is, without rounding: with \code{0.5}, 3 answers of 6 are
+shown. Can differ between variables, as \code{hide_for_crowd_if_valid_n_below}
+can, e.g. to show a follow-up question only when at least half of the
+group has answered it.}
+
+\item{hide_prop_numerator}{\emph{What \code{hide_for_crowd_if_valid_prop_below} counts}
+
+\verb{scalar<character>} // \emph{default:} \code{"valid"} (\code{optional})
+
+\code{"valid"}, the answers that are not \code{NA} and not in
+\code{categories_treated_as_na}, or \code{"all"}, every answer that is not \code{NA}.}
+
+\item{hide_prop_denominator}{\emph{Who could have answered, for \code{hide_for_crowd_if_valid_prop_below}}
+
+\verb{scalar<character>} or \code{data.frame} // \emph{default:} \code{"asked"} (\code{optional})
+\itemize{
+\item \code{"asked"}: the respondents of the crowd who answered at least one of
+the dependent variables of the call, with any answer that is not \code{NA}.
+\item \code{"respondents"}: all the respondents of the crowd, the rows of \code{data}.
+\item A data frame with the size of each group, which need not be in the
+data, such as the number of registered students: a column named like
+\code{mesos_var} with the groups, and a numeric column \code{size}. The target
+has the size of \code{mesos_group}, the others the sum of the other groups,
+and \code{"all"} the sum of all. Without \code{mesos_var}, every crowd has the
+sum of \code{size}. It is an error if a group of \code{mesos_var} in the data
+has no size.
+}
+
+Only used when \code{hide_for_crowd_if_valid_prop_below} is above 0.}
 
 \item{hide_for_all_crowds_if_hidden_for_crowd}{\emph{Conditional hiding}
 

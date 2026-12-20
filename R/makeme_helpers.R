@@ -492,6 +492,7 @@ reorder_crowd_array <- function(
 #'
 #' @param crowd Character vector of crowd identifiers
 #' @param args List of makeme function arguments
+#' @param call The call to name in an error
 #'
 #' @return List with four named elements:
 #'   - `kept_cols_list`: Named list of kept column information for each crowd
@@ -511,7 +512,7 @@ reorder_crowd_array <- function(
 #' shown for it.
 #'
 #' @keywords internal
-initialize_crowd_filtering <- function(crowd, args) {
+initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) {
   # The others follow the target (#622), also when the target is not asked
   # for (#649). Otherwise `crowd = "others"`, or `c("others", "all")`, showed
   # the others next to a hidden target, and the two outputs together gave
@@ -550,7 +551,11 @@ initialize_crowd_filtering <- function(crowd, args) {
         hide_for_crowd_if_category_k_below = args$hide_for_crowd_if_category_k_below,
         hide_for_crowd_if_category_n_below = args$hide_for_crowd_if_category_n_below,
         hide_for_crowd_if_cell_n_below = args$hide_for_crowd_if_cell_n_below,
-        categories_treated_as_na = args$categories_treated_as_na
+        categories_treated_as_na = args$categories_treated_as_na,
+        hide_for_crowd_if_valid_prop_below = args$hide_for_crowd_if_valid_prop_below,
+        hide_prop_numerator = args$hide_prop_numerator,
+        hide_prop_denominator = args$hide_prop_denominator,
+        call = call
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
     hidden_list[[crwd]] <- kept_cols_tmp[["hidden"]]
@@ -1265,6 +1270,7 @@ threshold_args <- function() {
     "hide_for_crowd_if_valid_n_below",
     "hide_for_crowd_if_category_k_below",
     "hide_for_crowd_if_category_n_below",
-    "hide_for_crowd_if_cell_n_below"
+    "hide_for_crowd_if_cell_n_below",
+    "hide_for_crowd_if_valid_prop_below"
   )
 }
