@@ -493,10 +493,13 @@ reorder_crowd_array <- function(
 #' @param crowd Character vector of crowd identifiers
 #' @param args List of makeme function arguments
 #'
-#' @return List with three named elements:
+#' @return List with four named elements:
 #'   - `kept_cols_list`: Named list of kept column information for each crowd
 #'   - `omitted_cols_list`: Named list of omitted variables for each crowd
 #'   - `kept_indep_cats_list`: Named list of kept independent categories for each crowd
+#'   - `hidden_list`: Named list, for each crowd, of a data frame with the
+#'     rule that hides each omitted variable, its threshold and the value
+#'     observed, for the hide log (#665)
 #'
 #' @details
 #' For each crowd, this function calls keep_cols() and keep_indep_cats() to
@@ -529,6 +532,10 @@ initialize_crowd_filtering <- function(crowd, args) {
     vector(mode = "list", length = length(crowd)),
     crowd
   )
+  hidden_list <- rlang::set_names(
+    vector(mode = "list", length = length(crowd)),
+    crowd
+  )
 
   for (crwd in names(kept_cols_list)) {
     kept_cols_tmp <-
@@ -546,6 +553,7 @@ initialize_crowd_filtering <- function(crowd, args) {
         categories_treated_as_na = args$categories_treated_as_na
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
+    hidden_list[[crwd]] <- kept_cols_tmp[["hidden"]]
 
     kept_indep_cats_list[[crwd]] <-
       keep_indep_cats(
@@ -557,7 +565,8 @@ initialize_crowd_filtering <- function(crowd, args) {
   list(
     kept_cols_list = kept_cols_list,
     omitted_cols_list = omitted_cols_list,
-    kept_indep_cats_list = kept_indep_cats_list
+    kept_indep_cats_list = kept_indep_cats_list,
+    hidden_list = hidden_list
   )
 }
 

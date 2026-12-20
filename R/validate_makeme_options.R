@@ -95,6 +95,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         expected = paste0("`NULL`, or ", some_crowds)
       ),
       path = list(fun = validate_string_rule(null_allowed = TRUE)),
+      hide_log = list(fun = validate_string_rule(null_allowed = TRUE)),
       label_separator = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_top = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_bottom = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
@@ -203,6 +204,13 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       ),
 
       # List
+      hide_log_columns = list(
+        fun = is_hide_log_columns,
+        expected = paste0(
+          "`NULL`, or a list of single values named by column, with names ",
+          "that are not among the columns of the log"
+        )
+      ),
       translations = list(
         fun = function(x) {
           rlang::is_bare_list(x) &&

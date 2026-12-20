@@ -12,11 +12,14 @@ initialize_crowd_filtering(crowd, args)
 \item{args}{List of makeme function arguments}
 }
 \value{
-List with three named elements:
+List with four named elements:
 \itemize{
 \item \code{kept_cols_list}: Named list of kept column information for each crowd
 \item \code{omitted_cols_list}: Named list of omitted variables for each crowd
 \item \code{kept_indep_cats_list}: Named list of kept independent categories for each crowd
+\item \code{hidden_list}: Named list, for each crowd, of a data frame with the
+rule that hides each omitted variable, its threshold and the value
+observed, for the hide log (#665)
 }
 }
 \description{

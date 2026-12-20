@@ -20,6 +20,9 @@ reference:
   - global_settings_get
   - global_settings_set
   - global_settings_reset
+- title: Read the log of what the hide rules hid
+  contents:
+  - read_hide_log
 - title: Gets the possible data_label and type options for the makeme()-arguments
   contents:
   - get_data_label_opts
