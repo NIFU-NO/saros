@@ -396,6 +396,24 @@ apply_legacy_sorting_adjustments <- function(
 #'
 #'   Separator for main question from sub-question. [makeme()] passes its
 #'   own `label_separator`, whose default is `" - "`.
+#' @param sort_by *What to sort output by (legacy)*
+#'
+#'   `vector<character>` // *default:* `".upper"` (`optional`)
+#'
+#'   As in [makeme()], which passes its own `sort_by`, whose default is
+#'   `NULL`.
+#' @param sort_dep_by *What to sort dependent variables by*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   As in [makeme()], which passes its own `sort_dep_by`, whose default is
+#'   `".variable_position"`.
+#' @param descend *Sorting order*
+#'
+#'   `scalar<logical>` // *default:* `FALSE` (`optional`)
+#'
+#'   As in [makeme()], which passes its own `descend`, whose default is
+#'   `TRUE`.
 #' @param translations List of translations. [makeme()] passes its own, with
 #'   the defaults already filled in. This function fills in nothing itself:
 #'   called directly with a partial list, the entries left out are `NULL`.

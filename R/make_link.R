@@ -18,15 +18,22 @@
 #'
 #' @param folder *Where to store file*
 #'
-#'   `scalar<character>` // *default:* `"."` (`optional`)
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
 #'
-#'   Defaults to same folder.
+#'   `NULL` stores the file in the working directory, `"."`.
 #'
-#' @param file_prefix,file_suffix *File prefix/suffix*
+#' @param file_prefix *File prefix*
 #'
-#'   `scalar<character>` // *default:* `""` and `".csv"` (`optional`)
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
 #'
-#'   `file_suffix` should include the dot before the extension.
+#'   Put before the hash in the file name. `NULL` puts nothing there.
+#'
+#' @param file_suffix *File suffix*
+#'
+#'   `scalar<character>` // *default:* `".csv"` (`optional`)
+#'
+#'   Put after the hash in the file name. Include the dot before the
+#'   extension.
 #'
 #' @param save_fn *Saving function*
 #'
@@ -37,11 +44,17 @@
 #'   [ggplot2::ggsave()] must be wrapped in another function with `filename` and
 #'   `object` swapped. See [ggsaver()] for an example of such a wrapper function.
 #'
-#' @param link_prefix,link_suffix *Link prefix/suffix*
+#' @param link_prefix *Link prefix*
 #'
-#'   `scalar<character>` // *default:* `"[download data]("` and `")"`
+#'   `scalar<character>` // *default:* `"[download figure data]("` (`optional`)
 #'
-#'   The stuff that is returned.
+#'   Put before the path of the file in the link that is returned.
+#'
+#' @param link_suffix *Link suffix*
+#'
+#'   `scalar<character>` // *default:* `")"` (`optional`)
+#'
+#'   Put after the path of the file in the link that is returned.
 #'
 #'
 #' @return String.

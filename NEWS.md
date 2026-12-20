@@ -11,6 +11,9 @@ Development version of the 2.x line. It is not on CRAN. The 1.x line continues o
 ## Bug Fixes
 -   `txt_from_cat_mesos_plots()` and `crowd_plots_as_tabset()` no longer warn when the `hide_for_crowd_if_*` rules leave fewer than two crowds. `makeme()` then returns a named list with the plot of the one crowd that is left, or an empty data frame, and the two have nothing to compare or lay out. That is the rules working, yet they warned that two elements were needed, or that the input was empty, for every chunk of every small group in a report. They now return `fallback_string`, or nothing, in silence, as `crowd_tables_as_tabset()` already did for the empty data frame. Other input they cannot use, such as a single plot, an unnamed list of one or an empty list, still warns. The warnings of `txt_from_cat_mesos_plots()` read `Returning .` when `fallback_string` was empty, its default, and now name `fallback_string` (#654)
 
+## Documentation
+-   `?make_link` now states the defaults of `make_link()`: `folder` and `file_prefix` are `NULL`, `file_suffix` is `".csv"` and `link_prefix` is `"[download figure data]("`. It stated `"."`, `""`, `""` (in a description shared with `file_suffix`) and `"[download data]("`, and gave `link_prefix`'s default for `link_suffix` as well. Each argument now has a description of its own, and the page says what `NULL` does. Two internal functions, `get_colour_set()` and `summarize_cat_cat_data()`, inherited descriptions from `makeme()` for `colour_2nd_binary_cat`, `sort_by`, `sort_dep_by` and `descend`, whose defaults differ from theirs, and now describe them themselves. The test that #648 added for `?makeme` now compares the stated defaults of every help page with the function (#673)
+
 # saros 1.6.3
 
 ## Bug Fixes

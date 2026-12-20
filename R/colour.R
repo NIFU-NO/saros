@@ -117,6 +117,13 @@ get_remaining_colours <- function(
 #'
 #'   Colour as a single string for NA values. [makeme()] passes its own
 #'   `colour_na`, whose default is `"grey"`.
+#' @param colour_2nd_binary_cat *Colour for second binary category*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Colour for the second category in binary variables. `NULL` leaves it as
+#'   the palette gives it. [makeme()] passes its own `colour_2nd_binary_cat`,
+#'   whose default is `"#ffffff"`.
 #' @param x Vector for which colours will be found.
 #' @param colour_palette_nominal,colour_palette_ordinal *User specified colour set*
 #'
@@ -126,7 +133,7 @@ get_remaining_colours <- function(
 #'
 #' @param common_data_type *factor or ordered data type*
 #'
-#'  `scalar<character>` // *default:* `factor` (`optional`)
+#'  `scalar<character>` // *default:* `"factor"` (`optional`)
 #'
 #'  Currently only supports factor and ordered.
 #'
