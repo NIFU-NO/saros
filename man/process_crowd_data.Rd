@@ -13,7 +13,8 @@ process_crowd_data(
   mesos_var,
   mesos_group,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 )
 }
 \arguments{
@@ -34,6 +35,9 @@ process_crowd_data(
 \item{full_category_levels}{Optional pre-computed full category levels for consistency}
 
 \item{...}{Additional arguments passed to data summarization functions}
+
+\item{survey}{For survey data, the whole design as a \code{tbl_svy}, whose rows
+are the rows of \code{data}. The crowd's rows are taken from it.}
 }
 \value{
 Final output object for the crowd, or NULL if no data remains:

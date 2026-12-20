@@ -383,6 +383,9 @@ crosstable_finalize_output <- function(output, indep, indep_labels, dep_cols) {
         ".category",
         ".count",
         ".count_se",
+        # Survey data only: the respondents in the cell, where `.count` is
+        # weighted (#685)
+        intersect(".count_respondents", names(result)),
         ".count_per_dep",
         ".count_per_dep_se",
         ".count_per_indep_group",

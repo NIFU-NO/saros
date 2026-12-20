@@ -114,7 +114,12 @@ make_content.cat_plot_html <-
           )
         },
         "{(.percentage)}",
-        "{(.count)}",
+        # The respondents: for survey data `.count` is weighted (#685)
+        if (".count_respondents" %in% names(data)) {
+          "{(.count_respondents)}"
+        } else {
+          "{(.count)}"
+        },
         "{(.count_per_indep_group)}",
         "{(.count_per_dep)}"
       )

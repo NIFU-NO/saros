@@ -97,11 +97,17 @@ makeme(
 )
 }
 \arguments{
-\item{data}{\emph{Your data.frame/tibble or srvyr-object (experimental)}
+\item{data}{\emph{Your data.frame/tibble or survey design}
 
-\code{data.frame} // \emph{required}
+\code{data.frame} or survey design // \emph{required}
 
-The data to be used for plotting.}
+The data to be used for plotting. A survey design, a \code{tbl_svy} from
+srvyr or a \code{survey.design} from survey, needs srvyr and works with the
+types \code{"cat_plot_html"}, \code{"cat_table_html"}, \code{"cat_plot_docx"} and
+\code{"cat_table_docx"}. Proportions, means, medians and
+\code{data_label = "count"} are then weighted. N, in tables, labels and
+tooltips, is the number of respondents, and so are the counts of the
+\verb{hide_for_crowd_if_*} rules.}
 
 \item{dep, indep}{\emph{Variable selections}
 

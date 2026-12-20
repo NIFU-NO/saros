@@ -2,11 +2,17 @@
 #'
 #' This function allows embedding of interactive or static plots based on various types of data using tidyselect syntax for variable selection.
 #'
-#' @param data *Your data.frame/tibble or srvyr-object (experimental)*
+#' @param data *Your data.frame/tibble or survey design*
 #'
-#'   `data.frame` // *required*
+#'   `data.frame` or survey design // *required*
 #'
-#'   The data to be used for plotting.
+#'   The data to be used for plotting. A survey design, a `tbl_svy` from
+#'   srvyr or a `survey.design` from survey, needs srvyr and works with the
+#'   types `"cat_plot_html"`, `"cat_table_html"`, `"cat_plot_docx"` and
+#'   `"cat_table_docx"`. Proportions, means, medians and
+#'   `data_label = "count"` are then weighted. N, in tables, labels and
+#'   tooltips, is the number of respondents, and so are the counts of the
+#'   `hide_for_crowd_if_*` rules.
 #'
 #' @param dep,indep *Variable selections*
 #'
@@ -713,6 +719,15 @@ makeme <-
       ))
     }
 
+    # A survey design: the variables are selected, checked and counted for
+    # the hide rules in its data frame, and the summaries are taken from the
+    # design, weighted (#685)
+    survey <- NULL
+    if (is_survey_data(data)) {
+      survey <- as_saros_survey(data)
+      data <- survey_variables(survey)
+    }
+
     dep_enq <- rlang::enquo(arg = dep)
     dep_pos <- tidyselect::eval_select(dep_enq, data = data)
     indep_enq <- rlang::enquo(arg = indep)
@@ -787,6 +802,9 @@ makeme <-
       indep_pos,
       {{ indep }}
     )
+    if (!is.null(survey)) {
+      check_survey_type(args$type)
+    }
 
     # Initialize crowd-based filtering
     crowd_filtering <- initialize_crowd_filtering(args$crowd, args)
@@ -810,7 +828,8 @@ makeme <-
       data,
       args$mesos_var,
       args$mesos_group,
-      ...
+      ...,
+      survey = survey
     )
     process_output_results(out, args)
   }
