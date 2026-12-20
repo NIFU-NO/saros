@@ -129,7 +129,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       # Numeric and integer with ranges
       hide_label_if_prop_below = list(fun = validate_double_rule(min = 0, max = 1)),
       n_categories_limit = list(fun = validate_integerish_rule(min = 0)),
-      digits = list(fun = validate_integerish_rule(min = 0)),
+      digits = list(fun = validate_integerish_rule(min = 0, null_allowed = TRUE)),
       label_font_size = list(fun = validate_integerish_rule(min = 0, max = 72)),
       main_font_size = list(fun = validate_integerish_rule(min = 0, max = 72)),
       strip_font_size = list(fun = validate_integerish_rule(min = 0, max = 72)),

@@ -181,9 +181,10 @@ One of "percentage_bare", "percentage", "proportion", "count", "mean", or "media
 
 \item{digits}{\emph{Decimal places}
 
-\verb{scalar<integer>} // \emph{default:} \code{0L} (\code{optional})
+\verb{scalar<integer>} // \emph{default:} \code{0} (\code{optional})
 
-Number of decimal places.}
+Number of decimal places. \code{\link[=makeme]{makeme()}} passes its own \code{digits}, which it
+works out from its data label when it is \code{NULL}.}
 
 \item{add_n_to_dep_label, add_n_to_indep_label}{\emph{Add N= to the variable label}
 

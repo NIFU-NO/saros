@@ -42,7 +42,7 @@ makeme(
   hide_label_if_prop_below = 0.01,
   inverse = FALSE,
   vertical = FALSE,
-  digits = 0,
+  digits = NULL,
   data_label_decimal_symbol = ".",
   x_axis_label_width = 25,
   strip_width = 25,
@@ -333,9 +333,12 @@ If TRUE, display plot vertically.}
 
 \item{digits}{\emph{Decimal places}
 
-\verb{scalar<integer>} // \emph{default:} \code{0L} (\code{optional})
+\verb{scalar<integer>} // \emph{default:} \code{NULL} (\code{optional})
 
-Number of decimal places.}
+Number of decimal places. \code{NULL} gives 2 for \code{data_label = "proportion"}
+and 0 for every other data label. A number is used as given; below 2
+for proportions it gives a warning, since a proportion rounded to a
+whole number is 0 or 1.}
 
 \item{data_label_decimal_symbol}{\emph{Decimal symbol}
 

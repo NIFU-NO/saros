@@ -3,7 +3,9 @@
 Development version of the 2.x line. It is not on CRAN. The 1.x line continues on the `v1` branch, which receives bug fixes only.
 
 ## Breaking changes
--   None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+
+-   The default of `digits` in `makeme()` is now `NULL`, which gives 2 decimal places for `data_label = "proportion"` and 0 for every other data label (#653). With the old default, 0, every proportion was rounded to a whole number: a bar chart had the label 0 on every bar, and a table had empty cells. **A call with `data_label = "proportion"` and no `digits` now shows proportions such as 0.43**; every other call is unchanged. A `digits` given in the call or with `global_settings_set()` is used as before, with a warning when it is below 2 for proportions.
 
 ## New Features
 -   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
