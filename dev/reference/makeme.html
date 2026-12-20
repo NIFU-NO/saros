@@ -96,7 +96,7 @@
 <span>  hide_label_if_prop_below <span class="op">=</span> <span class="fl">0.01</span>,</span>
 <span>  inverse <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  vertical <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  digits <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  digits <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  data_label_decimal_symbol <span class="op">=</span> <span class="st">"."</span>,</span>
 <span>  x_axis_label_width <span class="op">=</span> <span class="fl">25</span>,</span>
 <span>  strip_width <span class="op">=</span> <span class="fl">25</span>,</span>
@@ -389,8 +389,11 @@ a number from 0 to 1. <code>0</code> hides none.</p></dd>
 
 <dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
 <dd><p><em>Decimal places</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>0L</code> (<code>optional</code>)</p>
-<p>Number of decimal places.</p></dd>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Number of decimal places. <code>NULL</code> gives 2 for <code>data_label = "proportion"</code>
+and 0 for every other data label. A number is used as given; below 2
+for proportions it gives a warning, since a proportion rounded to a
+whole number is 0 or 1.</p></dd>
 
 
 <dt id="arg-data-label-decimal-symbol">data_label_decimal_symbol<a class="anchor" aria-label="anchor" href="#arg-data-label-decimal-symbol"></a></dt>

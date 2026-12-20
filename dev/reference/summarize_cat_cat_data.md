@@ -200,9 +200,12 @@ summarize_cat_cat_data(
 
   *Decimal places*
 
-  `scalar<integer>` // *default:* `0L` (`optional`)
+  `scalar<integer>` // *default:* `0` (`optional`)
 
   Number of decimal places.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  passes its own `digits`, which it works out from its data label when
+  it is `NULL`.
 
 - add_n_to_dep_label, add_n_to_indep_label:
 

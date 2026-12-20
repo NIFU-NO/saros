@@ -24,6 +24,18 @@ behave differently is listed here as it lands.
   than before, or nothing for a small group.** With
   `hide_for_all_crowds_if_hidden_for_crowd = "target"` such a call now
   hides them for `all` too, since the target is now worked out.
+- The default of `digits` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is now `NULL`, which gives 2 decimal places for
+  `data_label = "proportion"` and 0 for every other data label
+  ([\#653](https://github.com/NIFU-NO/saros/issues/653)). With the old
+  default, 0, every proportion was rounded to a whole number: a bar
+  chart had the label 0 on every bar, and a table had empty cells. **A
+  call with `data_label = "proportion"` and no `digits` now shows
+  proportions such as 0.43**; every other call is unchanged. A `digits`
+  given in the call or with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  is used as before, with a warning when it is below 2 for proportions.
 
 ### New Features
 

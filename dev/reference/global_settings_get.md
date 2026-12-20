@@ -122,7 +122,7 @@ global_settings_get()
 #> [1] FALSE
 #> 
 #> $digits
-#> [1] 0
+#> NULL
 #> 
 #> $data_label_decimal_symbol
 #> [1] "."
