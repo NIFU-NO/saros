@@ -71,7 +71,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       # Data frames
       data = list(
         fun = function(x) {
-          inherits(x, "data.frame") || inherits(x, "survey")
+          inherits(x, "data.frame") || is_survey_data(x)
         },
         expected = "a data frame or a survey object"
       ),

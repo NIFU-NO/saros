@@ -11,7 +11,8 @@ generate_data_summary(
   indep_crwd,
   args,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ generate_data_summary(
 \item{full_category_levels}{Optional pre-computed full category levels for consistency}
 
 \item{...}{Additional arguments passed to summarization functions}
+
+\item{survey}{For survey data, the design as a \code{tbl_svy}, with the rows of
+\code{subset_data}. The categorical summary is taken from it, weighted.}
 }
 \value{
 Data summary object (type depends on variable types):

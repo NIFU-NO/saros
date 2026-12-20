@@ -112,7 +112,12 @@ make_content.cat_plot_html <-
           )
         },
         "Percentage" = "{(.percentage)}",
-        "n (cell)" = "{(.count)}",
+        # The respondents: for survey data `.count` is weighted (#685)
+        "n (cell)" = if (".count_respondents" %in% names(data)) {
+          "{(.count_respondents)}"
+        } else {
+          "{(.count)}"
+        },
         "N (per independent var; valid)" = "{(.count_per_indep_group)}",
         "N (total; valid)" = "{(.count_per_dep)}"
       )

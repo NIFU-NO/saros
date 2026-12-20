@@ -700,7 +700,8 @@ get_indep_level_order <- function(data_summary, data, indep) {
 #' column it derives from and would otherwise pass for a second independent
 #' variable: `.value`, the `int_plot_html` data column, and `<indep>_original`,
 #' which `add_n_to_label()` adds to hold the labels before their `(N = ...)`
-#' suffix (#620).
+#' suffix (#620). `.count_respondents`, which only a summary of survey data
+#' has, is left out as well (#685).
 #'
 #' @param data A summary, or the data of a plot built from one
 #' @return Character vector of column names, empty when there is none
@@ -709,7 +710,10 @@ get_indep_level_order <- function(data_summary, data, indep) {
 get_indep_col_names <- function(data) {
   cols <- names(data)
   candidates <- as.character(
-    cols[!cols %in% c(.saros.env$summary_data_sort2, ".value")]
+    cols[
+      !cols %in%
+        c(.saros.env$summary_data_sort2, ".value", ".count_respondents")
+    ]
   )
   companion <- endsWith(candidates, "_original") &
     sub("_original$", "", candidates) %in% cols
