@@ -7,7 +7,17 @@
 #'
 #' @keywords internal
 side_column_keys <- function() {
-  c("mean", "share_na", "mean_all", "mean_target", "mean_others", "mean_parent")
+  c(
+    "mean",
+    "share_na",
+    "mean_all",
+    "mean_target",
+    "mean_others",
+    "mean_parent",
+    # The change from the previous survey cycle (#659)
+    "change",
+    "change_pp"
+  )
 }
 
 #' The Crowds Compared in the Side Columns
@@ -51,6 +61,25 @@ check_side_columns <- function(args, call = rlang::caller_env()) {
       call = call
     )
   }
+  change <- intersect(c("change", "change_pp"), args$side_columns)
+  if (length(change) > 0 && !cycles_on(args)) {
+    cli::cli_abort(
+      c(
+        "{.arg side_columns} {.val {change}} need{?s/} {.arg cycle_var}.",
+        i = "It is the change from the previous survey cycle."
+      ),
+      call = call
+    )
+  }
+  if ("change_pp" %in% args$side_columns && !sorts_by_categories(args$sort_dep_by)) {
+    cli::cli_abort(
+      c(
+        "{.code side_columns = \"change_pp\"} needs {.arg sort_dep_by} to name categories.",
+        i = "Such as {.val .upper}, or the categories themselves: the change is in their share."
+      ),
+      call = call
+    )
+  }
   if ("share_na" %in% args$side_columns && length(args$categories_treated_as_na) == 0) {
     cli::cli_abort(
       c(
@@ -61,6 +90,20 @@ check_side_columns <- function(args, call = rlang::caller_env()) {
     )
   }
   invisible(args)
+}
+
+#' Whether `sort_dep_by` Names Categories
+#'
+#' @param sort_by The `sort_dep_by` of [makeme()].
+#'
+#' @return `TRUE` for a share, such as `".upper"`, or category names.
+#'
+#' @keywords internal
+sorts_by_categories <- function(sort_by) {
+  is.character(sort_by) &&
+    length(sort_by) > 0 &&
+    ((length(sort_by) == 1 && sort_by %in% dep_share_keys()) ||
+      !any(startsWith(sort_by, ".")))
 }
 
 #' The Key That Joins the Side Columns to the Bars
@@ -182,6 +225,8 @@ side_column_values <- function(crowd, summary, args) {
       side_means(summary, indep)
     } else if (key == "share_na") {
       side_share_na(crowd, unique(as.character(summary$.variable_name)), indep, args)
+    } else if (key %in% c("change", "change_pp")) {
+      side_change(summary, args, pp = key == "change_pp")
     } else {
       args$side_comparisons[[sub("^mean_", "", key)]]
     }
@@ -258,6 +303,10 @@ side_column_headings <- function(side_columns, translations) {
         translations$side_heading_mean
       } else if (key == "share_na") {
         translations$side_heading_share_na
+      } else if (key == "change") {
+        translations$side_heading_change
+      } else if (key == "change_pp") {
+        translations$side_heading_change_pp
       } else {
         crowd <- sub("^mean_", "", key)
         name <- translations[[paste0("crowd_", crowd)]]
@@ -279,18 +328,25 @@ side_column_headings <- function(side_columns, translations) {
 #' @param decimal_symbol The decimal symbol.
 #'
 #' @return A character vector: a mean with 1 decimal, a share in percent
-#'   without decimals, and `""` for `NA`.
+#'   and a change in percentage points without decimals, a change with its
+#'   sign, and `""` for `NA`.
 #'
 #' @keywords internal
 side_column_text <- function(values, key, decimal_symbol = ".") {
-  share <- key == "share_na"
-  shown <- if (share) round(values * 100) else round(values, 1)
+  digits <- if (key %in% c("share_na", "change_pp")) 0 else 1
+  shown <- round(if (key == "share_na") values * 100 else values, digits)
+  # No sign on a change rounded to 0, nor "-0"
+  shown[!is.na(shown) & shown == 0] <- 0
   out <- formatC(
     shown,
     format = "f",
-    digits = if (share) 0 else 1,
+    digits = digits,
     decimal.mark = decimal_symbol
   )
+  if (key %in% c("change", "change_pp")) {
+    positive <- !is.na(shown) & shown > 0
+    out[positive] <- paste0("+", out[positive])
+  }
   out[is.na(values)] <- ""
   out
 }

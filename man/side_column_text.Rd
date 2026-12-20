@@ -15,7 +15,8 @@ side_column_text(values, key, decimal_symbol = ".")
 }
 \value{
 A character vector: a mean with 1 decimal, a share in percent
-without decimals, and \code{""} for \code{NA}.
+and a change in percentage points without decimals, a change with its
+sign, and \code{""} for \code{NA}.
 }
 \description{
 The Text of a Side Column

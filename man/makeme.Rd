@@ -72,6 +72,11 @@ makeme(
   theme_positive = NULL,
   theme_min_answered = 0.5,
   side_columns = NULL,
+  cycle_var = NULL,
+  cycle_current = NULL,
+  cycle_previous = NULL,
+  cycle_comparable = NULL,
+  cycle_display = c("bars", "panel"),
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
@@ -106,7 +111,8 @@ makeme(
     table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
     table_heading_min = "Min", table_heading_max = "Max", table_heading_theme = "Theme",
     table_heading_share = "Share (\%)", side_heading_mean = "Mean", side_heading_share_na
-    = "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", totals_name = "Total"),
+    = "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", side_heading_change =
+    "Change", side_heading_change_pp = "Change (pp)", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -747,7 +753,39 @@ bars, one line for each bar, in the order given. \code{"mean"} is the mean
 of the question, \code{"share_na"} the share of the answers in
 \code{categories_treated_as_na}, in percent, and \code{"mean_all"},
 \code{"mean_target"}, \code{"mean_others"} and \code{"mean_parent"} the mean of that
-crowd. See the section "Side columns".}
+crowd. With \code{cycle_var}, \code{"change"} is the change in the mean from the
+previous cycle, and \code{"change_pp"} the change in percentage points in the
+categories of \code{sort_dep_by}. See the sections "Side columns" and "Survey
+cycles".}
+
+\item{cycle_var}{\emph{Variable in \code{data} with the survey cycle}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+Column of \code{data} with the survey cycle of each row, such as the year,
+to compare the current cycle with the previous one. It takes the place
+of \code{indep}. See the section "Survey cycles".}
+
+\item{cycle_current, cycle_previous}{\emph{The current and the previous cycle}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+Values of \code{cycle_var}. Rows of other cycles are left out.}
+
+\item{cycle_comparable}{\emph{Questions comparable with the previous cycle}
+
+\verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+The questions whose previous cycle is shown, when it passes the hide
+rules. Leave out a question whose wording or scale has changed. With
+\code{NULL}, every question of \code{dep} is comparable.}
+
+\item{cycle_display}{\emph{How the previous cycle is shown}
+
+\verb{scalar<character>} // \emph{default:} \code{"bars"} (\code{optional})
+
+\code{"bars"}: a bar for each cycle, the current on top. \code{"panel"}: a panel
+for each cycle, as with \code{inverse = TRUE}.}
 
 \item{labels_always_at_top, labels_always_at_bottom}{\emph{Top/bottom variables}
 
@@ -816,9 +854,11 @@ the tables: \code{table_heading_N} and \code{table_heading_data_label} those of
 both; with its default, \code{NA}, that column keeps its internal name, such
 as \code{.variable_label}. \code{theme_table_html} is headed by
 \code{table_heading_theme}, \code{table_heading_mean} or \code{table_heading_share},
-and \code{table_heading_n}. \code{side_heading_mean}, \code{side_heading_share_na} and
-\code{side_heading_mean_crowd} head the columns of \code{side_columns}; the last
-is a template for \code{\link[=sprintf]{sprintf()}}, where \verb{\%s} is the name of the crowd. \code{by_total} names the total group of
+and \code{table_heading_n}. \code{side_heading_mean}, \code{side_heading_share_na},
+\code{side_heading_mean_crowd}, \code{side_heading_change} and
+\code{side_heading_change_pp} head the columns of \code{side_columns};
+\code{side_heading_mean_crowd} is a template for \code{\link[=sprintf]{sprintf()}}, where \verb{\%s} is
+the name of the crowd. \code{by_total} names the total group of
 \code{totals = TRUE} in \verb{cat_*} output, \code{totals_name} in \code{int_table_html}.
 \code{\link[=global_settings_set_language]{global_settings_set_language()}} sets all of them, and the texts of
 other functions, to one language.}
@@ -915,6 +955,32 @@ and \code{"mean_parent"} also \code{mesos_parent_var}.
 \item With \code{indep}, there is a value for each group of the independent
 variable, from the same group of the comparison crowd.
 \item The bars must be horizontal (\code{vertical = FALSE}).
+}
+}
+
+\section{Survey cycles}{
+
+With both cycles in \code{data}, \code{cycle_var}, \code{cycle_current} and
+\code{cycle_previous} compare the current cycle with the previous one, for the
+questions that can be compared.
+\itemize{
+\item The cycle is the independent variable: a bar for each cycle, the
+current on top, or with \code{cycle_display = "panel"} a panel for each. In
+a table, the current cycle comes first. \code{indep} cannot be used with it.
+\item The hide rules are applied to each cycle on its own. A question hidden
+in the current cycle is not shown. Its previous cycle is shown only
+when the question is in \code{cycle_comparable} and passes the hide rules in
+the previous cycle too, for the crowd and for the crowds it follows,
+such as the target for the others. The rule is applied to each crowd
+of \code{crowd}.
+\item \code{side_columns = "change"} shows the change in the mean, and
+\code{"change_pp"} the change in percentage points in the categories of
+\code{sort_dep_by}, such as \code{".upper"}, on the bar of the current cycle. The
+cell is empty when the previous cycle is not shown.
+\item \code{dep_first_n}, \code{dep_last_n} and \code{sort_dep_reference} rank the
+questions by the current cycle.
+\item It works for \code{cat_plot_html}, \code{cat_table_html}, \code{cat_plot_docx} and
+\code{cat_table_docx}, and with survey data.
 }
 }
 

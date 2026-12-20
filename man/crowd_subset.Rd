@@ -44,6 +44,7 @@ list of
 \item \code{data}: the crowd's rows, without the omitted questions
 \item \code{survey}: for survey data, the design of the same rows, else \code{NULL}
 \item \code{dep}, \code{indep}: the dependent and independent variables
+\item \code{crowd}: the crowd
 }
 }
 \description{

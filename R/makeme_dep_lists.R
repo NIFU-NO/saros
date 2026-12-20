@@ -187,12 +187,18 @@ choose_dep <- function(
         return(NULL)
       }
       # The warnings come again from the output, for the questions it shows
-      suppressWarnings(crowd_data_summary(
+      summary <- suppressWarnings(crowd_data_summary(
         crowd,
         args,
         full_category_levels = full_category_levels,
         ...
       ))
+      # With two survey cycles, the questions are ranked by the current
+      # one (#659)
+      if (cycles_on(args)) {
+        summary <- current_cycle_rows(summary, args)
+      }
+      summary
     }
     reference <- args$sort_dep_reference
     chooser <- summary_of(args$dep_lists_crowd)

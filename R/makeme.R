@@ -416,9 +416,11 @@
 #'   both; with its default, `NA`, that column keeps its internal name, such
 #'   as `.variable_label`. `theme_table_html` is headed by
 #'   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
-#'   and `table_heading_n`. `side_heading_mean`, `side_heading_share_na` and
-#'   `side_heading_mean_crowd` head the columns of `side_columns`; the last
-#'   is a template for [sprintf()], where `%s` is the name of the crowd. `by_total` names the total group of
+#'   and `table_heading_n`. `side_heading_mean`, `side_heading_share_na`,
+#'   `side_heading_mean_crowd`, `side_heading_change` and
+#'   `side_heading_change_pp` head the columns of `side_columns`;
+#'   `side_heading_mean_crowd` is a template for [sprintf()], where `%s` is
+#'   the name of the crowd. `by_total` names the total group of
 #'   `totals = TRUE` in `cat_*` output, `totals_name` in `int_table_html`.
 #'   [global_settings_set_language()] sets all of them, and the texts of
 #'   other functions, to one language.
@@ -683,7 +685,39 @@
 #'   of the question, `"share_na"` the share of the answers in
 #'   `categories_treated_as_na`, in percent, and `"mean_all"`,
 #'   `"mean_target"`, `"mean_others"` and `"mean_parent"` the mean of that
-#'   crowd. See the section "Side columns".
+#'   crowd. With `cycle_var`, `"change"` is the change in the mean from the
+#'   previous cycle, and `"change_pp"` the change in percentage points in the
+#'   categories of `sort_dep_by`. See the sections "Side columns" and "Survey
+#'   cycles".
+#'
+#' @param cycle_var *Variable in `data` with the survey cycle*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Column of `data` with the survey cycle of each row, such as the year,
+#'   to compare the current cycle with the previous one. It takes the place
+#'   of `indep`. See the section "Survey cycles".
+#'
+#' @param cycle_current,cycle_previous *The current and the previous cycle*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Values of `cycle_var`. Rows of other cycles are left out.
+#'
+#' @param cycle_comparable *Questions comparable with the previous cycle*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   The questions whose previous cycle is shown, when it passes the hide
+#'   rules. Leave out a question whose wording or scale has changed. With
+#'   `NULL`, every question of `dep` is comparable.
+#'
+#' @param cycle_display *How the previous cycle is shown*
+#'
+#'   `scalar<character>` // *default:* `"bars"` (`optional`)
+#'
+#'   `"bars"`: a bar for each cycle, the current on top. `"panel"`: a panel
+#'   for each cycle, as with `inverse = TRUE`.
 #'
 #' @param table_main_question_as_header *Table main question as header*
 #'
@@ -796,6 +830,29 @@
 #' * With `indep`, there is a value for each group of the independent
 #'   variable, from the same group of the comparison crowd.
 #' * The bars must be horizontal (`vertical = FALSE`).
+#'
+#' @section Survey cycles:
+#' With both cycles in `data`, `cycle_var`, `cycle_current` and
+#' `cycle_previous` compare the current cycle with the previous one, for the
+#' questions that can be compared.
+#'
+#' * The cycle is the independent variable: a bar for each cycle, the
+#'   current on top, or with `cycle_display = "panel"` a panel for each. In
+#'   a table, the current cycle comes first. `indep` cannot be used with it.
+#' * The hide rules are applied to each cycle on its own. A question hidden
+#'   in the current cycle is not shown. Its previous cycle is shown only
+#'   when the question is in `cycle_comparable` and passes the hide rules in
+#'   the previous cycle too, for the crowd and for the crowds it follows,
+#'   such as the target for the others. The rule is applied to each crowd
+#'   of `crowd`.
+#' * `side_columns = "change"` shows the change in the mean, and
+#'   `"change_pp"` the change in percentage points in the categories of
+#'   `sort_dep_by`, such as `".upper"`, on the bar of the current cycle. The
+#'   cell is empty when the previous cycle is not shown.
+#' * `dep_first_n`, `dep_last_n` and `sort_dep_reference` rank the
+#'   questions by the current cycle.
+#' * It works for `cat_plot_html`, `cat_table_html`, `cat_plot_docx` and
+#'   `cat_table_docx`, and with survey data.
 #'
 #' @section Theme scores:
 #' `type = "theme_table_html"` gives a table with a row for each theme of
@@ -1019,6 +1076,11 @@ makeme <-
     theme_positive = NULL,
     theme_min_answered = 0.5,
     side_columns = NULL,
+    cycle_var = NULL,
+    cycle_current = NULL,
+    cycle_previous = NULL,
+    cycle_comparable = NULL,
+    cycle_display = c("bars", "panel"),
     labels_always_at_top = NULL,
     labels_always_at_bottom = NULL,
     # For tables
@@ -1084,6 +1146,9 @@ makeme <-
       side_heading_mean = "Mean",
       side_heading_share_na = "Don't know (%)",
       side_heading_mean_crowd = "Mean, %s",
+      # The change from the previous survey cycle (#659)
+      side_heading_change = "Change",
+      side_heading_change_pp = "Change (pp)",
       totals_name = "Total"
     ),
     # Only for docx, for ggplot2 it is set globally or wtih gplot2::theme()
@@ -1186,6 +1251,16 @@ makeme <-
       args$sort_indep_by <- ".factor_order"
     }
 
+    # Two survey cycles: the rows of the current and the previous cycle, and
+    # the cycle as the independent variable (#659)
+    if (cycles_on(args)) {
+      cycles <- prepare_cycles(args, data, survey, dep_pos, indep_pos)
+      args <- cycles$args
+      data <- cycles$data
+      survey <- cycles$survey
+      indep_pos <- cycles$indep_pos
+    }
+
     # Setup and validate arguments
     args <- setup_and_validate_makeme_args(
       args,
@@ -1201,14 +1276,20 @@ makeme <-
     # Initialize crowd-based filtering. The reference crowd of the sort is
     # filtered too: a question hidden for it is not shown (#661). So are the
     # crowds of the side columns, whose cells the hide rules empty (#657).
+    # With two survey cycles, the hide rules count the current cycle, and
+    # the previous cycle of each question is checked on its own (#659).
+    filtered_crowds <- unique(c(
+      args$crowd,
+      args$sort_dep_reference,
+      side_column_crowds(args$side_columns)
+    ))
     crowd_filtering <- initialize_crowd_filtering(
-      unique(c(
-        args$crowd,
-        args$sort_dep_reference,
-        side_column_crowds(args$side_columns)
-      )),
-      args
+      filtered_crowds,
+      if (cycles_on(args)) cycle_args(args, "current") else args
     )
+    if (cycles_on(args)) {
+      args$cycle_dropped <- cycle_dropped(filtered_crowds, args)
+    }
     # The questions hidden, and why, to the hide log (#665)
     if (!is.null(args$hide_log)) {
       write_hide_log(hide_log_rows(crowd_filtering, args), args)

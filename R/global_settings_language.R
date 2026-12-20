@@ -123,6 +123,8 @@ language_settings_nb <- function() {
         side_heading_mean = "Snitt",
         side_heading_share_na = "Vet ikke (%)",
         side_heading_mean_crowd = "Snitt, %s",
+        side_heading_change = "Endring",
+        side_heading_change_pp = "Endring (%-poeng)",
         totals_name = "Totalt"
       )
     ),
