@@ -9,7 +9,8 @@ keep_cols <- function(
   hide_for_crowd_if_category_k_below = 0, # 3
   hide_for_crowd_if_category_n_below = 0, # 4
   hide_for_crowd_if_cell_n_below = 0, # 5
-  hide_for_all_crowds_if_hidden_for_crowd_vars = NULL # 6
+  hide_for_all_crowds_if_hidden_for_crowd_vars = NULL, # 6
+  categories_treated_as_na = NULL
 ) {
   out <- data[
     makeme_keep_rows(
@@ -26,15 +27,22 @@ keep_cols <- function(
 
   for (d in dep) {
     d_char <- as.character(out[[d]])
+    # The categories treated as NA are not valid answers, so the rules count
+    # them as NA does: not in the valid N, not as categories used, not in
+    # any cell (#655). Without this, a group with three valid answers and
+    # five "Don't know" passed a threshold of 5.
+    is_na_like <- is.na(d_char) | d_char %in% categories_treated_as_na
+    valid <- out[[d]][!is_na_like]
     # A variable that is all NA has nothing to show, so it is always hidden;
-    # `hide_for_crowd_if_all_na` is deprecated (#626).
-    keep_1 <- !all(is.na(d_char))
+    # `hide_for_crowd_if_all_na` is deprecated (#626). So has one whose
+    # answers are all categories treated as NA.
+    keep_1 <- !all(is_na_like)
     keep_2 <-
-      sum(!is.na(d_char)) >= hide_for_crowd_if_valid_n_below
-    x <- unique(d_char)
+      sum(!is_na_like) >= hide_for_crowd_if_valid_n_below
+    x <- unique(d_char[!is_na_like])
     keep_3 <-
-      sum(!is.na(x)) >= hide_for_crowd_if_category_k_below
-    x <- table(out[[d]], useNA = "no")
+      length(x) >= hide_for_crowd_if_category_k_below
+    x <- table(valid, useNA = "no")
     x <- x[x > 0]
     keep_4 <-
       length(x) > 0 &&
@@ -44,7 +52,7 @@ keep_cols <- function(
     if (length(indep) > 0) {
       keep_5 <-
         lapply(indep, function(i) {
-          x <- table(out[[d]], out[[i]], useNA = "no")
+          x <- table(valid, out[[i]][!is_na_like], useNA = "no")
           x <- x[x > 0] # Only interested in cells with something in them
           length(x) > 0 &&
             min(x, na.rm = TRUE) >= hide_for_crowd_if_cell_n_below

@@ -54,7 +54,7 @@ Is palette ordinal?}
 
 \verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Categories that should be treated as NA.}
+Categories given the colour of NA, \code{colour_na}.}
 
 \item{call}{\emph{Internal call}
 

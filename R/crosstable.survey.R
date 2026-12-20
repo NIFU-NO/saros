@@ -1,5 +1,11 @@
 # Helper function: Prepare data for processing for tbl_svy
-crosstable_prepare_data_svy <- function(data, dep_var, indep, showNA) {
+crosstable_prepare_data_svy <- function(
+  data,
+  dep_var,
+  indep,
+  showNA,
+  categories_treated_as_na = NULL
+) {
   out <- data
   out <- srvyr::rename(data, .category = tidyselect::all_of(dep_var))
   col <- srvyr::pull(out, .data$.category)
@@ -12,6 +18,15 @@ crosstable_prepare_data_svy <- function(data, dep_var, indep, showNA) {
   # The value of each answer for the mean and median, before a missing
   # answer becomes the level "NA": see crosstable_prepare_data() (#680)
   out <- srvyr::mutate(out, .saros_value = crosstable_value(.data$.category))
+  # The categories treated as NA have no value either (#655)
+  out <- srvyr::mutate(
+    out,
+    .saros_value = dplyr::if_else(
+      as.character(.data$.category) %in% .env$categories_treated_as_na,
+      NA_real_,
+      .data$.saros_value
+    )
+  )
 
   if (showNA == "always" || (showNA == "ifany" && anyNA(col))) {
     out <- srvyr::mutate(
@@ -20,6 +35,13 @@ crosstable_prepare_data_svy <- function(data, dep_var, indep, showNA) {
     )
   } else {
     out <- srvyr::filter(out, !is.na(.data$.category))
+  }
+  # Shown, or dropped, as NA is (#655)
+  if (showNA == "never") {
+    out <- srvyr::filter(
+      out,
+      !as.character(.data$.category) %in% .env$categories_treated_as_na
+    )
   }
 
   for (indep_var in indep) {
@@ -151,9 +173,16 @@ crosstable_process_dep_svy <- function(
   indep,
   showNA,
   translations,
-  call
+  call,
+  categories_treated_as_na = NULL
 ) {
-  out <- crosstable_prepare_data_svy(data, dep_var, indep, showNA)
+  out <- crosstable_prepare_data_svy(
+    data,
+    dep_var,
+    indep,
+    showNA,
+    categories_treated_as_na = categories_treated_as_na
+  )
   if (nrow(out) == 0) {
     return(crosstable_empty_output(
       dep_var,
@@ -163,6 +192,10 @@ crosstable_process_dep_svy <- function(
   }
   col <- srvyr::pull(out, .data$.category)
   fct_lvls <- if (is.factor(col)) levels(col) else sort(unique(col))
+  # Dropped with showNA = "never", as NA is (#655)
+  if (showNA == "never") {
+    fct_lvls <- setdiff(fct_lvls, categories_treated_as_na)
+  }
 
   summary_mean <- crosstable_calculate_means_svy(data = out, indep = indep)
   summary_median <- crosstable_calculate_medians_svy(data = out, indep = indep)
@@ -195,6 +228,7 @@ crosstable.tbl_svy <- function(
   showNA = eval(formals(makeme)$showNA),
   totals = eval(formals(makeme)$totals),
   translations = eval(formals(makeme)$translations),
+  categories_treated_as_na = NULL,
   ...,
   call = rlang::caller_env()
 ) {
@@ -229,7 +263,15 @@ crosstable.tbl_svy <- function(
 
   # Generate crosstables for each dependent variable
   output <- lapply(stats::setNames(dep_cols, dep_cols), function(dep_var) {
-    crosstable_process_dep_svy(data, dep_var, indep, showNA, translations, call)
+    crosstable_process_dep_svy(
+      data,
+      dep_var,
+      indep,
+      showNA,
+      translations,
+      call,
+      categories_treated_as_na = categories_treated_as_na
+    )
   })
 
   # Finalize and arrange output

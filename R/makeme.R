@@ -29,7 +29,15 @@
 #'
 #'   `vector<character>` // *default:* `NULL` (`optional`)
 #'
-#'   Categories that should be treated as NA.
+#'   Categories of a categorical dependent variable that should be treated
+#'   as NA, such as "Don't know" or "Not relevant". They are left out of the
+#'   mean and median, and the `hide_for_crowd_if_*` rules do not count them
+#'   as valid answers, as categories used or in cells. In figures and tables
+#'   they go where NA goes under `showNA`: shown under their own labels, in
+#'   the colour of NA, and counted in N and the proportions, when NA would be
+#'   shown; dropped with `showNA = "never"`. They also come last when
+#'   sorting. A numeric dependent variable has no categories, so this does
+#'   not apply to it.
 #'
 #'
 #' @param data_label *Data label*

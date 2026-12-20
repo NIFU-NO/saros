@@ -124,6 +124,11 @@ get_remaining_colours <- function(
 #'   Colour for the second category in binary variables. `NULL` leaves it as
 #'   the palette gives it. [makeme()] passes its own `colour_2nd_binary_cat`,
 #'   whose default is `"#ffffff"`.
+#' @param categories_treated_as_na *NA categories*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Categories given the colour of NA, `colour_na`.
 #' @param x Vector for which colours will be found.
 #' @param colour_palette_nominal,colour_palette_ordinal *User specified colour set*
 #'
@@ -233,6 +238,11 @@ get_colour_set <-
 #'
 #'   Colour as a single string for NA values. [makeme()] passes its own
 #'   `colour_na`, whose default is `"grey"`.
+#' @param categories_treated_as_na *NA categories*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Categories given the colour of NA, `colour_na`.
 #' @param col_pos Character vector of column names for which colours will be found.
 #' @param colour_palette_nominal,colour_palette_ordinal *User specified colour set*
 #'
