@@ -327,7 +327,12 @@ detect_variable_types <- function(subset_data, dep_crwd, indep_crwd) {
 #'   or NULL if not applicable
 #'
 #' @keywords internal
-compute_full_category_levels <- function(data, dep, showNA = "ifany") {
+compute_full_category_levels <- function(
+  data,
+  dep,
+  showNA = "ifany",
+  categories_treated_as_na = NULL
+) {
   # Check if all dep variables are categorical
   dep_types <- vapply(
     dep,
@@ -354,6 +359,12 @@ compute_full_category_levels <- function(data, dep, showNA = "ifany") {
     if (!"NA" %in% full_levels) {
       full_levels <- c(full_levels, "NA")
     }
+  }
+
+  # The categories treated as NA go where NA goes: with showNA = "never" they
+  # are dropped from the output, so from its levels too (#655)
+  if (showNA == "never") {
+    full_levels <- setdiff(full_levels, categories_treated_as_na)
   }
 
   full_levels
@@ -527,7 +538,8 @@ initialize_crowd_filtering <- function(crowd, args) {
         hide_for_crowd_if_valid_n_below = args$hide_for_crowd_if_valid_n_below,
         hide_for_crowd_if_category_k_below = args$hide_for_crowd_if_category_k_below,
         hide_for_crowd_if_category_n_below = args$hide_for_crowd_if_category_n_below,
-        hide_for_crowd_if_cell_n_below = args$hide_for_crowd_if_cell_n_below
+        hide_for_crowd_if_cell_n_below = args$hide_for_crowd_if_cell_n_below,
+        categories_treated_as_na = args$categories_treated_as_na
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
 
@@ -955,7 +967,8 @@ process_all_crowds <- function(
   full_category_levels <- compute_full_category_levels(
     data = data,
     dep = args$dep,
-    showNA = args$showNA
+    showNA = args$showNA,
+    categories_treated_as_na = args$categories_treated_as_na
   )
 
   # The target is processed before the others, whose output is dropped

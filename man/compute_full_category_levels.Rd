@@ -4,7 +4,12 @@
 \alias{compute_full_category_levels}
 \title{Compute Full Category Levels from Unfiltered Data}
 \usage{
-compute_full_category_levels(data, dep, showNA = "ifany")
+compute_full_category_levels(
+  data,
+  dep,
+  showNA = "ifany",
+  categories_treated_as_na = NULL
+)
 }
 \arguments{
 \item{data}{Full unfiltered data frame}

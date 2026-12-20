@@ -418,6 +418,13 @@ apply_legacy_sorting_adjustments <- function(
 #'   the defaults already filled in. This function fills in nothing itself:
 #'   called directly with a partial list, the entries left out are `NULL`.
 #' @param full_category_levels Optional character vector of all category levels across crowds (for consistent colors)
+#' @param categories_treated_as_na *NA categories*
+#'
+#'   `vector<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Categories treated as NA: left out of the mean and median, and shown
+#'   or dropped as NA is under `showNA`. [makeme()] also leaves them out
+#'   of its `hide_for_crowd_if_*` rules.
 #' @param digits *Decimal places*
 #'
 #'   `scalar<integer>` // *default:* `0` (`optional`)
@@ -527,7 +534,8 @@ summarize_cat_cat_data <-
         indep = indep,
         showNA = showNA,
         totals = totals,
-        translations = translations
+        translations = translations,
+        categories_treated_as_na = categories_treated_as_na
       )
 
     check_sort_by(x = cross_table_output$.category, sort_by = sort_dep_by)

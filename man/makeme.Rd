@@ -268,7 +268,15 @@ Whether to include totals in the output.}
 
 \verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Categories that should be treated as NA.}
+Categories of a categorical dependent variable that should be treated
+as NA, such as "Don't know" or "Not relevant". They are left out of the
+mean and median, and the \verb{hide_for_crowd_if_*} rules do not count them
+as valid answers, as categories used or in cells. In figures and tables
+they go where NA goes under \code{showNA}: shown under their own labels, in
+the colour of NA, and counted in N and the proportions, when NA would be
+shown; dropped with \code{showNA = "never"}. They also come last when
+sorting. A numeric dependent variable has no categories, so this does
+not apply to it.}
 
 \item{label_separator}{\emph{How to separate main question from sub-question}
 

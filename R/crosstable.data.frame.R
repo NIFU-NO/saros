@@ -54,7 +54,13 @@ crosstable_add_totals <- function(data, indep, translations) {
 
 
 # Helper function: Prepare data for processing
-crosstable_prepare_data <- function(data, dep_var, indep, showNA) {
+crosstable_prepare_data <- function(
+  data,
+  dep_var,
+  indep,
+  showNA,
+  categories_treated_as_na = NULL
+) {
   out <- data
   names(out)[names(out) == dep_var] <- ".category"
   col <- out$.category
@@ -68,12 +74,21 @@ crosstable_prepare_data <- function(data, dep_var, indep, showNA) {
   # factor, or the number itself. Taken before a missing answer becomes the
   # level "NA" below, so that it stays NA here and is left out of both. Taken
   # from the level code, it counted as the highest category plus one (#680).
+  # The categories treated as NA have no value either (#655).
   out$.saros_value <- crosstable_value(col)
+  na_like <- as.character(col) %in% categories_treated_as_na
+  out$.saros_value[na_like] <- NA_real_
 
   if (showNA == "always" || (showNA == "ifany" && anyNA(col))) {
     out$.category <- forcats::fct_na_value_to_level(f = col, level = "NA")
   } else {
     out <- out[!is.na(out$.category), , drop = FALSE]
+  }
+  # The categories treated as NA are shown, or dropped, as NA is. Where NA
+  # is shown only if any, they are shown if any: they are categories in the
+  # data, so they are there only when someone gave them as answer.
+  if (showNA == "never") {
+    out <- out[!as.character(out$.category) %in% categories_treated_as_na, , drop = FALSE]
   }
 
   for (indep_var in indep) {
@@ -247,8 +262,21 @@ crosstable_finalize_variable_output <- function(out, dep_var, data) {
 
 
 # Helper function: Process a single dependent variable
-crosstable_process_dep <- function(data, dep_var, indep, showNA, call) {
-  out <- crosstable_prepare_data(data, dep_var, indep, showNA)
+crosstable_process_dep <- function(
+  data,
+  dep_var,
+  indep,
+  showNA,
+  call,
+  categories_treated_as_na = NULL
+) {
+  out <- crosstable_prepare_data(
+    data,
+    dep_var,
+    indep,
+    showNA,
+    categories_treated_as_na = categories_treated_as_na
+  )
   if (nrow(out) == 0) {
     return(crosstable_empty_output(dep_var, indep, data = data))
   }
@@ -261,6 +289,10 @@ crosstable_process_dep <- function(data, dep_var, indep, showNA, call) {
     levels(out[[".category"]])
   } else {
     sort(unique(out[[".category"]]))
+  }
+  # Dropped with showNA = "never", as NA is (#655)
+  if (showNA == "never") {
+    fct_lvls <- setdiff(fct_lvls, categories_treated_as_na)
   }
 
   #out <- out[rlang::inject(order(!!!out[, c(indep, ".category"), drop = FALSE])), , drop = FALSE]
@@ -292,9 +324,23 @@ crosstable_process_dep <- function(data, dep_var, indep, showNA, call) {
 
 
 # Helper function: Generate crosstables for dependent variables
-crosstable_loop_over_deps <- function(data, dep_cols, indep, showNA, call) {
+crosstable_loop_over_deps <- function(
+  data,
+  dep_cols,
+  indep,
+  showNA,
+  call,
+  categories_treated_as_na = NULL
+) {
   lapply(stats::setNames(dep_cols, dep_cols), function(dep_var) {
-    crosstable_process_dep(data, dep_var, indep, showNA, call)
+    crosstable_process_dep(
+      data,
+      dep_var,
+      indep,
+      showNA,
+      call,
+      categories_treated_as_na = categories_treated_as_na
+    )
   })
 }
 
@@ -367,6 +413,7 @@ crosstable.data.frame <- function(
   showNA = eval(formals(makeme)$showNA),
   totals = eval(formals(makeme)$totals),
   translations = eval(formals(makeme)$translations),
+  categories_treated_as_na = NULL,
   ...,
   call = rlang::caller_env()
 ) {
@@ -392,7 +439,14 @@ crosstable.data.frame <- function(
   }
 
   # Generate crosstables for each dependent variable
-  output <- crosstable_loop_over_deps(data, dep_cols, indep, showNA, call)
+  output <- crosstable_loop_over_deps(
+    data,
+    dep_cols,
+    indep,
+    showNA,
+    call,
+    categories_treated_as_na = categories_treated_as_na
+  )
 
   # Combine and arrange results
   result <- crosstable_finalize_output(output, indep, indep_labels, dep_cols)

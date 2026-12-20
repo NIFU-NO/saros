@@ -176,7 +176,9 @@ Decimal marker, some might prefer a comma ',' or something else entirely.}
 
 \verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Categories that should be treated as NA.}
+Categories treated as NA: left out of the mean and median, and shown
+or dropped as NA is under \code{showNA}. \code{\link[=makeme]{makeme()}} also leaves them out
+of its \verb{hide_for_crowd_if_*} rules.}
 
 \item{label_separator}{\emph{How to separate main question from sub-question}
 
