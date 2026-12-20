@@ -12,7 +12,9 @@ n_range(
   mesos_group = NULL,
   crowd = NULL,
   glue_template_1 = "{n}",
-  glue_template_2 = "[{n[1]}-{n[2]}]"
+  glue_template_2 = "[{n[1]}-{n[2]}]",
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE
 )
 }
 \arguments{
@@ -26,15 +28,21 @@ split dataset.}
 \item{mesos_group}{Optional, NULL or string specifying value in \code{mesos_var}
 indicating the target group.}
 
-\item{crowd}{\code{NULL} (default) or a string, one of \code{"all"}, \code{"target"} or
-\code{"others"}: whose rows to count. \code{"target"} counts the rows where
-\code{mesos_var} equals \code{mesos_group}, \code{"others"} the rows where it does not,
+\item{crowd}{\code{NULL} (default) or a string, one of \code{"all"}, \code{"target"},
+\code{"others"} or \code{"parent"}: whose rows to count. \code{"target"} counts the rows
+where \code{mesos_var} equals \code{mesos_group}, \code{"others"} the rows where it does
+not, \code{"parent"} the rows of the target's parent unit as in \code{\link[=makeme]{makeme()}},
 and \code{"all"} every row whatever \code{mesos_var} and \code{mesos_group} are. \code{NULL}
 means \code{"target"} when \code{mesos_group} is given and \code{"all"} when it is not.
-\code{"target"} and \code{"others"} need both \code{mesos_var} and \code{mesos_group}.}
+\code{"target"}, \code{"others"} and \code{"parent"} need both \code{mesos_var} and
+\code{mesos_group}, and \code{"parent"} also \code{mesos_parent_var}.}
 
 \item{glue_template_1, glue_template_2}{String, for the case of a single
 value (1) or a range with minimum-maximum of values (2).}
+
+\item{mesos_parent_var, parent_includes_target}{The column of the parent
+units and whether the parent includes the target, for
+\code{crowd = "parent"}, as in \code{\link[=makeme]{makeme()}}.}
 }
 \value{
 String.
@@ -46,7 +54,7 @@ the smallest and largest count when the dependent variables differ.
 
 With \code{mesos_var} and \code{mesos_group} the count is that of the target group,
 as \code{\link[=makeme]{makeme()}} draws it for \code{crowd = "target"}. Set \code{crowd} to count the
-others, or everyone, instead.
+others, the target's parent unit, or everyone, instead.
 }
 \examples{
 n_range(data = ex_survey, dep = b_1:b_3, indep = x1_sex)

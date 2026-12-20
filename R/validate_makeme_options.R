@@ -62,7 +62,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
   one_of <- function(values) {
     cli::format_inline("one of {.or {.val {values}}}")
   }
-  crowds <- c("target", "others", "all")
+  crowds <- c("target", "others", "parent", "all")
   some_crowds <- cli::format_inline("one or more of {.and {.val {crowds}}}")
   colours <- "`NULL`, a function, or a character vector of colours"
 
@@ -95,6 +95,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         expected = paste0("`NULL`, or ", some_crowds)
       ),
       path = list(fun = validate_string_rule(null_allowed = TRUE)),
+      mesos_parent_var = list(fun = validate_string_rule(null_allowed = TRUE)),
       hide_log = list(fun = validate_string_rule(null_allowed = TRUE)),
       label_separator = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
       labels_always_at_top = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
@@ -107,6 +108,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       require_common_categories = list(fun = validate_bool_rule()),
       simplify_output = list(fun = validate_bool_rule()),
       record_hidden = list(fun = validate_bool_rule()),
+      parent_includes_target = list(fun = validate_bool_rule()),
       descend = list(fun = validate_bool_rule()),
       vertical = list(fun = validate_bool_rule()),
       hide_for_crowd_if_all_na = list(fun = validate_bool_rule()),
@@ -264,14 +266,30 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
   }
 
   if (
-    any(c("target", "others") %in% params$crowd) &&
+    any(c("target", "others", "parent") %in% params$crowd) &&
       !(rlang::is_string(params$mesos_var) &&
         rlang::is_string(params$mesos_group))
   ) {
     cli::cli_abort(
-      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'} or {.val 'others'}.",
+      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg crowd} contains {.val 'target'}, {.val 'others'} or {.val 'parent'}.",
       call = call
     )
+  }
+
+  # The parent crowd needs the column of the parents (#658)
+  if ("parent" %in% params$crowd) {
+    if (!rlang::is_string(params$mesos_parent_var)) {
+      cli::cli_abort(
+        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd} contains {.val parent}.",
+        call = call
+      )
+    }
+    if (!params$mesos_parent_var %in% colnames(params$data)) {
+      cli::cli_abort(
+        "{.arg mesos_parent_var}: {.var {params$mesos_parent_var}} not found in data.",
+        call = call
+      )
+    }
   }
 
   if (rlang::is_string(params$mesos_var)) {

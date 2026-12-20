@@ -88,6 +88,7 @@ language_settings_nb <- function() {
         crowd_all = "Alle",
         crowd_target = "Enheten",
         crowd_others = "Alle andre",
+        crowd_parent = "Overordnet enhet",
         hidden_note = paste0(fail, "."),
         hidden_note_some_prefix = paste0(fail, ": "),
         hidden_note_some_suffix = ".",

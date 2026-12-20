@@ -92,7 +92,7 @@ testthat::test_that("an enumerated argument lists its values", {
       mesos_var = "f_uni",
       mesos_group = "Uni of A"
     ),
-    "crowd.*must be one or more of \"target\", \"others\", and \"all\""
+    "crowd.*must be one or more of \"target\", \"others\", \"parent\", and \"all\""
   )
 })
 

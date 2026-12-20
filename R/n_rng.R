@@ -41,9 +41,10 @@ resolve_n_rng_crowd <- function(
   crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
+  mesos_parent_var = NULL,
   call = rlang::caller_env()
 ) {
-  crowds <- c("all", "target", "others")
+  crowds <- c("all", "target", "others", "parent")
   inferred <- is.null(crowd)
   if (inferred) {
     crowd <- if (is.null(mesos_group)) "all" else "target"
@@ -84,6 +85,20 @@ resolve_n_rng_crowd <- function(
       call = call
     )
   }
+  if (crowd == "parent") {
+    if (!rlang::is_string(mesos_parent_var)) {
+      cli::cli_abort(
+        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd} is {.val parent}.",
+        call = call
+      )
+    }
+    if (!mesos_parent_var %in% colnames(data)) {
+      cli::cli_abort(
+        "{.arg mesos_parent_var}: {.val {mesos_parent_var}} not found in {.arg data}.",
+        call = call
+      )
+    }
+  }
   crowd
 }
 
@@ -92,12 +107,17 @@ resolve_n_rng_crowd <- function(
 #'
 #' @param data Dataset
 #' @param dep,indep Character vector, names of (in)dependent variables
-#' @param crowd `NULL` (default) or a string, one of `"all"`, `"target"` or
-#'   `"others"`: whose rows to count. `"target"` counts the rows where
-#'   `mesos_var` equals `mesos_group`, `"others"` the rows where it does not,
+#' @param crowd `NULL` (default) or a string, one of `"all"`, `"target"`,
+#'   `"others"` or `"parent"`: whose rows to count. `"target"` counts the rows
+#'   where `mesos_var` equals `mesos_group`, `"others"` the rows where it does
+#'   not, `"parent"` the rows of the target's parent unit as in [makeme()],
 #'   and `"all"` every row whatever `mesos_var` and `mesos_group` are. `NULL`
 #'   means `"target"` when `mesos_group` is given and `"all"` when it is not.
-#'   `"target"` and `"others"` need both `mesos_var` and `mesos_group`.
+#'   `"target"`, `"others"` and `"parent"` need both `mesos_var` and
+#'   `mesos_group`, and `"parent"` also `mesos_parent_var`.
+#' @param mesos_parent_var,parent_includes_target The column of the parent
+#'   units and whether the parent includes the target, for
+#'   `crowd = "parent"`, as in [makeme()].
 #' @param mesos_var Optional, NULL or string specifying name of variable used to
 #'   split dataset.
 #' @param mesos_group Optional, NULL or string specifying value in `mesos_var`
@@ -115,6 +135,8 @@ n_rng <- function(
   crowd = NULL,
   mesos_var = NULL,
   mesos_group = NULL,
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE,
   glue_template_1 = "{n}",
   glue_template_2 = "[{n[1]}-{n[2]}]",
   call = rlang::caller_env()
@@ -135,6 +157,7 @@ n_rng <- function(
     crowd = crowd,
     mesos_var = mesos_var,
     mesos_group = mesos_group,
+    mesos_parent_var = mesos_parent_var,
     call = call
   )
 
@@ -142,7 +165,10 @@ n_rng <- function(
     data = data,
     crwd = crowd,
     mesos_var = mesos_var,
-    mesos_group = mesos_group
+    mesos_group = mesos_group,
+    mesos_parent_var = mesos_parent_var,
+    parent_includes_target = parent_includes_target,
+    call = call
   )
   # A row with no value for mesos_var is in neither the target nor the others,
   # as in makeme(), which subsets with dplyr::filter()
@@ -196,7 +222,7 @@ n_rng <- function(
 #'
 #' With `mesos_var` and `mesos_group` the count is that of the target group,
 #' as [makeme()] draws it for `crowd = "target"`. Set `crowd` to count the
-#' others, or everyone, instead.
+#' others, the target's parent unit, or everyone, instead.
 #'
 #' @inheritParams n_rng
 #' @param dep,indep Tidyselect syntax
@@ -223,7 +249,9 @@ n_range <- function(
   mesos_group = NULL,
   crowd = NULL,
   glue_template_1 = "{n}",
-  glue_template_2 = "[{n[1]}-{n[2]}]"
+  glue_template_2 = "[{n[1]}-{n[2]}]",
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE
 ) {
   dep_enq <- rlang::enquo(arg = dep)
   dep_pos <- tidyselect::eval_select(dep_enq, data = data)
@@ -247,6 +275,8 @@ n_range <- function(
     crowd = args$crowd,
     mesos_var = args$mesos_var,
     mesos_group = args$mesos_group,
+    mesos_parent_var = args$mesos_parent_var,
+    parent_includes_target = args$parent_includes_target,
     glue_template_1 = args$glue_template_1,
     glue_template_2 = args$glue_template_2
   )
