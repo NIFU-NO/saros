@@ -9,6 +9,10 @@ crosstable_prepare_data_svy <- function(data, dep_var, indep, showNA) {
     col <- srvyr::pull(out, .data$.category)
   }
 
+  # The value of each answer for the mean and median, before a missing
+  # answer becomes the level "NA": see crosstable_prepare_data() (#680)
+  out <- srvyr::mutate(out, .saros_value = crosstable_value(.data$.category))
+
   if (showNA == "always" || (showNA == "ifany" && anyNA(col))) {
     out <- srvyr::mutate(
       out,
@@ -52,7 +56,7 @@ crosstable_calculate_means_svy <- function(data, indep) {
     # INTENTIONAL: see the note in crosstable_calculate_means() — the mean is
     # taken over ordinal factor level codes, not over the label text (#577).
     .mean = srvyr::survey_mean(
-      suppressWarnings(as.numeric(.data$.category)),
+      .data$.saros_value,
       na.rm = TRUE
     ),
     .count_per_dep = NA_integer_, # Placeholder
@@ -74,7 +78,7 @@ crosstable_calculate_medians_svy <- function(data, indep) {
     # INTENTIONAL: see the note in crosstable_calculate_means() — the median
     # is taken over ordinal factor level codes, not over the label text (#577).
     .median = srvyr::survey_median(
-      suppressWarnings(as.numeric(.data$.category)),
+      .data$.saros_value,
       na.rm = TRUE
     ),
     .count_per_dep = NA_integer_, # Placeholder
