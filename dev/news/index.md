@@ -303,6 +303,15 @@ behave differently is listed here as it lands.
 ### Bug Fixes
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  no longer stops with the error
+  `Each row in x must match at most 1 row in y` when `sort_dep_by` is a
+  single category and `indep` is set, as in
+  `makeme(ex_survey, dep = p_1:p_4, indep = x1_sex, sort_dep_by = "Strongly agree")`.
+  The questions are now sorted by the count of that category summed over
+  the groups of `indep`, as they already were for several categories and
+  are without `indep`
+  ([\#695](https://github.com/NIFU-NO/saros/issues/695))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   now works with survey data, which
   [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has listed as possible since 1.x. Every call with a `tbl_svy` from
