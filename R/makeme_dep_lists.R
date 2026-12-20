@@ -40,7 +40,7 @@ dep_share_keys <- function() {
 #' Check the Arguments That Choose the Questions
 #'
 #' Internal helper of [setup_and_validate_makeme_args()], after the rules of
-#' [validate_makeme_options()] have passed. A `sort_dep_by` that is not
+#' `validate_makeme_options()` have passed. A `sort_dep_by` that is not
 #' character is left to the sorting code, which names it (#651).
 #'
 #' @param args List of makeme function arguments.

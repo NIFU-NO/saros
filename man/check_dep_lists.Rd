@@ -16,7 +16,7 @@ check_dep_lists(args, call = rlang::caller_env())
 }
 \description{
 Internal helper of \code{\link[=setup_and_validate_makeme_args]{setup_and_validate_makeme_args()}}, after the rules of
-\code{\link[=validate_makeme_options]{validate_makeme_options()}} have passed. A \code{sort_dep_by} that is not
+\code{validate_makeme_options()} have passed. A \code{sort_dep_by} that is not
 character is left to the sorting code, which names it (#651).
 }
 \keyword{internal}
