@@ -77,6 +77,31 @@ behave differently is listed here as it lands.
 ### New Features
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  can now show only the questions with the highest or the lowest
+  results, and sort the questions by how far a group is from a reference
+  crowd ([\#661](https://github.com/NIFU-NO/saros/issues/661)).
+  `dep_first_n` and `dep_last_n` keep the first or last *n* questions in
+  the order of `sort_dep_by` and `descend`: with
+  `sort_dep_by = ".upper"`, `dep_first_n = 5` keeps the five questions
+  with the largest share in the upper categories, and `dep_last_n = 5`
+  the five with the smallest. `sort_dep_reference` names the crowd to
+  compare with, such as `"all"` for the national result, and sorts by
+  the difference in the share, `.mean` or `.median` that `sort_dep_by`
+  names; `sort_dep_difference = "absolute"` sorts by its size, so that
+  `dep_first_n` keeps the questions where the group is furthest from the
+  reference in either direction. The first crowd in `crowd` chooses the
+  questions, and every crowd shows the same questions in the same order.
+  A question hidden for any of the crowds, or for the reference, is
+  never chosen. Questions with equal results keep their order in `dep`,
+  so exactly *n* are kept, and the first and the last never share a
+  question: with fewer than 2*n* questions, the first take the first
+  half, rounded up, and the last the rest. This works for figures and
+  tables of categorical questions (`cat_plot_html`, `cat_table_html`,
+  `cat_plot_docx`, `cat_table_docx`), and sorts ordered factors too,
+  which `sort_dep_by` on its own leaves in their order. See the section
+  *First and last questions* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has a new crowd, `"parent"`: the rest of the unit above the target,
   such as the other programmes of the target’s institution
   ([\#658](https://github.com/NIFU-NO/saros/issues/658)).

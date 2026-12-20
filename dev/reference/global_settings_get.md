@@ -184,6 +184,18 @@ global_settings_get()
 #> $descend_indep
 #> [1] FALSE
 #> 
+#> $sort_dep_reference
+#> NULL
+#> 
+#> $sort_dep_difference
+#> [1] "signed"   "absolute"
+#> 
+#> $dep_first_n
+#> NULL
+#> 
+#> $dep_last_n
+#> NULL
+#> 
 #> $labels_always_at_top
 #> NULL
 #> 

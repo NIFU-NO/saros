@@ -65,6 +65,10 @@ makeme(
   sort_by = NULL,
   descend = TRUE,
   descend_indep = FALSE,
+  sort_dep_reference = NULL,
+  sort_dep_difference = c("signed", "absolute"),
+  dep_first_n = NULL,
+  dep_last_n = NULL,
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
@@ -946,6 +950,43 @@ makeme(
   the display order while preserving the inherent level ordering. See
   `arrange_section_by` for sorting of report sections.
 
+- sort_dep_reference:
+
+  *Sort by the difference from a crowd*
+
+  `scalar<character>` // *default:* `NULL` (`optional`)
+
+  One of `"all"`, `"target"`, `"others"` and `"parent"`. The questions
+  are then sorted by how far the crowd that chooses them is from this
+  one in what `sort_dep_by` measures: a share (`".top"`, `".upper"`,
+  `".mid_upper"`, `".mid_lower"`, `".lower"`, `".bottom"`, or one or
+  more categories), `".mean"` or `".median"`. The reference need not be
+  in `crowd`. See the section "First and last questions".
+
+- sort_dep_difference:
+
+  *How to sort by the difference*
+
+  `scalar<character>` // *default:* `"signed"` (`optional`)
+
+  With `sort_dep_reference`: `"signed"` sorts by the difference itself,
+  so that with `descend = TRUE` the questions where the crowd is
+  furthest above the reference come first and those where it is furthest
+  below come last. `"absolute"` sorts by its size, so that the questions
+  where the crowd is furthest from the reference, in either direction,
+  come first.
+
+- dep_first_n, dep_last_n:
+
+  *Keep the first or last questions*
+
+  `scalar<integer>` // *default:* `NULL` (`optional`)
+
+  Keep only the first or the last `n` questions in the sorted order: for
+  example, with `sort_dep_by = ".upper"`, the five questions with the
+  largest and the five with the smallest share in the upper categories.
+  See the section "First and last questions".
+
 - labels_always_at_top, labels_always_at_bottom:
 
   *Top/bottom variables*
@@ -1127,6 +1168,42 @@ makeme(
 
 ggplot-object, optionally an extended ggplot object with ggiraph
 features.
+
+## First and last questions
+
+`dep_first_n` and `dep_last_n` keep the first or last *n* questions in
+the order of `sort_dep_by` and `descend`, or of the difference from
+`sort_dep_reference`. With `descend = TRUE`, the default, and
+`sort_dep_by = ".upper"`, `dep_first_n = 5` keeps the five questions
+with the largest share in the upper categories and `dep_last_n = 5` the
+five with the smallest. The first come first in a table and at the top
+of a figure.
+
+- The first crowd in `crowd` chooses the questions; with
+  `sort_dep_reference`, the first crowd in `crowd` that is not the
+  reference. Every crowd then shows the same questions, in the same
+  order.
+
+- A question hidden for any of the crowds, or for the reference, is not
+  among those to choose from.
+
+- Questions with the same result keep their order in `dep`, so that
+  exactly *n* are kept.
+
+- The first and the last questions never overlap, also when they are
+  made by two calls: with fewer than 2*n* questions to choose from, the
+  first take the first half, rounded up, and the last the rest.
+
+- The questions are sorted also when they are ordered factors, which
+  `sort_dep_by` on its own leaves in their order.
+
+- They work for the output types `"cat_plot_html"`, `"cat_table_html"`,
+  `"cat_plot_docx"` and `"cat_table_docx"`.
+
+- `record_hidden` reports only on the questions kept.
+
+`sort_dep_reference` without `dep_first_n` and `dep_last_n` keeps every
+question and sorts them by the difference.
 
 ## Hide log
 

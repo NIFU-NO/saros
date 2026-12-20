@@ -117,6 +117,10 @@
 <span>  sort_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  descend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  descend_indep <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  sort_dep_reference <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sort_dep_difference <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"signed"</span>, <span class="st">"absolute"</span><span class="op">)</span>,</span>
+<span>  dep_first_n <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dep_last_n <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels_always_at_top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels_always_at_bottom <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  table_wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -789,6 +793,37 @@ display order while preserving the inherent level ordering.
 See <code>arrange_section_by</code> for sorting of report sections.</p></dd>
 
 
+<dt id="arg-sort-dep-reference">sort_dep_reference<a class="anchor" aria-label="anchor" href="#arg-sort-dep-reference"></a></dt>
+<dd><p><em>Sort by the difference from a crowd</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>One of <code>"all"</code>, <code>"target"</code>, <code>"others"</code> and <code>"parent"</code>. The questions
+are then sorted by how far the crowd that chooses them is from this one
+in what <code>sort_dep_by</code> measures: a share (<code>".top"</code>, <code>".upper"</code>,
+<code>".mid_upper"</code>, <code>".mid_lower"</code>, <code>".lower"</code>, <code>".bottom"</code>, or one or more
+categories), <code>".mean"</code> or <code>".median"</code>. The reference need not be in
+<code>crowd</code>. See the section "First and last questions".</p></dd>
+
+
+<dt id="arg-sort-dep-difference">sort_dep_difference<a class="anchor" aria-label="anchor" href="#arg-sort-dep-difference"></a></dt>
+<dd><p><em>How to sort by the difference</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"signed"</code> (<code>optional</code>)</p>
+<p>With <code>sort_dep_reference</code>: <code>"signed"</code> sorts by the difference itself,
+so that with <code>descend = TRUE</code> the questions where the crowd is furthest
+above the reference come first and those where it is furthest below
+come last. <code>"absolute"</code> sorts by its size, so that the questions where
+the crowd is furthest from the reference, in either direction, come
+first.</p></dd>
+
+
+<dt id="arg-dep-first-n-dep-last-n">dep_first_n, dep_last_n<a class="anchor" aria-label="anchor" href="#arg-dep-first-n-dep-last-n"></a></dt>
+<dd><p><em>Keep the first or last questions</em></p>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Keep only the first or the last <code>n</code> questions in the sorted order: for
+example, with <code>sort_dep_by = ".upper"</code>, the five questions with the
+largest and the five with the smallest share in the upper categories.
+See the section "First and last questions".</p></dd>
+
+
 <dt id="arg-labels-always-at-top-labels-always-at-bottom">labels_always_at_top, labels_always_at_bottom<a class="anchor" aria-label="anchor" href="#arg-labels-always-at-top-labels-always-at-bottom"></a></dt>
 <dd><p><em>Top/bottom variables</em></p>
 <p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
@@ -922,6 +957,34 @@ legend text.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>ggplot-object, optionally an extended ggplot object with ggiraph features.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="first-and-last-questions">First and last questions<a class="anchor" aria-label="anchor" href="#first-and-last-questions"></a></h2>
+
+
+<p><code>dep_first_n</code> and <code>dep_last_n</code> keep the first or last <em>n</em> questions in
+the order of <code>sort_dep_by</code> and <code>descend</code>, or of the difference from
+<code>sort_dep_reference</code>. With <code>descend = TRUE</code>, the default, and
+<code>sort_dep_by = ".upper"</code>, <code>dep_first_n = 5</code> keeps the five questions with
+the largest share in the upper categories and <code>dep_last_n = 5</code> the five
+with the smallest. The first come first in a table and at the top of a
+figure.</p><ul><li><p>The first crowd in <code>crowd</code> chooses the questions; with
+<code>sort_dep_reference</code>, the first crowd in <code>crowd</code> that is not the
+reference. Every crowd then shows the same questions, in the same order.</p></li>
+<li><p>A question hidden for any of the crowds, or for the reference, is not
+among those to choose from.</p></li>
+<li><p>Questions with the same result keep their order in <code>dep</code>, so that
+exactly <em>n</em> are kept.</p></li>
+<li><p>The first and the last questions never overlap, also when they are made
+by two calls: with fewer than 2<em>n</em> questions to choose from, the first
+take the first half, rounded up, and the last the rest.</p></li>
+<li><p>The questions are sorted also when they are ordered factors, which
+<code>sort_dep_by</code> on its own leaves in their order.</p></li>
+<li><p>They work for the output types <code>"cat_plot_html"</code>, <code>"cat_table_html"</code>,
+<code>"cat_plot_docx"</code> and <code>"cat_table_docx"</code>.</p></li>
+<li><p><code>record_hidden</code> reports only on the questions kept.</p></li>
+</ul><p><code>sort_dep_reference</code> without <code>dep_first_n</code> and <code>dep_last_n</code> keeps every
+question and sorts them by the difference.</p>
     </div>
     <div class="section level2">
     <h2 id="hide-log">Hide log<a class="anchor" aria-label="anchor" href="#hide-log"></a></h2>
