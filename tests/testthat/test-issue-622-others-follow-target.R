@@ -91,12 +91,13 @@ testthat::test_that("the all crowd follows the target only when asked to", {
   testthat::expect_equal(cities(out$All), c("Bejing", "Budapest"))
 })
 
-testthat::test_that("the others on their own are unaffected", {
+testthat::test_that("the others on their own follow the target too", {
+  # Until #649 they showed Brussels here, next to a target that could not
   data <- mesos_data()
   data$b_2[data$f_uni == "Uni of A"] <- NA
 
   out <- crowd_tables(data, dep = b_1:b_3, crowd = "others")
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Brussels", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
 })
 
 testthat::test_that("the others are dropped when the target yields no output at all", {

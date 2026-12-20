@@ -129,8 +129,10 @@ Choose whether to produce results for target (mesos) group, others, all, or
 combinations of these. \code{"others"} is the complement of \code{"target"}, so a
 variable hidden for the target by any of the \verb{hide_for_crowd_if_*} rules
 is hidden for the others as well: a comparison group is of no use without
-the group it is compared with. \code{hide_for_all_crowds_if_hidden_for_crowd}
-extends that to the remaining crowds.}
+the group it is compared with. This holds whether or not \code{"target"} is
+in \code{crowd}: for the others alone, the target is worked out but not
+shown. \code{hide_for_all_crowds_if_hidden_for_crowd} extends that to the
+remaining crowds.}
 
 \item{mesos_var}{\emph{Variable in \code{data} indicating groups to tailor reports for}
 
