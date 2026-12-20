@@ -18,8 +18,8 @@ crowd_plots_as_tabset(
 Typically created with \code{makeme(crowd = c("target", "others"))}. A single
 plot, which is what \code{\link[=makeme]{makeme()}} returns for one crowd, is an error, and
 so is an element without a name. An empty data frame, which is what
-\code{\link[=makeme]{makeme()}} returns when no crowd has anything to show, gives a warning
-and no output.}
+\code{\link[=makeme]{makeme()}} returns when no crowd has anything to show, gives no output
+and no warning. An empty list gives a warning.}
 
 \item{plot_type}{Character. Type of plots in the list. One of:
 \itemize{

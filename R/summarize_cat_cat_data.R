@@ -418,6 +418,12 @@ apply_legacy_sorting_adjustments <- function(
 #'   the defaults already filled in. This function fills in nothing itself:
 #'   called directly with a partial list, the entries left out are `NULL`.
 #' @param full_category_levels Optional character vector of all category levels across crowds (for consistent colors)
+#' @param digits *Decimal places*
+#'
+#'   `scalar<integer>` // *default:* `0` (`optional`)
+#'
+#'   Number of decimal places. [makeme()] passes its own `digits`, which it
+#'   works out from its data label when it is `NULL`.
 #' @param call *Internal call*
 #'
 #'   `obj:<call>` // *Default:* `rlang::caller_env()` (`optional`)

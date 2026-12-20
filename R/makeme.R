@@ -290,9 +290,12 @@
 #'
 #' @param digits *Decimal places*
 #'
-#'   `scalar<integer>` // *default:* `0L` (`optional`)
+#'   `scalar<integer>` // *default:* `NULL` (`optional`)
 #'
-#'   Number of decimal places.
+#'   Number of decimal places. `NULL` gives 2 for `data_label = "proportion"`
+#'   and 0 for every other data label. A number is used as given; below 2
+#'   for proportions it gives a warning, since a proportion rounded to a
+#'   whole number is 0 or 1.
 #'
 #' @param data_label_decimal_symbol *Decimal symbol*
 #'
@@ -595,7 +598,7 @@ makeme <-
     hide_label_if_prop_below = .01,
     inverse = FALSE,
     vertical = FALSE,
-    digits = 0,
+    digits = NULL,
     data_label_decimal_symbol = ".",
     x_axis_label_width = 25,
     strip_width = 25,

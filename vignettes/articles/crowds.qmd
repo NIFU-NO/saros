@@ -360,8 +360,10 @@ and not a list. Adding `simplify_output = FALSE` to the call gives the list in
 every version.
 
 When no crowd has anything to show, the result is an empty data frame.
-`crowd_plots_as_tabset()` then prints nothing and gives a warning, and
-`crowd_tables_as_tabset()` prints nothing.
+`crowd_plots_as_tabset()` and `crowd_tables_as_tabset()` then print nothing.
+`txt_from_cat_mesos_plots()` returns no sentence, without a warning, when
+fewer than two crowds are left to compare. `hidden_note()` can tell the
+reader why (saros 2.0.0.9000 and later).
 
 ```{r}
 #| include: false
