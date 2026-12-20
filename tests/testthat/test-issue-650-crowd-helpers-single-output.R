@@ -70,7 +70,8 @@ testthat::test_that("what makeme() returns when no crowd is left still prints no
   out <- testthat::capture_output(result <- crowd_tables_as_tabset(none))
   testthat::expect_identical(out, "")
   testthat::expect_null(result)
-  testthat::expect_warning(crowd_plots_as_tabset(none), "empty")
+  # Without a warning since #654: the hiding rules working
+  testthat::expect_no_warning(crowd_plots_as_tabset(none))
 })
 
 testthat::test_that("an element without a name is an error that says which", {

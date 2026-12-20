@@ -233,12 +233,20 @@ txt_from_cat_mesos_plots <- function(
     }
   }
 
+  # What makeme() returns when its hiding rules leave fewer than two crowds:
+  # the empty data frame of no crowd, or a named list with the plot of the
+  # one crowd that is left. That is the rules working, not a mistake, so
+  # there is nothing to compare and nothing to warn about (#654).
+  if (fewer_than_two_crowds(args$plots)) {
+    return(args$fallback_string)
+  }
+
   # Validate plots argument
   if (!is.list(args$plots)) {
     cli::cli_warn(
       c(
         "{.arg plots} must be a list, not {.cls {class(args$plots)}}.",
-        "i" = "Returning {.val {args$fallback_string}}."
+        "i" = "Returning {.arg fallback_string}."
       )
     )
     return(args$fallback_string)
@@ -248,7 +256,7 @@ txt_from_cat_mesos_plots <- function(
     cli::cli_warn(
       c(
         "{.arg plots} must contain at least 2 elements, not {length(args$plots)}.",
-        "i" = "Returning {.val {args$fallback_string}}."
+        "i" = "Returning {.arg fallback_string}."
       )
     )
     return(args$fallback_string)
@@ -296,7 +304,7 @@ txt_from_cat_mesos_plots <- function(
       c(
         "{.arg plots} elements {missing_data} do not contain plot data.",
         "i" = "Each element must be a data frame or have a {.field data} component.",
-        "i" = "Returning {.val {args$fallback_string}}."
+        "i" = "Returning {.arg fallback_string}."
       )
     )
     return(args$fallback_string)
@@ -323,7 +331,7 @@ txt_from_cat_mesos_plots <- function(
       c(
         "{.field .category_order} column is missing or all NA in plot data.",
         "i" = "Cannot determine category ordering for comparison.",
-        "i" = "Returning {.val {args$fallback_string}}."
+        "i" = "Returning {.arg fallback_string}."
       )
     )
     return(args$fallback_string)
