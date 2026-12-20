@@ -152,6 +152,35 @@ behave differently is listed here as it lands.
   download of the data has them. See the section *Side columns* of
   [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  can now put the current survey cycle next to the previous one, for the
+  questions that can be compared
+  ([\#659](https://github.com/NIFU-NO/saros/issues/659)). With both
+  cycles in `data`, `cycle_var` names the column of the cycle, such as
+  the year, and `cycle_current` and `cycle_previous` its values; the
+  rows of other cycles are left out. The cycle takes the place of
+  `indep`: a bar for each cycle, the current on top, or with
+  `cycle_display = "panel"` a panel for each; in a table the current
+  cycle comes first. The hide rules are applied to each cycle on its
+  own: before, with the cycle as `indep`, they counted the answers of
+  both cycles together, so a group with 3 answers in one cycle and 15 in
+  the other passed a threshold of 5. A question hidden in the current
+  cycle is not shown. Its previous cycle is shown only when the question
+  is in `cycle_comparable` (by default every question in `dep`) and
+  passes the hide rules in the previous cycle too, for the crowd and for
+  the crowds it follows, such as the target for the others. The rule is
+  applied to each crowd of `crowd`. `side_columns = "change"` shows the
+  change in the mean on the bar of the current cycle, and `"change_pp"`
+  the change in percentage points in the categories of `sort_dep_by`,
+  such as `".upper"`; the cell is empty when the previous cycle is not
+  shown. The new `translations` entries `side_heading_change` and
+  `side_heading_change_pp` head them (“Endring” and “Endring (%-poeng)”
+  with `global_settings_set_language("nb")`). `dep_first_n`,
+  `dep_last_n` and `sort_dep_reference` rank the questions by the
+  current cycle. It works for `cat_plot_html`, `cat_table_html`,
+  `cat_plot_docx` and `cat_table_docx`, and with survey data; `indep`
+  cannot be used with it. See the section *Survey cycles* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has a new crowd, `"parent"`: the rest of the unit above the target,
   such as the other programmes of the target’s institution
   ([\#658](https://github.com/NIFU-NO/saros/issues/658)).

@@ -211,6 +211,21 @@ global_settings_get()
 #> $side_columns
 #> NULL
 #> 
+#> $cycle_var
+#> NULL
+#> 
+#> $cycle_current
+#> NULL
+#> 
+#> $cycle_previous
+#> NULL
+#> 
+#> $cycle_comparable
+#> NULL
+#> 
+#> $cycle_display
+#> [1] "bars"  "panel"
+#> 
 #> $labels_always_at_top
 #> NULL
 #> 
@@ -379,6 +394,12 @@ global_settings_get()
 #> 
 #> $translations$side_heading_mean_crowd
 #> [1] "Mean, %s"
+#> 
+#> $translations$side_heading_change
+#> [1] "Change"
+#> 
+#> $translations$side_heading_change_pp
+#> [1] "Change (pp)"
 #> 
 #> $translations$totals_name
 #> [1] "Total"

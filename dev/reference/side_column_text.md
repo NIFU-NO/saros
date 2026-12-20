@@ -24,5 +24,6 @@ side_column_text(values, key, decimal_symbol = ".")
 
 ## Value
 
-A character vector: a mean with 1 decimal, a share in percent without
-decimals, and `""` for `NA`.
+A character vector: a mean with 1 decimal, a share in percent and a
+change in percentage points without decimals, a change with its sign,
+and `""` for `NA`.

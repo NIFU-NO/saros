@@ -126,6 +126,11 @@
 <span>  theme_positive <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  theme_min_answered <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  side_columns <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cycle_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cycle_current <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cycle_previous <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cycle_comparable <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  cycle_display <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bars"</span>, <span class="st">"panel"</span><span class="op">)</span>,</span>
 <span>  labels_always_at_top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels_always_at_bottom <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  table_wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -160,7 +165,8 @@
 <span>    table_heading_sd <span class="op">=</span> <span class="st">"SD"</span>, table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>,</span>
 <span>    table_heading_min <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, table_heading_theme <span class="op">=</span> <span class="st">"Theme"</span>,</span>
 <span>    table_heading_share <span class="op">=</span> <span class="st">"Share (%)"</span>, side_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>, side_heading_share_na</span>
-<span>    <span class="op">=</span> <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span> <span class="st">"Mean, %s"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>    <span class="op">=</span> <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span> <span class="st">"Mean, %s"</span>, side_heading_change <span class="op">=</span></span>
+<span>    <span class="st">"Change"</span>, side_heading_change_pp <span class="op">=</span> <span class="st">"Change (pp)"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -873,7 +879,39 @@ bars, one line for each bar, in the order given. <code>"mean"</code> is the mean
 of the question, <code>"share_na"</code> the share of the answers in
 <code>categories_treated_as_na</code>, in percent, and <code>"mean_all"</code>,
 <code>"mean_target"</code>, <code>"mean_others"</code> and <code>"mean_parent"</code> the mean of that
-crowd. See the section "Side columns".</p></dd>
+crowd. With <code>cycle_var</code>, <code>"change"</code> is the change in the mean from the
+previous cycle, and <code>"change_pp"</code> the change in percentage points in the
+categories of <code>sort_dep_by</code>. See the sections "Side columns" and "Survey
+cycles".</p></dd>
+
+
+<dt id="arg-cycle-var">cycle_var<a class="anchor" aria-label="anchor" href="#arg-cycle-var"></a></dt>
+<dd><p><em>Variable in <code>data</code> with the survey cycle</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Column of <code>data</code> with the survey cycle of each row, such as the year,
+to compare the current cycle with the previous one. It takes the place
+of <code>indep</code>. See the section "Survey cycles".</p></dd>
+
+
+<dt id="arg-cycle-current-cycle-previous">cycle_current, cycle_previous<a class="anchor" aria-label="anchor" href="#arg-cycle-current-cycle-previous"></a></dt>
+<dd><p><em>The current and the previous cycle</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Values of <code>cycle_var</code>. Rows of other cycles are left out.</p></dd>
+
+
+<dt id="arg-cycle-comparable">cycle_comparable<a class="anchor" aria-label="anchor" href="#arg-cycle-comparable"></a></dt>
+<dd><p><em>Questions comparable with the previous cycle</em></p>
+<p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>The questions whose previous cycle is shown, when it passes the hide
+rules. Leave out a question whose wording or scale has changed. With
+<code>NULL</code>, every question of <code>dep</code> is comparable.</p></dd>
+
+
+<dt id="arg-cycle-display">cycle_display<a class="anchor" aria-label="anchor" href="#arg-cycle-display"></a></dt>
+<dd><p><em>How the previous cycle is shown</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"bars"</code> (<code>optional</code>)</p>
+<p><code>"bars"</code>: a bar for each cycle, the current on top. <code>"panel"</code>: a panel
+for each cycle, as with <code>inverse = TRUE</code>.</p></dd>
 
 
 <dt id="arg-labels-always-at-top-labels-always-at-bottom">labels_always_at_top, labels_always_at_bottom<a class="anchor" aria-label="anchor" href="#arg-labels-always-at-top-labels-always-at-bottom"></a></dt>
@@ -940,9 +978,11 @@ the tables: <code>table_heading_N</code> and <code>table_heading_data_label</cod
 both; with its default, <code>NA</code>, that column keeps its internal name, such
 as <code>.variable_label</code>. <code>theme_table_html</code> is headed by
 <code>table_heading_theme</code>, <code>table_heading_mean</code> or <code>table_heading_share</code>,
-and <code>table_heading_n</code>. <code>side_heading_mean</code>, <code>side_heading_share_na</code> and
-<code>side_heading_mean_crowd</code> head the columns of <code>side_columns</code>; the last
-is a template for <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf()</a></code>, where <code>%s</code> is the name of the crowd. <code>by_total</code> names the total group of
+and <code>table_heading_n</code>. <code>side_heading_mean</code>, <code>side_heading_share_na</code>,
+<code>side_heading_mean_crowd</code>, <code>side_heading_change</code> and
+<code>side_heading_change_pp</code> head the columns of <code>side_columns</code>;
+<code>side_heading_mean_crowd</code> is a template for <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf()</a></code>, where <code>%s</code> is
+the name of the crowd. <code>by_total</code> names the total group of
 <code>totals = TRUE</code> in <code>cat_*</code> output, <code>totals_name</code> in <code>int_table_html</code>.
 <code><a href="global_settings_set_language.html">global_settings_set_language()</a></code> sets all of them, and the texts of
 other functions, to one language.</p></dd>
@@ -1038,6 +1078,30 @@ and <code>"mean_parent"</code> also <code>mesos_parent_var</code>.</p></li>
 <li><p>With <code>indep</code>, there is a value for each group of the independent
 variable, from the same group of the comparison crowd.</p></li>
 <li><p>The bars must be horizontal (<code>vertical = FALSE</code>).</p></li>
+</ul></div>
+    <div class="section level2">
+    <h2 id="survey-cycles">Survey cycles<a class="anchor" aria-label="anchor" href="#survey-cycles"></a></h2>
+
+
+<p>With both cycles in <code>data</code>, <code>cycle_var</code>, <code>cycle_current</code> and
+<code>cycle_previous</code> compare the current cycle with the previous one, for the
+questions that can be compared.</p><ul><li><p>The cycle is the independent variable: a bar for each cycle, the
+current on top, or with <code>cycle_display = "panel"</code> a panel for each. In
+a table, the current cycle comes first. <code>indep</code> cannot be used with it.</p></li>
+<li><p>The hide rules are applied to each cycle on its own. A question hidden
+in the current cycle is not shown. Its previous cycle is shown only
+when the question is in <code>cycle_comparable</code> and passes the hide rules in
+the previous cycle too, for the crowd and for the crowds it follows,
+such as the target for the others. The rule is applied to each crowd
+of <code>crowd</code>.</p></li>
+<li><p><code>side_columns = "change"</code> shows the change in the mean, and
+<code>"change_pp"</code> the change in percentage points in the categories of
+<code>sort_dep_by</code>, such as <code>".upper"</code>, on the bar of the current cycle. The
+cell is empty when the previous cycle is not shown.</p></li>
+<li><p><code>dep_first_n</code>, <code>dep_last_n</code> and <code>sort_dep_reference</code> rank the
+questions by the current cycle.</p></li>
+<li><p>It works for <code>cat_plot_html</code>, <code>cat_table_html</code>, <code>cat_plot_docx</code> and
+<code>cat_table_docx</code>, and with survey data.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="theme-scores">Theme scores<a class="anchor" aria-label="anchor" href="#theme-scores"></a></h2>

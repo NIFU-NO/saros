@@ -38,6 +38,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/calculate_multiple_category_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/calculate_proportion_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/calculate_sum_value_order.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/check_cycles.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_dep_lists.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_quarto_website_index.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_side_columns.html</loc></url>
@@ -52,7 +53,14 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/crowd_subset.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/current_cycle_rows.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/cut_dep_lists.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycle_args.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycle_column.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycle_dropped.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycle_factor.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycle_types.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/cycles_on.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/dep_label_hidden.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/dep_lists_crowd.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/dep_lists_on.html</loc></url>
@@ -65,6 +73,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/detect_variable_types.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/determine_variable_basis.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/dot-n_rng2_impl.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/drop_previous_cycle.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_for_regex.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_markdown.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_markdown_link.html</loc></url>
@@ -116,6 +125,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_string.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_theme_type.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_themes.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/linked_crowds.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_content.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_file_links.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_link.default.html</loc></url>
@@ -128,7 +138,9 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/n_rng.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/normalize_makeme_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/output_format.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/panel_cycle_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/post_process_makeme_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_cycles.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_side_columns.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_theme_summaries.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/print.saros_officer_plots.html</loc></url>
@@ -164,6 +176,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/setup_and_validate_makeme_args.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/setup_table_data.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/shift_labels_always_at.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/side_change.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_column_crowds.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_column_headings.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_column_keys.html</loc></url>
@@ -174,6 +187,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_means.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_share_na.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/side_text_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/sorts_by_categories.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/strip_wrap_var.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/subset_vector.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/summarize_cat_cat_data.html</loc></url>

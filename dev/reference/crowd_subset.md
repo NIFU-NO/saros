@@ -71,3 +71,5 @@ crowd_subset(
 - `survey`: for survey data, the design of the same rows, else `NULL`
 
 - `dep`, `indep`: the dependent and independent variables
+
+- `crowd`: the crowd
