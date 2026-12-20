@@ -29,7 +29,7 @@ get_colour_set(
 
   *factor or ordered data type*
 
-  `scalar<character>` // *default:* `factor` (`optional`)
+  `scalar<character>` // *default:* `"factor"` (`optional`)
 
   Currently only supports factor and ordered.
 
@@ -55,10 +55,12 @@ get_colour_set(
 
   *Colour for second binary category*
 
-  `scalar<character>` // *default:* `"#ffffff"` (`optional`)
+  `scalar<character>` // *default:* `NULL` (`optional`)
 
-  Colour for the second category in binary variables. Often useful to
-  hide this.
+  Colour for the second category in binary variables. `NULL` leaves it
+  as the palette gives it.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  passes its own `colour_2nd_binary_cat`, whose default is `"#ffffff"`.
 
 - ordinal:
 

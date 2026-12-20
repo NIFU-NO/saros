@@ -32,6 +32,30 @@ continues on the `v1` branch, which receives bug fixes only.
   of answers. With the default, `FALSE`, the result is exactly what it
   was ([\#668](https://github.com/NIFU-NO/saros/issues/668))
 
+### Documentation
+
+- [`?make_link`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  now states the defaults of
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md):
+  `folder` and `file_prefix` are `NULL`, `file_suffix` is `".csv"` and
+  `link_prefix` is `"[download figure data]("`. It stated `"."`, `""`,
+  `""` (in a description shared with `file_suffix`) and
+  `"[download data]("`, and gave `link_prefix`’s default for
+  `link_suffix` as well. Each argument now has a description of its own,
+  and the page says what `NULL` does. Two internal functions,
+  [`get_colour_set()`](https://nifu-no.github.io/saros/dev/reference/get_colour_set.md)
+  and
+  [`summarize_cat_cat_data()`](https://nifu-no.github.io/saros/dev/reference/summarize_cat_cat_data.md),
+  inherited descriptions from
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  for `colour_2nd_binary_cat`, `sort_by`, `sort_dep_by` and `descend`,
+  whose defaults differ from theirs, and now describe them themselves.
+  The test that [\#648](https://github.com/NIFU-NO/saros/issues/648)
+  added for
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now compares the stated defaults of every help page with the function
+  ([\#673](https://github.com/NIFU-NO/saros/issues/673))
+
 ## saros 1.6.3
 
 ### Bug Fixes

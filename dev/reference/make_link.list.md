@@ -49,17 +49,26 @@ make_link(
 
   *Where to store file*
 
-  `scalar<character>` // *default:* `"."` (`optional`)
+  `scalar<character>` // *default:* `NULL` (`optional`)
 
-  Defaults to same folder.
+  `NULL` stores the file in the working directory, `"."`.
 
-- file_prefix, file_suffix:
+- file_prefix:
 
-  *File prefix/suffix*
+  *File prefix*
 
-  `scalar<character>` // *default:* `""` and `".csv"` (`optional`)
+  `scalar<character>` // *default:* `NULL` (`optional`)
 
-  `file_suffix` should include the dot before the extension.
+  Put before the hash in the file name. `NULL` puts nothing there.
+
+- file_suffix:
+
+  *File suffix*
+
+  `scalar<character>` // *default:* `".csv"` (`optional`)
+
+  Put after the hash in the file name. Include the dot before the
+  extension.
 
 - save_fn:
 
@@ -76,13 +85,22 @@ make_link(
   [`ggsaver()`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
   for an example of such a wrapper function.
 
-- link_prefix, link_suffix:
+- link_prefix:
 
-  *Link prefix/suffix*
+  *Link prefix*
 
-  `scalar<character>` // *default:* `"[download data]("` and `")"`
+  `scalar<character>` // *default:* `"[download figure data]("`
+  (`optional`)
 
-  The stuff that is returned.
+  Put before the path of the file in the link that is returned.
+
+- link_suffix:
+
+  *Link suffix*
+
+  `scalar<character>` // *default:* `")"` (`optional`)
+
+  Put after the path of the file in the link that is returned.
 
 - separator_list_items:
 

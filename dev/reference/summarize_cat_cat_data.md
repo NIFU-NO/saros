@@ -85,172 +85,22 @@ summarize_cat_cat_data(
 
   *What to sort output by (legacy)*
 
-  `vector<character>` // *default:* `NULL` (`optional`)
+  `vector<character>` // *default:* `".upper"` (`optional`)
 
-  **DEPRECATED:** Use `sort_dep_by` and `sort_indep_by` instead for
-  clearer control. When specified, this parameter will be used for both
-  dependent and independent sorting. If `NULL` (default), dependent
-  variables will be sorted by `.variable_position`.
-
-  NULL
-
-  :   Uses `.variable_position` for dependent variables, no sorting for
-      independent.
-
-  ".top"
-
-  :   The proportion for the highest category available in the variable.
-
-  ".upper"
-
-  :   The sum of the proportions for the categories above the middle
-      category.
-
-  ".mid_upper"
-
-  :   The sum of the proportions for the categories including and above
-      the middle category.
-
-  ".mid_lower"
-
-  :   The sum of the proportions for the categories including and below
-      the middle category.
-
-  ".lower"
-
-  :   The sum of the proportions for the categories below the middle
-      category.
-
-  ".bottom"
-
-  :   The proportions for the lowest category available in the variable.
-
-  ".variable_label"
-
-  :   Sort by the variable labels.
-
-  ".variable_name"
-
-  :   Sort by the variable names.
-
-  ".variable_position"
-
-  :   Sort by the variable position in the supplied data frame.
-
-  ".by_group"
-
-  :   The groups of the by argument.
-
-  character()
-
-  :   Character vector of category labels to sum together.
+  As in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  which passes its own `sort_by`, whose default is `NULL`.
 
 - sort_dep_by:
 
   *What to sort dependent variables by*
 
-  `vector<character>` // *default:* `".variable_position"` (`optional`)
+  `vector<character>` // *default:* `NULL` (`optional`)
 
-  Sort dependent variables in output. When using `indep`-argument,
-  sorting differs between ordered factors and unordered factors:
-  Ordering of ordered factors is always respected in output (their
-  levels define the base order). Unordered factors will be reordered by
-  `sort_dep_by`.
-
-  NULL or ".variable_position"
-
-  :   Sort by variable position in the supplied data frame (default).
-
-  ".variable_label"
-
-  :   Sort by the variable labels.
-
-  ".variable_name"
-
-  :   Sort by the variable names.
-
-  ".top"
-
-  :   The proportion for the highest category available in the variable.
-
-  ".upper"
-
-  :   The sum of the proportions for the categories above the middle
-      category.
-
-  ".mid_upper"
-
-  :   The sum of the proportions for the categories including and above
-      the middle category.
-
-  ".mid_lower"
-
-  :   The sum of the proportions for the categories including and below
-      the middle category.
-
-  ".lower"
-
-  :   The sum of the proportions for the categories below the middle
-      category.
-
-  ".bottom"
-
-  :   The proportions for the lowest category available in the variable.
-
-  ".range"
-
-  :   The spread (max - min) of the category proportions within each
-      variable: a measure of consensus, not of direction. A variable
-      where one category dominates has a large range; a variable whose
-      answers are spread evenly across all categories has a range near
-      zero. With the default `descend = TRUE` the most concentrated
-      variables come first; use `descend = FALSE` to surface the most
-      evenly split ones. It says nothing about which category dominates
-      – use `.top` or `.bottom` for that.
-
-  ".count"
-
-  :   Sort by the cell count column.
-
-  ".proportion"
-
-  :   Sort by the proportion column.
-
-  ".mean"
-
-  :   Sort by the mean of the ordinal category codes.
-
-  ".median"
-
-  :   Sort by the median of the ordinal category codes.
-
-  ".sum_value"
-
-  :   Sort by the summed value column.
-
-  character()
-
-  :   Character vector of category labels. Note that the two forms use
-      different bases. A **single** label orders by that category's
-      `.count`. **Several** labels order by the summed `.sum_value`,
-      which sums the proportions – or the counts when
-      `data_label = "count"`. Across variables with unequal numbers of
-      respondents the count and proportion orderings differ, so a single
-      label and a one-element-longer vector can order the same data
-      differently.
-
-  Supplying a key outside this set raises an error listing the valid
-  alternatives. See
-  [`vignette("sorting", package = "saros")`](https://nifu-no.github.io/saros/dev/articles/sorting.md).
-
-  For a **numeric** dependent variable the summary has no response
-  categories, so only `".factor_order"`, `".variable_label"`,
-  `".count"`, `".count_per_indep_group"`, `".mean"` and `".median"` can
-  be honored – `".mean"` and `".median"` then refer to the dependent
-  variable's own values within each independent group, rather than to
-  ordinal category codes. The category-based keys and a vector of
-  category labels raise an error there rather than being silently
-  ignored.
+  As in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  which passes its own `sort_dep_by`, whose default is
+  `".variable_position"`.
 
 - sort_indep_by:
 
@@ -433,12 +283,11 @@ summarize_cat_cat_data(
 
   *Sorting order*
 
-  `scalar<logical>` // *default:* `TRUE` (`optional`)
+  `scalar<logical>` // *default:* `FALSE` (`optional`)
 
-  Reverse sorting of `sort_by` in figures and tables. Works with both
-  ordered and unordered factors - for ordered factors, it reverses the
-  display order while preserving the inherent level ordering. See
-  `arrange_section_by` for sorting of report sections.
+  As in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  which passes its own `descend`, whose default is `TRUE`.
 
 - descend_indep:
 

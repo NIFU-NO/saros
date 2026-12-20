@@ -102,14 +102,21 @@ R object, if a serializing <code>save_fn</code> is provided (e.g. <code><a href=
 
 <dt id="arg-folder">folder<a class="anchor" aria-label="anchor" href="#arg-folder"></a></dt>
 <dd><p><em>Where to store file</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"."</code> (<code>optional</code>)</p>
-<p>Defaults to same folder.</p></dd>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p><code>NULL</code> stores the file in the working directory, <code>"."</code>.</p></dd>
 
 
-<dt id="arg-file-prefix-file-suffix">file_prefix, file_suffix<a class="anchor" aria-label="anchor" href="#arg-file-prefix-file-suffix"></a></dt>
-<dd><p><em>File prefix/suffix</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>""</code> and <code>".csv"</code> (<code>optional</code>)</p>
-<p><code>file_suffix</code> should include the dot before the extension.</p></dd>
+<dt id="arg-file-prefix">file_prefix<a class="anchor" aria-label="anchor" href="#arg-file-prefix"></a></dt>
+<dd><p><em>File prefix</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>Put before the hash in the file name. <code>NULL</code> puts nothing there.</p></dd>
+
+
+<dt id="arg-file-suffix">file_suffix<a class="anchor" aria-label="anchor" href="#arg-file-suffix"></a></dt>
+<dd><p><em>File suffix</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>".csv"</code> (<code>optional</code>)</p>
+<p>Put after the hash in the file name. Include the dot before the
+extension.</p></dd>
 
 
 <dt id="arg-save-fn">save_fn<a class="anchor" aria-label="anchor" href="#arg-save-fn"></a></dt>
@@ -121,10 +128,16 @@ the object to be saved, and the second must be the path. Hence,
 <code>object</code> swapped. See <code><a href="ggsaver.html">ggsaver()</a></code> for an example of such a wrapper function.</p></dd>
 
 
-<dt id="arg-link-prefix-link-suffix">link_prefix, link_suffix<a class="anchor" aria-label="anchor" href="#arg-link-prefix-link-suffix"></a></dt>
-<dd><p><em>Link prefix/suffix</em></p>
-<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"[download data]("</code> and <code>")"</code></p>
-<p>The stuff that is returned.</p></dd>
+<dt id="arg-link-prefix">link_prefix<a class="anchor" aria-label="anchor" href="#arg-link-prefix"></a></dt>
+<dd><p><em>Link prefix</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"[download figure data]("</code> (<code>optional</code>)</p>
+<p>Put before the path of the file in the link that is returned.</p></dd>
+
+
+<dt id="arg-link-suffix">link_suffix<a class="anchor" aria-label="anchor" href="#arg-link-suffix"></a></dt>
+<dd><p><em>Link suffix</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>")"</code> (<code>optional</code>)</p>
+<p>Put after the path of the file in the link that is returned.</p></dd>
 
 </dl></div>
     <div class="section level2">
