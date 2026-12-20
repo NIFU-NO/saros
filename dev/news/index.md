@@ -72,6 +72,23 @@ behave differently is listed here as it lands.
 ### New Features
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has two new hide rules that look at how the answers are spread across
+  units, such as the study programmes of an institution
+  ([\#664](https://github.com/NIFU-NO/saros/issues/664)).
+  `hide_for_crowd_if_units_below` hides a variable for a crowd when
+  fewer units than this have answered it, and
+  `hide_for_crowd_if_unit_coverage_below` when the share of the crowd’s
+  units that have answered it is below the limit. The units are in the
+  column `hide_coverage_unit_var`; a unit counts from
+  `hide_coverage_unit_min_n` valid answers (default 1).
+  `hide_coverage_units` gives the number of units in each group of
+  `mesos_var` as a data frame, so that units without any respondents
+  count too; without it, the units of a crowd are those among its
+  respondents. The rules are off in the reports of the units themselves
+  (`mesos_var` is `hide_coverage_unit_var`), and, like the other
+  thresholds, can be limited to some questions
+  ([\#662](https://github.com/NIFU-NO/saros/issues/662)).
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has a new hide rule based on a share,
   `hide_for_crowd_if_valid_prop_below`
   ([\#663](https://github.com/NIFU-NO/saros/issues/663)). A variable is

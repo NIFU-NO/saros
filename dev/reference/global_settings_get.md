@@ -82,6 +82,21 @@ global_settings_get()
 #> $hide_prop_denominator
 #> [1] "asked"
 #> 
+#> $hide_for_crowd_if_units_below
+#> [1] 0
+#> 
+#> $hide_for_crowd_if_unit_coverage_below
+#> [1] 0
+#> 
+#> $hide_coverage_unit_var
+#> NULL
+#> 
+#> $hide_coverage_units
+#> NULL
+#> 
+#> $hide_coverage_unit_min_n
+#> [1] 1
+#> 
 #> $hide_for_all_crowds_if_hidden_for_crowd
 #> NULL
 #> 

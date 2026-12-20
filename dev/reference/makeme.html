@@ -82,6 +82,11 @@
 <span>  hide_for_crowd_if_valid_prop_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_prop_numerator <span class="op">=</span> <span class="st">"valid"</span>,</span>
 <span>  hide_prop_denominator <span class="op">=</span> <span class="st">"asked"</span>,</span>
+<span>  hide_for_crowd_if_units_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_for_crowd_if_unit_coverage_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_coverage_unit_var <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_coverage_units <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_coverage_unit_min_n <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  hide_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  hide_indep_cat_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_n_to_dep_label <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -342,6 +347,57 @@ and <code>"all"</code> the sum of all. Without <code>mesos_var</code>, every cro
 sum of <code>size</code>. It is an error if a group of <code>mesos_var</code> in the data
 has no size.</p></li>
 </ul><p>Only used when <code>hide_for_crowd_if_valid_prop_below</code> is above 0.</p></dd>
+
+
+<dt id="arg-hide-for-crowd-if-units-below">hide_for_crowd_if_units_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-units-below"></a></dt>
+<dd><p><em>Hide variable if answers come from &lt; n units</em></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>A variable is hidden for a crowd when fewer than this many units have
+answered it, such as the study programmes of an institution. A unit
+counts when it has at least <code>hide_coverage_unit_min_n</code> valid answers.
+The units are in the column <code>hide_coverage_unit_var</code>. Can differ
+between variables, as <code>hide_for_crowd_if_valid_n_below</code> can, which
+limits the rule to the variables named.</p></dd>
+
+
+<dt id="arg-hide-for-crowd-if-unit-coverage-below">hide_for_crowd_if_unit_coverage_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-unit-coverage-below"></a></dt>
+<dd><p><em>Hide variable if answers come from too few of the units</em></p>
+<p><code>scalar&lt;double&gt;</code> or <code>vector&lt;double&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>A share between 0 and 1. A variable is hidden for a crowd when the
+units that have answered it, as for <code>hide_for_crowd_if_units_below</code>,
+divided by the units of the crowd, are below it, compared without
+rounding. The units of the crowd come from <code>hide_coverage_units</code>, which
+counts the units without any answers too. Can differ between variables.</p></dd>
+
+
+<dt id="arg-hide-coverage-unit-var">hide_coverage_unit_var<a class="anchor" aria-label="anchor" href="#arg-hide-coverage-unit-var"></a></dt>
+<dd><p><em>The column of the units</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>The column of <code>data</code> with the units, for
+<code>hide_for_crowd_if_units_below</code> and
+<code>hide_for_crowd_if_unit_coverage_below</code>. Needed when one of them is above
+0. When it is <code>mesos_var</code>, the report is for the units themselves, and
+the two rules are off.</p></dd>
+
+
+<dt id="arg-hide-coverage-units">hide_coverage_units<a class="anchor" aria-label="anchor" href="#arg-hide-coverage-units"></a></dt>
+<dd><p><em>The number of units in each group</em></p>
+<p><code>data.frame</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>A data frame with a column named like <code>mesos_var</code> with the groups and a
+numeric column <code>units</code> with the number of units in each, including
+units without any respondents, which are not in <code>data</code>. The target has
+the units of <code>mesos_group</code>, the others the sum of the other groups, and
+<code>"all"</code> the sum of all; without <code>mesos_var</code>, every crowd has the sum. It
+is an error if a group of <code>mesos_var</code> in the data has no number. With
+<code>NULL</code>, the units of a crowd are those among its respondents.</p></dd>
+
+
+<dt id="arg-hide-coverage-unit-min-n">hide_coverage_unit_min_n<a class="anchor" aria-label="anchor" href="#arg-hide-coverage-unit-min-n"></a></dt>
+<dd><p><em>When a unit counts as answering</em></p>
+<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>1</code> (<code>optional</code>)</p>
+<p>The number of valid answers to a variable a unit needs to count for
+<code>hide_for_crowd_if_units_below</code> and
+<code>hide_for_crowd_if_unit_coverage_below</code>.</p></dd>
 
 
 <dt id="arg-hide-for-all-crowds-if-hidden-for-crowd">hide_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-for-all-crowds-if-hidden-for-crowd"></a></dt>
