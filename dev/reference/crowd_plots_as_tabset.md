@@ -30,8 +30,8 @@ crowd_plots_as_tabset(
   returns for one crowd, is an error, and so is an element without a
   name. An empty data frame, which is what
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
-  returns when no crowd has anything to show, gives a warning and no
-  output.
+  returns when no crowd has anything to show, gives no output and no
+  warning. An empty list gives a warning.
 
 - plot_type:
 

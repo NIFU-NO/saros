@@ -47,6 +47,29 @@ behave differently is listed here as it lands.
   of answers. With the default, `FALSE`, the result is exactly what it
   was ([\#668](https://github.com/NIFU-NO/saros/issues/668))
 
+### Bug Fixes
+
+- [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  and
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  no longer warn when the `hide_for_crowd_if_*` rules leave fewer than
+  two crowds.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  then returns a named list with the plot of the one crowd that is left,
+  or an empty data frame, and the two have nothing to compare or lay
+  out. That is the rules working, yet they warned that two elements were
+  needed, or that the input was empty, for every chunk of every small
+  group in a report. They now return `fallback_string`, or nothing, in
+  silence, as
+  [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
+  already did for the empty data frame. Other input they cannot use,
+  such as a single plot, an unnamed list of one or an empty list, still
+  warns. The warnings of
+  [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+  read `Returning .` when `fallback_string` was empty, its default, and
+  now name `fallback_string`
+  ([\#654](https://github.com/NIFU-NO/saros/issues/654))
+
 ### Documentation
 
 - [`?make_link`](https://nifu-no.github.io/saros/dev/reference/make_link.md)

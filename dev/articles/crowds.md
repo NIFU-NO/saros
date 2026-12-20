@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "Fewer respondents answered A lot for Bejing in the target group (0.03) than in other groups (0.11)."
+#> [1] "For Bejing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -446,6 +446,11 @@ stops when it is given a plot and not a list. Adding
 
 When no crowd has anything to show, the result is an empty data frame.
 [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
-then prints nothing and gives a warning, and
+and
 [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
-prints nothing.
+then print nothing.
+[`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
+returns no sentence, without a warning, when fewer than two crowds are
+left to compare.
+[`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md)
+can tell the reader why (saros 2.0.0.9000 and later).
