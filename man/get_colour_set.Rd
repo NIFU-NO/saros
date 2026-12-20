@@ -21,7 +21,7 @@ get_colour_set(
 
 \item{common_data_type}{\emph{factor or ordered data type}
 
-\verb{scalar<character>} // \emph{default:} \code{factor} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{"factor"} (\code{optional})
 
 Currently only supports factor and ordered.}
 
@@ -40,9 +40,11 @@ Colour as a single string for NA values. \code{\link[=makeme]{makeme()}} passes 
 
 \item{colour_2nd_binary_cat}{\emph{Colour for second binary category}
 
-\verb{scalar<character>} // \emph{default:} \code{"#ffffff"} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Colour for the second category in binary variables. Often useful to hide this.}
+Colour for the second category in binary variables. \code{NULL} leaves it as
+the palette gives it. \code{\link[=makeme]{makeme()}} passes its own \code{colour_2nd_binary_cat},
+whose default is \code{"#ffffff"}.}
 
 \item{ordinal}{\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
 
