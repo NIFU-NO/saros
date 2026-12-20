@@ -67,6 +67,7 @@ makeme(
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
   table_main_question_as_header = FALSE,
+  table_columns = NULL,
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "%", add_n_to_dep_label_prefix = " (N = ",
@@ -943,6 +944,26 @@ makeme(
   `scalar<logical>` // *default:* `FALSE` (`optional`)
 
   Whether to include the main question as a header in the table.
+
+- table_columns:
+
+  *The columns of `int_table_html`*
+
+  `vector<character>` // *default:* `NULL` (`optional`)
+
+  The statistics to show, in this order, from `"n"`, `"n_valid"`,
+  `"n_missing"`, `"categories_treated_as_na"`, `"mean"`, `"sd"`,
+  `"median"`, `"mad"`, `"iqr"`, `"min"` and `"max"`, e.g.
+  `c("mean", "sd", "n_valid", "categories_treated_as_na")`.
+  `"categories_treated_as_na"` is a column for each category of
+  `categories_treated_as_na` that an ordered factor has, with the number
+  of answers in it and the category as its heading. `NULL`, the default,
+  shows them all, in the order above.
+
+  `int_table_html` takes ordered factors as well as numbers. The
+  statistics are of the level codes, 1 for the first level and so on,
+  without the categories of `categories_treated_as_na`, which are
+  counted instead. `n_missing` is then the answers that are `NA`.
 
 - n_categories_limit:
 

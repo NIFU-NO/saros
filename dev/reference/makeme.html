@@ -119,6 +119,7 @@
 <span>  labels_always_at_bottom <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  table_wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  table_main_question_as_header <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  table_columns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  n_categories_limit <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  translations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>last_sep <span class="op">=</span> <span class="st">" and "</span>, table_heading_N <span class="op">=</span> <span class="st">"Total (N)"</span>,</span>
 <span>    table_heading_data_label <span class="op">=</span> <span class="st">"%"</span>, add_n_to_dep_label_prefix <span class="op">=</span> <span class="st">" (N = "</span>,</span>
@@ -781,6 +782,23 @@ See <code>arrange_section_by</code> for sorting of report sections.</p></dd>
 <dd><p><em>Table main question as header</em></p>
 <p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>FALSE</code> (<code>optional</code>)</p>
 <p>Whether to include the main question as a header in the table.</p></dd>
+
+
+<dt id="arg-table-columns">table_columns<a class="anchor" aria-label="anchor" href="#arg-table-columns"></a></dt>
+<dd><p><em>The columns of <code>int_table_html</code></em></p>
+<p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>The statistics to show, in this order, from <code>"n"</code>, <code>"n_valid"</code>,
+<code>"n_missing"</code>, <code>"categories_treated_as_na"</code>, <code>"mean"</code>, <code>"sd"</code>,
+<code>"median"</code>, <code>"mad"</code>, <code>"iqr"</code>, <code>"min"</code> and <code>"max"</code>, e.g.
+<code>c("mean", "sd", "n_valid", "categories_treated_as_na")</code>.
+<code>"categories_treated_as_na"</code> is a column for each category of
+<code>categories_treated_as_na</code> that an ordered factor has, with the number
+of answers in it and the category as its heading. <code>NULL</code>, the default,
+shows them all, in the order above.</p>
+<p><code>int_table_html</code> takes ordered factors as well as numbers. The
+statistics are of the level codes, 1 for the first level and so on,
+without the categories of <code>categories_treated_as_na</code>, which are counted
+instead. <code>n_missing</code> is then the answers that are <code>NA</code>.</p></dd>
 
 
 <dt id="arg-n-categories-limit">n_categories_limit<a class="anchor" aria-label="anchor" href="#arg-n-categories-limit"></a></dt>

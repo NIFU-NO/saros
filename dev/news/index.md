@@ -68,9 +68,26 @@ behave differently is listed here as it lands.
   is used. A variable whose answers are all such categories is hidden,
   as an all-NA one is. A numeric dependent variable has no categories
   and is unchanged.
+- In `int_table_html`, `Min` and `Max` of a group without any values are
+  now `NA` ([\#656](https://github.com/NIFU-NO/saros/issues/656)). They
+  were `Inf` and `-Inf`, with a warning from
+  [`min()`](https://rdrr.io/r/base/Extremes.html) and
+  [`max()`](https://rdrr.io/r/base/Extremes.html).
 
 ### New Features
 
+- `makeme(type = "int_table_html")` now takes ordered factors, for a
+  results table of scale questions in one call
+  ([\#656](https://github.com/NIFU-NO/saros/issues/656)). The statistics
+  are of the level codes, without the categories of
+  `categories_treated_as_na`, which get a column each with the number of
+  answers in them, headed by the category. `N_missing` is then the
+  answers that are `NA`. The new argument `table_columns` chooses the
+  columns and their order,
+  e.g. `table_columns = c("mean", "sd", "n_valid", "categories_treated_as_na")`;
+  by default the table has all of them. The hide rules hide the
+  questions one by one, as in the figures. A factor that is not ordered
+  still gives an error, which now says how to make it ordered.
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has two new hide rules that look at how the answers are spread across
   units, such as the study programmes of an institution

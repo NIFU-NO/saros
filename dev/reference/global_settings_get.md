@@ -190,6 +190,9 @@ global_settings_get()
 #> $table_main_question_as_header
 #> [1] FALSE
 #> 
+#> $table_columns
+#> NULL
+#> 
 #> $n_categories_limit
 #> [1] 12
 #> 
