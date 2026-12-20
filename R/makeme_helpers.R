@@ -821,6 +821,11 @@ process_crowd_data <- function(
         indep = indep_crwd
       )
     }
+
+    # The values of the columns beside the bars (#657)
+    if (!is.null(args$side_columns)) {
+      args$side_values <- side_column_values(crowd, args$data_summary, args)
+    }
   }
 
   # Prepare arguments for this crowd
@@ -1057,6 +1062,9 @@ setup_and_validate_makeme_args <- function(
 
   # The questions of the themes (#660)
   args <- check_themes(args, data, call = rlang::caller_env())
+
+  # Columns beside the bars (#657)
+  check_side_columns(args, call = rlang::caller_env())
 
   # Reorder crowd array and initialize crowd-based filtering
   args$crowd <- reorder_crowd_array(

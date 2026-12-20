@@ -71,6 +71,7 @@ makeme(
   theme_score = c("mean", "share"),
   theme_positive = NULL,
   theme_min_answered = 0.5,
+  side_columns = NULL,
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
@@ -104,7 +105,8 @@ makeme(
      table_heading_median = "Median",
     table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
     table_heading_min = "Min", table_heading_max = "Max", table_heading_theme = "Theme",
-    table_heading_share = "Share (\%)", totals_name = "Total"),
+    table_heading_share = "Share (\%)", side_heading_mean = "Mean", side_heading_share_na
+    = "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -736,6 +738,17 @@ character vector for every theme, or a data frame with the columns
 A respondent gets a score for a theme when they have given a valid
 answer to at least this share of the theme's questions.}
 
+\item{side_columns}{\emph{Columns beside the bars}
+
+\verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+For \code{type = "cat_plot_html"}: columns of numbers to the right of the
+bars, one line for each bar, in the order given. \code{"mean"} is the mean
+of the question, \code{"share_na"} the share of the answers in
+\code{categories_treated_as_na}, in percent, and \code{"mean_all"},
+\code{"mean_target"}, \code{"mean_others"} and \code{"mean_parent"} the mean of that
+crowd. See the section "Side columns".}
+
 \item{labels_always_at_top, labels_always_at_bottom}{\emph{Top/bottom variables}
 
 \verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
@@ -803,7 +816,9 @@ the tables: \code{table_heading_N} and \code{table_heading_data_label} those of
 both; with its default, \code{NA}, that column keeps its internal name, such
 as \code{.variable_label}. \code{theme_table_html} is headed by
 \code{table_heading_theme}, \code{table_heading_mean} or \code{table_heading_share},
-and \code{table_heading_n}. \code{by_total} names the total group of
+and \code{table_heading_n}. \code{side_heading_mean}, \code{side_heading_share_na} and
+\code{side_heading_mean_crowd} head the columns of \code{side_columns}; the last
+is a template for \code{\link[=sprintf]{sprintf()}}, where \verb{\%s} is the name of the crowd. \code{by_total} names the total group of
 \code{totals = TRUE} in \verb{cat_*} output, \code{totals_name} in \code{int_table_html}.
 \code{\link[=global_settings_set_language]{global_settings_set_language()}} sets all of them, and the texts of
 other functions, to one language.}
@@ -876,6 +891,33 @@ ggplot-object, optionally an extended ggplot object with ggiraph features.
 \description{
 This function allows embedding of interactive or static plots based on various types of data using tidyselect syntax for variable selection.
 }
+\section{Side columns}{
+
+\code{side_columns} puts columns of numbers to the right of the bars of
+\code{cat_plot_html}, with their headings above them, so that the mean of the
+group, its share of "Don't know" and the means of other crowds can be read
+on the same line as the bars. The columns are part of the figure, so
+they are in the interactive figure and in a static one saved from it, and
+their values are columns of the figure's data, \code{.side_mean},
+\code{.side_share_na}, \code{.side_mean_all} and so on, which
+\code{make_link(data = fig$data)} saves.
+\itemize{
+\item A mean is of the valid answers, as level codes, without
+\code{categories_treated_as_na}, as in \code{data_label = "mean"}, with 1
+decimal. A share is in percent, without decimals. Both use
+\code{data_label_decimal_symbol}. Survey data are weighted.
+\item \code{"share_na"} is the share of those who answered (not \code{NA}) who chose a
+category of \code{categories_treated_as_na}, which must be set.
+\item A comparison crowd follows the hide rules: a question hidden for it
+leaves its cell empty. The crowd need not be in \code{crowd}; \code{"mean_target"},
+\code{"mean_others"} and \code{"mean_parent"} need \code{mesos_var} and \code{mesos_group},
+and \code{"mean_parent"} also \code{mesos_parent_var}.
+\item With \code{indep}, there is a value for each group of the independent
+variable, from the same group of the comparison crowd.
+\item The bars must be horizontal (\code{vertical = FALSE}).
+}
+}
+
 \section{Theme scores}{
 
 \code{type = "theme_table_html"} gives a table with a row for each theme of

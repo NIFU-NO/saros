@@ -603,6 +603,13 @@ fig_height_h_barchart2.ggplot <- # ggplot2 method
       n_legend_lines <- 0L
     }
 
+    # The headings of the columns beside the bars take room above them (#657)
+    side_heading_lines <- attr(data, "side_heading_lines")
+    if (is.numeric(side_heading_lines) && length(side_heading_lines) == 1) {
+      fixed_constant <- fixed_constant +
+        side_heading_lines * main_font_size / 72.27 * 2.54
+    }
+
     # Whether the label is drawn is recorded on the plot by makeme(), and
     # takes precedence over the setting, which need not be the one the plot
     # was made with. It used to be inferred from `.variable_label_original`,

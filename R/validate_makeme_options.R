@@ -228,6 +228,21 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         )
       ),
       theme_min_answered = list(fun = validate_double_rule(min = 0, max = 1)),
+      # Columns beside the bars (#657)
+      side_columns = list(
+        fun = function(x) {
+          is.null(x) ||
+            (is.character(x) &&
+              length(x) > 0 &&
+              all(x %in% side_column_keys()) &&
+              !anyDuplicated(x))
+        },
+        expected = paste0(
+          "`NULL`, or some of ",
+          cli::format_inline("{.val {side_column_keys()}}"),
+          ", each once"
+        )
+      ),
       data_label = list(
         fun = function(x) {
           is.character(x) && any(env$data_label == x[1])
@@ -311,23 +326,29 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       call = call
     )
   }
-  # The reference crowd of the sort needs what a crowd needs (#661)
+  # The reference crowd of the sort (#661) and the crowds of the side
+  # columns (#657) need what a crowd needs
+  other_crowds <- c(
+    params$sort_dep_reference,
+    side_column_crowds(params$side_columns)
+  )
+  needs_mesos <- intersect(c("target", "others", "parent"), other_crowds)
   if (
-    any(c("target", "others", "parent") %in% params$sort_dep_reference) &&
+    length(needs_mesos) > 0 &&
       !(rlang::is_string(params$mesos_var) &&
         rlang::is_string(params$mesos_group))
   ) {
     cli::cli_abort(
-      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg sort_dep_reference} is {.val {params$sort_dep_reference}}.",
+      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg sort_dep_reference} or {.arg side_columns} name{?s} the crowd{?s} {.val {needs_mesos}}.",
       call = call
     )
   }
 
   # The parent crowd needs the column of the parents (#658)
-  if ("parent" %in% c(params$crowd, params$sort_dep_reference)) {
+  if ("parent" %in% c(params$crowd, other_crowds)) {
     if (!rlang::is_string(params$mesos_parent_var)) {
       cli::cli_abort(
-        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd} or {.arg sort_dep_reference} contains {.val parent}.",
+        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd}, {.arg sort_dep_reference} or {.arg side_columns} contains {.val parent}.",
         call = call
       )
     }

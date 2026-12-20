@@ -20,6 +20,7 @@ column it derives from and would otherwise pass for a second independent
 variable: \code{.value}, the \code{int_plot_html} data column, and \verb{<indep>_original},
 which \code{add_n_to_label()} adds to hold the labels before their \code{(N = ...)}
 suffix (#620). \code{.count_respondents}, which only a summary of survey data
-has, is left out as well (#685).
+has, is left out as well (#685), and so are the \verb{.side_*} columns that
+\code{side_columns} adds to the data of a figure (#657).
 }
 \keyword{internal}
