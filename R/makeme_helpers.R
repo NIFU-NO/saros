@@ -892,6 +892,9 @@ setup_and_validate_makeme_args <- function(
   # Stops on an invalid argument, with the error attributed to makeme() (#641)
   validate_makeme_options(params = args, call = rlang::caller_env())
 
+  # Thresholds named by variable (#662)
+  args <- resolve_thresholds(args, data, call = rlang::caller_env())
+
   # The decimal places, where they depend on the data label (#653)
   args$digits <- resolve_digits(
     args$digits,
@@ -1203,4 +1206,56 @@ rename_crowd_outputs <- function(out, translations) {
     }
   }
   out
+}
+
+#' Thresholds of the Hide Rules for Each Variable
+#'
+#' Internal helper. A `hide_for_crowd_if_*` threshold can be a whole number,
+#' or whole numbers named by variable with at most one unnamed value for the
+#' others (#662). A name that is not a column of `data` is an error, so that
+#' a typing error does not switch a rule off; a column that is not among
+#' `dep` is ignored, so that one setting with [global_settings_set()] can
+#' serve every call of a report. Without an unnamed value, the variables not
+#' named get the default of [makeme()].
+#'
+#' @param args List of makeme function arguments
+#' @param data Data frame being analyzed
+#' @param call The call to name in an error
+#'
+#' @return `args`, with an unnamed value in every named threshold
+#'
+#' @keywords internal
+resolve_thresholds <- function(args, data, call = rlang::caller_env()) {
+  for (arg in threshold_args()) {
+    x <- args[[arg]]
+    nms <- names(x)
+    if (is.null(nms)) {
+      next
+    }
+    named <- nms[!is.na(nms) & nms != ""]
+    unknown <- setdiff(named, colnames(data))
+    if (length(unknown) > 0) {
+      cli::cli_abort(
+        c(
+          "{.arg {arg}} names {cli::qty(unknown)} {?a variable/variables} that {?is/are} not in {.arg data}: {.var {unknown}}.",
+          "i" = "A threshold is named by the column name of its variable.",
+          "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
+        ),
+        call = call
+      )
+    }
+    if (length(named) == length(x)) {
+      args[[arg]] <- c(x, eval(formals(makeme)[[arg]]))
+    }
+  }
+  args
+}
+
+threshold_args <- function() {
+  c(
+    "hide_for_crowd_if_valid_n_below",
+    "hide_for_crowd_if_category_k_below",
+    "hide_for_crowd_if_category_n_below",
+    "hide_for_crowd_if_cell_n_below"
+  )
 }
