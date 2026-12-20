@@ -125,6 +125,7 @@
 <span>  theme_score <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"share"</span><span class="op">)</span>,</span>
 <span>  theme_positive <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  theme_min_answered <span class="op">=</span> <span class="fl">0.5</span>,</span>
+<span>  side_columns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels_always_at_top <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels_always_at_bottom <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  table_wide <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -158,7 +159,8 @@
 <span>     table_heading_median <span class="op">=</span> <span class="st">"Median"</span>,</span>
 <span>    table_heading_sd <span class="op">=</span> <span class="st">"SD"</span>, table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>,</span>
 <span>    table_heading_min <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, table_heading_theme <span class="op">=</span> <span class="st">"Theme"</span>,</span>
-<span>    table_heading_share <span class="op">=</span> <span class="st">"Share (%)"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>    table_heading_share <span class="op">=</span> <span class="st">"Share (%)"</span>, side_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>, side_heading_share_na</span>
+<span>    <span class="op">=</span> <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span> <span class="st">"Mean, %s"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -863,6 +865,17 @@ character vector for every theme, or a data frame with the columns
 answer to at least this share of the theme's questions.</p></dd>
 
 
+<dt id="arg-side-columns">side_columns<a class="anchor" aria-label="anchor" href="#arg-side-columns"></a></dt>
+<dd><p><em>Columns beside the bars</em></p>
+<p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>For <code>type = "cat_plot_html"</code>: columns of numbers to the right of the
+bars, one line for each bar, in the order given. <code>"mean"</code> is the mean
+of the question, <code>"share_na"</code> the share of the answers in
+<code>categories_treated_as_na</code>, in percent, and <code>"mean_all"</code>,
+<code>"mean_target"</code>, <code>"mean_others"</code> and <code>"mean_parent"</code> the mean of that
+crowd. See the section "Side columns".</p></dd>
+
+
 <dt id="arg-labels-always-at-top-labels-always-at-bottom">labels_always_at_top, labels_always_at_bottom<a class="anchor" aria-label="anchor" href="#arg-labels-always-at-top-labels-always-at-bottom"></a></dt>
 <dd><p><em>Top/bottom variables</em></p>
 <p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
@@ -927,7 +940,9 @@ the tables: <code>table_heading_N</code> and <code>table_heading_data_label</cod
 both; with its default, <code>NA</code>, that column keeps its internal name, such
 as <code>.variable_label</code>. <code>theme_table_html</code> is headed by
 <code>table_heading_theme</code>, <code>table_heading_mean</code> or <code>table_heading_share</code>,
-and <code>table_heading_n</code>. <code>by_total</code> names the total group of
+and <code>table_heading_n</code>. <code>side_heading_mean</code>, <code>side_heading_share_na</code> and
+<code>side_heading_mean_crowd</code> head the columns of <code>side_columns</code>; the last
+is a template for <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf()</a></code>, where <code>%s</code> is the name of the crowd. <code>by_total</code> names the total group of
 <code>totals = TRUE</code> in <code>cat_*</code> output, <code>totals_name</code> in <code>int_table_html</code>.
 <code><a href="global_settings_set_language.html">global_settings_set_language()</a></code> sets all of them, and the texts of
 other functions, to one language.</p></dd>
@@ -999,6 +1014,31 @@ legend text.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>ggplot-object, optionally an extended ggplot object with ggiraph features.</p>
     </div>
+    <div class="section level2">
+    <h2 id="side-columns">Side columns<a class="anchor" aria-label="anchor" href="#side-columns"></a></h2>
+
+
+<p><code>side_columns</code> puts columns of numbers to the right of the bars of
+<code>cat_plot_html</code>, with their headings above them, so that the mean of the
+group, its share of "Don't know" and the means of other crowds can be read
+on the same line as the bars. The columns are part of the figure, so
+they are in the interactive figure and in a static one saved from it, and
+their values are columns of the figure's data, <code>.side_mean</code>,
+<code>.side_share_na</code>, <code>.side_mean_all</code> and so on, which
+<code>make_link(data = fig$data)</code> saves.</p><ul><li><p>A mean is of the valid answers, as level codes, without
+<code>categories_treated_as_na</code>, as in <code>data_label = "mean"</code>, with 1
+decimal. A share is in percent, without decimals. Both use
+<code>data_label_decimal_symbol</code>. Survey data are weighted.</p></li>
+<li><p><code>"share_na"</code> is the share of those who answered (not <code>NA</code>) who chose a
+category of <code>categories_treated_as_na</code>, which must be set.</p></li>
+<li><p>A comparison crowd follows the hide rules: a question hidden for it
+leaves its cell empty. The crowd need not be in <code>crowd</code>; <code>"mean_target"</code>,
+<code>"mean_others"</code> and <code>"mean_parent"</code> need <code>mesos_var</code> and <code>mesos_group</code>,
+and <code>"mean_parent"</code> also <code>mesos_parent_var</code>.</p></li>
+<li><p>With <code>indep</code>, there is a value for each group of the independent
+variable, from the same group of the comparison crowd.</p></li>
+<li><p>The bars must be horizontal (<code>vertical = FALSE</code>).</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="theme-scores">Theme scores<a class="anchor" aria-label="anchor" href="#theme-scores"></a></h2>
 

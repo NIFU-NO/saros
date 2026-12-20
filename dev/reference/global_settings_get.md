@@ -208,6 +208,9 @@ global_settings_get()
 #> $theme_min_answered
 #> [1] 0.5
 #> 
+#> $side_columns
+#> NULL
+#> 
 #> $labels_always_at_top
 #> NULL
 #> 
@@ -367,6 +370,15 @@ global_settings_get()
 #> 
 #> $translations$table_heading_share
 #> [1] "Share (%)"
+#> 
+#> $translations$side_heading_mean
+#> [1] "Mean"
+#> 
+#> $translations$side_heading_share_na
+#> [1] "Don't know (%)"
+#> 
+#> $translations$side_heading_mean_crowd
+#> [1] "Mean, %s"
 #> 
 #> $translations$totals_name
 #> [1] "Total"

@@ -128,6 +128,30 @@ behave differently is listed here as it lands.
   *First and last questions* of
   [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  can now put columns of numbers to the right of the bars of
+  `type = "cat_plot_html"`, on the same line as each bar, with
+  `side_columns` ([\#657](https://github.com/NIFU-NO/saros/issues/657)).
+  The keywords are `"mean"`, the mean of the question; `"share_na"`, the
+  share in percent of those who answered who chose one of
+  `categories_treated_as_na`, such as “Don’t know”; and `"mean_all"`,
+  `"mean_target"`, `"mean_others"` and `"mean_parent"`, the mean of that
+  crowd, which need not be in `crowd`. For example,
+  `side_columns = c("mean", "share_na", "mean_all")` shows the mean of
+  the group, its share of “Don’t know” and the national mean. A mean is
+  of the level codes of the valid answers, with 1 decimal; survey data
+  are weighted. A crowd compared with follows the hide rules, and a
+  question hidden for it leaves its cell empty. With `indep`, each group
+  is compared with the same group of the other crowd. The headings are
+  on a second axis above the bars, from the new `translations` entries
+  `side_heading_mean`, `side_heading_share_na` and
+  `side_heading_mean_crowd` (“Snitt”, “Vet ikke (%)” and “Snitt, %s”
+  with `global_settings_set_language("nb")`), and
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  adds room for them. The values are also columns of the figure’s data,
+  `.side_mean`, `.side_share_na`, `.side_mean_all` and so on, so a
+  download of the data has them. See the section *Side columns* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has a new crowd, `"parent"`: the rest of the unit above the target,
   such as the other programmes of the target’s institution
   ([\#658](https://github.com/NIFU-NO/saros/issues/658)).
