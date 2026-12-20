@@ -90,11 +90,17 @@ makeme(
 
 - data:
 
-  *Your data.frame/tibble or srvyr-object (experimental)*
+  *Your data.frame/tibble or survey design*
 
-  `data.frame` // *required*
+  `data.frame` or survey design // *required*
 
-  The data to be used for plotting.
+  The data to be used for plotting. A survey design, a `tbl_svy` from
+  srvyr or a `survey.design` from survey, needs srvyr and works with the
+  types `"cat_plot_html"`, `"cat_table_html"`, `"cat_plot_docx"` and
+  `"cat_table_docx"`. Proportions, means, medians and
+  `data_label = "count"` are then weighted. N, in tables, labels and
+  tooltips, is the number of respondents, and so are the counts of the
+  `hide_for_crowd_if_*` rules.
 
 - dep, indep:
 

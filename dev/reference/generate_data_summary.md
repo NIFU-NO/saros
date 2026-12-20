@@ -14,7 +14,8 @@ generate_data_summary(
   indep_crwd,
   args,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 )
 ```
 
@@ -47,6 +48,11 @@ generate_data_summary(
 - ...:
 
   Additional arguments passed to summarization functions
+
+- survey:
+
+  For survey data, the design as a `tbl_svy`, with the rows of
+  `subset_data`. The categorical summary is taken from it, weighted.
 
 ## Value
 

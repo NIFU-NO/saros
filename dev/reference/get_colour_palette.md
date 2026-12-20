@@ -21,11 +21,7 @@ get_colour_palette(
 
 - data:
 
-  *Your data.frame/tibble or srvyr-object (experimental)*
-
-  `data.frame` // *required*
-
-  The data to be used for plotting.
+  A data frame, or a survey design, with the columns in `col_pos`.
 
 - col_pos:
 

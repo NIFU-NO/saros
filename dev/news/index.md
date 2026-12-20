@@ -93,6 +93,31 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now works with survey data, which
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has listed as possible since 1.x. Every call with a `tbl_svy` from
+  srvyr or a `survey.design` from survey stopped with
+  `` `x` must be a vector, not a <tbl_svy> object ``, whatever the type:
+  the variables were selected in the design as if it were a data frame.
+  They are now selected, checked and counted for the
+  `hide_for_crowd_if_*` rules in the design’s data frame, and the
+  summaries come from the design. Proportions, means, medians and
+  `data_label = "count"` are weighted; N, in the “Total (N)” column, in
+  the `add_n_to_*` labels, in tooltips and in
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md),
+  is the number of respondents, which the hide rules count too. With
+  equal weights the output is that of the data frame. The types
+  `"cat_plot_html"`, `"cat_table_html"`, `"cat_plot_docx"` and
+  `"cat_table_docx"` support survey data; the others stop with an error
+  that names these four. On the way, the survey summaries were fixed:
+  with an independent variable every mean and median was `NA`; the
+  median was the lower of the two middle values, and stopped on a group
+  with one answer; a missing answer was a category of its own, `"NA"`,
+  rather than `NA`; `totals = TRUE` was ignored; the labels of the
+  variables were lost for crowds; and in a calibrated or PPS design the
+  rows outside a crowd made empty groups and categories. srvyr 1.1.1 or
+  later is needed ([\#685](https://github.com/NIFU-NO/saros/issues/685))
 - [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.md)
   and
   [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)

@@ -15,7 +15,8 @@ process_crowd_data(
   mesos_var,
   mesos_group,
   full_category_levels = NULL,
-  ...
+  ...,
+  survey = NULL
 )
 ```
 
@@ -56,6 +57,11 @@ process_crowd_data(
 - ...:
 
   Additional arguments passed to data summarization functions
+
+- survey:
+
+  For survey data, the whole design as a `tbl_svy`, whose rows are the
+  rows of `data`. The crowd's rows are taken from it.
 
 ## Value
 

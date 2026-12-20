@@ -13,7 +13,8 @@ process_all_crowds(
   data,
   mesos_var,
   mesos_group,
-  ...
+  ...,
+  survey = NULL
 )
 ```
 
@@ -46,6 +47,11 @@ process_all_crowds(
 - ...:
 
   Additional arguments passed to process_crowd_data
+
+- survey:
+
+  For survey data, the design as a `tbl_svy`, whose rows are the rows of
+  `data`; `NULL` otherwise.
 
 ## Value
 

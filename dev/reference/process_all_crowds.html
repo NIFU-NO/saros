@@ -68,7 +68,8 @@ and generates the appropriate output for each crowd.</p>
 <span>  <span class="va">data</span>,</span>
 <span>  <span class="va">mesos_var</span>,</span>
 <span>  <span class="va">mesos_group</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  <span class="va">...</span>,</span>
+<span>  survey <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -102,6 +103,11 @@ and generates the appropriate output for each crowd.</p>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to process_crowd_data</p></dd>
+
+
+<dt id="arg-survey">survey<a class="anchor" aria-label="anchor" href="#arg-survey"></a></dt>
+<dd><p>For survey data, the design as a <code>tbl_svy</code>, whose rows are
+the rows of <code>data</code>; <code>NULL</code> otherwise.</p></dd>
 
 </dl></div>
     <div class="section level2">

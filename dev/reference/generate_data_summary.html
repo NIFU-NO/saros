@@ -68,7 +68,8 @@ function based on the detected variable types (categorical vs continuous).</p>
 <span>  <span class="va">indep_crwd</span>,</span>
 <span>  <span class="va">args</span>,</span>
 <span>  full_category_levels <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  <span class="va">...</span></span>
+<span>  <span class="va">...</span>,</span>
+<span>  survey <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -102,6 +103,11 @@ function based on the detected variable types (categorical vs continuous).</p>
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to summarization functions</p></dd>
+
+
+<dt id="arg-survey">survey<a class="anchor" aria-label="anchor" href="#arg-survey"></a></dt>
+<dd><p>For survey data, the design as a <code>tbl_svy</code>, with the rows of
+<code>subset_data</code>. The categorical summary is taken from it, weighted.</p></dd>
 
 </dl></div>
     <div class="section level2">

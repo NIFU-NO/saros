@@ -143,9 +143,15 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p><em>Your data.frame/tibble or srvyr-object (experimental)</em></p>
-<p><code>data.frame</code> // <em>required</em></p>
-<p>The data to be used for plotting.</p></dd>
+<dd><p><em>Your data.frame/tibble or survey design</em></p>
+<p><code>data.frame</code> or survey design // <em>required</em></p>
+<p>The data to be used for plotting. A survey design, a <code>tbl_svy</code> from
+srvyr or a <code>survey.design</code> from survey, needs srvyr and works with the
+types <code>"cat_plot_html"</code>, <code>"cat_table_html"</code>, <code>"cat_plot_docx"</code> and
+<code>"cat_table_docx"</code>. Proportions, means, medians and
+<code>data_label = "count"</code> are then weighted. N, in tables, labels and
+tooltips, is the number of respondents, and so are the counts of the
+<code>hide_for_crowd_if_*</code> rules.</p></dd>
 
 
 <dt id="arg-dep-indep">dep, indep<a class="anchor" aria-label="anchor" href="#arg-dep-indep"></a></dt>

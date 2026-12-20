@@ -40,11 +40,10 @@ summarize_cat_cat_data(
 
 - data:
 
-  *Your data.frame/tibble or srvyr-object (experimental)*
-
-  `data.frame` // *required*
-
-  The data to be used for plotting.
+  A data frame, or a survey design as a `tbl_svy`, whose summary is then
+  weighted.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  passes the design of survey data.
 
 - dep, indep:
 
