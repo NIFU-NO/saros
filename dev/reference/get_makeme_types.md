@@ -108,7 +108,8 @@ arguments to make_content, with the following exceptions:
 
 ``` r
 get_makeme_types()
-#> [1] "cat_plot_docx"      "cat_plot_html"      "cat_table_docx"    
-#> [4] "cat_table_html"     "chr_table_docx"     "chr_table_html"    
-#> [7] "int_plot_html"      "int_table_html"     "sigtest_table_html"
+#>  [1] "cat_plot_docx"      "cat_plot_html"      "cat_table_docx"    
+#>  [4] "cat_table_html"     "chr_table_docx"     "chr_table_html"    
+#>  [7] "int_plot_html"      "int_table_html"     "sigtest_table_html"
+#> [10] "theme_plot_html"    "theme_table_html"  
 ```

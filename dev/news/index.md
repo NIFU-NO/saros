@@ -77,6 +77,32 @@ behave differently is listed here as it lands.
 ### New Features
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has two new output types that sum up each theme in one number, for the
+  first page of a report: `type = "theme_table_html"`, a table with the
+  theme, its score and the number of respondents scored, and
+  `type = "theme_plot_html"`, a bar for each theme
+  ([\#660](https://github.com/NIFU-NO/saros/issues/660)). `themes` gives
+  the themes as a data frame with a row for each question, in the
+  columns `theme` and `variable`, so it can come from a spreadsheet.
+  `theme_score = "mean"` (the default) scores the mean of an index of
+  the questions, as level codes; `theme_score = "share"` the share of
+  positive answers, the categories of `theme_positive`, a vector for all
+  themes or a data frame with the columns `theme` and `category`. Each
+  respondent is scored first, over the theme’s questions they answered,
+  and the theme’s score is the mean over the respondents, weighted for
+  survey data. A respondent is scored after answering at least
+  `theme_min_answered` of the theme’s questions, by default half. `NA`
+  and `categories_treated_as_na`, such as “Don’t know”, are not counted
+  as answers. There is one output for each crowd. The hide rules hide
+  questions as usual, and a theme is scored from the questions left; it
+  is hidden when none are left, or when fewer respondents than
+  `hide_for_crowd_if_valid_n_below` are scored, and then also for the
+  crowds that follow that crowd. The new `translations` entries
+  `table_heading_theme` and `table_heading_share` head the table (“Tema”
+  and “Andel (%)” with `global_settings_set_language("nb")`). See the
+  section *Theme scores* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   can now show only the questions with the highest or the lowest
   results, and sort the questions by how far a group is from a reference
   crowd ([\#661](https://github.com/NIFU-NO/saros/issues/661)).

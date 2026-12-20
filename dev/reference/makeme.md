@@ -12,7 +12,7 @@ makeme(
   indep = NULL,
   type = c("auto", "cat_plot_html", "int_plot_html", "cat_table_html", "int_table_html",
     "sigtest_table_html", "cat_plot_docx", "int_plot_docx", "cat_table_docx",
-    "chr_table_docx"),
+    "chr_table_docx", "theme_table_html", "theme_plot_html"),
   ...,
   require_common_categories = TRUE,
   crowd = c("all"),
@@ -69,6 +69,10 @@ makeme(
   sort_dep_difference = c("signed", "absolute"),
   dep_first_n = NULL,
   dep_last_n = NULL,
+  themes = NULL,
+  theme_score = c("mean", "share"),
+  theme_positive = NULL,
+  theme_min_answered = 0.5,
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
@@ -101,7 +105,8 @@ makeme(
     table_heading_mean_se = "Mean_SE", 
      table_heading_median = "Median",
     table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
-    table_heading_min = "Min", table_heading_max = "Max", totals_name = "Total"),
+    table_heading_min = "Min", table_heading_max = "Max", table_heading_theme = "Theme",
+    table_heading_share = "Share (%)", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -155,6 +160,9 @@ makeme(
   - Numeric/integer variables → `"int_plot_html"`
 
   - Factor/character variables → `"cat_plot_html"`
+
+  `"theme_table_html"` and `"theme_plot_html"` give one score for each
+  theme of `themes`: see the section "Theme scores".
 
   For a list of all registered types in your session, use
   [`get_makeme_types()`](https://nifu-no.github.io/saros/dev/reference/get_makeme_types.md).
@@ -987,6 +995,46 @@ makeme(
   largest and the five with the smallest share in the upper categories.
   See the section "First and last questions".
 
+- themes:
+
+  *Themes and their questions*
+
+  `data.frame` // *default:* `NULL` (`optional`)
+
+  For `type = "theme_table_html"` and `"theme_plot_html"`: a data frame
+  with a row for each question of a theme, in the columns `theme` and
+  `variable` (the column name of the question in `data`). The themes are
+  shown in the order they first appear. It can be read from a
+  spreadsheet. See the section "Theme scores".
+
+- theme_score:
+
+  *What a theme score is*
+
+  `scalar<character>` // *default:* `"mean"` (`optional`)
+
+  `"mean"`, the mean of an index made of the questions, or `"share"`,
+  the share of positive answers, the categories of `theme_positive`.
+
+- theme_positive:
+
+  *Positive categories*
+
+  `vector<character>` or `data.frame` // *default:* `NULL` (`optional`)
+
+  For `theme_score = "share"`: the categories that count as positive. A
+  character vector for every theme, or a data frame with the columns
+  `theme` and `category`, a row for each positive category of a theme.
+
+- theme_min_answered:
+
+  *Share of a theme's questions to answer*
+
+  `scalar<double>` // *default:* `0.5` (`optional`)
+
+  A respondent gets a score for a theme when they have given a valid
+  answer to at least this share of the theme's questions.
+
 - labels_always_at_top, labels_always_at_bottom:
 
   *Top/bottom variables*
@@ -1069,7 +1117,9 @@ makeme(
   `cat_table_*`, the others those of `int_table_html`, and
   `table_heading_variable` the heading of the column of the questions in
   both; with its default, `NA`, that column keeps its internal name,
-  such as `.variable_label`. `by_total` names the total group of
+  such as `.variable_label`. `theme_table_html` is headed by
+  `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
+  and `table_heading_n`. `by_total` names the total group of
   `totals = TRUE` in `cat_*` output, `totals_name` in `int_table_html`.
   [`global_settings_set_language()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set_language.md)
   sets all of them, and the texts of other functions, to one language.
@@ -1168,6 +1218,43 @@ makeme(
 
 ggplot-object, optionally an extended ggplot object with ggiraph
 features.
+
+## Theme scores
+
+`type = "theme_table_html"` gives a table with a row for each theme of
+`themes`: the theme, its score and the number of respondents scored.
+`type = "theme_plot_html"` draws the scores as bars, the first theme at
+the top. With several crowds there is one output for each, as for the
+other types.
+
+- Each respondent is scored first: the mean of their valid answers to
+  the theme's questions, as level codes 1, 2, 3 and so on for a factor,
+  or the share of them that are positive. The score of the theme is the
+  mean of these over the respondents, weighted for survey data.
+
+- A respondent is scored when they have given a valid answer to at least
+  `theme_min_answered` of the theme's questions, by default half.
+
+- `NA` and the categories of `categories_treated_as_na`, such as "Don't
+  know", are not valid answers. The level codes are counted without
+  them.
+
+- The hide rules hide questions as usual, and a theme is scored from the
+  questions left. A theme is hidden for a crowd when none of its
+  questions are left, or when fewer respondents are scored than
+  `hide_for_crowd_if_valid_n_below` (its value for the questions it does
+  not name). A theme hidden for the target is hidden for the others and
+  the parent, and one hidden for a crowd of
+  `hide_for_all_crowds_if_hidden_for_crowd` for every crowd. With
+  `hide_for_all_crowds_if_hidden_for_crowd = "target"` every crowd is
+  scored from the same questions.
+
+- The mean is of level codes, so the questions of a theme should have
+  the same scale. `dep` can narrow the questions; by default every
+  question in `themes` is used. `indep` is not supported.
+
+- The score is rounded to `digits`, by default 1 decimal for a mean and
+  none for a share, which is shown in percent.
 
 ## First and last questions
 

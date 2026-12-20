@@ -40,6 +40,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/calculate_sum_value_order.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_dep_lists.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_quarto_website_index.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/check_themes.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/choose_dep.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/compute_full_category_levels.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/count_max_wrapped_lines.html</loc></url>
@@ -112,6 +113,8 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_int_plot_html.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_rendering.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_string.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/is_theme_type.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/is_themes.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_content.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_file_links.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/make_link.default.html</loc></url>
@@ -125,6 +128,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/normalize_makeme_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/output_format.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/post_process_makeme_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_theme_summaries.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/print.saros_officer_plots.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_all_crowds.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.html</loc></url>
@@ -161,7 +165,13 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/strip_wrap_var.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/subset_vector.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/summarize_cat_cat_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/summarize_theme_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/theme_answer_values.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/theme_positive_for.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/theme_score_value.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/theme_types.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/txt_from_cat_mesos_plots.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/unnamed_threshold.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/update_html_pdf_link_text.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_bool.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_bool_rule.html</loc></url>

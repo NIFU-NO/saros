@@ -196,6 +196,18 @@ global_settings_get()
 #> $dep_last_n
 #> NULL
 #> 
+#> $themes
+#> NULL
+#> 
+#> $theme_score
+#> [1] "mean"  "share"
+#> 
+#> $theme_positive
+#> NULL
+#> 
+#> $theme_min_answered
+#> [1] 0.5
+#> 
 #> $labels_always_at_top
 #> NULL
 #> 
@@ -349,6 +361,12 @@ global_settings_get()
 #> 
 #> $translations$table_heading_max
 #> [1] "Max"
+#> 
+#> $translations$table_heading_theme
+#> [1] "Theme"
+#> 
+#> $translations$table_heading_share
+#> [1] "Share (%)"
 #> 
 #> $translations$totals_name
 #> [1] "Total"
