@@ -63,6 +63,10 @@ makeme(
   sort_by = NULL,
   descend = TRUE,
   descend_indep = FALSE,
+  sort_dep_reference = NULL,
+  sort_dep_difference = c("signed", "absolute"),
+  dep_first_n = NULL,
+  dep_last_n = NULL,
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
@@ -661,6 +665,37 @@ ordered and unordered factors - for ordered factors, it reverses the
 display order while preserving the inherent level ordering.
 See \code{arrange_section_by} for sorting of report sections.}
 
+\item{sort_dep_reference}{\emph{Sort by the difference from a crowd}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+One of \code{"all"}, \code{"target"}, \code{"others"} and \code{"parent"}. The questions
+are then sorted by how far the crowd that chooses them is from this one
+in what \code{sort_dep_by} measures: a share (\code{".top"}, \code{".upper"},
+\code{".mid_upper"}, \code{".mid_lower"}, \code{".lower"}, \code{".bottom"}, or one or more
+categories), \code{".mean"} or \code{".median"}. The reference need not be in
+\code{crowd}. See the section "First and last questions".}
+
+\item{sort_dep_difference}{\emph{How to sort by the difference}
+
+\verb{scalar<character>} // \emph{default:} \code{"signed"} (\code{optional})
+
+With \code{sort_dep_reference}: \code{"signed"} sorts by the difference itself,
+so that with \code{descend = TRUE} the questions where the crowd is furthest
+above the reference come first and those where it is furthest below
+come last. \code{"absolute"} sorts by its size, so that the questions where
+the crowd is furthest from the reference, in either direction, come
+first.}
+
+\item{dep_first_n, dep_last_n}{\emph{Keep the first or last questions}
+
+\verb{scalar<integer>} // \emph{default:} \code{NULL} (\code{optional})
+
+Keep only the first or the last \code{n} questions in the sorted order: for
+example, with \code{sort_dep_by = ".upper"}, the five questions with the
+largest and the five with the smallest share in the upper categories.
+See the section "First and last questions".}
+
 \item{labels_always_at_top, labels_always_at_bottom}{\emph{Top/bottom variables}
 
 \verb{vector<character>} // \emph{default:} \code{NULL} (\code{optional})
@@ -799,6 +834,37 @@ ggplot-object, optionally an extended ggplot object with ggiraph features.
 \description{
 This function allows embedding of interactive or static plots based on various types of data using tidyselect syntax for variable selection.
 }
+\section{First and last questions}{
+
+\code{dep_first_n} and \code{dep_last_n} keep the first or last \emph{n} questions in
+the order of \code{sort_dep_by} and \code{descend}, or of the difference from
+\code{sort_dep_reference}. With \code{descend = TRUE}, the default, and
+\code{sort_dep_by = ".upper"}, \code{dep_first_n = 5} keeps the five questions with
+the largest share in the upper categories and \code{dep_last_n = 5} the five
+with the smallest. The first come first in a table and at the top of a
+figure.
+\itemize{
+\item The first crowd in \code{crowd} chooses the questions; with
+\code{sort_dep_reference}, the first crowd in \code{crowd} that is not the
+reference. Every crowd then shows the same questions, in the same order.
+\item A question hidden for any of the crowds, or for the reference, is not
+among those to choose from.
+\item Questions with the same result keep their order in \code{dep}, so that
+exactly \emph{n} are kept.
+\item The first and the last questions never overlap, also when they are made
+by two calls: with fewer than 2\emph{n} questions to choose from, the first
+take the first half, rounded up, and the last the rest.
+\item The questions are sorted also when they are ordered factors, which
+\code{sort_dep_by} on its own leaves in their order.
+\item They work for the output types \code{"cat_plot_html"}, \code{"cat_table_html"},
+\code{"cat_plot_docx"} and \code{"cat_table_docx"}.
+\item \code{record_hidden} reports only on the questions kept.
+}
+
+\code{sort_dep_reference} without \code{dep_first_n} and \code{dep_last_n} keeps every
+question and sorts them by the difference.
+}
+
 \section{Hide log}{
 
 With \code{hide_log} set, every call made while a document is rendered writes

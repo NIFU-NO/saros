@@ -192,6 +192,20 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         },
         expected = some_crowds
       ),
+      # The first and last questions, and the difference from a crowd (#661)
+      sort_dep_reference = list(
+        fun = function(x) is.null(x) || (rlang::is_string(x) && x %in% crowds),
+        expected = paste0("`NULL` or ", one_of(crowds))
+      ),
+      # The first of the choices, as for the other choices
+      sort_dep_difference = list(
+        fun = function(x) {
+          is.character(x) && length(x) >= 1 && x[1] %in% c("signed", "absolute")
+        },
+        expected = one_of(c("signed", "absolute"))
+      ),
+      dep_first_n = list(fun = validate_integerish_rule(min = 1, null_allowed = TRUE)),
+      dep_last_n = list(fun = validate_integerish_rule(min = 1, null_allowed = TRUE)),
       data_label = list(
         fun = function(x) {
           is.character(x) && any(env$data_label == x[1])
@@ -275,12 +289,23 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       call = call
     )
   }
+  # The reference crowd of the sort needs what a crowd needs (#661)
+  if (
+    any(c("target", "others", "parent") %in% params$sort_dep_reference) &&
+      !(rlang::is_string(params$mesos_var) &&
+        rlang::is_string(params$mesos_group))
+  ) {
+    cli::cli_abort(
+      "{.arg mesos_var} and {.arg mesos_group} must be specified (as strings) when {.arg sort_dep_reference} is {.val {params$sort_dep_reference}}.",
+      call = call
+    )
+  }
 
   # The parent crowd needs the column of the parents (#658)
-  if ("parent" %in% params$crowd) {
+  if ("parent" %in% c(params$crowd, params$sort_dep_reference)) {
     if (!rlang::is_string(params$mesos_parent_var)) {
       cli::cli_abort(
-        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd} contains {.val parent}.",
+        "{.arg mesos_parent_var} must name the column of the parent units when {.arg crowd} or {.arg sort_dep_reference} contains {.val parent}.",
         call = call
       )
     }
