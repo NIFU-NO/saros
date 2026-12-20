@@ -20,6 +20,7 @@ reference:
   - global_settings_get
   - global_settings_set
   - global_settings_reset
+  - global_settings_set_language
 - title: Gets the possible data_label and type options for the makeme()-arguments
   contents:
   - get_data_label_opts

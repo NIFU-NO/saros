@@ -154,13 +154,17 @@ process_main_question_and_suffixes <- function(data, dots, col_basis) {
 #' @param main_question Main question for header
 #' @param use_header Whether to use main question as header
 #' @param column_mappings Named list of additional column mappings
+#' @param translations The `translations` of [makeme()], for the headings;
+#'   `NULL` for its defaults
 #' @return Function for renaming columns
 #' @keywords internal
 get_standard_column_renamer <- function(
   main_question = "",
   use_header = FALSE,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 ) {
+  translations <- translations_or_default(translations)
   function(col) {
     # Handle variable label columns
     if (
@@ -169,29 +173,17 @@ get_standard_column_renamer <- function(
       return(
         if (use_header && nchar(main_question) > 0) {
           main_question
+        } else if (is_heading(translations$table_heading_variable)) {
+          translations$table_heading_variable
         } else {
           ".variable_label"
         }
       )
     }
 
-    # Standard statistical columns
-    standard_mappings <- c(
-      "n" = "N",
-      "n_valid" = "N_valid",
-      "n_miss" = "N_missing",
-      ".count" = "N",
-      ".mean" = "Mean",
-      ".mean_se" = "Mean_SE",
-      ".median" = "Median",
-      "mean" = "Mean",
-      "sd" = "SD",
-      "median" = "Median",
-      "mad" = "MAD",
-      "iqr" = "IQR",
-      "min" = "Min",
-      "max" = "Max"
-    )
+    # Standard statistical columns, with the headings of `translations`
+    # (#666)
+    standard_mappings <- table_heading_mappings(translations)
 
     # Combine with custom mappings if provided
     all_mappings <- c(standard_mappings, column_mappings)
@@ -211,10 +203,17 @@ get_standard_column_renamer <- function(
 #'
 #' @param data Data frame to process
 #' @param digits Number of decimal places
+#' @param translations The `translations` of [makeme()], whose headings
+#'   name the columns to round; `NULL` for its defaults
 #' @return Data frame with rounded numeric columns
 #' @keywords internal
-round_numeric_stats <- function(data, digits) {
+round_numeric_stats <- function(data, digits, translations = NULL) {
+  stat_cols <- c(".mean", ".mean_se", ".median", "mean", "sd", "median", "mad", "iqr", "min", "max")
   numeric_cols <- c(
+    # As translated (#666)
+    unname(table_heading_mappings(translations_or_default(translations))[
+      stat_cols
+    ]),
     # Original column names
     ".mean",
     ".mean_se",
@@ -298,6 +297,7 @@ arrange_table_data <- function(data, col_basis, indep_vars = NULL) {
 #' @param use_header Whether to use main question as header
 #' @param stat_columns Statistical columns to include
 #' @param column_mappings Additional column mappings
+#' @param translations The `translations` of [makeme()], for the headings
 #' @return Processed data frame
 #' @keywords internal
 process_table_data <- function(
@@ -308,7 +308,8 @@ process_table_data <- function(
   main_question = "",
   use_header = FALSE,
   stat_columns = NULL,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 ) {
   # Select relevant columns
   if (is.null(stat_columns)) {
@@ -340,7 +341,12 @@ process_table_data <- function(
   # Rename columns
   colnames(data) <- vapply(
     colnames(data),
-    get_standard_column_renamer(main_question, use_header, column_mappings),
+    get_standard_column_renamer(
+      main_question,
+      use_header,
+      column_mappings,
+      translations = translations
+    ),
     character(1)
   )
 
@@ -366,4 +372,37 @@ process_table_data <- function(
   }
 
   data
+}
+
+# The `translations` of makeme(), or its defaults
+translations_or_default <- function(translations) {
+  merge_translations(
+    translations %||% list(),
+    default = eval(formals(makeme)$translations)
+  )
+}
+
+# A translated heading: a string that is not NA. NA keeps the name as it is
+is_heading <- function(x) {
+  rlang::is_string(x) && !is.na(x)
+}
+
+# The headings of the statistics in the tables, from `translations` (#666)
+table_heading_mappings <- function(translations) {
+  c(
+    "n" = translations$table_heading_n,
+    "n_valid" = translations$table_heading_n_valid,
+    "n_miss" = translations$table_heading_n_missing,
+    ".count" = translations$table_heading_n,
+    ".mean" = translations$table_heading_mean,
+    ".mean_se" = translations$table_heading_mean_se,
+    ".median" = translations$table_heading_median,
+    "mean" = translations$table_heading_mean,
+    "sd" = translations$table_heading_sd,
+    "median" = translations$table_heading_median,
+    "mad" = translations$table_heading_mad,
+    "iqr" = translations$table_heading_iqr,
+    "min" = translations$table_heading_min,
+    "max" = translations$table_heading_max
+  )
 }

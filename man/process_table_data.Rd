@@ -12,7 +12,8 @@ process_table_data(
   main_question = "",
   use_header = FALSE,
   stat_columns = NULL,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ process_table_data(
 \item{stat_columns}{Statistical columns to include}
 
 \item{column_mappings}{Additional column mappings}
+
+\item{translations}{The \code{translations} of \code{\link[=makeme]{makeme()}}, for the headings}
 }
 \value{
 Processed data frame

@@ -126,8 +126,15 @@ make_content.cat_table_html <-
     ) {
       data_out <- dplyr::rename_with(
         data_out,
-        .cols = col_basis,
+        .cols = tidyselect::all_of(col_basis),
         .fn = function(x) dots$main_question
+      )
+    } else if (is_heading(dots$translations$table_heading_variable)) {
+      # The heading of the column of the questions (#666)
+      data_out <- dplyr::rename_with(
+        data_out,
+        .cols = tidyselect::all_of(col_basis),
+        .fn = function(x) dots$translations$table_heading_variable
       )
     }
 
