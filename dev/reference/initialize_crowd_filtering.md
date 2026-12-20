@@ -6,7 +6,7 @@ crowd-based filtering and processing of variables and categories.
 ## Usage
 
 ``` r
-initialize_crowd_filtering(crowd, args)
+initialize_crowd_filtering(crowd, args, call = rlang::caller_env())
 ```
 
 ## Arguments
@@ -18,6 +18,10 @@ initialize_crowd_filtering(crowd, args)
 - args:
 
   List of makeme function arguments
+
+- call:
+
+  The call to name in an error
 
 ## Value
 

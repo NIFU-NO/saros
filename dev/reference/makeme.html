@@ -79,6 +79,9 @@
 <span>  hide_for_crowd_if_category_k_below <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  hide_for_crowd_if_category_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_for_crowd_if_cell_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_for_crowd_if_valid_prop_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_prop_numerator <span class="op">=</span> <span class="st">"valid"</span>,</span>
+<span>  hide_prop_denominator <span class="op">=</span> <span class="st">"asked"</span>,</span>
 <span>  hide_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  hide_indep_cat_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_n_to_dep_label <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -305,6 +308,40 @@ Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> ca
 <p>Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
 Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
+
+
+<dt id="arg-hide-for-crowd-if-valid-prop-below">hide_for_crowd_if_valid_prop_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-valid-prop-below"></a></dt>
+<dd><p><em>Hide variable if too few of those who could have answered did</em></p>
+<p><code>scalar&lt;double&gt;</code> or <code>vector&lt;double&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>A share between 0 and 1. A variable is hidden for a crowd when the
+answers to it (see <code>hide_prop_numerator</code>) divided by the number who
+could have answered (see <code>hide_prop_denominator</code>) is below it. The share
+is compared as it is, without rounding: with <code>0.5</code>, 3 answers of 6 are
+shown. Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code>
+can, e.g. to show a follow-up question only when at least half of the
+group has answered it.</p></dd>
+
+
+<dt id="arg-hide-prop-numerator">hide_prop_numerator<a class="anchor" aria-label="anchor" href="#arg-hide-prop-numerator"></a></dt>
+<dd><p><em>What <code>hide_for_crowd_if_valid_prop_below</code> counts</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"valid"</code> (<code>optional</code>)</p>
+<p><code>"valid"</code>, the answers that are not <code>NA</code> and not in
+<code>categories_treated_as_na</code>, or <code>"all"</code>, every answer that is not <code>NA</code>.</p></dd>
+
+
+<dt id="arg-hide-prop-denominator">hide_prop_denominator<a class="anchor" aria-label="anchor" href="#arg-hide-prop-denominator"></a></dt>
+<dd><p><em>Who could have answered, for <code>hide_for_crowd_if_valid_prop_below</code></em></p>
+<p><code>scalar&lt;character&gt;</code> or <code>data.frame</code> // <em>default:</em> <code>"asked"</code> (<code>optional</code>)</p><ul><li><p><code>"asked"</code>: the respondents of the crowd who answered at least one of
+the dependent variables of the call, with any answer that is not <code>NA</code>.</p></li>
+<li><p><code>"respondents"</code>: all the respondents of the crowd, the rows of <code>data</code>.</p></li>
+<li><p>A data frame with the size of each group, which need not be in the
+data, such as the number of registered students: a column named like
+<code>mesos_var</code> with the groups, and a numeric column <code>size</code>. The target
+has the size of <code>mesos_group</code>, the others the sum of the other groups,
+and <code>"all"</code> the sum of all. Without <code>mesos_var</code>, every crowd has the
+sum of <code>size</code>. It is an error if a group of <code>mesos_var</code> in the data
+has no size.</p></li>
+</ul><p>Only used when <code>hide_for_crowd_if_valid_prop_below</code> is above 0.</p></dd>
 
 
 <dt id="arg-hide-for-all-crowds-if-hidden-for-crowd">hide_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-for-all-crowds-if-hidden-for-crowd"></a></dt>

@@ -72,6 +72,25 @@ behave differently is listed here as it lands.
 ### New Features
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has a new hide rule based on a share,
+  `hide_for_crowd_if_valid_prop_below`
+  ([\#663](https://github.com/NIFU-NO/saros/issues/663)). A variable is
+  hidden for a crowd when the answers to it, divided by the number who
+  could have answered, are below the share, compared without rounding.
+  `hide_prop_numerator` counts the valid answers (the default; not `NA`
+  and not in `categories_treated_as_na`) or all answers that are not
+  `NA`. `hide_prop_denominator` is `"asked"` (the default: the
+  respondents of the crowd who answered at least one of the dependent
+  variables of the call), `"respondents"` (all respondents of the
+  crowd), or a data frame with the size of each group of `mesos_var`,
+  such as the number of registered students. A group in the data without
+  a size is an error that names it. Like the other thresholds, the share
+  can differ between questions
+  ([\#662](https://github.com/NIFU-NO/saros/issues/662)),
+  e.g. `hide_for_crowd_if_valid_prop_below = c(follow_up = 0.5, 0)`, and
+  the hide log ([\#665](https://github.com/NIFU-NO/saros/issues/665))
+  records the share observed.
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   can now keep a log of the questions that the `hide_for_crowd_if_*`
   rules hide when a report is rendered
   ([\#665](https://github.com/NIFU-NO/saros/issues/665)). Set a folder

@@ -73,6 +73,15 @@ global_settings_get()
 #> $hide_for_crowd_if_cell_n_below
 #> [1] 0
 #> 
+#> $hide_for_crowd_if_valid_prop_below
+#> [1] 0
+#> 
+#> $hide_prop_numerator
+#> [1] "valid"
+#> 
+#> $hide_prop_denominator
+#> [1] "asked"
+#> 
 #> $hide_for_all_crowds_if_hidden_for_crowd
 #> NULL
 #> 
