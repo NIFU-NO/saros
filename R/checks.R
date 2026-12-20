@@ -153,6 +153,33 @@ validate_integerish_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE
   )
 }
 
+#' Create a validation rule for a threshold of the hide rules
+#'
+#' A whole number, or whole numbers named by variable with at most one
+#' unnamed value, the threshold of the variables not named (#662).
+#'
+#' @keywords internal
+validate_threshold_rule <- function() {
+  structure(
+    function(x) {
+      if (!is.numeric(x) || length(x) == 0 || anyNA(x)) {
+        return(FALSE)
+      }
+      if (!rlang::is_integerish(x)) {
+        return(FALSE)
+      }
+      nms <- names(x) %||% rep("", length(x))
+      nms[is.na(nms)] <- ""
+      named <- nms[nms != ""]
+      sum(nms == "") <= 1 && !anyDuplicated(named)
+    },
+    expected = paste(
+      "a whole number, or whole numbers named by variable",
+      "with at most one unnamed value for the other variables"
+    )
+  )
+}
+
 #' Create double validation rule
 #'
 #' @param min Minimum allowed value (default -Inf)

@@ -174,30 +174,43 @@ a future version.}
 
 \item{hide_for_crowd_if_valid_n_below}{\emph{Hide variable if variable has < n observations}
 
-\verb{scalar<integer>} // \emph{default:} \code{0}
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
 
-Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).}
+Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).
+
+Like the other \verb{hide_for_crowd_if_*} thresholds, it can differ between
+variables: give whole numbers named by variable, and at most one value
+without a name for the variables not named, e.g.
+\code{c(follow_up_1 = 20, follow_up_2 = 20, 5)}. Without a value without a
+name, the variables not named get the default. A name that is not a
+column of \code{data} is an error, so that a typing error does not switch the
+rule off; a column that is not among \code{dep} is ignored, so that the
+thresholds of a whole report can be set once with
+\code{\link[=global_settings_set]{global_settings_set()}}.}
 
 \item{hide_for_crowd_if_category_k_below}{\emph{Hide variable if < k categories}
 
-\verb{scalar<integer>} // \emph{default:} \code{2}
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{2}
 
 Whether to hide a variable for a crowd if variable contains fewer than k used categories (always ignoring NA).
-Defaults to \code{2} because a unitary plot/table is rarely informative.}
+Defaults to \code{2} because a unitary plot/table is rarely informative.
+Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_crowd_if_category_n_below}{\emph{Hide variable if having a category with < n observations}
 
-\verb{scalar<integer>} // \emph{default:} \code{0}
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
 
 Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
-Cells with a 0 count is not considered as these are usually not a problem for anonymity.}
+Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_crowd_if_cell_n_below}{\emph{Hide variable if having a cell with < n}
 
-\verb{scalar<integer>} // \emph{default:} \code{0}
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
 
 Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
-Cells with a 0 count is not considered as these are usually not a problem for anonymity.}
+Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_all_crowds_if_hidden_for_crowd}{\emph{Conditional hiding}
 

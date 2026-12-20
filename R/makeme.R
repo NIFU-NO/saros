@@ -144,30 +144,43 @@
 #'
 #' @param hide_for_crowd_if_valid_n_below *Hide variable if variable has < n observations*
 #'
-#'   `scalar<integer>` // *default:* `0`
+#'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
 #'
 #'   Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).
 #'
+#'   Like the other `hide_for_crowd_if_*` thresholds, it can differ between
+#'   variables: give whole numbers named by variable, and at most one value
+#'   without a name for the variables not named, e.g.
+#'   `c(follow_up_1 = 20, follow_up_2 = 20, 5)`. Without a value without a
+#'   name, the variables not named get the default. A name that is not a
+#'   column of `data` is an error, so that a typing error does not switch the
+#'   rule off; a column that is not among `dep` is ignored, so that the
+#'   thresholds of a whole report can be set once with
+#'   [global_settings_set()].
+#'
 #' @param hide_for_crowd_if_category_k_below *Hide variable if < k categories*
 #'
-#'   `scalar<integer>` // *default:* `2`
+#'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `2`
 #'
 #'   Whether to hide a variable for a crowd if variable contains fewer than k used categories (always ignoring NA).
 #'   Defaults to `2` because a unitary plot/table is rarely informative.
+#'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
 #' @param hide_for_crowd_if_category_n_below *Hide variable if having a category with < n observations*
 #'
-#'   `scalar<integer>` // *default:* `0`
+#'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
 #'
 #'   Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+#'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
 #' @param hide_for_crowd_if_cell_n_below *Hide variable if having a cell with < n*
 #'
-#'   `scalar<integer>` // *default:* `0`
+#'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
 #'
 #'   Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+#'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
 #' @param hide_indep_cat_for_all_crowds_if_hidden_for_crowd *Conditionally hide independent categories*
 #'

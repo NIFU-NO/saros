@@ -137,10 +137,11 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       strip_width = list(fun = validate_integerish_rule(min = 0, max = 200)),
       x_axis_label_width = list(fun = validate_integerish_rule(min = 0, max = 200)),
       plot_height = list(fun = validate_double_rule(min = 0, max = 200)),
-      hide_for_crowd_if_valid_n_below = list(fun = validate_integerish_rule()),
-      hide_for_crowd_if_category_k_below = list(fun = validate_integerish_rule()),
-      hide_for_crowd_if_category_n_below = list(fun = validate_integerish_rule()),
-      hide_for_crowd_if_cell_n_below = list(fun = validate_integerish_rule()),
+      # A number, or numbers named by variable (#662)
+      hide_for_crowd_if_valid_n_below = list(fun = validate_threshold_rule()),
+      hide_for_crowd_if_category_k_below = list(fun = validate_threshold_rule()),
+      hide_for_crowd_if_category_n_below = list(fun = validate_threshold_rule()),
+      hide_for_crowd_if_cell_n_below = list(fun = validate_threshold_rule()),
 
       # Enums
       crowd = list(
