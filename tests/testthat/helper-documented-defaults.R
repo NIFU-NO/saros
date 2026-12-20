@@ -25,6 +25,9 @@ rd_flatten <- function(x) {
 # row for each.
 documented_defaults <- function(rd) {
   tags <- vapply(rd, function(x) rlang::`%||%`(attr(x, "Rd_tag"), ""), character(1))
+  if (!any(tags == "\\arguments")) {
+    return(NULL)
+  }
   arguments <- rd[[which(tags == "\\arguments")]]
   rows <- list()
   for (item in arguments) {
@@ -47,6 +50,9 @@ documented_defaults <- function(rd) {
   do.call(rbind, rows)
 }
 
+# The value ends at the first space, or the first closing bracket without its
+# opening one, that is not inside quotes or brackets. The second covers pages
+# that write `(default: "N = ")`.
 documented_value <- function(text) {
   chars <- strsplit(text, "", fixed = TRUE)[[1]]
   depth <- 0L
@@ -61,11 +67,36 @@ documented_value <- function(text) {
       depth <- depth + 1L
     } else if (ch %in% c(")", "]", "}")) {
       depth <- depth - 1L
+      if (depth < 0L) {
+        return(paste(chars[seq_len(i - 1)], collapse = ""))
+      }
     } else if (ch == " " && depth == 0L) {
       return(paste(chars[seq_len(i - 1)], collapse = ""))
     }
   }
   text
+}
+
+# Every help page of a function in the namespace whose arguments state a
+# default, with the function. Pages for data sets and for several functions
+# that are not one of them are left out.
+pages_with_defaults <- function() {
+  ns <- asNamespace("saros")
+  source_dir <- testthat::test_path("..", "..", "man")
+  pages <- if (dir.exists(source_dir)) {
+    sub("[.]Rd$", "", list.files(source_dir, pattern = "[.]Rd$"))
+  } else {
+    sub("[.]Rd$", "", names(tools::Rd_db("saros")))
+  }
+  pages[vapply(
+    pages,
+    function(page) {
+      exists(page, envir = ns, inherits = FALSE) &&
+        is.function(get(page, envir = ns)) &&
+        !is.null(documented_defaults(read_help_page(page)))
+    },
+    logical(1)
+  )]
 }
 
 same_value <- function(documented, actual) {
@@ -92,8 +123,11 @@ same_default <- function(documented, formal) {
 # The documented defaults of a page next to the defaults in the formals.
 compare_documented_defaults <- function(fun, page) {
   docs <- documented_defaults(read_help_page(page))
-  docs$actual <- NA_character_
-  docs$same <- NA
+  # A page can describe an argument that this function does not have, such
+  # as a page shared by a generic and its methods
+  docs <- docs[docs$argument %in% names(formals(fun)), , drop = FALSE]
+  docs$actual <- rep(NA_character_, nrow(docs))
+  docs$same <- rep(NA, nrow(docs))
   for (i in seq_len(nrow(docs))) {
     documented <- eval(str2lang(docs$documented[i]), envir = baseenv())
     formal <- eval(formals(fun)[[docs$argument[i]]], envir = environment(fun))

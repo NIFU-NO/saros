@@ -31,15 +31,22 @@ Arguments forwarded to the corresponding functions that create the elements.}
 
 \item{folder}{\emph{Where to store file}
 
-\verb{scalar<character>} // \emph{default:} \code{"."} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-Defaults to same folder.}
+\code{NULL} stores the file in the working directory, \code{"."}.}
 
-\item{file_prefix, file_suffix}{\emph{File prefix/suffix}
+\item{file_prefix}{\emph{File prefix}
 
-\verb{scalar<character>} // \emph{default:} \code{""} and \code{".csv"} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-\code{file_suffix} should include the dot before the extension.}
+Put before the hash in the file name. \code{NULL} puts nothing there.}
+
+\item{file_suffix}{\emph{File suffix}
+
+\verb{scalar<character>} // \emph{default:} \code{".csv"} (\code{optional})
+
+Put after the hash in the file name. Include the dot before the
+extension.}
 
 \item{save_fn}{\emph{Saving function}
 
@@ -50,11 +57,17 @@ the object to be saved, and the second must be the path. Hence,
 \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}} must be wrapped in another function with \code{filename} and
 \code{object} swapped. See \code{\link[=ggsaver]{ggsaver()}} for an example of such a wrapper function.}
 
-\item{link_prefix, link_suffix}{\emph{Link prefix/suffix}
+\item{link_prefix}{\emph{Link prefix}
 
-\verb{scalar<character>} // \emph{default:} \code{"[download data]("} and \code{")"}
+\verb{scalar<character>} // \emph{default:} \code{"[download figure data]("} (\code{optional})
 
-The stuff that is returned.}
+Put before the path of the file in the link that is returned.}
+
+\item{link_suffix}{\emph{Link suffix}
+
+\verb{scalar<character>} // \emph{default:} \code{")"} (\code{optional})
+
+Put after the path of the file in the link that is returned.}
 }
 \value{
 String.
