@@ -64,6 +64,12 @@ crosstable_prepare_data <- function(data, dep_var, indep, showNA) {
     col <- out$.category
   }
 
+  # The value each answer has for the mean and median: the level code of a
+  # factor, or the number itself. Taken before a missing answer becomes the
+  # level "NA" below, so that it stays NA here and is left out of both. Taken
+  # from the level code, it counted as the highest category plus one (#680).
+  out$.saros_value <- crosstable_value(col)
+
   if (showNA == "always" || (showNA == "ifany" && anyNA(col))) {
     out$.category <- forcats::fct_na_value_to_level(f = col, level = "NA")
   } else {
@@ -84,17 +90,25 @@ crosstable_prepare_data <- function(data, dep_var, indep, showNA) {
   return(out)
 }
 
+# The value of each answer for the mean and median, from the dependent
+# variable before a missing answer is made a level of its own (#680).
+#
+# INTENTIONAL: as.numeric() on a factor yields the *level codes* (1, 2, 3, ...),
+# not the label text. That is exactly what is wanted here — saros summarizes
+# ordinal survey scales whose categories are text ("Strongly disagree" ...
+# "Strongly agree"), so the mean/median is taken over the ordered positions.
+# Do NOT "fix" this by adding as.character() first: that would parse the label
+# text and return all-NA for every text-based scale, which is the normal case.
+# suppressWarnings() covers the character-column case, where coercion of
+# non-numeric labels correctly yields NA. See #577.
+crosstable_value <- function(col) {
+  suppressWarnings(as.numeric(col))
+}
+
 # Helper function: Calculate mean values
 crosstable_calculate_means <- function(data, indep) {
-  # INTENTIONAL: as.numeric() on a factor yields the *level codes* (1, 2, 3, ...),
-  # not the label text. That is exactly what is wanted here — saros summarizes
-  # ordinal survey scales whose categories are text ("Strongly disagree" ...
-  # "Strongly agree"), so the mean/median is taken over the ordered positions.
-  # Do NOT "fix" this by adding as.character() first: that would parse the label
-  # text and return all-NA for every text-based scale, which is the normal case.
-  # suppressWarnings() covers the character-column case, where coercion of
-  # non-numeric labels correctly yields NA. See #577.
-  data$.mean <- suppressWarnings(as.numeric(data$.category))
+  # Over the valid answers only: see crosstable_prepare_data() (#680)
+  data$.mean <- data$.saros_value
   tryCatch(
     stats::aggregate(
       .mean ~ .,
@@ -111,15 +125,8 @@ crosstable_calculate_means <- function(data, indep) {
 
 # Helper function: Calculate median values
 crosstable_calculate_medians <- function(data, indep) {
-  # INTENTIONAL: as.numeric() on a factor yields the *level codes* (1, 2, 3, ...),
-  # not the label text. That is exactly what is wanted here — saros summarizes
-  # ordinal survey scales whose categories are text ("Strongly disagree" ...
-  # "Strongly agree"), so the mean/median is taken over the ordered positions.
-  # Do NOT "fix" this by adding as.character() first: that would parse the label
-  # text and return all-NA for every text-based scale, which is the normal case.
-  # suppressWarnings() covers the character-column case, where coercion of
-  # non-numeric labels correctly yields NA. See #577.
-  data$.median <- suppressWarnings(as.numeric(data$.category))
+  # Over the valid answers only: see crosstable_prepare_data() (#680)
+  data$.median <- data$.saros_value
   tryCatch(
     stats::aggregate(
       .median ~ .,

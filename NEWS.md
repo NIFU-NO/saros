@@ -3,7 +3,9 @@
 Development version of the 2.x line. It is not on CRAN. The 1.x line continues on the `v1` branch, which receives bug fixes only.
 
 ## Breaking changes
--   None yet. Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+Every change that makes a call, default or configuration written for 1.x behave differently is listed here as it lands.
+
+-   The mean and median of a categorical variable are now of the valid answers, whatever `showNA` says (#680). With `showNA = "ifany"`, the default, or `"always"`, a missing answer was made the category `NA` at the end of the categories, and then counted in the mean and median as the highest category plus one: 3 Low, 4 Some, 20 High and 13 missing gave a mean of 3.08 where the valid answers give 2.63. **This changes `data_label = "mean"` and `"median"`, and sorting by `.mean` and `.median`, for every variable with missing answers**, unless `showNA = "never"`. The missing answers are still shown, and counted in N, as before. The same holds for survey data.
 
 ## New Features
 -   `makeme()` has a new argument `record_hidden`, and saros a new function `hidden_note()`. With `record_hidden = TRUE` the result of `makeme()` carries a record of the dependent variables that each crowd does not show, whether a `hide_for_crowd_if_*` rule hid them or the crowd had no answers to them. `hidden_note()` turns the record into a note for the reader: `translations$hidden_note` when nothing is shown, and a line that names the questions not shown, by the part of their label after `label_separator`, when some are (`translations$hidden_note_some_prefix` and `translations$hidden_note_some_suffix`). A report can then say why a figure or table is missing or lacks some of its questions, where it showed a caption with nothing under it. The note never states a number of answers. With the default, `FALSE`, the result is exactly what it was (#668)
