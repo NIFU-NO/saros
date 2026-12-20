@@ -61,7 +61,7 @@ hide_log_rows <- function(crowd_filtering, args) {
   by_crowd <- lapply(unique(args$crowd), function(crwd) {
     own <- hidden_list[[crwd]] %||% hidden_reasons()
     follows <- character()
-    if (crwd == "others" && "target" %in% names(omitted_list)) {
+    if (crwd %in% c("others", "parent") && "target" %in% names(omitted_list)) {
       follows <- setdiff(omitted_list[["target"]], own$variable)
     }
     linked <- setdiff(
@@ -79,7 +79,7 @@ hide_log_rows <- function(crowd_filtering, args) {
       own,
       hidden_reasons(
         follows,
-        rep("others_follow_target", length(follows)),
+        rep(paste0(crwd, "_follow", if (crwd == "parent") "s", "_target"), length(follows)),
         rep(NA, length(follows)),
         rep(NA, length(follows))
       ),

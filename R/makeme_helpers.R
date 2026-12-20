@@ -537,7 +537,8 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
   # the others next to a hidden target, and the two outputs together gave
   # its result away. The target's filtering is worked out so that the others
   # can leave out what it leaves out; it is not shown.
-  if ("others" %in% crowd && !"target" %in% crowd) {
+  # The parent follows the target in the same way (#658).
+  if (any(c("others", "parent") %in% crowd) && !"target" %in% crowd) {
     crowd <- c(crowd, "target")
   }
   kept_cols_list <- rlang::set_names(
@@ -579,6 +580,8 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
         hide_coverage_unit_var = args$hide_coverage_unit_var,
         hide_coverage_units = args$hide_coverage_units,
         hide_coverage_unit_min_n = args$hide_coverage_unit_min_n,
+        mesos_parent_var = args$mesos_parent_var,
+        parent_includes_target = args$parent_includes_target,
         call = call
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
@@ -755,7 +758,9 @@ process_crowd_data <- function(
   # complement, so without the target's result there is nothing for it to be
   # compared with (#622).
   linked_crowds <- args$hide_for_all_crowds_if_hidden_for_crowd
-  if (crwd == "others" && "target" %in% names(omitted_cols_list)) {
+  if (
+    crwd %in% c("others", "parent") && "target" %in% names(omitted_cols_list)
+  ) {
     linked_crowds <- c(linked_crowds, "target")
   }
   omitted_vars_crwd <- omitted_cols_list[c(crwd, linked_crowds)] |>
@@ -778,7 +783,9 @@ process_crowd_data <- function(
     data = data,
     crwd = crwd,
     mesos_var = mesos_var,
-    mesos_group = mesos_group
+    mesos_group = mesos_group,
+    mesos_parent_var = args$mesos_parent_var,
+    parent_includes_target = args$parent_includes_target
   )
   if (isTRUE(args$hide_indep_cat_for_all_crowds_if_hidden_for_crowd)) {
     for (x in indep_crwd) {
@@ -1035,7 +1042,9 @@ process_all_crowds <- function(
   target_requested <- "target" %in% names(out)
   target_empty <- FALSE
   for (crwd in unique(c(intersect("target", names(out)), names(out)))) {
-    result <- if (crwd == "others" && target_requested && target_empty) {
+    result <- if (
+      crwd %in% c("others", "parent") && target_requested && target_empty
+    ) {
       NULL
     } else {
       process_crowd_data(

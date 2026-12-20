@@ -16,6 +16,8 @@ makeme(
   crowd = c("all"),
   mesos_var = NULL,
   mesos_group = NULL,
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE,
   simplify_output = TRUE,
   record_hidden = FALSE,
   hide_log = NULL,
@@ -76,23 +78,24 @@ makeme(
     "Everyone", sigtest_variable_header_1 = "Var 1", sigtest_variable_header_2 = "Var 2",
     crowd_all = "All", 
      crowd_target = "Target", crowd_others = "Others",
-    hidden_note = "Not shown, as too few have answered or the answers vary too little.",
+    crowd_parent = "Parent", hidden_note =
+    "Not shown, as too few have answered or the answers vary too little.",
     hidden_note_some_prefix =
     "Not shown, as too few have answered or the answers vary too little: ",
     hidden_note_some_suffix = ".", tooltip_category = "Category", tooltip_dependent =
     "Dependent", tooltip_independent = "Independent group(s)", tooltip_percentage =
     "Percentage", tooltip_n_cell = "n (cell)", tooltip_n_indep_group =
-    "N (per independent var; valid)", tooltip_n_dep = "N (total; valid)", 
-    
+    "N (per independent var; valid)", 
+     tooltip_n_dep = "N (total; valid)",
     onclick_dep_name = "Dependent variable name", onclick_indep_name =
     "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_tooltip =
     "M = \%.*f, SD = \%.*f\\nMedian = \%.*f, MAD = \%.*f\\nIQR = \%.*f\\nN = \%d (valid), \%d (miss)\\nMin = \%.*f, Max = \%.*f",
     table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
     = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean",
-    table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
-    = "SD", 
-     table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min
-    = "Min", table_heading_max = "Max", totals_name = "Total"),
+    table_heading_mean_se = "Mean_SE", 
+     table_heading_median = "Median",
+    table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
+    table_heading_min = "Min", table_heading_max = "Max", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -155,14 +158,16 @@ Whether to check if all items share common categories.}
 
 \verb{vector<character>} // \emph{default:} \code{"all"} (\code{optional})
 
-Choose whether to produce results for target (mesos) group, others, all, or
-combinations of these. \code{"others"} is the complement of \code{"target"}, so a
-variable hidden for the target by any of the \verb{hide_for_crowd_if_*} rules
-is hidden for the others as well: a comparison group is of no use without
-the group it is compared with. This holds whether or not \code{"target"} is
-in \code{crowd}: for the others alone, the target is worked out but not
-shown. \code{hide_for_all_crowds_if_hidden_for_crowd} extends that to the
-remaining crowds.}
+Choose whether to produce results for target (mesos) group, others,
+parent, all, or combinations of these. \code{"others"} is the complement of
+\code{"target"}, so a variable hidden for the target by any of the
+\verb{hide_for_crowd_if_*} rules is hidden for the others as well: a
+comparison group is of no use without the group it is compared with.
+This holds whether or not \code{"target"} is in \code{crowd}: for the others alone,
+the target is worked out but not shown. \code{"parent"} is the rest of the
+unit above the target, see \code{mesos_parent_var}, and follows the target in
+the same way. \code{hide_for_all_crowds_if_hidden_for_crowd} extends that to
+the remaining crowds.}
 
 \item{mesos_var}{\emph{Variable in \code{data} indicating groups to tailor reports for}
 
@@ -173,6 +178,24 @@ Column name in data indicating the groups for which mesos reports will be produc
 \item{mesos_group}{\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
 String, target group.}
+
+\item{mesos_parent_var}{\emph{Variable in \code{data} with the unit above each group}
+
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
+
+Column of \code{data} with the unit that each group of \code{mesos_var} belongs
+to, such as the institution of a study programme. Needed for
+\code{crowd = "parent"}. The parent of the target is looked up in the data,
+so the same chunk works for every group. It is an error if the target's
+rows have more than one parent, or none.}
+
+\item{parent_includes_target}{\emph{Whether the parent crowd includes the target}
+
+\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
+
+With \code{FALSE}, the default, the parent crowd is the other groups of the
+target's parent, like \code{"others"} within the parent. With \code{TRUE}, it is
+the parent as a whole, target included.}
 
 \item{simplify_output}{\verb{scalar<logical>} // \emph{default:} \code{TRUE}
 
@@ -787,11 +810,12 @@ Calls at the console write nothing. The columns are
 label of the code chunk.
 \item \code{variable}, \code{label}: the question.
 \item \code{mesos_var}, \code{mesos_group}, \code{crowd}: who it is hidden for. \code{crowd} is
-\code{"all"}, \code{"target"} or \code{"others"}.
+\code{"all"}, \code{"target"}, \code{"others"} or \code{"parent"}.
 \item \code{rule}: why. The name of the argument whose rule hid it, such as
 \code{"hide_for_crowd_if_valid_n_below"}; \code{"no_valid_answers"} when the crowd
-has no valid answers to it; \code{"others_follow_target"} when the others
-leave out what the target leaves out; or
+has no valid answers to it; \code{"others_follow_target"} or
+\code{"parent_follows_target"} when the others or the parent leave out what
+the target leaves out; or
 \code{"hide_for_all_crowds_if_hidden_for_crowd"}. A question that fails
 several rules gets the first of them, in the order of the arguments.
 \item \code{threshold}, \code{value}: the threshold of the rule for the question and the

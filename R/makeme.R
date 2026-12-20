@@ -110,18 +110,38 @@
 #'
 #'   String, target group.
 #'
+#' @param mesos_parent_var *Variable in `data` with the unit above each group*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   Column of `data` with the unit that each group of `mesos_var` belongs
+#'   to, such as the institution of a study programme. Needed for
+#'   `crowd = "parent"`. The parent of the target is looked up in the data,
+#'   so the same chunk works for every group. It is an error if the target's
+#'   rows have more than one parent, or none.
+#'
+#' @param parent_includes_target *Whether the parent crowd includes the target*
+#'
+#'   `scalar<logical>` // *default:* `FALSE` (`optional`)
+#'
+#'   With `FALSE`, the default, the parent crowd is the other groups of the
+#'   target's parent, like `"others"` within the parent. With `TRUE`, it is
+#'   the parent as a whole, target included.
+#'
 #' @param crowd *Which group(s) to display results for*
 #'
 #'   `vector<character>` // *default:* `"all"` (`optional`)
 #'
-#'   Choose whether to produce results for target (mesos) group, others, all, or
-#'   combinations of these. `"others"` is the complement of `"target"`, so a
-#'   variable hidden for the target by any of the `hide_for_crowd_if_*` rules
-#'   is hidden for the others as well: a comparison group is of no use without
-#'   the group it is compared with. This holds whether or not `"target"` is
-#'   in `crowd`: for the others alone, the target is worked out but not
-#'   shown. `hide_for_all_crowds_if_hidden_for_crowd` extends that to the
-#'   remaining crowds.
+#'   Choose whether to produce results for target (mesos) group, others,
+#'   parent, all, or combinations of these. `"others"` is the complement of
+#'   `"target"`, so a variable hidden for the target by any of the
+#'   `hide_for_crowd_if_*` rules is hidden for the others as well: a
+#'   comparison group is of no use without the group it is compared with.
+#'   This holds whether or not `"target"` is in `crowd`: for the others alone,
+#'   the target is worked out but not shown. `"parent"` is the rest of the
+#'   unit above the target, see `mesos_parent_var`, and follows the target in
+#'   the same way. `hide_for_all_crowds_if_hidden_for_crowd` extends that to
+#'   the remaining crowds.
 #'
 #' @param showNA *Show NA categories*
 #'
@@ -682,11 +702,12 @@
 #'   label of the code chunk.
 #' * `variable`, `label`: the question.
 #' * `mesos_var`, `mesos_group`, `crowd`: who it is hidden for. `crowd` is
-#'   `"all"`, `"target"` or `"others"`.
+#'   `"all"`, `"target"`, `"others"` or `"parent"`.
 #' * `rule`: why. The name of the argument whose rule hid it, such as
 #'   `"hide_for_crowd_if_valid_n_below"`; `"no_valid_answers"` when the crowd
-#'   has no valid answers to it; `"others_follow_target"` when the others
-#'   leave out what the target leaves out; or
+#'   has no valid answers to it; `"others_follow_target"` or
+#'   `"parent_follows_target"` when the others or the parent leave out what
+#'   the target leaves out; or
 #'   `"hide_for_all_crowds_if_hidden_for_crowd"`. A question that fails
 #'   several rules gets the first of them, in the order of the arguments.
 #' * `threshold`, `value`: the threshold of the rule for the question and the
@@ -769,6 +790,8 @@ makeme <-
     crowd = c("all"), # "target", "others",
     mesos_var = NULL,
     mesos_group = NULL,
+    mesos_parent_var = NULL,
+    parent_includes_target = FALSE,
     simplify_output = TRUE,
     record_hidden = FALSE,
     hide_log = NULL,
@@ -848,6 +871,7 @@ makeme <-
       crowd_all = "All",
       crowd_target = "Target",
       crowd_others = "Others",
+      crowd_parent = "Parent",
       hidden_note = "Not shown, as too few have answered or the answers vary too little.",
       hidden_note_some_prefix = "Not shown, as too few have answered or the answers vary too little: ",
       hidden_note_some_suffix = ".",

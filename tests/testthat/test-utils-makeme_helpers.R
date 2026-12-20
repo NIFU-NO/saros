@@ -505,6 +505,7 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     require_common_categories = TRUE,
     simplify_output = TRUE,
     record_hidden = FALSE,
+    parent_includes_target = FALSE,
     hide_for_crowd_if_all_na = TRUE,
     hide_for_crowd_if_valid_n_below = 0,
     hide_for_crowd_if_category_k_below = 2,

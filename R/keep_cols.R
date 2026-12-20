@@ -19,6 +19,8 @@ keep_cols <- function(
   hide_coverage_unit_var = NULL,
   hide_coverage_units = NULL,
   hide_coverage_unit_min_n = 1,
+  mesos_parent_var = NULL,
+  parent_includes_target = FALSE,
   call = rlang::caller_env()
 ) {
   out <- data[
@@ -26,7 +28,10 @@ keep_cols <- function(
       data = data,
       crwd = crowd,
       mesos_var = mesos_var,
-      mesos_group = mesos_group
+      mesos_group = mesos_group,
+      mesos_parent_var = mesos_parent_var,
+      parent_includes_target = parent_includes_target,
+      call = call
     ),
     ,
     drop = FALSE
@@ -380,6 +385,8 @@ group_total <- function(
     crowd,
     target = sum(values[in_target]),
     others = sum(values[!in_target]),
+    # The groups of the parent that have respondents (#658)
+    parent = sum(values[groups %in% needed]),
     sum(values)
   )
 }
