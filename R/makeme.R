@@ -243,6 +243,57 @@
 #'
 #'   Only used when `hide_for_crowd_if_valid_prop_below` is above 0.
 #'
+#' @param hide_for_crowd_if_units_below *Hide variable if answers come from < n units*
+#'
+#'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
+#'
+#'   A variable is hidden for a crowd when fewer than this many units have
+#'   answered it, such as the study programmes of an institution. A unit
+#'   counts when it has at least `hide_coverage_unit_min_n` valid answers.
+#'   The units are in the column `hide_coverage_unit_var`. Can differ
+#'   between variables, as `hide_for_crowd_if_valid_n_below` can, which
+#'   limits the rule to the variables named.
+#'
+#' @param hide_for_crowd_if_unit_coverage_below *Hide variable if answers come from too few of the units*
+#'
+#'   `scalar<double>` or `vector<double>` named by variable // *default:* `0`
+#'
+#'   A share between 0 and 1. A variable is hidden for a crowd when the
+#'   units that have answered it, as for `hide_for_crowd_if_units_below`,
+#'   divided by the units of the crowd, are below it, compared without
+#'   rounding. The units of the crowd come from `hide_coverage_units`, which
+#'   counts the units without any answers too. Can differ between variables.
+#'
+#' @param hide_coverage_unit_var *The column of the units*
+#'
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
+#'
+#'   The column of `data` with the units, for
+#'   `hide_for_crowd_if_units_below` and
+#'   `hide_for_crowd_if_unit_coverage_below`. Needed when one of them is above
+#'   0. When it is `mesos_var`, the report is for the units themselves, and
+#'   the two rules are off.
+#'
+#' @param hide_coverage_units *The number of units in each group*
+#'
+#'   `data.frame` // *default:* `NULL` (`optional`)
+#'
+#'   A data frame with a column named like `mesos_var` with the groups and a
+#'   numeric column `units` with the number of units in each, including
+#'   units without any respondents, which are not in `data`. The target has
+#'   the units of `mesos_group`, the others the sum of the other groups, and
+#'   `"all"` the sum of all; without `mesos_var`, every crowd has the sum. It
+#'   is an error if a group of `mesos_var` in the data has no number. With
+#'   `NULL`, the units of a crowd are those among its respondents.
+#'
+#' @param hide_coverage_unit_min_n *When a unit counts as answering*
+#'
+#'   `scalar<integer>` // *default:* `1` (`optional`)
+#'
+#'   The number of valid answers to a variable a unit needs to count for
+#'   `hide_for_crowd_if_units_below` and
+#'   `hide_for_crowd_if_unit_coverage_below`.
+#'
 #' @param hide_indep_cat_for_all_crowds_if_hidden_for_crowd *Conditionally hide independent categories*
 #'
 #'   `scalar<logical>` // *default:* `FALSE`
@@ -713,6 +764,11 @@ makeme <-
     hide_for_crowd_if_valid_prop_below = 0,
     hide_prop_numerator = "valid",
     hide_prop_denominator = "asked",
+    hide_for_crowd_if_units_below = 0,
+    hide_for_crowd_if_unit_coverage_below = 0,
+    hide_coverage_unit_var = NULL,
+    hide_coverage_units = NULL,
+    hide_coverage_unit_min_n = 1,
     hide_for_all_crowds_if_hidden_for_crowd = NULL,
     hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
     add_n_to_dep_label = FALSE,

@@ -14,6 +14,11 @@ keep_cols <- function(
   hide_for_crowd_if_valid_prop_below = 0, # 7
   hide_prop_numerator = "valid",
   hide_prop_denominator = "asked",
+  hide_for_crowd_if_units_below = 0, # 8
+  hide_for_crowd_if_unit_coverage_below = 0, # 9
+  hide_coverage_unit_var = NULL,
+  hide_coverage_units = NULL,
+  hide_coverage_unit_min_n = 1,
   call = rlang::caller_env()
 ) {
   out <- data[
@@ -52,6 +57,47 @@ keep_cols <- function(
     )
   }
 
+  # The number of units of the crowd, for the coverage rules (#664). The
+  # rules are off in the reports of the units themselves, where mesos_var
+  # is the unit.
+  coverage_on <- any(vapply(
+    dep,
+    function(d) {
+      threshold_for(hide_for_crowd_if_units_below, d) > 0 ||
+        threshold_for(hide_for_crowd_if_unit_coverage_below, d) > 0
+    },
+    logical(1)
+  )) &&
+    !(rlang::is_string(hide_coverage_unit_var) &&
+      identical(hide_coverage_unit_var, mesos_var))
+  total_units <- NULL
+  if (coverage_on) {
+    if (!rlang::is_string(hide_coverage_unit_var)) {
+      cli::cli_abort(
+        c(
+          "{.arg hide_coverage_unit_var} must name the column of the units, for {.arg hide_for_crowd_if_units_below} and {.arg hide_for_crowd_if_unit_coverage_below}.",
+          "i" = "If a threshold is not in the call, it was set with {.fn global_settings_set}."
+        ),
+        call = call
+      )
+    }
+    if (!hide_coverage_unit_var %in% names(data)) {
+      cli::cli_abort(
+        "{.arg hide_coverage_unit_var}: {.var {hide_coverage_unit_var}} is not a column of {.arg data}.",
+        call = call
+      )
+    }
+    total_units <- coverage_total(
+      units = hide_coverage_units,
+      unit_var = hide_coverage_unit_var,
+      crowd_data = out,
+      crowd = crowd,
+      mesos_var = mesos_var,
+      mesos_group = mesos_group,
+      call = call
+    )
+  }
+
   for (d in dep) {
     # The thresholds of this variable: named, or else the unnamed (#662)
     valid_n_below <- threshold_for(hide_for_crowd_if_valid_n_below, d)
@@ -59,6 +105,8 @@ keep_cols <- function(
     category_n_below <- threshold_for(hide_for_crowd_if_category_n_below, d)
     cell_n_below <- threshold_for(hide_for_crowd_if_cell_n_below, d)
     valid_prop_below <- threshold_for(hide_for_crowd_if_valid_prop_below, d)
+    units_below <- threshold_for(hide_for_crowd_if_units_below, d)
+    unit_coverage_below <- threshold_for(hide_for_crowd_if_unit_coverage_below, d)
 
     d_char <- as.character(out[[d]])
     # The categories treated as NA are not valid answers, so the rules count
@@ -115,7 +163,27 @@ keep_cols <- function(
       keep_7 <- valid_prop >= valid_prop_below
     }
 
-    if (keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6 && keep_7) {
+    # The units with enough valid answers, out of the units of the crowd,
+    # also those without respondents (#664)
+    keep_8 <- TRUE
+    keep_9 <- TRUE
+    units_with_answers <- NA_real_
+    unit_coverage <- NA_real_
+    if (coverage_on && (units_below > 0 || unit_coverage_below > 0)) {
+      units <- out[[hide_coverage_unit_var]][!is_na_like]
+      n_by_unit <- table(units, useNA = "no")
+      units_with_answers <- sum(n_by_unit >= hide_coverage_unit_min_n)
+      keep_8 <- units_with_answers >= units_below
+      if (unit_coverage_below > 0 && total_units > 0) {
+        unit_coverage <- units_with_answers / total_units
+        keep_9 <- unit_coverage >= unit_coverage_below
+      }
+    }
+
+    if (
+      keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6 && keep_7 &&
+        keep_8 && keep_9
+    ) {
       kept_vars <- c(kept_vars, d)
     } else {
       reason <- if (!keep_1) {
@@ -154,6 +222,20 @@ keep_cols <- function(
           "hide_for_crowd_if_valid_prop_below",
           valid_prop_below,
           valid_prop
+        )
+      } else if (!keep_8) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_units_below",
+          units_below,
+          units_with_answers
+        )
+      } else if (!keep_9) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_unit_coverage_below",
+          unit_coverage_below,
+          unit_coverage
         )
       } else {
         hidden_reasons(d, "hide_for_all_crowds_if_hidden_for_crowd_vars", NA, NA)
@@ -226,26 +308,55 @@ prop_denominator <- function(
     answered <- !is.na(crowd_data[, dep, drop = FALSE])
     return(sum(rowSums(answered) > 0))
   }
+  group_total(
+    table = denominator,
+    value_col = "size",
+    what = "size",
+    arg = "hide_prop_denominator",
+    rule_args = "hide_for_crowd_if_valid_prop_below",
+    crowd_data = crowd_data,
+    crowd = crowd,
+    mesos_var = mesos_var,
+    mesos_group = mesos_group,
+    call = call
+  )
+}
 
-  sizes <- denominator
+# The total of a crowd from a data frame with a value for each group of
+# `mesos_var`: the target's group, the sum of the other groups for the
+# others, the sum of all for "all". Without `mesos_var`, the sum of all.
+# Every group of the crowd in the data, and the target, must have a value.
+group_total <- function(
+  table,
+  value_col,
+  what,
+  arg,
+  rule_args,
+  crowd_data,
+  crowd,
+  mesos_var = NULL,
+  mesos_group = NULL,
+  call = rlang::caller_env()
+) {
+  values <- table[[value_col]]
   if (is.null(mesos_var)) {
-    return(sum(sizes$size))
+    return(sum(values))
   }
-  if (!mesos_var %in% names(sizes)) {
+  if (!mesos_var %in% names(table)) {
     cli::cli_abort(
       c(
-        "{.arg hide_prop_denominator} must have a column {.var {mesos_var}} with the groups of {.arg mesos_var}.",
-        "i" = "Its columns are {.var {names(sizes)}}.",
+        "{.arg {arg}} must have a column {.var {mesos_var}} with the groups of {.arg mesos_var}.",
+        "i" = "Its columns are {.var {names(table)}}.",
         "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
       ),
       call = call
     )
   }
-  groups <- as.character(sizes[[mesos_var]])
+  groups <- as.character(table[[mesos_var]])
   duplicated_groups <- unique(groups[duplicated(groups)])
   if (length(duplicated_groups) > 0) {
     cli::cli_abort(
-      "{.arg hide_prop_denominator} has more than one size for {.val {duplicated_groups}}.",
+      "{.arg {arg}} has more than one {what} for {.val {duplicated_groups}}.",
       call = call
     )
   }
@@ -258,8 +369,8 @@ prop_denominator <- function(
   if (length(missing_groups) > 0) {
     cli::cli_abort(
       c(
-        "{.arg hide_prop_denominator} has no size for {cli::qty(missing_groups)} the group{?s} {.val {missing_groups}}.",
-        "i" = "Add {cli::qty(missing_groups)}{?a row/rows} with {?its size/their sizes} to the data frame, or set {.arg hide_for_crowd_if_valid_prop_below} to 0."
+        "{.arg {arg}} has no {what} for {cli::qty(missing_groups)} the group{?s} {.val {missing_groups}}.",
+        "i" = "Add {cli::qty(missing_groups)}{?a row/rows} for {?it/them} to the data frame, or set {.arg {rule_args}} to 0."
       ),
       call = call
     )
@@ -267,10 +378,54 @@ prop_denominator <- function(
   in_target <- groups %in% as.character(mesos_group)
   switch(
     crowd,
-    target = sum(sizes$size[in_target]),
-    others = sum(sizes$size[!in_target]),
-    sum(sizes$size)
+    target = sum(values[in_target]),
+    others = sum(values[!in_target]),
+    sum(values)
   )
+}
+
+# The number of units of a crowd, for the coverage rules (#664): from the
+# data frame of `hide_coverage_units`, or else the units among the crowd's
+# respondents
+coverage_total <- function(
+  units,
+  unit_var,
+  crowd_data,
+  crowd,
+  mesos_var = NULL,
+  mesos_group = NULL,
+  call = rlang::caller_env()
+) {
+  if (is.null(units)) {
+    unit_values <- crowd_data[[unit_var]]
+    return(length(unique(unit_values[!is.na(unit_values)])))
+  }
+  group_total(
+    table = units,
+    value_col = "units",
+    what = "number of units",
+    arg = "hide_coverage_units",
+    rule_args = c(
+      "hide_for_crowd_if_units_below",
+      "hide_for_crowd_if_unit_coverage_below"
+    ),
+    crowd_data = crowd_data,
+    crowd = crowd,
+    mesos_var = mesos_var,
+    mesos_group = mesos_group,
+    call = call
+  )
+}
+
+# The rule of `hide_coverage_units`
+is_coverage_units <- function(x) {
+  is.null(x) ||
+    (is.data.frame(x) &&
+      ncol(x) >= 2 &&
+      "units" %in% names(x) &&
+      is.numeric(x$units) &&
+      !anyNA(x$units) &&
+      all(x$units >= 0))
 }
 
 # The rule of `hide_prop_denominator`

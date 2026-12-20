@@ -149,6 +149,18 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         fun = function(x) rlang::is_string(x) && x %in% c("valid", "all"),
         expected = one_of(c("valid", "all"))
       ),
+      # The coverage rules (#664)
+      hide_for_crowd_if_units_below = list(fun = validate_threshold_rule()),
+      hide_for_crowd_if_unit_coverage_below = list(fun = validate_threshold_rule(share = TRUE)),
+      hide_coverage_unit_var = list(fun = validate_string_rule(null_allowed = TRUE)),
+      hide_coverage_units = list(
+        fun = is_coverage_units,
+        expected = paste0(
+          "`NULL`, or a data frame with a column of groups and a numeric ",
+          "column `units` without `NA` or negative values"
+        )
+      ),
+      hide_coverage_unit_min_n = list(fun = validate_integerish_rule(min = 1)),
       hide_prop_denominator = list(
         fun = is_prop_denominator,
         expected = paste0(
