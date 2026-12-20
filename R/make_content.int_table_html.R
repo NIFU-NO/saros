@@ -38,6 +38,7 @@ make_content.int_table_html <-
         indep_label = indep_label,
         main_question = main_question,
         use_header = dots$table_main_question_as_header,
+        translations = dots$translations,
         stat_columns = c(
           "n",
           "n_valid",
@@ -80,6 +81,7 @@ make_content.int_table_html <-
         indep_label = indep_label,
         main_question = main_question,
         use_header = dots$table_main_question_as_header,
+        translations = dots$translations,
         stat_columns = c(
           "n",
           "n_valid",
@@ -105,5 +107,8 @@ make_content.int_table_html <-
     }
 
     # Apply rounding and return
-    attach_dep_label_prefix(round_numeric_stats(data_out, dots$digits), dots$main_question)
+    attach_dep_label_prefix(
+      round_numeric_stats(data_out, dots$digits, dots$translations),
+      dots$main_question
+    )
   }

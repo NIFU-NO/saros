@@ -7,7 +7,8 @@
 get_standard_column_renamer(
   main_question = "",
   use_header = FALSE,
-  column_mappings = NULL
+  column_mappings = NULL,
+  translations = NULL
 )
 }
 \arguments{
@@ -16,6 +17,9 @@ get_standard_column_renamer(
 \item{use_header}{Whether to use main question as header}
 
 \item{column_mappings}{Named list of additional column mappings}
+
+\item{translations}{The \code{translations} of \code{\link[=makeme]{makeme()}}, for the headings;
+\code{NULL} for its defaults}
 }
 \value{
 Function for renaming columns

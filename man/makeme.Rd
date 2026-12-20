@@ -70,7 +70,20 @@ makeme(
     hidden_note = "Not shown, as too few have answered or the answers vary too little.",
     hidden_note_some_prefix =
     "Not shown, as too few have answered or the answers vary too little: ",
-    hidden_note_some_suffix = "."),
+    hidden_note_some_suffix = ".", tooltip_category = "Category", tooltip_dependent =
+    "Dependent", tooltip_independent = "Independent group(s)", tooltip_percentage =
+    "Percentage", tooltip_n_cell = "n (cell)", tooltip_n_indep_group =
+    "N (per independent var; valid)", tooltip_n_dep = "N (total; valid)", 
+    
+    onclick_dep_name = "Dependent variable name", onclick_indep_name =
+    "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_tooltip =
+    "M = \%.*f, SD = \%.*f\\nMedian = \%.*f, MAD = \%.*f\\nIQR = \%.*f\\nN = \%d (valid), \%d (miss)\\nMin = \%.*f, Max = \%.*f",
+    table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
+    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean",
+    table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
+    = "SD", 
+     table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min
+    = "Min", table_heading_max = "Max", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -563,7 +576,22 @@ A list of translations where the name is the code and the value is the translati
 The list only needs the entries you want to change: an entry you leave out
 keeps its value from \code{\link[=global_settings_set]{global_settings_set()}}, or else its default.
 \code{hidden_note}, \code{hidden_note_some_prefix} and \code{hidden_note_some_suffix}
-are the texts of \code{\link[=hidden_note]{hidden_note()}}.}
+are the texts of \code{\link[=hidden_note]{hidden_note()}}.
+
+The entries starting with \code{tooltip_} are the headings of the tooltip of
+\code{cat_plot_html}, and \code{onclick_dep_name} and \code{onclick_indep_name} two
+more headings of the text shown on click. \code{int_plot_label} and
+\code{int_plot_tooltip} are the label and the tooltip of \code{int_plot_html},
+as templates for \code{\link[=sprintf]{sprintf()}}: keep the placeholders, in their order.
+The entries starting with \code{table_heading_} are the column headings of
+the tables: \code{table_heading_N} and \code{table_heading_data_label} those of
+\verb{cat_table_*}, the others those of \code{int_table_html}, and
+\code{table_heading_variable} the heading of the column of the questions in
+both; with its default, \code{NA}, that column keeps its internal name, such
+as \code{.variable_label}. \code{by_total} names the total group of
+\code{totals = TRUE} in \verb{cat_*} output, \code{totals_name} in \code{int_table_html}.
+\code{\link[=global_settings_set_language]{global_settings_set_language()}} sets all of them, and the texts of
+other functions, to one language.}
 
 \item{plot_height}{\emph{DOCX-setting}
 
