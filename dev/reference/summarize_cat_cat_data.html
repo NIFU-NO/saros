@@ -260,7 +260,9 @@ a number from 0 to 1. <code>0</code> hides none.</p></dd>
 <dt id="arg-categories-treated-as-na">categories_treated_as_na<a class="anchor" aria-label="anchor" href="#arg-categories-treated-as-na"></a></dt>
 <dd><p><em>NA categories</em></p>
 <p><code>vector&lt;character&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
-<p>Categories that should be treated as NA.</p></dd>
+<p>Categories treated as NA: left out of the mean and median, and shown
+or dropped as NA is under <code>showNA</code>. <code><a href="makeme.html">makeme()</a></code> also leaves them out
+of its <code>hide_for_crowd_if_*</code> rules.</p></dd>
 
 
 <dt id="arg-label-separator">label_separator<a class="anchor" aria-label="anchor" href="#arg-label-separator"></a></dt>

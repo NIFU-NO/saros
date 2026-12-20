@@ -48,6 +48,26 @@ behave differently is listed here as it lands.
   with missing answers**, unless `showNA = "never"`. The missing answers
   are still shown, and counted in N, as before. The same holds for
   survey data.
+- `categories_treated_as_na` now treats the listed categories as NA in
+  the statistics and the hide rules, not only in sorting and colours
+  ([\#655](https://github.com/NIFU-NO/saros/issues/655)). Answers such
+  as “Don’t know” and “Not relevant” counted as valid answers: in the
+  mean and median, as the highest categories, in the hide rules, so that
+  a group with three valid answers and five “Don’t know” passed a
+  threshold of five, and in N and the proportions whatever `showNA`
+  said. They are now left out of the mean and median, and the
+  `hide_for_crowd_if_*` rules do not count them as valid answers, as
+  categories used or in cells. In figures and tables they go where NA
+  goes: shown under their own labels, and counted in N and the
+  proportions, when NA would be shown, and dropped with
+  `showNA = "never"`, levels included. **This changes the means, N,
+  proportions and hidden variables of every call that sets
+  `categories_treated_as_na`.** In particular, under the default
+  `hide_for_crowd_if_category_k_below = 2` a question answered only with
+  one category and “Don’t know” is now hidden, since only one category
+  is used. A variable whose answers are all such categories is hidden,
+  as an all-NA one is. A numeric dependent variable has no categories
+  and is unchanged.
 
 ### New Features
 

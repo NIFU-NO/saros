@@ -55,7 +55,7 @@ get_colour_palette(
 
   `vector<character>` // *default:* `NULL` (`optional`)
 
-  Categories that should be treated as NA.
+  Categories given the colour of NA, `colour_na`.
 
 - call:
 

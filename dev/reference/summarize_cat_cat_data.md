@@ -270,7 +270,10 @@ summarize_cat_cat_data(
 
   `vector<character>` // *default:* `NULL` (`optional`)
 
-  Categories that should be treated as NA.
+  Categories treated as NA: left out of the mean and median, and shown
+  or dropped as NA is under `showNA`.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  also leaves them out of its `hide_for_crowd_if_*` rules.
 
 - label_separator:
 

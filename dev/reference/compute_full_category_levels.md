@@ -8,7 +8,12 @@ filtering.
 ## Usage
 
 ``` r
-compute_full_category_levels(data, dep, showNA = "ifany")
+compute_full_category_levels(
+  data,
+  dep,
+  showNA = "ifany",
+  categories_treated_as_na = NULL
+)
 ```
 
 ## Arguments
