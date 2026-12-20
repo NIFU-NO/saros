@@ -99,11 +99,13 @@ make_content.cat_plot_html <-
         )
       }
     }
+    # The headings are in `translations` (#666)
+    tr <- dots$translations
     tooltip_glue_specs <-
       c(
-        "Category" = "{(.category)}",
-        "Dependent" = paste0("{(", dep_var, ")}"),
-        "Independent group(s)" = if (length(indep_vars)) {
+        "{(.category)}",
+        paste0("{(", dep_var, ")}"),
+        if (length(indep_vars)) {
           paste0(
             "{stringi::stri_replace_all_regex(",
             indep_vars,
@@ -111,11 +113,23 @@ make_content.cat_plot_html <-
             collapse = ", "
           )
         },
-        "Percentage" = "{(.percentage)}",
-        "n (cell)" = "{(.count)}",
-        "N (per independent var; valid)" = "{(.count_per_indep_group)}",
-        "N (total; valid)" = "{(.count_per_dep)}"
+        "{(.percentage)}",
+        "{(.count)}",
+        "{(.count_per_indep_group)}",
+        "{(.count_per_dep)}"
       )
+    names(tooltip_glue_specs) <- c(
+      tr$tooltip_category,
+      tr$tooltip_dependent,
+      if (length(indep_vars)) tr$tooltip_independent,
+      tr$tooltip_percentage,
+      tr$tooltip_n_cell,
+      tr$tooltip_n_indep_group,
+      tr$tooltip_n_dep
+    )
+    # A heading must not hold a glue expression, nor a double quote that
+    # would end the alert() of the text shown on click
+    names(tooltip_glue_specs) <- escape_glue_text(names(tooltip_glue_specs))
 
     names(tooltip_glue_specs) <- paste0(names(tooltip_glue_specs), ":")
 
@@ -146,8 +160,15 @@ make_content.cat_plot_html <-
     )
     onclick_glue_spec <- c(
       onclick_glue_spec,
-      "Dependent variable name: {(.variable_name)}",
-      paste0("Independent variable name: ", paste0(indep_vars, collapse = ", "))
+      paste0(
+        escape_glue_text(tr$onclick_dep_name),
+        ": {(.variable_name)}"
+      ),
+      paste0(
+        escape_glue_text(tr$onclick_indep_name),
+        ": ",
+        escape_glue_text(paste0(indep_vars, collapse = ", "))
+      )
     )
     onclick_glue_spec <- stringi::stri_replace_all_regex(
       onclick_glue_spec,
@@ -343,3 +364,12 @@ make_content.cat_plot_html <-
       p
     }
   }
+
+# Text for a glue template: braces doubled, so that glue prints them, and
+# double quotes and backslashes taken out, as they would end the
+# alert("...") of the text shown on click (#666)
+escape_glue_text <- function(x) {
+  x <- gsub("[\"\\\\]", "", x)
+  x <- gsub("{", "{{", x, fixed = TRUE)
+  gsub("}", "}}", x, fixed = TRUE)
+}
