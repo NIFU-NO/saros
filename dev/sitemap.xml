@@ -132,6 +132,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_category_colors.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_digits.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_n_rng_crowd.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_thresholds.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_variable_overlaps.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/round_numeric_stats.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/safe_file_write.html</loc></url>
@@ -162,6 +163,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_sort_indep_by_int.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_string.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_string_rule.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/validate_threshold_rule.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_type_specific_constraints.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/validate_type_variable_compatibility.html</loc></url>
 </urlset>

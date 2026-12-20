@@ -71,6 +71,25 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- The thresholds of the `hide_for_crowd_if_*` rules of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  can now differ between questions. Each of
+  `hide_for_crowd_if_valid_n_below`,
+  `hide_for_crowd_if_category_k_below`,
+  `hide_for_crowd_if_category_n_below` and
+  `hide_for_crowd_if_cell_n_below` takes a whole number, as before, or
+  whole numbers named by variable with at most one value without a name
+  for the others:
+  `hide_for_crowd_if_valid_n_below = c(follow_up_1 = 20, 5)`. Without a
+  value without a name, the variables not named get the default. A
+  follow-up question that only some respondents get can now have its own
+  threshold without splitting its battery over several calls, and so
+  over several figures. A name that is not a column of the data is an
+  error, so that a typing error does not switch a rule off; a column
+  that is not in `dep` is ignored, so that the thresholds of a whole
+  report can be set once with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  ([\#662](https://github.com/NIFU-NO/saros/issues/662))
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has a new argument `record_hidden`, and saros a new function
   [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md).

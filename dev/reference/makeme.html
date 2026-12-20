@@ -236,29 +236,41 @@ a future version.</p></dd>
 
 <dt id="arg-hide-for-crowd-if-valid-n-below">hide_for_crowd_if_valid_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-valid-n-below"></a></dt>
 <dd><p><em>Hide variable if variable has &lt; n observations</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>0</code></p>
-<p>Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).</p></dd>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).</p>
+<p>Like the other <code>hide_for_crowd_if_*</code> thresholds, it can differ between
+variables: give whole numbers named by variable, and at most one value
+without a name for the variables not named, e.g.
+<code>c(follow_up_1 = 20, follow_up_2 = 20, 5)</code>. Without a value without a
+name, the variables not named get the default. A name that is not a
+column of <code>data</code> is an error, so that a typing error does not switch the
+rule off; a column that is not among <code>dep</code> is ignored, so that the
+thresholds of a whole report can be set once with
+<code><a href="global_settings_set.html">global_settings_set()</a></code>.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-category-k-below">hide_for_crowd_if_category_k_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-category-k-below"></a></dt>
 <dd><p><em>Hide variable if &lt; k categories</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>2</code></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>2</code></p>
 <p>Whether to hide a variable for a crowd if variable contains fewer than k used categories (always ignoring NA).
-Defaults to <code>2</code> because a unitary plot/table is rarely informative.</p></dd>
+Defaults to <code>2</code> because a unitary plot/table is rarely informative.
+Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-category-n-below">hide_for_crowd_if_category_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-category-n-below"></a></dt>
 <dd><p><em>Hide variable if having a category with &lt; n observations</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>0</code></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
 <p>Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
-Cells with a 0 count is not considered as these are usually not a problem for anonymity.</p></dd>
+Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-cell-n-below">hide_for_crowd_if_cell_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-cell-n-below"></a></dt>
 <dd><p><em>Hide variable if having a cell with &lt; n</em></p>
-<p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>0</code></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
 <p>Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
-Cells with a 0 count is not considered as these are usually not a problem for anonymity.</p></dd>
+Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
 <dt id="arg-hide-for-all-crowds-if-hidden-for-crowd">hide_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-for-all-crowds-if-hidden-for-crowd"></a></dt>
