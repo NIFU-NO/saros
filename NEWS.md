@@ -42,6 +42,7 @@ Every change that makes a call, default or configuration written for 1.x behave 
 
 ## Internal Improvements
 -   The columns of a summary are listed once, in `summary_columns()`, with their types and order. They were listed in three places: `.saros.env$summary_data_sort2`, `crosstable_empty_output()` and `crosstable_finalize_output()`. The new internal `new_saros_summary()` gives a summary those columns, fills in the missing ones with `NA` of their type, and records the independent variables in the attribute `saros_indep`. `get_indep_col_names()` takes the independent variables from that record while they are all columns of the data, so a column added to a summary later is no longer taken for one. Tables, and the values of plot data, are unchanged; the data of a categorical plot now carries the attribute (#714)
+-   Tests now cover the Word table types `cat_table_docx` and `chr_table_docx`: the table they return, the rdocx object with `docx_return_object = FALSE`, the file written with `path`, and a call that leaves no rows. They also cover the branches of `crowd_plots_as_tabset()` that guess the plot type, skip an element that is not a plot, set `fig_height` and break pages, and the labels `girafe()` blanks for the unchecked category of a checkbox plot (#712)
 
 # saros 1.6.3
 
