@@ -61,7 +61,13 @@ crosstable_prepare_data <- function(
   showNA,
   categories_treated_as_na = NULL
 ) {
-  out <- data
+  # Only the columns used: each row filter below copies every column kept
+  # (#709)
+  out <- data[
+    ,
+    intersect(names(data), c(dep_var, indep, ".saros_total_copy")),
+    drop = FALSE
+  ]
   names(out)[names(out) == dep_var] <- ".category"
   col <- out$.category
 
@@ -120,14 +126,86 @@ crosstable_value <- function(col) {
   suppressWarnings(as.numeric(col))
 }
 
+# What `stats::aggregate(x, by, FUN, ...)` gives, row for row, for data
+# frames `x` and `by` and a `FUN` that returns one value without a class.
+# aggregate() pasted a string for each row to group the rows, which took
+# most of the time of crosstable() on large data (#709). Here a number
+# does it. The groups are the combinations of values of `by` without NA,
+# in the order aggregate() gives them: by the codes of `as.factor()` of
+# each column, the last column first. Each group has the first of its rows
+# from `by`, and `FUN` gets the values of the group in the order of the
+# rows, as split() gives them.
+aggregate_rows <- function(x, by, FUN, ...) {
+  if (nrow(x) == 0L) {
+    cli::cli_abort("No rows to aggregate.")
+  }
+  keep <- stats::complete.cases(by)
+  if (!any(keep)) {
+    # No group: leave the shape of that result to aggregate() itself
+    return(stats::aggregate(x = x, by = by, FUN = FUN, ...))
+  }
+  aggregate_kept(x, by, keep, FUN, ...)
+}
+
+# What `stats::aggregate(value ~ ., data, FUN, ...)` gives: the rows with
+# NA in any column are left out first, as the formula's na.omit does.
+aggregate_complete <- function(data, value, FUN, ...) {
+  keep <- stats::complete.cases(data)
+  if (!any(keep)) {
+    cli::cli_abort("No rows to aggregate.")
+  }
+  aggregate_kept(
+    x = data[, value, drop = FALSE],
+    by = data[, setdiff(names(data), value), drop = FALSE],
+    keep = keep,
+    FUN = FUN,
+    ...
+  )
+}
+
+# aggregate_rows() for the rows where `keep` is TRUE, without copying the
+# data frames: only the first row of each group is taken from `by`
+aggregate_kept <- function(x, by, keep, FUN, ...) {
+  all_kept <- all(keep)
+  key <- numeric(sum(keep))
+  for (col in rev(as.list(by))) {
+    codes <- as.factor(if (all_kept) col else col[keep])
+    key <- key * nlevels(codes) + (as.integer(codes) - 1)
+  }
+  keys <- sort(unique(key))
+  group <- structure(
+    match(key, keys),
+    levels = as.character(seq_along(keys)),
+    class = "factor"
+  )
+  first_rows <- which(keep)[match(keys, key)]
+  out <- as.data.frame(by, stringsAsFactors = FALSE)[first_rows, , drop = FALSE]
+  for (col in names(x)) {
+    values <- if (all_kept) x[[col]] else x[[col]][keep]
+    values <- lapply(unname(split(values, group)), FUN, ...)
+    if (
+      any(lengths(values) != 1L) ||
+        !all(vapply(values, function(v) is.null(oldClass(v)), logical(1)))
+    ) {
+      cli::cli_abort(
+        "Internal error: {.fn aggregate_rows} needs one value without a class per group."
+      )
+    }
+    out[[length(out) + 1L]] <- unlist(values, recursive = FALSE, use.names = FALSE)
+  }
+  names(out) <- c(names(by), names(x))
+  row.names(out) <- NULL
+  out
+}
+
 # Helper function: Calculate mean values
 crosstable_calculate_means <- function(data, indep) {
   # Over the valid answers only: see crosstable_prepare_data() (#680)
   data$.mean <- data$.saros_value
   tryCatch(
-    stats::aggregate(
-      .mean ~ .,
-      data = data[, c(indep, ".mean"), drop = FALSE],
+    aggregate_complete(
+      data[, c(indep, ".mean"), drop = FALSE],
+      value = ".mean",
       FUN = mean,
       na.rm = TRUE
     ),
@@ -143,9 +221,9 @@ crosstable_calculate_medians <- function(data, indep) {
   # Over the valid answers only: see crosstable_prepare_data() (#680)
   data$.median <- data$.saros_value
   tryCatch(
-    stats::aggregate(
-      .median ~ .,
-      data = data[, c(indep, ".median"), drop = FALSE],
+    aggregate_complete(
+      data[, c(indep, ".median"), drop = FALSE],
+      value = ".median",
       FUN = stats::median,
       na.rm = TRUE
     ),
@@ -166,11 +244,10 @@ crosstable_calculate_proportions <- function(
 ) {
   data$.count <- 1L
   summary_prop <- tryCatch(
-    stats::aggregate(
-      x = data$.count,
+    aggregate_rows(
+      x = data.frame(x = data$.count),
       by = data[, c(indep, ".category"), drop = FALSE],
-      FUN = length,
-      simplify = TRUE
+      FUN = length
     ),
     error = function(e) {
       cols <- c(indep, ".category")
@@ -193,12 +270,11 @@ crosstable_calculate_proportions <- function(
 
   # Summaries per indep group (e.g. males, females)
   grouped_count <- tryCatch(
-    stats::aggregate(
-      x = summary_prop$.count,
+    aggregate_rows(
+      x = data.frame(x = summary_prop$.count),
       by = summary_prop[, indep, drop = FALSE],
       FUN = sum,
-      na.rm = TRUE,
-      simplify = TRUE
+      na.rm = TRUE
     ),
     error = function(e) {
       data.frame(matrix(
