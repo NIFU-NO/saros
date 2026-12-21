@@ -324,10 +324,17 @@ crosstable_merge_summaries <- function(
   out
 }
 
-# Helper function: Finalize variable output
-crosstable_finalize_variable_output <- function(out, dep_var, data) {
+# Helper function: Finalize variable output. `position` is the column of
+# the variable in the data the caller got, which may have more columns
+# than `data` (#709).
+crosstable_finalize_variable_output <- function(
+  out,
+  dep_var,
+  data,
+  position = match(dep_var, colnames(data))
+) {
   out$.variable_name <- dep_var
-  out$.variable_position <- match(dep_var, colnames(data))
+  out$.variable_position <- position
   out$.variable_label <- unname(get_raw_labels(data = data, col_pos = dep_var))
 
   out
@@ -341,7 +348,8 @@ crosstable_process_dep <- function(
   indep,
   showNA,
   call,
-  categories_treated_as_na = NULL
+  categories_treated_as_na = NULL,
+  position = match(dep_var, colnames(data))
 ) {
   out <- crosstable_prepare_data(
     data,
@@ -351,7 +359,12 @@ crosstable_process_dep <- function(
     categories_treated_as_na = categories_treated_as_na
   )
   if (nrow(out) == 0) {
-    return(crosstable_empty_output(dep_var, indep, data = data))
+    return(crosstable_empty_output(
+      dep_var,
+      indep,
+      data = data,
+      position = position
+    ))
   }
 
   # Preserve original factor levels from source data to ensure unused levels
@@ -391,7 +404,8 @@ crosstable_process_dep <- function(
   crosstable_finalize_variable_output(
     out = merged_output,
     dep_var = dep_var,
-    data = data
+    data = data,
+    position = position
   )
 }
 
@@ -403,7 +417,8 @@ crosstable_loop_over_deps <- function(
   indep,
   showNA,
   call,
-  categories_treated_as_na = NULL
+  categories_treated_as_na = NULL,
+  positions = stats::setNames(match(dep_cols, colnames(data)), dep_cols)
 ) {
   lapply(stats::setNames(dep_cols, dep_cols), function(dep_var) {
     crosstable_process_dep(
@@ -412,17 +427,23 @@ crosstable_loop_over_deps <- function(
       indep,
       showNA,
       call,
-      categories_treated_as_na = categories_treated_as_na
+      categories_treated_as_na = categories_treated_as_na,
+      position = positions[[dep_var]]
     )
   })
 }
 
 # Helper function: Return empty output. The statistics are NA, filled in by
 # new_saros_summary() (#714).
-crosstable_empty_output <- function(dep_var, indep, data) {
+crosstable_empty_output <- function(
+  dep_var,
+  indep,
+  data,
+  position = match(dep_var, colnames(data))
+) {
   out <- data.frame(
     .variable_name = dep_var,
-    .variable_position = match(dep_var, colnames(data)),
+    .variable_position = position,
     .variable_label = unname(get_raw_labels(data = data, col_pos = dep_var))
   )
   out[, indep] <- NA_character_
@@ -478,9 +499,18 @@ crosstable.data.frame <- function(
     return()
   }
 
-  # Handle totals for independent variables
+  # The columns of the variables in the data as given
+  positions <- stats::setNames(match(dep_cols, colnames(data)), dep_cols)
+
+  # Handle totals for independent variables. Only the columns used: the
+  # totals copy every column, once for each indep (#709).
   if (length(indep) > 0 && isTRUE(totals)) {
-    data <- crosstable_add_totals(data, indep, translations)
+    used <- intersect(colnames(data), c(dep_cols, indep, ".saros_total_copy"))
+    data <- crosstable_add_totals(
+      data[, used, drop = FALSE],
+      indep,
+      translations
+    )
   }
 
   # Generate crosstables for each dependent variable
@@ -490,7 +520,8 @@ crosstable.data.frame <- function(
     indep,
     showNA,
     call,
-    categories_treated_as_na = categories_treated_as_na
+    categories_treated_as_na = categories_treated_as_na,
+    positions = positions
   )
 
   # Combine and arrange results
