@@ -34,6 +34,11 @@ Invisibly returned list of old and new values.
 \description{
 Get Global Options for saros-functions
 }
+\details{
+\code{new} is laid over the settings stored for \code{fn_name}. When none
+are stored, as after \code{options(saros = NULL)}, it is laid over the
+package defaults, which \code{\link[=global_settings_reset]{global_settings_reset()}} restores.
+}
 \examples{
 global_settings_set(new=list(digits=2))
 }
