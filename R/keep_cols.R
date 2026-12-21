@@ -103,6 +103,10 @@ keep_cols <- function(
     )
   }
 
+  # The category of each value of each indep, as table() counts them, for
+  # the cell rule. Worked out once, not for each dep (#709).
+  indep_ids <- lapply(indep, function(i) table_ids(out[[i]]))
+
   for (d in dep) {
     # The thresholds of this variable: named, or else the unnamed (#662)
     valid_n_below <- threshold_for(hide_for_crowd_if_valid_n_below, d)
@@ -113,23 +117,28 @@ keep_cols <- function(
     units_below <- threshold_for(hide_for_crowd_if_units_below, d)
     unit_coverage_below <- threshold_for(hide_for_crowd_if_unit_coverage_below, d)
 
-    d_char <- as.character(out[[d]])
+    # The answers as as.character() writes them, without writing each of
+    # them: `v$key` holds the strings, `v$id` the string of each answer
+    # (#709)
+    v <- char_ids(out[[d]])
     # The categories treated as NA are not valid answers, so the rules count
     # them as NA does: not in the valid N, not as categories used, not in
     # any cell (#655). Without this, a group with three valid answers and
     # five "Don't know" passed a threshold of 5.
-    is_na_like <- is.na(d_char) | d_char %in% categories_treated_as_na
-    valid <- out[[d]][!is_na_like]
+    is_na_like <- (is.na(v$key) | v$key %in% categories_treated_as_na)[v$id]
     # A variable that is all NA has nothing to show, so it is always hidden;
     # `hide_for_crowd_if_all_na` is deprecated (#626). So has one whose
     # answers are all categories treated as NA.
     keep_1 <- !all(is_na_like)
     keep_2 <-
       sum(!is_na_like) >= valid_n_below
-    x <- unique(d_char[!is_na_like])
+    # The number of different answers
+    n_categories <- sum(tabulate(v$id[!is_na_like], nbins = length(v$key)) > 0)
     keep_3 <-
-      length(x) >= category_k_below
-    x <- table(valid, useNA = "no")
+      n_categories >= category_k_below
+    # The answers in each category, as table() counts them
+    dep_ids <- table_ids(out[[d]], v)[!is_na_like]
+    x <- tabulate(dep_ids, nbins = length(v$key))
     x <- x[x > 0]
     keep_4 <-
       length(x) > 0 &&
@@ -141,10 +150,9 @@ keep_cols <- function(
       # The smallest cell with something in it, over all indep; 0 when there
       # is no such cell
       min_cell_n <-
-        lapply(indep, function(i) {
-          x <- table(valid, out[[i]][!is_na_like], useNA = "no")
-          x <- x[x > 0] # Only interested in cells with something in them
-          if (length(x) > 0) min(x) else 0
+        lapply(indep_ids, function(i) {
+          cells <- cell_counts(dep_ids, i[!is_na_like], length(v$key))
+          if (length(cells) > 0) min(cells) else 0
         }) |>
         unlist() |>
         min()
@@ -160,7 +168,7 @@ keep_cols <- function(
     valid_prop <- NA_real_
     if (valid_prop_below > 0 && denominator > 0) {
       numerator <- if (identical(hide_prop_numerator, "all")) {
-        sum(!is.na(d_char))
+        sum(!is.na(v$key)[v$id])
       } else {
         sum(!is_na_like)
       }
@@ -205,7 +213,7 @@ keep_cols <- function(
           d,
           "hide_for_crowd_if_category_k_below",
           category_k_below,
-          length(unique(d_char[!is_na_like]))
+          n_categories
         )
       } else if (!keep_4) {
         hidden_reasons(
@@ -255,6 +263,51 @@ keep_cols <- function(
     omitted_vars = dep[!dep %in% kept_vars],
     hidden = hidden
   )
+}
+
+# The values of `x` as `as.character(x)` writes them, without writing each
+# of them: `key` holds the different strings and `id` the position in `key`
+# of the string of each value. Writing every value of a numeric column of
+# 500 000 rows takes a second, and table() writes them as well (#709).
+char_ids <- function(x) {
+  if (is.factor(x)) {
+    id <- as.integer(x)
+    key <- c(levels(x), NA)
+    id[is.na(id)] <- length(key)
+    return(list(key = key, id = id))
+  }
+  if (is.object(x)) {
+    # A class may write its values its own way: write each of them
+    x <- as.character(x)
+    key <- unique(x)
+    return(list(key = key, id = match(x, key)))
+  }
+  # Equal values give equal strings, and so do some unequal doubles, such as
+  # 0.1 + 0.2 and 0.3
+  values <- unique(x)
+  strings <- as.character(values)
+  key <- unique(strings)
+  list(key = key, id = match(strings, key)[match(x, values)])
+}
+
+# The category of each value of `x` as table() counts it, NA for the values
+# that table() leaves out: a factor by its levels, without NA, and other
+# vectors by the strings that char_ids() gives, without NA and "NaN".
+table_ids <- function(x, v = char_ids(x)) {
+  if (is.factor(x)) {
+    return(as.integer(x))
+  }
+  id <- v$id
+  id[(v$key %in% c(NA, "NaN"))[id]] <- NA_integer_
+  id
+}
+
+# The counts of the cells with something in them of table(x, y), from the
+# categories table_ids() gives; `nx` is the number of categories of `x`
+cell_counts <- function(x_ids, y_ids, nx) {
+  cells <- x_ids + (y_ids - 1) * as.numeric(nx)
+  cells <- cells[!is.na(cells)]
+  tabulate(match(cells, unique(cells)))
 }
 
 # Why variables are hidden, one row each: the rule (the name of the argument
