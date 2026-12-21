@@ -53,7 +53,11 @@ Defaults to \code{NULL}.}
 \item{pointsize, height_svg, width_svg}{See \code{\link[ggiraph:girafe]{ggiraph::girafe()}}.}
 }
 \value{
-If interactive, only side-effect of generating ggiraph-plot. If interactive=FALSE, returns modified ggobj.
+A \code{girafe} htmlwidget from \code{\link[ggiraph:girafe]{ggiraph::girafe()}} when \code{interactive = TRUE},
+unless knitr renders a format other than HTML. Otherwise \code{ggobj}. In both
+cases the colours of the categories are set when the plot has a fill
+mapping; a plot without one, such as that of \code{theme_plot_html}, keeps its
+colours.
 }
 \description{
 This function extends \link[ggiraph:girafe]{ggiraph::girafe} by allowing colour palettes to be globally specified.
