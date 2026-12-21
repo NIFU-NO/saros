@@ -16,6 +16,11 @@
 #'   Data frame if using a tabular data `save_fn`, or possibly any
 #'   R object, if a serializing `save_fn` is provided (e.g. [saveRDS()]).
 #'
+#'   The data of an `int_plot_html` plot from [makeme()], `p$data`, holds the
+#'   answer of each respondent. For it, the statistics that
+#'   `makeme(type = "int_table_html")` gives for the same call are written
+#'   instead.
+#'
 #' @param folder *Where to store file*
 #'
 #'   `scalar<character>` // *default:* `"."` (`optional`)
@@ -166,6 +171,7 @@ make_link.default <- function(
     fs::dir_create(args$folder)
   }
 
+  data <- download_data(data)
   path <- fs::path(
     args$folder,
     paste0(args$file_prefix, rlang::hash(data), args$file_suffix)
@@ -182,4 +188,31 @@ make_link.default <- function(
     },
     path = path
   )
+}
+
+#' The Data a Download Holds
+#'
+#' The data of an `int_plot_html` plot holds the answer of each respondent,
+#' with their group of `indep`, which a download must not offer. `makeme()`
+#' attaches the statistics of `int_table_html` for the same call to it, and
+#' these are written instead (#715).
+#'
+#' @param data What [make_link()] was given.
+#'
+#' @return `data`, or the statistics attached to it.
+#'
+#' @keywords internal
+download_data <- function(data) {
+  if (!isTRUE(attr(data, "saros_row_level"))) {
+    return(data)
+  }
+  summary <- attr(data, "saros_download")
+  if (!is.data.frame(summary)) {
+    cli::cli_abort(c(
+      "x" = "The data of this figure holds the answer of each respondent, and is not written.",
+      "i" = "Its summary statistics could not be made.",
+      "i" = "For a table to download, call {.fn makeme} with {.code type = \"int_table_html\"} and the same arguments."
+    ))
+  }
+  summary
 }
