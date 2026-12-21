@@ -18,7 +18,11 @@
 #' @param checked,not_checked Optional string. If specified and the fill categories of the plot matches these, a special plot is returned where not_checked is hidden. Its usefulness comes in plots which are intended for checkbox responses where unchecked is not always a conscious choice.
 #' @param colour_2nd_binary_cat Optional string. Color for the second category in binary checkbox plots. When set together with `checked` and `not_checked`, reverses the category order so that `not_checked` appears second and receives this color. Ignored if checkbox criteria are not met.
 #' @param pointsize,height_svg,width_svg See [ggiraph::girafe()].
-#' @return If interactive, only side-effect of generating ggiraph-plot. If interactive=FALSE, returns modified ggobj.
+#' @return A `girafe` htmlwidget from [ggiraph::girafe()] when `interactive = TRUE`,
+#'   unless knitr renders a format other than HTML. Otherwise `ggobj`. In both
+#'   cases the colours of the categories are set when the plot has a fill
+#'   mapping; a plot without one, such as that of `theme_plot_html`, keeps its
+#'   colours.
 #' @export
 #'
 #' @examples
@@ -135,24 +139,24 @@ girafe <- function(
           ),
         classes = "rlang_message"
       )
+  }
 
-    # In non-HTML knitr formats (typst, docx, pdf), return static ggplot
-    # to avoid knitr:::html_screenshot() creating leftover temp directories
-    # and to produce higher-quality native raster figures.
-    in_knitr <- isTRUE(getOption("knitr.in.progress"))
-    non_html_doc <- in_knitr && !knitr::is_html_output()
+  # A plot without fill levels, such as that of `theme_plot_html`, has no
+  # palette or legend to set, but is made interactive all the same (#706).
+  # In non-HTML knitr formats (typst, docx, pdf), return static ggplot
+  # to avoid knitr:::html_screenshot() creating leftover temp directories
+  # and to produce higher-quality native raster figures.
+  in_knitr <- isTRUE(getOption("knitr.in.progress"))
+  non_html_doc <- in_knitr && !knitr::is_html_output()
 
-    if (isTRUE(args$interactive) && !non_html_doc) {
-      ggiraph::girafe(
-        ggobj = ggobj,
-        pointsize = args$pointsize,
-        width_svg = args$width_svg,
-        height_svg = args$height_svg,
-        ...
-      )
-    } else {
-      ggobj
-    }
+  if (isTRUE(args$interactive) && !non_html_doc) {
+    ggiraph::girafe(
+      ggobj = ggobj,
+      pointsize = args$pointsize,
+      width_svg = args$width_svg,
+      height_svg = args$height_svg,
+      ...
+    )
   } else {
     ggobj
   }
