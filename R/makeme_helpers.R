@@ -291,6 +291,62 @@ validate_type_variable_compatibility <- function(type, dep_types, dep_names) {
   invisible(NULL)
 }
 
+#' Validate the Type of the Independent Variable
+#'
+#' The tables and plots group the dependent variables by the categories of
+#' `indep`, so `indep` must be a factor, an ordered factor or a character
+#' vector. `sigtest_table_html` runs a test for each pair instead, and takes
+#' other classes too, except a numeric `indep` with a numeric `dep` (#718).
+#'
+#' @param type Character string of the requested output type
+#' @param variable_types List from [detect_variable_types()].
+#' @param dep_names,indep_names Character vectors of the variable names.
+#'
+#' @return NULL (function used for side effects - validation errors)
+#'
+#' @keywords internal
+validate_indep_type <- function(type, variable_types, dep_names, indep_names) {
+  indep_types <- variable_types$indep
+  bad <- !indep_types %in% c("factor", "ordered", "character")
+  if (!any(bad)) {
+    return(invisible(NULL))
+  }
+  numeric_classes <- c("integer", "numeric", "double")
+  both_numeric <- all(variable_types$dep %in% numeric_classes) &&
+    all(indep_types[bad] %in% numeric_classes)
+  is_sigtest <- identical(type, "sigtest_table_html")
+  if (is_sigtest && !both_numeric) {
+    return(invisible(NULL))
+  }
+
+  dep_desc <- paste0("`", dep_names, "` (", variable_types$dep, ")")
+  indep_desc <- paste0("`", indep_names, "` (", indep_types, ")")
+  bad_indep <- indep_names[bad]
+  if (is_sigtest) {
+    cli::cli_abort(c(
+      "x" = "{.arg type} = {.val {type}} cannot yet test a numeric {.arg dep} against a numeric {.arg indep}.",
+      "i" = "{.arg dep}: {dep_desc}.",
+      "i" = "{.arg indep}: {indep_desc}.",
+      "i" = "See {.url https://github.com/NIFU-NO/saros/issues/718}."
+    ))
+  }
+  if (both_numeric) {
+    cli::cli_abort(c(
+      "x" = "{.fn makeme} cannot yet show a numeric {.arg dep} by a numeric {.arg indep}.",
+      "i" = "{.arg dep}: {dep_desc}.",
+      "i" = "{.arg indep}: {indep_desc}.",
+      "i" = "Plots for two numeric variables are planned, see {.url https://github.com/NIFU-NO/saros/issues/344}.",
+      "i" = "To compare groups, make {.var {bad_indep}} a factor first, for example with {.fn cut}."
+    ))
+  }
+  cli::cli_abort(c(
+    "x" = "{.arg indep} must be a factor or a character vector.",
+    "i" = "{.arg indep}: {indep_desc}.",
+    "i" = "{.arg dep}: {dep_desc}.",
+    "i" = "Make {.var {bad_indep}} a factor first, for example with {.fn factor}, or with {.fn cut} for numbers."
+  ))
+}
+
 #' Detect Variable Types for Dependent and Independent Variables
 #'
 #' Internal helper function that examines the class of variables in the subset
@@ -471,9 +527,17 @@ generate_data_summary <- function(
       full_category_levels = full_category_levels
     )
   } else {
+    dep_desc <- paste0("`", dep_crwd, "` (", variable_types$dep, ")")
+    indep_desc <- paste0("`", indep_crwd, "` (", variable_types$indep, ")")
+    mixed <- any(variable_types$dep %in% c("integer", "numeric", "double")) &&
+      any(variable_types$dep %in% c("factor", "ordered", "character"))
     cli::cli_abort(c(
-      "You have provided a mix of categorical and continuous variables.",
-      "I do not know what to do with that!"
+      "x" = "{.fn makeme} cannot summarise these variables together.",
+      "i" = "{.arg dep}: {dep_desc}.",
+      "i" = if (length(indep_crwd) > 0) "{.arg indep}: {indep_desc}.",
+      "i" = if (mixed) {
+        "Numeric and categorical {.arg dep} variables need separate {.fn makeme} calls."
+      }
     ))
   }
 }
@@ -1007,6 +1071,8 @@ crowd_data_summary <- function(crowd, args, full_category_levels = NULL, ...) {
 
   # Validate that variable types are compatible with the requested output type
   validate_type_variable_compatibility(args$type, variable_types$dep, crowd$dep)
+  # A numeric indep gave misleading errors further down (#716)
+  validate_indep_type(args$type, variable_types, crowd$dep, crowd$indep)
 
   summary <- generate_data_summary(
     variable_types,

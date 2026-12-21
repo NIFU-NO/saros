@@ -209,7 +209,7 @@ test_that("generate_data_summary dispatches to correct summarization function", 
       "char_var",
       args
     ),
-    "mix of categorical and continuous variables"
+    "cannot summarise these variables together"
   )
 })
 
