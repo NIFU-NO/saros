@@ -421,6 +421,16 @@ behave differently is listed here as it lands.
 
 ### Documentation
 
+- New article on the website, “Comparing groups, questions and survey
+  cycles”. It covers the comparisons that 2.x adds to
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md):
+  `side_columns`, the crowd `"parent"`, `dep_first_n` and `dep_last_n`,
+  `sort_dep_reference`, the survey cycles (`cycle_var` and the arguments
+  that go with it), the theme scores of `theme_table_html` and
+  `theme_plot_html`, and
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md).
+  Its examples run when the site is built
+  ([\#334](https://github.com/NIFU-NO/saros/issues/334))
 - [`?make_link`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
   now states the defaults of
   [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md):

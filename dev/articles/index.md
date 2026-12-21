@@ -19,6 +19,13 @@ the project, drafting the report structure and rendering it, see
   `crowd`, `mesos_var` and `mesos_group`, and hide what rests on too few
   respondents.
 
+- [Comparing groups, questions and survey
+  cycles](https://nifu-no.github.io/saros/dev/articles/comparisons.md):
+
+  Put numbers for other crowds beside the bars, keep the questions where
+  a group stands out, compare with the previous survey cycle and sum up
+  each theme in one number.
+
 ### Background
 
 Orientation for readers of a saros report, and for developers extending

@@ -23,6 +23,7 @@
     <li><a class="dropdown-item" href="../articles/for_chapter_author.html">Editing a Saros-drafted chapter - for chapter authors</a></li>
     <li><a class="dropdown-item" href="../articles/sorting.html">Sorting figures and tables</a></li>
     <li><a class="dropdown-item" href="../articles/crowds.html">Reporting on one group: crowds and mesos reports</a></li>
+    <li><a class="dropdown-item" href="../articles/comparisons.html">Comparing groups, questions and survey cycles</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Background</h6></li>
     <li><a class="dropdown-item" href="../articles/for_readers.html">Maximizing the fun of exploring a Saros-based report - for the readers</a></li>
@@ -104,7 +105,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-2-0-0-9000">Documentation<a class="anchor" aria-label="anchor" href="#documentation-2-0-0-9000"></a></h3>
-<ul><li>
+<ul><li>New article on the website, “Comparing groups, questions and survey cycles”. It covers the comparisons that 2.x adds to <code><a href="../reference/makeme.html">makeme()</a></code>: <code>side_columns</code>, the crowd <code>"parent"</code>, <code>dep_first_n</code> and <code>dep_last_n</code>, <code>sort_dep_reference</code>, the survey cycles (<code>cycle_var</code> and the arguments that go with it), the theme scores of <code>theme_table_html</code> and <code>theme_plot_html</code>, and <code><a href="../reference/hidden_note.html">hidden_note()</a></code>. Its examples run when the site is built (<a href="https://github.com/NIFU-NO/saros/issues/334" class="external-link">#334</a>)</li>
+<li>
 <code><a href="../reference/make_link.html">?make_link</a></code> now states the defaults of <code><a href="../reference/make_link.html">make_link()</a></code>: <code>folder</code> and <code>file_prefix</code> are <code>NULL</code>, <code>file_suffix</code> is <code>".csv"</code> and <code>link_prefix</code> is <code>"[download figure data]("</code>. It stated <code>"."</code>, <code>""</code>, <code>""</code> (in a description shared with <code>file_suffix</code>) and <code>"[download data]("</code>, and gave <code>link_prefix</code>’s default for <code>link_suffix</code> as well. Each argument now has a description of its own, and the page says what <code>NULL</code> does. Two internal functions, <code><a href="../reference/get_colour_set.html">get_colour_set()</a></code> and <code><a href="../reference/summarize_cat_cat_data.html">summarize_cat_cat_data()</a></code>, inherited descriptions from <code><a href="../reference/makeme.html">makeme()</a></code> for <code>colour_2nd_binary_cat</code>, <code>sort_by</code>, <code>sort_dep_by</code> and <code>descend</code>, whose defaults differ from theirs, and now describe them themselves. The test that <a href="https://github.com/NIFU-NO/saros/issues/648" class="external-link">#648</a> added for <code><a href="../reference/makeme.html">?makeme</a></code> now compares the stated defaults of every help page with the function (<a href="https://github.com/NIFU-NO/saros/issues/673" class="external-link">#673</a>)</li>
 </ul></div>
 </div>
