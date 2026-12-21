@@ -137,7 +137,11 @@ Defaults to <code>NULL</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>If interactive, only side-effect of generating ggiraph-plot. If interactive=FALSE, returns modified ggobj.</p>
+    <p>A <code>girafe</code> htmlwidget from <code><a href="https://davidgohel.github.io/ggiraph/reference/girafe.html" class="external-link">ggiraph::girafe()</a></code> when <code>interactive = TRUE</code>,
+unless knitr renders a format other than HTML. Otherwise <code>ggobj</code>. In both
+cases the colours of the categories are set when the plot has a fill
+mapping; a plot without one, such as that of <code>theme_plot_html</code>, keeps its
+colours.</p>
     </div>
 
     <div class="section level2">

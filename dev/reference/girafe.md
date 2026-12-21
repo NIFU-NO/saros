@@ -95,8 +95,12 @@ girafe(
 
 ## Value
 
-If interactive, only side-effect of generating ggiraph-plot. If
-interactive=FALSE, returns modified ggobj.
+A `girafe` htmlwidget from
+[`ggiraph::girafe()`](https://davidgohel.github.io/ggiraph/reference/girafe.html)
+when `interactive = TRUE`, unless knitr renders a format other than
+HTML. Otherwise `ggobj`. In both cases the colours of the categories are
+set when the plot has a fill mapping; a plot without one, such as that
+of `theme_plot_html`, keeps its colours.
 
 ## Examples
 

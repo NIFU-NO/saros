@@ -91,6 +91,18 @@ behave differently is listed here as it lands.
   group, and its file name, a hash of the content, changes. The plot and
   the values in its `$data` are unchanged. Other data is written as
   before.
+- [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  now makes an interactive figure also of a plot without fill levels,
+  such as that of `makeme(type = "theme_plot_html")`
+  ([\#706](https://github.com/NIFU-NO/saros/issues/706)). It returned
+  such a plot unchanged, so the figure was a static image in an HTML
+  report and the tooltips of its interactive layers were lost. **What
+  changes for code written for 1.x:**
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  on a ggplot without a `fill` mapping returns a `girafe` widget where
+  it returned the ggplot, unless `interactive = FALSE` or knitr renders
+  a format other than HTML. Plots from `cat_plot_html` and
+  `int_plot_html` have fill levels and are unchanged.
 
 ### New Features
 

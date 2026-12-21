@@ -411,8 +411,6 @@ p <- makeme(
 girafe(p)
 ```
 
-![](comparisons_files/figure-html/unnamed-chunk-15-1.png)
-
 - A respondent is scored after answering at least `theme_min_answered`
   of the theme’s questions, by default half of them. `NA` and
   `categories_treated_as_na` are not answers.
