@@ -6,8 +6,7 @@
 \usage{
 subset_vector(
   vec,
-  set = c(".top", ".upper", ".mid_upper", ".lower", ".mid_lower", ".bottom", ".spread"),
-  spread_n = NULL,
+  set = c(".top", ".upper", ".mid_upper", ".lower", ".mid_lower", ".bottom"),
   sort = FALSE
 )
 }
@@ -16,8 +15,6 @@ subset_vector(
 
 \item{set}{A character string, one of c(".top", ".upper", ".mid_upper", ".lower",
 ".mid_lower", ".bottom")}
-
-\item{spread_n}{The number of values to extract when set is "spread".}
 
 \item{sort}{Whether to sort the output, defaults to FALSE.}
 }
