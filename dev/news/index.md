@@ -673,6 +673,20 @@ behave differently is listed here as it lands.
   less on those sizes, and the call with three crowds 4 to 17 % less.
   Calls on 300 rows take as long as before
   ([\#709](https://github.com/NIFU-NO/saros/issues/709))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is faster on data with many columns. `keep_cols()`,
+  `simple_descriptives()`, the totals of `crosstable()` and
+  `sigtest_table_html` filtered rows with `[`, which copies every column
+  of the data, once for each crowd, variable or pair of variables. They
+  now keep only the columns they read. With 300 unused columns on 50 000
+  rows, `int_table_html` took 0.54 seconds and takes 0.17, and
+  `sigtest_table_html` 2.4 and now 0.9; measured with
+  `bench/makeme.R --wide`, the other calls take 15 to 30 % less. The
+  output is unchanged. Each crowd still gets all the columns of the
+  data, since a
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  method may read any of them
+  ([\#709](https://github.com/NIFU-NO/saros/issues/709))
 
 ## saros 1.6.3
 
