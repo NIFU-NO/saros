@@ -26,6 +26,10 @@ global_settings_get <- function(fn_name = "makeme") {
 #'    become `NULL` elements in the option. Otherwise, the corresponding element,
 #'    if present, is deleted from the option.
 #'
+#' @details `new` is laid over the settings stored for `fn_name`. When none
+#'   are stored, as after `options(saros = NULL)`, it is laid over the
+#'   package defaults, which [global_settings_reset()] restores.
+#'
 #' @return Invisibly returned list of old and new values.
 #' @export
 #'
@@ -39,8 +43,15 @@ global_settings_set <- function(
   store <- settings_store_name(fn_name)
   saros_options <- getOption("saros", list())
   current_options <- saros_options[[paste0(store, "_defaults")]]
+  # Nothing is stored once the option has been cleared, as by
+  # options(saros = NULL): start from the package defaults, as
+  # global_settings_reset() would leave them (#689)
+  base_options <- current_options
+  if (is.null(base_options)) {
+    base_options <- .saros.env[[paste0(store, "_defaults")]]
+  }
   updated_options <- utils::modifyList(
-    current_options,
+    base_options,
     new,
     keep.null = !null_deletes
   )
