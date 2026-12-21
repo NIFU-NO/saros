@@ -37,25 +37,11 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
     if (isTRUE(rule$fun(value))) {
       return(invisible())
     }
-    expected <- rule$expected %||% attr(rule$fun, "expected")
-    # Show the value itself when it is short enough to help
-    supplied <- if (
-      is.atomic(value) &&
-        !is.logical(value) &&
-        !anyNA(value) &&
-        length(value) >= 1 &&
-        length(value) <= 5
-    ) {
-      cli::format_inline(": {.val {value}}")
-    } else {
-      ""
-    }
-    cli::cli_abort(
-      c(
-        "{.arg {param_name}} must be {expected}.",
-        "x" = "You supplied {.obj_type_friendly {value}}{supplied}.",
-        "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
-      ),
+    abort_invalid_arg(
+      arg = param_name,
+      value = value,
+      expected = rule$expected %||% attr(rule$fun, "expected"),
+      global = TRUE,
       call = call
     )
   }

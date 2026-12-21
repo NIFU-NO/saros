@@ -41,6 +41,8 @@
 #'
 #' unlink(project, recursive = TRUE)
 check_quarto_website_index <- function(path = ".", quiet = FALSE) {
+  check_arg(path, validate_string_rule())
+  check_arg(quiet, validate_bool_rule())
   path <- normalizePath(path, mustWork = TRUE)
 
   # Single scan: collect all .qmd files once

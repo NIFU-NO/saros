@@ -252,6 +252,119 @@ validate_character_vector_rule <- function(null_allowed = FALSE) {
   )
 }
 
+# Checking One Argument ----
+
+#' Stop because an argument fails its rule
+#'
+#' The message of #641: what the argument must be, and what was supplied,
+#' with the value itself when it is short enough to help. For an argument
+#' that can also be set with [global_settings_set()], it says so, since the
+#' value may not be in the call.
+#'
+#' @param arg Name of the argument.
+#' @param value The value that failed.
+#' @param expected Words that complete "<arg> must be ...".
+#' @param global Whether the argument can be set with [global_settings_set()].
+#' @param call The call to name in the error.
+#' @keywords internal
+abort_invalid_arg <- function(
+  arg,
+  value,
+  expected,
+  global = FALSE,
+  call = rlang::caller_env()
+) {
+  supplied <- if (
+    is.atomic(value) &&
+      !is.logical(value) &&
+      !anyNA(value) &&
+      length(value) >= 1 &&
+      length(value) <= 5
+  ) {
+    cli::format_inline(": {.val {value}}")
+  } else {
+    ""
+  }
+  cli::cli_abort(
+    c(
+      "{.arg {arg}} must be {expected}.",
+      "x" = "You supplied {.obj_type_friendly {value}}{supplied}.",
+      if (isTRUE(global)) {
+        c(
+          "i" = "If it is not in the call, it was set with {.fn global_settings_set}."
+        )
+      }
+    ),
+    call = call
+  )
+}
+
+#' Check one argument against a rule
+#'
+#' For the exported functions besides [makeme()] (#710). `rule` is a
+#' predicate with an `expected` attribute, as the rule builders below make.
+#'
+#' @param value The value to check.
+#' @param rule A predicate with an `expected` attribute.
+#' @param arg Name of the argument.
+#' @param global Whether the argument can be set with [global_settings_set()].
+#' @param call The call to name in the error.
+#' @return `NULL`, invisibly, when the value passes.
+#' @keywords internal
+check_arg <- function(
+  value,
+  rule,
+  arg = rlang::caller_arg(value),
+  global = FALSE,
+  call = rlang::caller_env()
+) {
+  if (isTRUE(rule(value))) {
+    return(invisible())
+  }
+  abort_invalid_arg(
+    arg = arg,
+    value = value,
+    expected = attr(rule, "expected"),
+    global = global,
+    call = call
+  )
+}
+
+#' Create a validation rule from a predicate
+#'
+#' @param fun A predicate.
+#' @param expected Words that complete "<argument> must be ...".
+#' @keywords internal
+validate_rule <- function(fun, expected) {
+  # A closure around `fun`: a primitive such as is.function() cannot carry
+  # an attribute
+  structure(function(x) fun(x), expected = expected)
+}
+
+#' Create a rule for a function
+#' @keywords internal
+validate_function_rule <- function() {
+  validate_rule(is.function, "a function")
+}
+
+#' Create a rule for a plot from makeme()
+#'
+#' Any output of [makeme()]: a ggplot, an mschart, a data frame (a table,
+#' or what [makeme()] returns when the hide rules leave nothing to show), an
+#' rdocx, or `NULL`.
+#' @keywords internal
+validate_makeme_plot_rule <- function() {
+  validate_rule(
+    function(x) {
+      is.null(x) ||
+        ggplot2::is_ggplot(x) ||
+        inherits(x, c("ms_chart", "rdocx")) ||
+        is.data.frame(x)
+    },
+    "an output of `makeme()`: a plot, a table, a Word document or `NULL`"
+  )
+}
+
 # Batch Validation Helper ----
 
 #' Validate multiple parameters at once

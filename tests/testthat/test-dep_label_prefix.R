@@ -4,10 +4,14 @@
 # Helper: attach_dep_label_prefix / get_dep_label_prefix directly
 # ---------------------------------------------------------------------------
 
-test_that("get_dep_label_prefix returns empty string for plain objects with no attribute", {
+test_that("get_dep_label_prefix returns empty string for a table with no attribute", {
   expect_equal(saros:::get_dep_label_prefix(data.frame(x = 1)), "")
-  expect_equal(saros:::get_dep_label_prefix(list(a = 1)), "")
-  expect_equal(saros:::get_dep_label_prefix(42L), "")
+})
+
+test_that("get_dep_label_prefix stops for an object that is no output of makeme() (#710)", {
+  # It returned "" for these (#585), so a wrong object gave an empty heading
+  expect_error(saros::get_dep_label_prefix(list(a = 1)), "`obj` must be an output of `makeme()`", fixed = TRUE)
+  expect_error(saros::get_dep_label_prefix(42L), "`obj` must be an output of `makeme()`", fixed = TRUE)
 })
 
 test_that("attach_dep_label_prefix stores on data.frame and is retrieved correctly", {
@@ -267,11 +271,11 @@ test_that("get_dep_label_prefix always returns a length-1 non-NA character scala
   }
 })
 
-test_that("get_dep_label_prefix returns '' rather than erroring on unusual input (#585)", {
+test_that("get_dep_label_prefix returns '' for NULL, and stops for what makeme() never returns (#585, #710)", {
   expect_equal(saros::get_dep_label_prefix(NULL), "")
-  expect_equal(saros::get_dep_label_prefix(character(0)), "")
-  expect_equal(saros::get_dep_label_prefix(NA), "")
-  expect_equal(saros::get_dep_label_prefix(list()), "")
+  expect_error(saros::get_dep_label_prefix(character(0)), "`obj` must be an output")
+  expect_error(saros::get_dep_label_prefix(NA), "`obj` must be an output")
+  expect_error(saros::get_dep_label_prefix(list()), "`obj` must be an output")
 })
 
 test_that("get_dep_label_prefix ignores an NA or multi-element attribute (#585)", {

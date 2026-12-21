@@ -27,14 +27,17 @@ test_that("get_fig_title_suffix_from_ggplot handles custom n_equals_string", {
   expect_true(grepl("^Sample size: ", result))
 })
 
-test_that("get_fig_title_suffix_from_ggplot returns empty string for invalid plot", {
-  # Non-ggplot object
-  result1 <- saros::get_fig_title_suffix_from_ggplot("not a plot")
-  expect_equal(result1, I(""))
+test_that("get_fig_title_suffix_from_ggplot stops for an object that is no output of makeme() (#710)", {
+  # It returned "" (#710)
+  expect_error(
+    saros::get_fig_title_suffix_from_ggplot("not a plot"),
+    "`plot` must be an output of `makeme()`",
+    fixed = TRUE
+  )
 
-  # NULL
-  result2 <- saros::get_fig_title_suffix_from_ggplot(NULL)
-  expect_equal(result2, I(""))
+  # NULL, and a table, have no figure: ""
+  expect_equal(saros::get_fig_title_suffix_from_ggplot(NULL), I(""))
+  expect_equal(saros::get_fig_title_suffix_from_ggplot(data.frame(x = 1)), I(""))
 })
 
 test_that("get_fig_title_suffix_from_ggplot returns empty for plot with no data", {
