@@ -21,7 +21,12 @@
 \verb{<data.frame|tbl|obj>}
 
 Data frame if using a tabular data \code{save_fn}, or possibly any
-R object, if a serializing \code{save_fn} is provided (e.g. \code{\link[=saveRDS]{saveRDS()}}).}
+R object, if a serializing \code{save_fn} is provided (e.g. \code{\link[=saveRDS]{saveRDS()}}).
+
+The data of an \code{int_plot_html} plot from \code{\link[=makeme]{makeme()}}, \code{p$data}, holds the
+answer of each respondent. For it, the statistics that
+\code{makeme(type = "int_table_html")} gives for the same call are written
+instead.}
 
 \item{...}{\emph{Dynamic dots}
 
