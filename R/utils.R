@@ -136,46 +136,6 @@ dep_label_hidden <- function(data, default = FALSE) {
   isTRUE(default)
 }
 
-#' Retrieve the dep label prefix from a saros output object
-#'
-#' Retrieves the `"dep_label_prefix"` attribute that saros attaches to every
-#' object returned by [makeme()] / `make_content.*()`. This is the main
-#' question text — the shared label prefix of all dependent variables used to
-#' produce the object.
-#'
-#' Storage location by class:
-#' - **ggplot / gg** and **ms_barchart**: attribute is stored on `obj$data`
-#'   (when `obj$data` is a data.frame) so that it survives further `+`
-#'   operations. This function reads from `obj$data` first for both classes.
-#' - **data.frame and other objects**: attribute stored directly on `obj`.
-#'
-#' @param obj Any object returned by [makeme()] or a `make_content.*()` method
-#'   (ggplot, data.frame, mschart, …).
-#'
-#' @return A character scalar: the dep label prefix if present and non-empty,
-#'   otherwise `""`.
-#'
-#' @export
-#' @examples
-#' p <- makeme(data = ex_survey, dep = b_1:b_3)
-#' get_dep_label_prefix(p)
-get_dep_label_prefix <- function(obj) {
-  # rlang::is_string() rejects NA_character_ and multi-element attributes;
-  # nzchar(NA) is TRUE, so a bare nzchar() check would leak NA to the caller.
-  is_valid <- function(x) rlang::is_string(x) && nzchar(x)
-  # For ggplots and mschart, check $data first
-  if (
-    (inherits(obj, "gg") || inherits(obj, "ms_barchart")) &&
-      is.data.frame(obj$data)
-  ) {
-    val <- attr(obj$data, "dep_label_prefix", exact = TRUE)
-    if (is_valid(val)) return(val)
-  }
-  # Fallback: check the object itself (data.frame, or ggplot with waiver $data)
-  val <- attr(obj, "dep_label_prefix", exact = TRUE)
-  if (is_valid(val)) val else ""
-}
-
 #' Reorder a factor's levels without losing its other attributes
 #'
 #' `factor()` returns a value carrying only `levels` and `class`, so it
@@ -298,7 +258,6 @@ validate_single_dep_var <- function(dep, function_name) {
 #' @param vec A vector of any type.
 #' @param set A character string, one of c(".top", ".upper", ".mid_upper", ".lower",
 #'   ".mid_lower", ".bottom")
-#' @param spread_n The number of values to extract when set is "spread".
 #' @param sort Whether to sort the output, defaults to FALSE.
 #' @return Selected set of vector.
 #' @keywords internal
@@ -312,10 +271,8 @@ subset_vector <-
       ".mid_upper",
       ".lower",
       ".mid_lower",
-      ".bottom",
-      ".spread"
+      ".bottom"
     ),
-    spread_n = NULL,
     sort = FALSE
   ) {
     set <- rlang::arg_match(set)
@@ -329,7 +286,7 @@ subset_vector <-
       vec[n]
     } else if (set == ".bottom") {
       vec[1]
-    } else if (n %% 2 == 0L && set != ".spread") {
+    } else if (n %% 2 == 0L) {
       if (set %in% c(".mid_upper", ".upper")) {
         vec[(n / 2 + 1):n]
       } else if (set %in% c(".mid_lower", ".lower")) {
@@ -345,46 +302,6 @@ subset_vector <-
         vec[m:n]
       } else if (set == ".mid_lower") {
         vec[1:m]
-      } else if (set == ".spread") {
-        if (n <= spread_n) {
-          vec
-        } else {
-          # Algorithm to maximize spread: select extremes first, then fill in
-          indices <- c()
-
-          # Always start with extremes if we need more than 1 element
-          if (spread_n >= 2L) {
-            indices <- c(1L, n)
-          }
-
-          # If we need just 1 element, take the middle
-          if (spread_n == 1L) {
-            indices <- round(stats::median(seq_len(n)))
-          } else if (spread_n > 2L) {
-            # Add middle element if we need an odd number of elements
-            if (spread_n %% 2 != 0L) {
-              indices <- c(indices, round(stats::median(seq_len(n))))
-            }
-
-            # Fill in remaining positions by maximizing gaps
-            remaining <- spread_n - length(indices)
-            if (remaining > 0L) {
-              # Create a sequence of evenly spaced positions
-              positions <- seq(1, n, length.out = spread_n)
-              indices <- unique(round(positions))
-            }
-          }
-
-          # Ensure we don't exceed bounds and have the right number of elements
-          indices <- sort(unique(pmax(1L, pmin(n, indices))))
-          if (length(indices) > spread_n) {
-            # If we have too many, keep the most spread out ones
-            keep_positions <- seq(1, length(indices), length.out = spread_n)
-            indices <- indices[round(keep_positions)]
-          }
-
-          vec[indices]
-        }
       }
     }
   }

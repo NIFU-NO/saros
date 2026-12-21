@@ -173,9 +173,4 @@ labelled::var_label(ex_survey) <- c(
   "Response status (1=Not sent out, 2=Unopened, 3=Some responses, 4=Completed, 5=Excused, 6=Not serious)"
 )
 
-saveRDS(
-  object = ex_survey,
-  file = "inst/extdata/ex_survey.RDS",
-  compress = FALSE
-)
 usethis::use_data(ex_survey, overwrite = TRUE)

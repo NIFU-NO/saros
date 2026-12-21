@@ -333,24 +333,6 @@ validate_multiple_dep_and_one_indep <-
 # Backwards compatibility alias
 check_multiple_dep_and_one_indep <- validate_multiple_dep_and_one_indep
 
-#' @keywords internal
-validate_summary_data_cols <- function(
-  x,
-  call = rlang::caller_env(),
-  arg = rlang::caller_arg(x)
-) {
-  missing_cols <-
-    .saros.env$summary_data_sort2[
-      !.saros.env$summary_data_sort2 %in% colnames(x)
-    ]
-  if (length(missing_cols) > 0) {
-    cli::cli_abort(
-      c("{.arg {arg}} is missing columns {.var {missing_cols}}."),
-      call = call
-    )
-  }
-}
-
 # Additional palette-specific validation functions ----
 
 check_palette_codes <- function(
@@ -430,6 +412,3 @@ validate_palette_params <- function(
   }
   invisible()
 }
-
-# Backwards compatibility alias
-check_summary_data_cols <- validate_summary_data_cols

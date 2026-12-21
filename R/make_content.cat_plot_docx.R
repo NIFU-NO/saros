@@ -11,7 +11,7 @@ make_content.cat_plot_docx <-
     # Get category levels
     cat_levels <- levels(data[[".category"]])
 
-    # Resolve colors using shared logic from girafe-utils.R
+    # Resolve colors using shared logic from utils_girafe.R
     color_info <- resolve_category_colors(cat_levels, girafe_settings)
 
     # Extract resolved values
