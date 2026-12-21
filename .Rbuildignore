@@ -22,3 +22,4 @@ data-raw/goodpractice
 ^\.vscode$
 ^[.]?air[.]toml$
 ^\.claude$
+^bench$
