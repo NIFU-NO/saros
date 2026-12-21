@@ -7,8 +7,7 @@ Useful for identifying which categories are to be collected.
 ``` r
 subset_vector(
   vec,
-  set = c(".top", ".upper", ".mid_upper", ".lower", ".mid_lower", ".bottom", ".spread"),
-  spread_n = NULL,
+  set = c(".top", ".upper", ".mid_upper", ".lower", ".mid_lower", ".bottom"),
   sort = FALSE
 )
 ```
@@ -23,10 +22,6 @@ subset_vector(
 
   A character string, one of c(".top", ".upper", ".mid_upper", ".lower",
   ".mid_lower", ".bottom")
-
-- spread_n:
-
-  The number of values to extract when set is "spread".
 
 - sort:
 

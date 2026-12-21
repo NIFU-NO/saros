@@ -126,7 +126,7 @@ get_fig_title_suffix_from_ggplot(plot, n_equals_string = "Sample size: ")
 # With download links: the data (CSV) and the image (PNG) are saved
 # in `folder`
 get_fig_title_suffix_from_ggplot(plot, save = TRUE, folder = tempdir())
-#> [1] "N = 300, [CSV](/tmp/Rtmpem1fWs/339c901428f96ea221511f99220bc60e.csv), [PNG](/tmp/Rtmpem1fWs/9c6911ace8d2d56f8d6062868c045b40.png)"
+#> [1] "N = 300, [CSV](/tmp/RtmpmgsBxl/339c901428f96ea221511f99220bc60e.csv), [PNG](/tmp/RtmpmgsBxl/a0fc3797767ae74f21971986750ccbf8.png)"
 
 # Custom separator and link texts, one for each file
 get_fig_title_suffix_from_ggplot(
@@ -136,5 +136,5 @@ get_fig_title_suffix_from_ggplot(
   sep = " | ",
   link_prefixes = c("[Download data](", "[Download image](")
 )
-#> [1] "N = 300 | [Download data](/tmp/Rtmpem1fWs/339c901428f96ea221511f99220bc60e.csv) | [Download image](/tmp/Rtmpem1fWs/9c6911ace8d2d56f8d6062868c045b40.png)"
+#> [1] "N = 300 | [Download data](/tmp/RtmpmgsBxl/339c901428f96ea221511f99220bc60e.csv) | [Download image](/tmp/RtmpmgsBxl/a0fc3797767ae74f21971986750ccbf8.png)"
 ```

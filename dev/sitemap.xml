@@ -79,7 +79,6 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_for_regex.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_markdown.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/escape_markdown_link.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/evaluate_variable_selection.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/ex_survey.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/extract_document_title.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/extract_docx_title.html</loc></url>
@@ -90,8 +89,6 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/find_matching_docx.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/generate_data_summary.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/get_colour_palette.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/get_colour_set.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/get_data_display_column.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/get_data_label_opts.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/get_dep_display_column.html</loc></url>
@@ -117,7 +114,6 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hidden_record.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/hide_log_rows.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/index.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/initialize_crowd_filtering.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/insert_text.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/is_colour.html</loc></url>
@@ -142,16 +138,13 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/normalize_makeme_arguments.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/output_format.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/panel_cycle_order.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/post_process_makeme_data.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_cycles.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_side_columns.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/prepare_theme_summaries.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/print.saros_officer_plots.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_all_crowds.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_categorical_na.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_crowd_data.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/process_crowd_settings.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_global_indep_categories.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_indep_factor_levels.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_main_question_and_suffixes.html</loc></url>
@@ -163,7 +156,6 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/read_hide_log.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/read_quarto_post_render_input.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/relevel_preserving_attributes.html</loc></url>
-<url><loc>https://nifu-no.github.io/saros/dev/reference/rename_crowd_outputs.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/reorder_crowd_array.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/reorder_within.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_category_colors.html</loc></url>

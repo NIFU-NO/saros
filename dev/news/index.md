@@ -488,8 +488,7 @@ behave differently is listed here as it lands.
   `"[download data]("`, and gave `link_prefix`’s default for
   `link_suffix` as well. Each argument now has a description of its own,
   and the page says what `NULL` does. Two internal functions,
-  [`get_colour_set()`](https://nifu-no.github.io/saros/dev/reference/get_colour_set.md)
-  and
+  `get_colour_set()` and
   [`summarize_cat_cat_data()`](https://nifu-no.github.io/saros/dev/reference/summarize_cat_cat_data.md),
   inherited descriptions from
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
@@ -557,6 +556,35 @@ behave differently is listed here as it lands.
   [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
   blanks for the unchecked category of a checkbox plot
   ([\#712](https://github.com/NIFU-NO/saros/issues/712))
+- Removed internal code that nothing called, with its tests:
+  `get_colour_set()` and `get_colour_palette()`, and the
+  `check_colour_palette()` and `get_remaining_colours()` that only they
+  used; `evaluate_variable_selection()`, `initialize_arguments()`,
+  `process_crowd_settings()` and `rename_crowd_outputs()`, whose work
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  does inline; `post_process_makeme_data()` and the
+  `process_binary_category_colors()` that only it used;
+  `get_block_caption()`, `get_docx_height()` and
+  `validate_summary_data_cols()`; and the set `".spread"` of the
+  internal
+  [`subset_vector()`](https://nifu-no.github.io/saros/dev/reference/subset_vector.md),
+  which only `get_remaining_colours()` asked for.
+  `inst/extdata/ex_survey.RDS`, which nothing read, is gone; the data
+  set is `ex_survey`, as before. haven, readr and readxl are no longer
+  in Suggests, since nothing used them, and scales moved from Suggests
+  to Imports, since
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  and
+  [`ggsaver()`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
+  call it without checking that it is installed. ggplot2 already imports
+  scales, so this installs nothing new. Files renamed:
+  `simple_desciptives.R` to `simple_descriptives.R`, and the helper
+  files to `utils_girafe.R`, `utils_table.R` and `utils_sorting.R`;
+  [`get_data_label_opts()`](https://nifu-no.github.io/saros/dev/reference/get_data_label_opts.md)
+  and
+  [`get_dep_label_prefix()`](https://nifu-no.github.io/saros/dev/reference/get_dep_label_prefix.md)
+  moved out of `globals.R` and `utils.R` into files of their own
+  ([\#711](https://github.com/NIFU-NO/saros/issues/711))
 
 ## saros 1.6.3
 
@@ -1730,16 +1758,13 @@ CRAN release: 2025-11-10
   output assembly, validation). Improves readability, testability, and
   robustness without changing public API (closes
   [\#368](https://github.com/NIFU-NO/saros/issues/368))
-- Split
-  [`post_process_makeme_data()`](https://nifu-no.github.io/saros/dev/reference/post_process_makeme_data.md)
-  into focused single-responsibility functions:
+- Split `post_process_makeme_data()` into focused single-responsibility
+  functions:
   [`process_indep_factor_levels()`](https://nifu-no.github.io/saros/dev/reference/process_indep_factor_levels.md)
-  for general factor reversal and
-  [`process_binary_category_colors()`](https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.md)
-  for cat_plot_html-specific binary category processing
-- Moved
-  [`process_binary_category_colors()`](https://nifu-no.github.io/saros/dev/reference/process_binary_category_colors.md)
-  logic from `make_content.cat_plot_html()` to
+  for general factor reversal and `process_binary_category_colors()` for
+  cat_plot_html-specific binary category processing
+- Moved `process_binary_category_colors()` logic from
+  `make_content.cat_plot_html()` to
   [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md),
   consolidating all color-related logic in one place
 - Refactored checkbox plot handling in
