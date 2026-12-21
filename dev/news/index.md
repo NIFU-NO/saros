@@ -332,6 +332,28 @@ behave differently is listed here as it lands.
 ### Bug Fixes
 
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  and the other functions that read
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  now take the value of an argument from the caller’s variable when a
+  function has the same name. The arguments were evaluated in the frames
+  of the call stack from the innermost out, and the innermost frames,
+  inside saros, see every function on the search path. So inside a
+  function, with ggplot2 attached, `translations = theme_set` passed
+  ggplot2’s
+  [`theme_set()`](https://ggplot2.tidyverse.org/reference/get_theme.html)
+  and stopped with `You supplied a function`, `digits = round` stopped
+  with `You supplied a primitive function`, and
+  `make_link(df, folder = dir)` wrote the file to the working directory
+  rather than to `dir`. An argument that accepts a function could take
+  the wrong one without a message. At the top level the same calls
+  worked. The arguments are now evaluated where the call was written,
+  and other frames are tried only for an argument that cannot be
+  evaluated there.
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  on a list now passes the values of its arguments on to the call for
+  each element, not the expressions
+  ([\#697](https://github.com/NIFU-NO/saros/issues/697))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   no longer stops with the error
   `Each row in x must match at most 1 row in y` when `sort_dep_by` is a
   single category and `indep` is set, as in
