@@ -13,14 +13,19 @@ get_indep_col_names(data)
 Character vector of column names, empty when there is none
 }
 \description{
-A summary carries no marker for its independent variable: it is whatever
-column is not one of the standard summary columns. Two companion columns
-have to be left out of that by-exclusion test, since each sits next to the
-column it derives from and would otherwise pass for a second independent
-variable: \code{.value}, the \code{int_plot_html} data column, and \verb{<indep>_original},
-which \code{add_n_to_label()} adds to hold the labels before their \code{(N = ...)}
-suffix (#620). \code{.count_respondents}, which only a summary of survey data
-has, is left out as well (#685), and so are the \verb{.side_*} columns that
-\code{side_columns} adds to the data of a figure (#657).
+A summary from \code{crosstable()} records its independent variables in the
+attribute \code{saros_indep} (#714), and these are returned while all of them
+are columns of \code{data}. The tables rename them by their labels, and data
+from elsewhere has no such record.
+}
+\details{
+Otherwise an independent variable is whatever column is not one of
+\code{\link[=summary_columns]{summary_columns()}}. Two companion columns have to be left out of that
+by-exclusion test, since each sits next to the column it derives from and
+would otherwise pass for a second independent variable: \code{.value}, the
+\code{int_plot_html} data column, and \verb{<indep>_original}, which
+\code{add_n_to_label()} adds to hold the labels before their \code{(N = ...)} suffix
+(#620). The \verb{.side_*} columns that \code{side_columns} adds to the data of a
+figure are left out as well (#657).
 }
 \keyword{internal}

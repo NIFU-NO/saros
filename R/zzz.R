@@ -10,38 +10,10 @@ if (!exists(".saros.env")) {
 
   .saros.env$summary_data_sort1 <<-
     c(".top", ".upper", ".mid_upper", ".lower", ".mid_lower", ".bottom", ".range")
+  # The columns of a summary, from the one list of them (#714)
+  summary_cols <- summary_columns()
   .saros.env$summary_data_sort2 <<-
-    c(
-      # Can this be constructed on the fly from class or crosstable_empty_output()? Or opposite?
-      ".variable_name",
-      ".variable_position",
-      ".variable_label",
-      ".variable_label_original",
-      ".variable_label_prefix",
-      ".category",
-      ".count",
-      ".count_se",
-      ".count_per_dep",
-      ".count_per_dep_se",
-      ".count_per_indep_group",
-      ".count_per_indep_group_se",
-      ".proportion",
-      ".proportion_se",
-      ".mean",
-      ".mean_se",
-      ".median",
-      ".data_label",
-      ".comb_categories",
-      ".sum_value",
-      ".id",
-      ".tooltip",
-      ".onclick",
-      ".percentage",
-      # Order columns from centralized sorting system
-      ".dep_order",
-      ".indep_order",
-      ".category_order"
-    )
+    summary_cols$name[!summary_cols$survey_only]
   # Whitelists for direct column-based sorting (B1 strategy)
   .saros.env$allowed_dep_sort_columns <<-
     c(

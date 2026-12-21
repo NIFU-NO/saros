@@ -694,15 +694,19 @@ get_indep_level_order <- function(data_summary, data, indep) {
 
 #' Identify the independent variable column(s) of a summary
 #'
-#' A summary carries no marker for its independent variable: it is whatever
-#' column is not one of the standard summary columns. Two companion columns
-#' have to be left out of that by-exclusion test, since each sits next to the
-#' column it derives from and would otherwise pass for a second independent
-#' variable: `.value`, the `int_plot_html` data column, and `<indep>_original`,
-#' which `add_n_to_label()` adds to hold the labels before their `(N = ...)`
-#' suffix (#620). `.count_respondents`, which only a summary of survey data
-#' has, is left out as well (#685), and so are the `.side_*` columns that
-#' `side_columns` adds to the data of a figure (#657).
+#' A summary from `crosstable()` records its independent variables in the
+#' attribute `saros_indep` (#714), and these are returned while all of them
+#' are columns of `data`. The tables rename them by their labels, and data
+#' from elsewhere has no such record.
+#'
+#' Otherwise an independent variable is whatever column is not one of
+#' [summary_columns()]. Two companion columns have to be left out of that
+#' by-exclusion test, since each sits next to the column it derives from and
+#' would otherwise pass for a second independent variable: `.value`, the
+#' `int_plot_html` data column, and `<indep>_original`, which
+#' `add_n_to_label()` adds to hold the labels before their `(N = ...)` suffix
+#' (#620). The `.side_*` columns that `side_columns` adds to the data of a
+#' figure are left out as well (#657).
 #'
 #' @param data A summary, or the data of a plot built from one
 #' @return Character vector of column names, empty when there is none
@@ -710,11 +714,12 @@ get_indep_level_order <- function(data_summary, data, indep) {
 #' @keywords internal
 get_indep_col_names <- function(data) {
   cols <- names(data)
+  recorded <- attr(data, "saros_indep", exact = TRUE)
+  if (is.character(recorded) && all(recorded %in% cols)) {
+    return(recorded)
+  }
   candidates <- as.character(
-    cols[
-      !cols %in%
-        c(.saros.env$summary_data_sort2, ".value", ".count_respondents")
-    ]
+    cols[!cols %in% c(summary_columns()$name, ".value")]
   )
   companion <- endsWith(candidates, "_original") &
     sub("_original$", "", candidates) %in% cols
