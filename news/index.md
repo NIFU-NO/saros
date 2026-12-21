@@ -1,5 +1,43 @@
 # Changelog
 
+## saros 1.6.5
+
+### Bug Fixes
+
+- [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  no longer fails after `options(saros = NULL)`. It laid `new` over the
+  settings stored for the function, and when none were stored it stopped
+  with `is.list(x) is not TRUE` from
+  [`utils::modifyList()`](https://rdrr.io/r/utils/modifyList.html). It
+  now lays `new` over the package defaults in that case, which
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/reference/global_settings_reset.md)
+  restores. The settings are stored when saros is loaded, so this
+  happened only after something had cleared the option. One of the
+  package’s own test files did so, and the test files that ran after it
+  failed ([\#689](https://github.com/NIFU-NO/saros/issues/689))
+- [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) and
+  the other functions that read
+  [`global_settings_set()`](https://nifu-no.github.io/saros/reference/global_settings_set.md)
+  now take the value of an argument from the caller’s variable when a
+  function has the same name. The arguments were evaluated in the frames
+  of the call stack from the innermost out, and the innermost frames,
+  inside saros, see every function on the search path. So inside a
+  function, with ggplot2 attached, `translations = theme_set` passed
+  ggplot2’s
+  [`theme_set()`](https://ggplot2.tidyverse.org/reference/get_theme.html)
+  and stopped with `You supplied a function`, `digits = round` stopped
+  with `You supplied a primitive function`, and
+  `make_link(df, folder = dir)` wrote the file to the working directory
+  rather than to `dir`. An argument that accepts a function could take
+  the wrong one without a message. At the top level the same calls
+  worked. The arguments are now evaluated where the call was written,
+  and other frames are tried only for an argument that cannot be
+  evaluated there.
+  [`make_link()`](https://nifu-no.github.io/saros/reference/make_link.md)
+  on a list now passes the values of its arguments on to the call for
+  each element, not the expressions
+  ([\#697](https://github.com/NIFU-NO/saros/issues/697))
+
 ## saros 1.6.4
 
 ### Bug Fixes

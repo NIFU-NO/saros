@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Get Global Options for saros-functions</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.4/R/global_settings.R" class="external-link"><code>R/global_settings.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.5/R/global_settings.R" class="external-link"><code>R/global_settings.R</code></a></small>
       <div class="d-none name"><code>global_settings_set.Rd</code></div>
     </div>
 
@@ -97,6 +97,12 @@ if present, is deleted from the option.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Invisibly returned list of old and new values.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p><code>new</code> is laid over the settings stored for <code>fn_name</code>. When none
+are stored, as after <code>options(saros = NULL)</code>, it is laid over the
+package defaults, which <code><a href="global_settings_reset.html">global_settings_reset()</a></code> restores.</p>
     </div>
 
     <div class="section level2">

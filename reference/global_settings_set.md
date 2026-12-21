@@ -47,6 +47,14 @@ global_settings_set(
 
 Invisibly returned list of old and new values.
 
+## Details
+
+`new` is laid over the settings stored for `fn_name`. When none are
+stored, as after `options(saros = NULL)`, it is laid over the package
+defaults, which
+[`global_settings_reset()`](https://nifu-no.github.io/saros/reference/global_settings_reset.md)
+restores.
+
 ## Examples
 
 ``` r

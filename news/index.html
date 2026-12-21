@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,19 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.4/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.5/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.5" id="saros-165">saros 1.6.5<a class="anchor" aria-label="anchor" href="#saros-165"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-5">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-5"></a></h3>
+<ul><li>
+<code><a href="../reference/global_settings_set.html">global_settings_set()</a></code> no longer fails after <code>options(saros = NULL)</code>. It laid <code>new</code> over the settings stored for the function, and when none were stored it stopped with <code>is.list(x) is not TRUE</code> from <code><a href="https://rdrr.io/r/utils/modifyList.html" class="external-link">utils::modifyList()</a></code>. It now lays <code>new</code> over the package defaults in that case, which <code><a href="../reference/global_settings_reset.html">global_settings_reset()</a></code> restores. The settings are stored when saros is loaded, so this happened only after something had cleared the option. One of the package’s own test files did so, and the test files that ran after it failed (<a href="https://github.com/NIFU-NO/saros/issues/689" class="external-link">#689</a>)</li>
+<li>
+<code><a href="../reference/makeme.html">makeme()</a></code> and the other functions that read <code><a href="../reference/global_settings_set.html">global_settings_set()</a></code> now take the value of an argument from the caller’s variable when a function has the same name. The arguments were evaluated in the frames of the call stack from the innermost out, and the innermost frames, inside saros, see every function on the search path. So inside a function, with ggplot2 attached, <code>translations = theme_set</code> passed ggplot2’s <code><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">theme_set()</a></code> and stopped with <code>You supplied a function</code>, <code>digits = round</code> stopped with <code>You supplied a primitive function</code>, and <code>make_link(df, folder = dir)</code> wrote the file to the working directory rather than to <code>dir</code>. An argument that accepts a function could take the wrong one without a message. At the top level the same calls worked. The arguments are now evaluated where the call was written, and other frames are tried only for an argument that cannot be evaluated there. <code><a href="../reference/make_link.html">make_link()</a></code> on a list now passes the values of its arguments on to the call for each element, not the expressions (<a href="https://github.com/NIFU-NO/saros/issues/697" class="external-link">#697</a>)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.4" id="saros-164">saros 1.6.4<a class="anchor" aria-label="anchor" href="#saros-164"></a></h2>
 <div class="section level3">
