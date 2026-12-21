@@ -103,6 +103,54 @@ behave differently is listed here as it lands.
   it returned the ggplot, unless `interactive = FALSE` or knitr renders
   a format other than HTML. Plots from `cat_plot_html` and
   `int_plot_html` have fill levels and are unchanged.
+- The exported functions besides
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now check their arguments, with the error of
+  [\#641](https://github.com/NIFU-NO/saros/issues/641): the argument,
+  what it must be, and what was supplied
+  ([\#710](https://github.com/NIFU-NO/saros/issues/710)). Several took
+  an invalid value as something else. `make_link(folder = 3)` wrote the
+  file to the working directory, and a `file_prefix` that was not a
+  string was dropped.
+  [`n_range()`](https://nifu-no.github.io/saros/dev/reference/n_range.md)
+  and
+  [`n_range2()`](https://nifu-no.github.io/saros/dev/reference/n_range2.md)
+  with a `glue_template_1` or `glue_template_2` that was not a string
+  returned `"[300-NA]"` or `""`.
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  and
+  [`get_dep_label_prefix()`](https://nifu-no.github.io/saros/dev/reference/get_dep_label_prefix.md)
+  returned `""` for an object that is no output of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  such as a number, `NA` or a list of crowds, and
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  took a `save` that was not `TRUE` or `FALSE` as `FALSE`.
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  ignored a `new` that was a list without names, and
+  `check_quarto_website_index(quiet = 1)` was taken as `TRUE`. Others
+  failed with an error from deep inside: `girafe(1)` with
+  `$ operator is invalid for atomic vectors`,
+  `global_settings_set(new = 1)` with `is.list(val) is not TRUE`,
+  `check_quarto_website_index(1)` with `invalid 'path' argument`,
+  `n_range(1)` with `Can't select within an unnamed vector`, and
+  `crowd_output(1)` with an error from
+  [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md).
+  `ggsaver(1, "x.png")` and `make_link(p, file_suffix = 3)` asked “Do
+  you have write access?” although the folder was writable: an error in
+  writing a file now asks that only when the error comes from the file
+  system, and otherwise shows the cause. Every output of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is still accepted by these two: a plot, a table, a Word document,
+  `NULL`, and the empty data frame that
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns when the hide rules leave nothing to show. They return `""`
+  where there is nothing to say, as before, and
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  returns an empty data frame for an empty one. **What changes for code
+  written for 1.x:** a call with such a value that returned something
+  now fails; `folder = NULL` and `file_prefix = NULL`, the defaults of
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md),
+  still mean the working directory and no prefix.
 
 ### New Features
 

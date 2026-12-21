@@ -18,7 +18,8 @@ get_dep_label_prefix(obj)
 
   Any object returned by
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
-  or a `make_content.*()` method (ggplot, data.frame, mschart, …).
+  or a `make_content.*()` method (ggplot, data.frame, mschart, rdocx),
+  or `NULL`. Anything else is an error.
 
 ## Value
 
