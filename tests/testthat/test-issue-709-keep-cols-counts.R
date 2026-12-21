@@ -54,6 +54,22 @@ test_that("cell_counts() counts the cells of two vectors as table() does (#709)"
   }
 })
 
+test_that("cell_counts() counts as table() does with over a million possible cells (#709)", {
+  set.seed(709)
+  x <- sample(2000, 3000, replace = TRUE) + 0.5
+  y <- sample(1000, 3000, replace = TRUE)
+  x[1:5] <- NA
+  y[6:10] <- NA
+  x_ids <- saros:::table_ids(x)
+  y_ids <- saros:::table_ids(y)
+  nx <- length(saros:::char_ids(x)$key)
+  expect_gt(max(x_ids + (y_ids - 1) * nx, na.rm = TRUE), 1e6)
+  expect_identical(
+    sort(saros:::cell_counts(x_ids, y_ids, nx)),
+    positive_counts(table(x, y, useNA = "no"))
+  )
+})
+
 test_that("keep_cols() counts the categories of a numeric column as before (#709)", {
   # 0.1 + 0.2 and 0.3 are both "0.3", one category, as table() counts them.
   # NaN is an answer for the valid N and the number of categories, but not

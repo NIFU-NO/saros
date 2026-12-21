@@ -307,6 +307,14 @@ table_ids <- function(x, v = char_ids(x)) {
 cell_counts <- function(x_ids, y_ids, nx) {
   cells <- x_ids + (y_ids - 1) * as.numeric(nx)
   cells <- cells[!is.na(cells)]
+  if (length(cells) == 0) {
+    return(integer())
+  }
+  # Few possible cells, as with factors: count them all, then drop the empty
+  if (max(cells) <= 1e6) {
+    n <- tabulate(cells, nbins = max(cells))
+    return(n[n > 0])
+  }
   tabulate(match(cells, unique(cells)))
 }
 
