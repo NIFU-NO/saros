@@ -83,3 +83,33 @@ testthat::test_that("girafe ignores colour_2nd_binary_cat without checkbox crite
   new_levels <- levels(result$data$.category)
   testthat::expect_equal(new_levels, original_levels)
 })
+
+testthat::test_that("girafe blanks the labels of the unchecked category in a makeme() plot", {
+  testthat::skip_on_cran()
+
+  # A makeme() plot has a .data_label column, which a checkbox plot keeps
+  # only for the checked category
+  p <- saros::makeme(data = saros::ex_survey, dep = a_1:a_3, showNA = "never")
+  testthat::expect_true(".data_label" %in% names(p$data))
+
+  result <- saros::girafe(
+    p,
+    interactive = FALSE,
+    checked = "Yes",
+    not_checked = "No"
+  )
+  testthat::expect_equal(levels(result$data$.category), c("Yes", "No"))
+  testthat::expect_true(all(result$data$.data_label[result$data$.category == "No"] == ""))
+  testthat::expect_true(all(result$data$.data_label[result$data$.category == "Yes"] != ""))
+
+  result <- saros::girafe(
+    p,
+    interactive = FALSE,
+    checked = "Yes",
+    not_checked = "No",
+    colour_2nd_binary_cat = "#ffffff"
+  )
+  testthat::expect_equal(levels(result$data$.category), c("No", "Yes"))
+  testthat::expect_true(all(result$data$.data_label[result$data$.category == "No"] == ""))
+  testthat::expect_true(all(result$data$.data_label[result$data$.category == "Yes"] != ""))
+})
