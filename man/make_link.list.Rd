@@ -86,3 +86,11 @@ added benefit of reducing storage needs if the objects needing linking to
 are identical, and all are stored in the same folder. It also allows the user
 to download multiple files without worrying about accidentally overwriting them.
 }
+\examples{
+# A file and a link for each element of the list
+make_link(
+  list(head(mtcars), tail(mtcars)),
+  folder = tempdir(),
+  separator_list_items = " | "
+)
+}

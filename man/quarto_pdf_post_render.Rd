@@ -57,10 +57,25 @@ text update is performed.
 }
 
 \examples{
-\dontrun{
-# Called automatically by Quarto post-render, or manually:
-quarto_pdf_post_render(c("_site/report/report.pdf"))
-}
+# Quarto calls it after rendering a project. Here, a rendered folder is
+# made by hand: a PDF, the Word file with the same name and its title,
+# and the index.html that links to the PDF.
+site <- tempfile("site")
+dir.create(site)
+pdf_file <- file.path(site, "report.pdf")
+grDevices::pdf(pdf_file)
+plot.new()
+invisible(grDevices::dev.off())
+doc <- officer::set_doc_properties(officer::read_docx(), title = "Annual report")
+invisible(print(doc, target = file.path(site, "report.docx")))
+writeLines('<a href="report.pdf">report.pdf</a>', file.path(site, "index.html"))
+
+# The link text becomes the title. With Ghostscript the title is set in
+# the PDF too; without it, there is a warning.
+quarto_pdf_post_render(pdf_file)
+readLines(file.path(site, "index.html"))
+
+unlink(site, recursive = TRUE)
 }
 \seealso{
 \code{\link[=extract_docx_title]{extract_docx_title()}} for the DOCX title extraction logic.

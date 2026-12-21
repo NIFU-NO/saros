@@ -40,24 +40,32 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' # Create links to all PowerPoint files in a folder
-#' make_file_links(folder = "presentations", pattern = "\\.pptx$")
-#'
-#' # Create links to PDF reports with numbered list
-#' make_file_links(
-#'   folder = "reports",
-#'   pattern = "^report_.*\\.pdf$",
-#'   bullet_style = "1."
-#' )
-#'
-#' # Recursively find all Office documents
-#' make_file_links(
-#'   folder = "documents",
-#'   pattern = "\\.(docx|pptx)$",
-#'   recurse = TRUE
-#' )
+#' # A folder with two Word reports, one of them in a subfolder, and a note
+#' folder <- tempfile("reports")
+#' dir.create(file.path(folder, "archive"), recursive = TRUE)
+#' save_report <- function(title, path) {
+#'   doc <- officer::set_doc_properties(officer::read_docx(), title = title)
+#'   invisible(print(doc, target = path))
 #' }
+#' save_report("Annual report 2025", file.path(folder, "report_2025.docx"))
+#' save_report("Annual report 2024", file.path(folder, "archive", "report_2024.docx"))
+#' writeLines("Draft", file.path(folder, "notes.txt"))
+#'
+#' # Links to the Word files, with their titles as link texts
+#' cat(make_file_links(folder = folder, pattern = "\\.docx$"))
+#'
+#' # A numbered list, also of the files in subfolders
+#' cat(make_file_links(
+#'   folder = folder,
+#'   pattern = "\\.docx$",
+#'   bullet_style = "1.",
+#'   recurse = TRUE
+#' ))
+#'
+#' # All files: the note has no title, so its file name is used
+#' cat(make_file_links(folder = folder))
+#'
+#' unlink(folder, recursive = TRUE)
 make_file_links <- function(
   folder = ".",
   pattern = "",

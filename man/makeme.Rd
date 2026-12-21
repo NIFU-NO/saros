@@ -1123,4 +1123,151 @@ makeme(
   type = "cat_table_html",
   translations = list(table_heading_N = "N")
 )
+
+\donttest{
+# Columns beside the bars: the mean of Uni of A and the mean of everyone.
+# Their values are columns of the figure's data.
+p <- makeme(
+  data = ex_survey,
+  dep = p_1:p_4,
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  side_columns = c("mean", "mean_all")
+)
+unique(p$data[c(".variable_label", ".side_mean", ".side_mean_all")])
+
+# The current survey cycle next to the previous one. ex_survey has no
+# cycles, so every other respondent is put in 2023 here.
+cycles <- ex_survey
+cycles$year <- rep(c(2025, 2023), length.out = nrow(cycles))
+makeme(
+  data = cycles,
+  dep = p_1:p_4,
+  type = "cat_table_html",
+  cycle_var = "year",
+  cycle_current = 2025,
+  cycle_previous = 2023,
+  cycle_comparable = c("p_1", "p_2", "p_3") # p_4 was worded differently
+)
+# In a figure, with the change in the mean beside the bars
+p <- makeme(
+  data = cycles,
+  dep = p_1:p_4,
+  cycle_var = "year",
+  cycle_current = 2025,
+  cycle_previous = 2023,
+  side_columns = "change"
+)
+change <- unique(p$data[c(".variable_label", ".side_change")])
+change[!is.na(change$.side_change), ] # on the bar of the current cycle
+
+# One score for each theme: the mean of the level codes, or the share
+# of positive answers
+themes <- data.frame(
+  theme = c(rep("Habits", 4), rep("Policies", 4)),
+  variable = c(paste0("e_", 1:4), paste0("p_", 1:4))
+)
+makeme(data = ex_survey, type = "theme_table_html", themes = themes)
+makeme(
+  data = ex_survey,
+  type = "theme_table_html",
+  themes = themes,
+  theme_score = "share",
+  theme_positive = c("Often", "Very often", "Somewhat agree", "Strongly agree")
+)
+
+# The three questions with the largest share of "Yes"
+makeme(
+  data = ex_survey,
+  dep = a_1:a_9,
+  type = "cat_table_html",
+  sort_dep_by = ".upper",
+  dep_first_n = 3
+)
+# The two questions where Uni of A differs most from everyone
+makeme(
+  data = ex_survey,
+  dep = p_1:p_4,
+  type = "cat_table_html",
+  crowd = c("target", "all"),
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  sort_dep_by = ".upper",
+  sort_dep_reference = "all",
+  sort_dep_difference = "absolute",
+  dep_first_n = 2
+)
+
+# Hide a question whose answers come from too few units, here the study
+# programmes of each university. Only law students were asked b_3.
+programmes <- ex_survey
+programmes$programme <- paste(
+  programmes$f_uni,
+  rep(c("Law", "Medicine", "Physics"), length.out = nrow(programmes))
+)
+programmes$b_3[!grepl("Law", programmes$programme)] <- NA
+makeme(
+  data = programmes,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  hide_coverage_unit_var = "programme",
+  hide_for_crowd_if_units_below = 2
+)
+# Or from too small a share of the units, counting the programmes
+# without respondents: Uni of A has five
+n_programmes <- data.frame(
+  f_uni = paste("Uni of", c("A", "B", "C", "D", "E")),
+  units = c(5, 3, 3, 4, 3)
+)
+makeme(
+  data = programmes,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  hide_coverage_unit_var = "programme",
+  hide_coverage_units = n_programmes,
+  hide_for_crowd_if_unit_coverage_below = 0.5
+)
+
+# A log of the questions that the hide rules hide, here b_1, which needs
+# 100 answers (the others 10) and has 66 at Uni of A. The log is written
+# only while a document is rendered, which knitr's option mimics here.
+if (requireNamespace("knitr", quietly = TRUE)) {
+  log_folder <- tempfile("hide_log")
+  old <- options(knitr.in.progress = TRUE)
+  tbl <- makeme(
+    data = ex_survey,
+    dep = b_1:b_3,
+    type = "cat_table_html",
+    crowd = "target",
+    mesos_var = "f_uni",
+    mesos_group = "Uni of A",
+    hide_for_crowd_if_valid_n_below = c(b_1 = 100, 10),
+    hide_log = log_folder
+  )
+  options(old)
+  print(read_hide_log(log_folder))
+  unlink(log_folder, recursive = TRUE)
+}
+
+# A survey design as data: weighted proportions, and N the number of
+# respondents
+if (requireNamespace("srvyr", quietly = TRUE)) {
+  weighted <- ex_survey
+  weighted$weight <- rep(c(0.5, 1, 1.5), length.out = nrow(weighted))
+  design <- srvyr::as_survey_design(weighted, ids = 1, weights = weight)
+  makeme(
+    data = design,
+    dep = b_1:b_3,
+    indep = x1_sex,
+    type = "cat_table_html"
+  )
+}
+}
 }

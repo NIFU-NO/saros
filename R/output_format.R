@@ -12,8 +12,10 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' output_format()
+#' # "officer" at the console; in a rendered document the Pandoc format,
+#' # such as "html" or "docx"
+#' if (requireNamespace("knitr", quietly = TRUE)) {
+#'   output_format()
 #' }
 output_format <- function() {
   fmt <- knitr::pandoc_to()

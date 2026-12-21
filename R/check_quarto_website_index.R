@@ -27,13 +27,19 @@
 #'
 #' @export
 #' @examples
-#' \dontrun{
-#' # Check the current project
-#' check_quarto_website_index()
+#' # A small website project in a temporary folder
+#' project <- tempfile("website")
+#' dir.create(file.path(project, "reports", "2025"), recursive = TRUE)
+#' invisible(file.create(file.path(project, c("index.qmd", "reports/2025/a.qmd"))))
 #'
-#' # Check a specific directory
-#' check_quarto_website_index("path/to/quarto-project")
-#' }
+#' # reports/ and reports/2025/ have .qmd files below them, but no index.qmd
+#' check_quarto_website_index(project)
+#'
+#' # The same folders, returned without the warning
+#' missing <- check_quarto_website_index(project, quiet = TRUE)
+#' missing
+#'
+#' unlink(project, recursive = TRUE)
 check_quarto_website_index <- function(path = ".", quiet = FALSE) {
   path <- normalizePath(path, mustWork = TRUE)
 

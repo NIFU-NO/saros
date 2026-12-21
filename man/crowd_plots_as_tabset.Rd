@@ -78,6 +78,9 @@ vs numeric statistics columns (interval)
 }
 \examples{
 \dontrun{
+# Not run: needs a Quarto render. Outside one, knitr draws each tab's
+# figure into the folder figure/ of the working directory.
+
 # In a Quarto document
 plots <- makeme(
   data = ex_survey,

@@ -30,7 +30,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' texts <- data.frame(
 #'   chunk = c("intro", "intro"),
 #'   before = c(TRUE, FALSE),
@@ -38,7 +37,10 @@
 #' )
 #' insert_text(texts, "intro", before = TRUE)
 #' insert_text(texts, "intro", before = FALSE)
-#' }
+#'
+#' # No text for this chunk: empty by default, or a warning
+#' insert_text(texts, "summary")
+#' insert_text(texts, "summary", error_on_empty = FALSE)
 insert_text <- function(data, chunk, before = TRUE, error_on_empty = NULL, enabled = TRUE) {
   args <-
     check_options(
