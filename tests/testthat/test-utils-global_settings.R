@@ -1,85 +1,82 @@
+# Each test sets options("saros") with withr::local_options(), which restores
+# the option it found when the test ends, so that the test files that run
+# after this one get the settings .onLoad() left (#689).
+saros_option_at_start <- getOption("saros")
+
 test_that("global_settings_get returns NULL for non-existent settings", {
-  # Reset options
-  options(saros = NULL)
+  withr::local_options(saros = NULL)
 
   result <- global_settings_get("makeme")
   expect_null(result)
 })
 
 test_that("global_settings_get retrieves existing settings", {
-  # Set up test options
-  test_options <- list(
-    makeme_defaults = list(digits = 2, showNA = "never")
+  withr::local_options(
+    saros = list(makeme_defaults = list(digits = 2, showNA = "never"))
   )
-  options(saros = test_options)
 
   result <- global_settings_get("makeme")
   expect_equal(result, list(digits = 2, showNA = "never"))
-
-  # Clean up
-  options(saros = NULL)
 })
 
 test_that("global_settings_get handles different function names", {
-  # Set up test options for multiple functions
-  test_options <- list(
-    makeme_defaults = list(digits = 2),
-    make_link_defaults = list(folder = "test"),
-    fig_height_h_barchart_defaults = list(height = 10)
+  withr::local_options(
+    saros = list(
+      makeme_defaults = list(digits = 2),
+      make_link_defaults = list(folder = "test"),
+      fig_height_h_barchart_defaults = list(height = 10)
+    )
   )
-  options(saros = test_options)
 
   expect_equal(global_settings_get("makeme"), list(digits = 2))
   expect_equal(global_settings_get("make_link"), list(folder = "test"))
   expect_equal(global_settings_get("fig_height_h_barchart"), list(height = 10))
-
-  # Clean up
-  options(saros = NULL)
 })
 
-test_that("global_settings_set creates new settings", {
-  # Clean start
-  options(saros = NULL)
+test_that("global_settings_set starts from the package defaults when none are stored", {
+  withr::local_options(saros = NULL)
 
-  # The function may fail with NULL current_options due to modifyList
-  # This reveals a bug in the function - it should handle NULL current_options
-  expect_error(
-    global_settings_set(
-      new = list(digits = 3, showNA = "always"),
-      fn_name = "makeme",
-      quiet = TRUE
-    ),
-    "is.list\\(x\\) is not TRUE"
+  result <- global_settings_set(
+    new = list(digits = 3, showNA = "always"),
+    fn_name = "makeme",
+    quiet = TRUE
   )
 
-  # Clean up
-  options(saros = NULL)
+  stored <- global_settings_get("makeme")
+  expect_equal(stored$digits, 3)
+  expect_equal(stored$showNA, "always")
+  # The rest are the package defaults
+  expect_equal(
+    stored,
+    utils::modifyList(
+      saros:::.saros.env$makeme_defaults,
+      list(digits = 3, showNA = "always")
+    )
+  )
+  # Nothing was stored before
+  expect_null(result$old)
+  expect_equal(result$new, stored)
 })
 
 test_that("global_settings_set updates existing settings", {
-  # Set initial options
-  options(saros = list(makeme_defaults = list(digits = 1, color = "blue")))
+  withr::local_options(
+    saros = list(makeme_defaults = list(digits = 1, color = "blue"))
+  )
 
-  # Update some options
   result <- global_settings_set(
     new = list(digits = 5, newparam = "test"),
     fn_name = "makeme",
     quiet = TRUE
   )
 
-  # Check updates
   stored <- global_settings_get("makeme")
   expect_equal(stored$digits, 5)
   expect_equal(stored$color, "blue") # Should remain unchanged
   expect_equal(stored$newparam, "test") # Should be added
-
-  # Clean up
-  options(saros = NULL)
 })
 
 test_that("global_settings_set handles null_deletes parameter", {
-  # Set initial options
-  options(
+  withr::local_options(
     saros = list(makeme_defaults = list(digits = 1, color = "blue", size = 10))
   )
 
@@ -114,16 +111,13 @@ test_that("global_settings_set handles null_deletes parameter", {
   expect_equal(stored$digits, 1)
   expect_equal(stored$size, 10)
   expect_equal(stored$newparam, "test")
-
-  # Clean up
-  options(saros = NULL)
 })
 
 test_that("global_settings_set returns old and new values", {
-  # Set initial options
-  options(saros = list(makeme_defaults = list(digits = 1, color = "blue")))
+  withr::local_options(
+    saros = list(makeme_defaults = list(digits = 1, color = "blue"))
+  )
 
-  # Update with return value check
   result <- global_settings_set(
     new = list(digits = 5),
     fn_name = "makeme",
@@ -131,16 +125,14 @@ test_that("global_settings_set returns old and new values", {
   )
 
   expect_type(result, "list")
-  # Result should contain information about the change
-  expect_true(length(result) > 0)
-
-  # Clean up
-  options(saros = NULL)
+  expect_equal(result$old, list(digits = 1, color = "blue"))
+  expect_equal(result$new, list(digits = 5, color = "blue"))
 })
 
 test_that("global_settings_reset resets to defaults", {
-  # Set some options
-  options(saros = list(makeme_defaults = list(digits = 5, color = "red")))
+  withr::local_options(
+    saros = list(makeme_defaults = list(digits = 5, color = "red"))
+  )
 
   # Reset should restore to package defaults
   expect_message(
@@ -148,11 +140,10 @@ test_that("global_settings_reset resets to defaults", {
     "reset to package defaults"
   )
 
-  # Check that options are reset (not necessarily NULL, but to defaults)
   stored <- global_settings_get("makeme")
-  # The function resets to package defaults, not NULL
-  expect_type(stored, "list")
+  expect_equal(stored, saros:::.saros.env$makeme_defaults)
+})
 
-  # Clean up
-  options(saros = NULL)
+test_that("the tests above leave options('saros') as they found it", {
+  expect_identical(getOption("saros"), saros_option_at_start)
 })
