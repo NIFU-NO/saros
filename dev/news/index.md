@@ -633,6 +633,13 @@ behave differently is listed here as it lands.
   [`get_dep_label_prefix()`](https://nifu-no.github.io/saros/dev/reference/get_dep_label_prefix.md)
   moved out of `globals.R` and `utils.R` into files of their own
   ([\#711](https://github.com/NIFU-NO/saros/issues/711))
+- A benchmark script, `bench/makeme.R`, times
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  on `ex_survey` repeated to 300, 50 000 and, with `--large`, 500 000
+  rows, and with `--wide` also with 300 unused columns. It loads the
+  working tree, so a change can be timed before and after. It is not
+  part of the package build
+  ([\#709](https://github.com/NIFU-NO/saros/issues/709))
 
 ## saros 1.6.3
 
