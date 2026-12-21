@@ -1,25 +1,3 @@
-#' Evaluate Variable Selection
-#'
-#' Internal helper function that evaluates tidyselect expressions for dependent
-#' and independent variables, returning their column positions in the data frame.
-#'
-#' @param data A data frame containing the variables to be selected
-#' @param dep Quosure or tidyselect expression for dependent variables
-#' @param indep Quosure or tidyselect expression for independent variables
-#'
-#' @return A list with two named elements:
-#'   - `dep_pos`: Named integer vector of column positions for dependent variables
-#'   - `indep_pos`: Named integer vector of column positions for independent variables
-#'
-#' @keywords internal
-evaluate_variable_selection <- function(data, dep, indep) {
-  dep_enq <- rlang::enquo(arg = dep)
-  dep_pos <- tidyselect::eval_select(dep_enq, data = data)
-  indep_enq <- rlang::enquo(arg = indep)
-  indep_pos <- tidyselect::eval_select(indep_enq, data = data)
-  list(dep_pos = dep_pos, indep_pos = indep_pos)
-}
-
 #' Resolve Variable Overlaps Between Dependent and Independent Variables
 #'
 #' Internal helper function that handles cases where variables are selected for
@@ -725,61 +703,6 @@ process_global_indep_categories <- function(
   })
 }
 
-#' Validate and Initialize Arguments
-#'
-#' Internal helper function that finalizes the arguments list by adding
-#' resolved variable names and normalizing multi-value arguments.
-#'
-#' @param data Data frame being analyzed
-#' @param dep_pos Named integer vector of dependent variable positions
-#' @param indep_pos Named integer vector of independent variable positions
-#' @param args List of makeme function arguments
-#'
-#' @return Modified args list with additional elements:
-#'   - `data`: The input data frame
-#'   - `dep`: Character vector of dependent variable names (from dep_pos)
-#'   - `indep`: Character vector of independent variable names (from indep_pos)
-#'   - Normalized single-value arguments (showNA, data_label, type)
-#'
-#' @keywords internal
-initialize_arguments <- function(data, dep_pos, indep_pos, args) {
-  args$data <- data
-  args$dep <- names(dep_pos)
-  args$indep <- names(indep_pos)
-  args$showNA <- args$showNA[1]
-  args$data_label <- args$data_label[1]
-  args$type <- eval(args$type)[1]
-  args
-}
-
-#' Process Crowd Settings
-#'
-#' Internal helper function that reorders the crowd array to ensure priority
-#' crowds (specified in hide_for_all_crowds_if_hidden_for_crowd) are processed first.
-#'
-#' @param args List of makeme function arguments
-#'
-#' @return Modified args list with reordered crowd vector:
-#'   - Priority crowds (in hide_for_all_crowds_if_hidden_for_crowd) first
-#'   - Remaining crowds after
-#'   - This ensures global hiding logic is applied correctly
-#'
-#' @keywords internal
-process_crowd_settings <- function(args) {
-  args$crowd <- c(
-    args$hide_for_all_crowds_if_hidden_for_crowd[
-      args$hide_for_all_crowds_if_hidden_for_crowd %in% args$crowd
-    ],
-    args$crowd[
-      !args$crowd %in%
-        args$hide_for_all_crowds_if_hidden_for_crowd[
-          args$hide_for_all_crowds_if_hidden_for_crowd %in% args$crowd
-        ]
-    ]
-  )
-  args
-}
-
 #' Process Data for a Single Crowd
 #'
 #' Internal helper function that handles the complete processing pipeline
@@ -1445,29 +1368,6 @@ merge_translations <- function(translations, global = NULL, default = list()) {
   for (layer in list(global, translations)) {
     if (rlang::is_bare_list(layer)) {
       out <- utils::modifyList(out, layer, keep.null = TRUE)
-    }
-  }
-  out
-}
-
-#' Rename Crowd Outputs
-#'
-#' Internal helper function that renames crowd identifiers in the output
-#' based on provided translations.
-#'
-#' @param out Named list of crowd outputs
-#' @param translations Named list of translation mappings for crowd identifiers
-#'
-#' @return Modified out list with crowd names translated:
-#'   - Names changed according to translations with crowd prefix pattern
-#'   - Only string translations are applied
-#'   - Untranslated crowds retain original names
-#'
-#' @keywords internal
-rename_crowd_outputs <- function(out, translations) {
-  for (crwd in names(out)) {
-    if (rlang::is_string(translations[[paste0("crowd_", crwd)]])) {
-      names(out)[names(out) == crwd] <- translations[[paste0("crowd_", crwd)]]
     }
   }
   out

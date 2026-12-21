@@ -46,6 +46,7 @@ Imports:
     mschart,
     officer,
     rlang,
+    scales,
     stringi,
     stats,
     tidyr,
@@ -54,13 +55,10 @@ Imports:
     vctrs
 Suggests:
     covr,
-    haven,
     labelled,
     pdftools,
     quarto,
     knitr,
-    readr,
-    scales,
     spelling,
     srvyr (>= 1.1.1),
     survey,
@@ -68,8 +66,7 @@ Suggests:
 	tibble,
     vdiffr,
     withr,
-    writexl,
-    readxl
+    writexl
 Config/testthat/edition: 3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

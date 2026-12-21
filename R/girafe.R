@@ -94,7 +94,7 @@ girafe <- function(
   priority_palette_codes <- args$priority_palette_codes
 
   if (!is.null(fill_levels)) {
-    # Resolve colors using shared logic from girafe-utils.R
+    # Resolve colors using shared logic from utils_girafe.R
     color_info <- resolve_category_colors(
       cat_levels = fill_levels,
       girafe_settings = args

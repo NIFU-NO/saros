@@ -1,94 +1,27 @@
-testthat::test_that("post_process_makeme_data reverses factor levels for independent variable", {
+testthat::test_that("process_indep_factor_levels reverses the levels of an unordered indep", {
   data <- data.frame(indep1 = factor(c("A", "B", "C")), .category = c(1, 2, 3))
-  result <- saros:::post_process_makeme_data(data, indep = "indep1")
-  testthat::expect_equal(
-    levels(result$indep1),
-    rev(levels(factor(c("A", "B", "C"))))
-  )
+  result <- saros:::process_indep_factor_levels(data, indep = "indep1")
+  testthat::expect_equal(levels(result$indep1), c("C", "B", "A"))
+  testthat::expect_equal(result$.category, data$.category)
 })
 
-testthat::test_that("post_process_makeme_data preserves ordered factor levels for independent variable", {
+testthat::test_that("process_indep_factor_levels keeps the levels of an ordered indep", {
   data <- data.frame(
     indep1 = factor(c("A", "B", "C"), ordered = TRUE),
     .category = c(1, 2, 3)
   )
-  result <- saros:::post_process_makeme_data(data, indep = "indep1")
-  testthat::expect_equal(
-    levels(result$indep1),
-    levels(factor(c("A", "B", "C"), ordered = TRUE))
-  )
+  result <- saros:::process_indep_factor_levels(data, indep = "indep1")
+  testthat::expect_equal(levels(result$indep1), c("A", "B", "C"))
   testthat::expect_true(is.ordered(result$indep1))
 })
 
-testthat::test_that("post_process_makeme_data does not reverse factor levels if no independent variable", {
+testthat::test_that("process_indep_factor_levels leaves data without an indep alone", {
   data <- data.frame(.category = c(1, 2, 3))
-  result <- saros:::post_process_makeme_data(data)
-  testthat::expect_equal(result, data)
+  testthat::expect_equal(saros:::process_indep_factor_levels(data), data)
 })
 
-testthat::test_that("post_process_makeme_data does not reverse factor levels for NA categories if showNA is never", {
-  data <- data.frame(indep1 = factor(c("A", "B", "C")), .category = c(1, 2, NA))
-  result <- saros:::post_process_makeme_data(
-    data,
-    indep = "indep1",
-    showNA = "never"
-  )
-  testthat::expect_equal(result$.category, c(1, 2, NA))
-})
-
-testthat::test_that("post_process_makeme_data reverses .category for binary categories with colour_2nd_binary_cat", {
-  data <- data.frame(.category = factor(c("Yes", "No")))
-  result <- saros:::post_process_makeme_data(
-    data,
-    colour_2nd_binary_cat = "#FFFFFF"
-  )
-  testthat::expect_equal(
-    levels(result$.category),
-    rev(levels(factor(c("Yes", "No"))))
-  )
-})
-
-testthat::test_that("post_process_makeme_data does not reverse .category for non-binary categories", {
-  data <- data.frame(.category = factor(c("Yes", "No", "Maybe")))
-  result <- saros:::post_process_makeme_data(
-    data,
-    colour_2nd_binary_cat = "#FFFFFF"
-  )
-  testthat::expect_equal(
-    levels(result$.category),
-    levels(factor(c("Yes", "No", "Maybe")))
-  )
-})
-
-testthat::test_that("post_process_makeme_data does not reverse .category if colour_2nd_binary_cat is NULL", {
-  data <- data.frame(.category = factor(c("Yes", "No")))
-  result <- saros:::post_process_makeme_data(data)
-  testthat::expect_equal(
-    levels(result$.category),
-    levels(factor(c("Yes", "No")))
-  )
-})
-
-testthat::test_that("post_process_makeme_data handles empty data frame", {
+testthat::test_that("process_indep_factor_levels handles an empty data frame", {
   data <- data.frame(indep1 = factor(), .category = factor())
-  result <- saros:::post_process_makeme_data(data, indep = "indep1")
+  result <- saros:::process_indep_factor_levels(data, indep = "indep1")
   testthat::expect_equal(result, data)
-})
-
-# testthat::test_that("post_process_makeme_data handles missing .category", {
-#   data <- data.frame(indep1 = factor(c("A", "B", "C")))
-#   result <- saros:::post_process_makeme_data(data, indep = "indep1")
-#   testthat::expect_equal(result, data)
-# })
-
-testthat::test_that("post_process_makeme_data handles NA in .category with showNA as always", {
-  data <- data.frame(.category = factor(c("Yes", "No", NA)))
-  result <- saros:::post_process_makeme_data(data, showNA = "always")
-  testthat::expect_equal(result$.category, factor(c("Yes", "No", NA)))
-})
-
-testthat::test_that("post_process_makeme_data handles showNA as ifany", {
-  data <- data.frame(.category = factor(c("Yes", "No", NA)))
-  result <- saros:::post_process_makeme_data(data, showNA = "ifany")
-  testthat::expect_equal(result$.category, factor(c("Yes", "No", NA)))
 })

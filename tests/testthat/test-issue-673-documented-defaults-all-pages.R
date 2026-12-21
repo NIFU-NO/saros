@@ -22,7 +22,7 @@ testthat::test_that("every default that a help page states is the default of its
   testthat::expect_true(all(
     c(
       "makeme", "make_link", "make_link.default", "make_link.list",
-      "get_colour_set", "summarize_cat_cat_data",
+      "summarize_cat_cat_data",
       "get_fig_title_suffix_from_ggplot"
     ) %in% pages
   ))
@@ -53,12 +53,6 @@ testthat::test_that("the defaults of #673 are the ones stated", {
   testthat::expect_true(all(
     c("folder", "file_prefix", "file_suffix", "link_prefix", "link_suffix") %in%
       docs$argument
-  ))
-  testthat::expect_true(all(docs$same))
-
-  docs <- compare_documented_defaults(get_colour_set, "get_colour_set")
-  testthat::expect_true(all(
-    c("colour_2nd_binary_cat", "common_data_type") %in% docs$argument
   ))
   testthat::expect_true(all(docs$same))
 
