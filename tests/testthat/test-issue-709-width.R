@@ -65,3 +65,20 @@ test_that("crosstable() with totals keeps the positions of the data it gets (#70
   out$.variable_position <- out$.variable_position - 5L
   expect_identical(out, cross(ex_survey))
 })
+
+test_that("sigtest_table_html gives the same with unused columns (#709)", {
+  wide <- with_unused_columns(ex_survey)
+  sigtest <- function(data) {
+    out <- makeme(
+      data,
+      dep = b_1:b_3,
+      indep = x1_sex:x2_human,
+      type = "sigtest_table_html"
+    )
+    # The positions of the variables shift with the unused columns
+    out[!startsWith(names(out), ".variable_position")]
+  }
+  out <- sigtest(wide)
+  expect_gt(nrow(out), 0)
+  expect_identical(out, sigtest(ex_survey))
+})

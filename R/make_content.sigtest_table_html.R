@@ -49,17 +49,17 @@ make_content.sigtest_table_html <-
           }
 
           if (rlang::is_string(y_var) && (is.null(x_var) || y_var != x_var)) {
+            # Filter out NAs, keeping only the two columns tested: the
+            # filter copies every column it keeps, for each pair (#709)
             if (rlang::is_string(x_var)) {
-              # Filter out NAs
               data2 <- data[
                 !is.na(data[[y_var]]) &
                   !is.na(data[[x_var]]),
-                ,
+                c(y_var, x_var),
                 drop = FALSE
               ]
             } else {
-              # Filter out NAs
-              data2 <- data[!is.na(data[[y_var]]), , drop = FALSE]
+              data2 <- data[!is.na(data[[y_var]]), y_var, drop = FALSE]
             }
 
             y <- data2[[y_var]]
