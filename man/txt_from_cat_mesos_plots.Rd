@@ -91,8 +91,19 @@ If \code{checked}/\code{not_checked} are \code{NULL}, the function tries to auto
 checkbox handling is disabled.
 }
 \examples{
-\dontrun{
-# Create sample plot data
+# The figures of a target group and the others, from makeme()
+plots <- makeme(
+  data = ex_survey,
+  dep = p_1:p_4,
+  crowd = c("target", "others"),
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A"
+)
+# The share in the two highest categories, where the groups differ by
+# more than 5 percentage points
+txt_from_cat_mesos_plots(plots, n_highest_categories = 2, min_prop_diff = 0.05)
+
+# Plot data made by hand: the target group first, the others second
 plot_data_1 <- data.frame(
   .variable_label = rep("Job satisfaction", 3),
   .category = factor(c("Low", "Medium", "High"), levels = c("Low", "Medium", "High")),
@@ -121,6 +132,5 @@ txt_from_cat_mesos_plots(
   flip_to_lowest_categories = TRUE,
   min_prop_diff = 0.05
 )
-}
 
 }

@@ -102,6 +102,14 @@ make_link <- function(
 #'
 #'
 #' @export
+#'
+#' @examples
+#' # A file and a link for each element of the list
+#' make_link(
+#'   list(head(mtcars), tail(mtcars)),
+#'   folder = tempdir(),
+#'   separator_list_items = " | "
+#' )
 make_link.list <- function(
   data,
   ...,

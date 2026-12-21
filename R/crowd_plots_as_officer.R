@@ -45,7 +45,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Generate mschart objects for Word
 #' plots <- makeme(
 #'   data = ex_survey,
@@ -59,18 +58,17 @@
 #'
 #' # Prepare for officer assembly
 #' officer_plots <- crowd_plots_as_officer(plots)
+#' officer_plots
 #'
 #' # Use in officer workflow
-#' library(officer)
-#' doc <- read_docx()
+#' doc <- officer::read_docx()
 #' for (plot_name in names(officer_plots$plots)) {
 #'   doc <- doc |>
-#'     body_add_par(plot_name, style = "heading 2") |>
-#'     body_add_par(officer_plots$metadata[[plot_name]]$dep_label_prefix) |>
+#'     officer::body_add_par(plot_name, style = "heading 2") |>
+#'     officer::body_add_par(officer_plots$metadata[[plot_name]]$dep_label_prefix) |>
 #'     mschart::body_add_chart(officer_plots$plots[[plot_name]])
 #' }
-#' print(doc, target = "output.docx")
-#' }
+#' print(doc, target = tempfile(fileext = ".docx"))
 crowd_plots_as_officer <- function(
   plot_list,
   extract_metadata = TRUE

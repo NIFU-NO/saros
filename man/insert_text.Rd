@@ -42,7 +42,6 @@ returned. If the text contains knitr templating delimiters (\verb{\{\{}),
 it is expanded with \code{\link[knitr:knit_expand]{knitr::knit_expand()}}.
 }
 \examples{
-\dontrun{
 texts <- data.frame(
   chunk = c("intro", "intro"),
   before = c(TRUE, FALSE),
@@ -50,5 +49,8 @@ texts <- data.frame(
 )
 insert_text(texts, "intro", before = TRUE)
 insert_text(texts, "intro", before = FALSE)
-}
+
+# No text for this chunk: empty by default, or a warning
+insert_text(texts, "summary")
+insert_text(texts, "summary", error_on_empty = FALSE)
 }

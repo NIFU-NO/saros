@@ -62,7 +62,6 @@ interactive plots.
 library(ggplot2)
 my_plot <- ggplot(data=mtcars, aes(x=hp, y=mpg, fill=factor(cyl))) + geom_point()
 
-\dontrun{
 # Save with default settings
 ggsaver(my_plot, tempfile(fileext = ".png"))
 
@@ -79,7 +78,9 @@ ggsaver(
   tempfile(fileext = ".png"),
   palette_codes = list(c("purple", "orange", "yellow"))
 )
-}
+
+# Back to the default palette
+global_settings_reset(fn_name = "girafe")
 }
 \seealso{
 \itemize{

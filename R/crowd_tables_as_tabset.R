@@ -32,15 +32,23 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' tbl_list <- list(
-#'   "Group A" = head(mtcars),
-#'   "Group B" = tail(mtcars)
-#' )
-#' crowd_tables_as_tabset(tbl_list)
+#' if (requireNamespace("knitr", quietly = TRUE)) {
+#'   tbls <- makeme(
+#'     data = ex_survey,
+#'     dep = b_1:b_3,
+#'     type = "cat_table_html",
+#'     crowd = c("target", "others"),
+#'     mesos_var = "f_uni",
+#'     mesos_group = "Uni of A"
+#'   )
+#'   # In a Quarto chunk this markdown becomes a tab for each crowd
+#'   crowd_tables_as_tabset(tbls)
 #'
-#' # Use gt::gt instead
-#' crowd_tables_as_tabset(tbl_list, table_fn = gt::gt)
+#'   # Any function that makes a printable table from a data frame
+#'   crowd_tables_as_tabset(
+#'     tbls,
+#'     table_fn = function(x) knitr::kable(x, format = "simple")
+#'   )
 #' }
 crowd_tables_as_tabset <- function(
   tbl_list,

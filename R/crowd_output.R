@@ -70,19 +70,7 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' # Example 1: In a Quarto document (auto-detects HTML context)
-#' plots <- makeme(
-#'   data = ex_survey,
-#'   dep = b_1:b_3,
-#'   crowd = c("target", "others"),
-#'   mesos_var = "f_uni",
-#'   mesos_group = "Uni of A",
-#'   type = if (is_rendering()) "cat_plot_html" else "cat_plot_docx"
-#' )
-#' crowd_output(plots)
-#'
-#' # Example 2: In an R script (auto-detects non-knitr context, writes DOCX)
+#' # Outside a Quarto render, crowd_output() writes a Word file
 #' plots <- makeme(
 #'   data = ex_survey,
 #'   dep = b_1:b_3,
@@ -91,10 +79,22 @@
 #'   mesos_group = "Uni of A",
 #'   type = "cat_plot_docx"
 #' )
-#' crowd_output(plots, path = "my_report.docx")
+#' crowd_output(plots, path = tempfile(fileext = ".docx"))
 #'
-#' # Example 3: Force specific format
-#' crowd_output(plots, force_format = "docx", path = "forced_output.docx")
+#' # Tables go to a Word file too, one table for each crowd
+#' tbls <- makeme(
+#'   data = ex_survey,
+#'   dep = b_1:b_3,
+#'   crowd = c("target", "others"),
+#'   mesos_var = "f_uni",
+#'   mesos_group = "Uni of A",
+#'   type = "cat_table_html"
+#' )
+#' crowd_output(tbls, path = tempfile(fileext = ".docx"))
+#'
+#' # Force the tabset that a Quarto document gets: printed as markdown
+#' if (requireNamespace("knitr", quietly = TRUE)) {
+#'   crowd_output(tbls, force_format = "html")
 #' }
 crowd_output <- function(
   plot_list,

@@ -17,7 +17,9 @@ When called outside of Quarto (e.g. in an officer-based script), returns
 \code{"officer"}.
 }
 \examples{
-\dontrun{
-output_format()
+# "officer" at the console; in a rendered document the Pandoc format,
+# such as "html" or "docx"
+if (requireNamespace("knitr", quietly = TRUE)) {
+  output_format()
 }
 }

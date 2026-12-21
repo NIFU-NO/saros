@@ -33,7 +33,12 @@ global_settings_get <- function(fn_name = "makeme") {
 #' @return Invisibly returned list of old and new values.
 #' @export
 #'
-#' @examples global_settings_set(new=list(digits=2))
+#' @examples
+#' global_settings_set(new = list(digits = 2))
+#' global_settings_get()$digits
+#'
+#' # Back to the defaults
+#' global_settings_reset()
 global_settings_set <- function(
   new,
   fn_name = "makeme",

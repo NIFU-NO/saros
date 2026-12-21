@@ -5,7 +5,7 @@
 \alias{ex_survey}
 \title{ex_survey: Mockup dataset of a survey.}
 \format{
-A data frame with 100 rows and 29 variables:
+A data frame with 300 rows and 32 variables:
 \describe{
 \item{x1_sex}{Gender}
 \item{x2_human}{Is respondent human?}
@@ -51,10 +51,15 @@ ex_survey
 }
 \description{
 A dataset containing fake respondents' answers to survey questions.
-The first two, x_sex and x_human, are intended to be independent variables,
+The first three, x1_sex, x2_human and x3_nationality, are intended to be
+independent variables, and f_uni the groups of a mesos report,
 whereas the remaining are dependent. The underscore _ in variable names
 separates item groups (prefix) from items (suffix) (i.e. a_1-a_9 => a + 1-9),
 whereas ' - ' separates the same for labels.
 The latter corresponds with the default in SurveyXact.
+}
+\examples{
+str(ex_survey[c("x1_sex", "b_1", "c_1", "f_uni")])
+makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html")
 }
 \keyword{datasets}

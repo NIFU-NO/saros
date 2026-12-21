@@ -54,7 +54,6 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
 #' # Generate mschart objects for Word
 #' plots <- makeme(
 #'   data = ex_survey,
@@ -67,15 +66,15 @@
 #' )
 #'
 #' # Write directly to a Word file
-#' crowd_plots_as_docx(plots, path = "survey_results.docx")
+#' path <- crowd_plots_as_docx(plots, path = tempfile(fileext = ".docx"))
+#' file.exists(path)
 #'
-#' # With custom template and styling
+#' # Other styles of the template (here officer's default) and chart size
 #' crowd_plots_as_docx(
 #'   plots,
-#'   path = "styled_report.docx",
-#'   docx_template = "my_template.docx",
-#'   heading_style = "Heading 1",
-#'   prefix_style = "Body Text",
+#'   path = tempfile(fileext = ".docx"),
+#'   heading_style = "heading 1",
+#'   prefix_style = "centered",
 #'   chart_width = 6,
 #'   chart_height = 4
 #' )
@@ -83,10 +82,9 @@
 #' # Without prefix labels
 #' crowd_plots_as_docx(
 #'   plots,
-#'   path = "minimal_report.docx",
+#'   path = tempfile(fileext = ".docx"),
 #'   add_dep_label_prefix = FALSE
 #' )
-#' }
 crowd_plots_as_docx <- function(
   plot_list,
   path,

@@ -80,18 +80,18 @@ get_fig_title_suffix_from_ggplot(plot)
 # Custom N prefix
 get_fig_title_suffix_from_ggplot(plot, n_equals_string = "Sample size: ")
 
-\dontrun{
-# Generate with download links (saves files to disk)
-get_fig_title_suffix_from_ggplot(plot, save = TRUE)
+# With download links: the data (CSV) and the image (PNG) are saved
+# in `folder`
+get_fig_title_suffix_from_ggplot(plot, save = TRUE, folder = tempdir())
 
-# Custom separator and link prefix
+# Custom separator and link texts, one for each file
 get_fig_title_suffix_from_ggplot(
   plot,
   save = TRUE,
+  folder = tempdir(),
   sep = " | ",
-  link_prefix = "[Download PNG]("
+  link_prefixes = c("[Download data](", "[Download image](")
 )
-}
 }
 \seealso{
 \itemize{
