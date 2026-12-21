@@ -331,6 +331,17 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  no longer fails after `options(saros = NULL)`. It laid `new` over the
+  settings stored for the function, and when none were stored it stopped
+  with `is.list(x) is not TRUE` from
+  [`utils::modifyList()`](https://rdrr.io/r/utils/modifyList.html). It
+  now lays `new` over the package defaults in that case, which
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md)
+  restores. The settings are stored when saros is loaded, so this
+  happened only after something had cleared the option. One of the
+  package’s own test files did so, and the test files that ran after it
+  failed ([\#689](https://github.com/NIFU-NO/saros/issues/689))
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   and the other functions that read
   [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
