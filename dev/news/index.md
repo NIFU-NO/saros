@@ -649,6 +649,18 @@ behave differently is listed here as it lands.
   0.4 seconds less: 40 to 75 % of its time on `ex_survey` (300 rows),
   and 30 to 40 % on 50 000 rows. The error messages are unchanged
   ([\#708](https://github.com/NIFU-NO/saros/issues/708))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is faster on large data with numeric variables. The
+  `hide_for_crowd_if_*` rules counted the answers with
+  [`table()`](https://rdrr.io/r/base/table.html), which writes each
+  answer as text, once for the categories and once for each independent
+  variable. They now write only the different answers, count them with
+  [`tabulate()`](https://rdrr.io/r/base/tabulate.html), and work out the
+  categories of each independent variable once. Measured with
+  `bench/makeme.R`, `int_table_html` for two numeric variables took 6.3
+  seconds on 500 000 rows and takes 0.6, and on 50 000 rows 0.75 seconds
+  and now 0.3. The variables hidden, and the values in the hide log, are
+  unchanged ([\#709](https://github.com/NIFU-NO/saros/issues/709))
 
 ## saros 1.6.3
 
