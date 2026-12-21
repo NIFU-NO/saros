@@ -69,6 +69,17 @@ make_content.int_plot_html <-
   function(type, ..., min_value = -Inf, max_value = Inf) {
     dots <- rlang::list2(...)
 
+    # The plot data holds the answer of each respondent, with their group of
+    # `indep`, so a download of the figure's data gets the statistics of
+    # `int_table_html` for the same call instead (#715). Made before `dots`
+    # is changed below. If they cannot be made, `make_link()` stops rather
+    # than write the answers. Their warnings, such as for variables without
+    # labels, are not the plot's.
+    download <- tryCatch(
+      suppressWarnings(make_content.int_table_html(...)),
+      error = function(e) NULL
+    )
+
     dep_labels <- get_raw_labels(dots$data, col_pos = dots$dep)
     dep_axis_text_var <- get_dep_display_column(length(dots$dep), dep_labels)
     dep_labels <- data.frame(
@@ -177,6 +188,8 @@ make_content.int_plot_html <-
         )),
         tidyselect::any_of(".variable_label_original")
       )
+    attr(p_data, "saros_row_level") <- TRUE
+    attr(p_data, "saros_download") <- download
 
     out <-
       p_data |>
