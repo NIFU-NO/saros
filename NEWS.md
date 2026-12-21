@@ -1,3 +1,8 @@
+# saros 1.6.5
+
+## Bug Fixes
+-   `makeme()` and the other functions that read `global_settings_set()` now take the value of an argument from the caller's variable when a function has the same name. The arguments were evaluated in the frames of the call stack from the innermost out, and the innermost frames, inside saros, see every function on the search path. So inside a function, with ggplot2 attached, `translations = theme_set` passed ggplot2's `theme_set()` and stopped with `You supplied a function`, `digits = round` stopped with `You supplied a primitive function`, and `make_link(df, folder = dir)` wrote the file to the working directory rather than to `dir`. An argument that accepts a function could take the wrong one without a message. At the top level the same calls worked. The arguments are now evaluated where the call was written, and other frames are tried only for an argument that cannot be evaluated there. `make_link()` on a list now passes the values of its arguments on to the call for each element, not the expressions (#697)
+
 # saros 1.6.4
 
 ## Bug Fixes
