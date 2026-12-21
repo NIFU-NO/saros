@@ -7,7 +7,8 @@
 validate_makeme_plot_rule()
 }
 \description{
-A ggplot or an mschart. A data frame and \code{NULL} pass too, as what
-\code{\link[=makeme]{makeme()}} returns when the hide rules leave nothing to show.
+Any output of \code{\link[=makeme]{makeme()}}: a ggplot, an mschart, a data frame (a table,
+or what \code{\link[=makeme]{makeme()}} returns when the hide rules leave nothing to show), an
+rdocx, or \code{NULL}.
 }
 \keyword{internal}
