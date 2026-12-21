@@ -101,7 +101,16 @@ simple_descriptives <- function(
           rlang::is_string(group_var) &&
           group_var %in% names(data)
       ) {
-        data <- data[!is.na(data[[group_var]]), , drop = FALSE]
+        # Only the columns summarized below: the row filter copies every
+        # column it keeps, once for each variable (#709)
+        data <- data[
+          !is.na(data[[group_var]]),
+          intersect(
+            names(data),
+            c(yvar, group_var, na_count_column(na_categories))
+          ),
+          drop = FALSE
+        ]
       }
 
       if (is_integerish) {
