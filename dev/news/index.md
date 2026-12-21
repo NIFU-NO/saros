@@ -331,6 +331,24 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  now says why it stops when `indep` is not a factor or a character
+  vector. A numeric `dep` with a numeric `indep`, as in
+  `makeme(ex_survey, dep = c_1, indep = c_2)`, stopped with
+  `You have provided a mix of categorical and continuous variables`, and
+  a categorical `dep` with a numeric or logical `indep` stopped with
+  `` `f` must be a factor or character vector `` from forcats. The error
+  now names the variables and their classes, says that plots of two
+  numeric variables are planned
+  ([\#344](https://github.com/NIFU-NO/saros/issues/344)), and suggests
+  making `indep` a factor with
+  [`factor()`](https://rdrr.io/r/base/factor.html) or
+  [`cut()`](https://rdrr.io/r/base/cut.html).
+  `type = "sigtest_table_html"` with two numeric variables stops with an
+  error that points to
+  [\#718](https://github.com/NIFU-NO/saros/issues/718). Calls that ran
+  before still run
+  ([\#716](https://github.com/NIFU-NO/saros/issues/716))
 - [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
   no longer fails after `options(saros = NULL)`. It laid `new` over the
   settings stored for the function, and when none were stored it stopped
