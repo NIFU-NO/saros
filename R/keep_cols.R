@@ -23,6 +23,8 @@ keep_cols <- function(
   parent_includes_target = FALSE,
   call = rlang::caller_env()
 ) {
+  # The rows of the crowd, with only the columns the rules read: the row
+  # filter copies every column it keeps (#709)
   out <- data[
     makeme_keep_rows(
       data = data,
@@ -33,7 +35,7 @@ keep_cols <- function(
       parent_includes_target = parent_includes_target,
       call = call
     ),
-    ,
+    intersect(names(data), c(dep, indep, mesos_var, hide_coverage_unit_var)),
     drop = FALSE
   ]
 
