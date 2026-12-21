@@ -489,6 +489,24 @@ behave differently is listed here as it lands.
   now compares the stated defaults of every help page with the function
   ([\#673](https://github.com/NIFU-NO/saros/issues/673))
 
+### Internal Improvements
+
+- The columns of a summary are listed once, in
+  [`summary_columns()`](https://nifu-no.github.io/saros/dev/reference/summary_columns.md),
+  with their types and order. They were listed in three places:
+  `.saros.env$summary_data_sort2`, `crosstable_empty_output()` and
+  `crosstable_finalize_output()`. The new internal
+  [`new_saros_summary()`](https://nifu-no.github.io/saros/dev/reference/new_saros_summary.md)
+  gives a summary those columns, fills in the missing ones with `NA` of
+  their type, and records the independent variables in the attribute
+  `saros_indep`.
+  [`get_indep_col_names()`](https://nifu-no.github.io/saros/dev/reference/get_indep_col_names.md)
+  takes the independent variables from that record while they are all
+  columns of the data, so a column added to a summary later is no longer
+  taken for one. Tables, and the values of plot data, are unchanged; the
+  data of a categorical plot now carries the attribute
+  ([\#714](https://github.com/NIFU-NO/saros/issues/714))
+
 ## saros 1.6.3
 
 ### Bug Fixes
