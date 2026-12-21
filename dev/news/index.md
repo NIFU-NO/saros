@@ -547,6 +547,16 @@ behave differently is listed here as it lands.
   taken for one. Tables, and the values of plot data, are unchanged; the
   data of a categorical plot now carries the attribute
   ([\#714](https://github.com/NIFU-NO/saros/issues/714))
+- Tests now cover the Word table types `cat_table_docx` and
+  `chr_table_docx`: the table they return, the rdocx object with
+  `docx_return_object = FALSE`, the file written with `path`, and a call
+  that leaves no rows. They also cover the branches of
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  that guess the plot type, skip an element that is not a plot, set
+  `fig_height` and break pages, and the labels
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  blanks for the unchecked category of a checkbox plot
+  ([\#712](https://github.com/NIFU-NO/saros/issues/712))
 
 ## saros 1.6.3
 
