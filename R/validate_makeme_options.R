@@ -30,7 +30,10 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
   )
   # A rule is `fun`, a predicate, and `expected`, the words that complete
   # "<argument> must be ...". The rule builders in checks.R carry their own
-  # `expected`, as an attribute of the predicate.
+  # `expected`, as an attribute of the predicate. An `expected` that needs
+  # cli::format_inline() is a function, called only when the rule fails:
+  # formatting all of them took a third or more of a makeme() call on small
+  # data (#708).
   check_param <- function(param_name, rule) {
     value <- params[[param_name]]
     # isTRUE(): a predicate that compares an NA gives NA, which is not a pass
@@ -40,16 +43,22 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
     abort_invalid_arg(
       arg = param_name,
       value = value,
-      expected = rule$expected %||% attr(rule$fun, "expected"),
+      expected = expected_text(rule$expected %||% attr(rule$fun, "expected")),
       global = TRUE,
       call = call
     )
   }
+  expected_text <- function(expected) {
+    if (is.function(expected)) expected() else expected
+  }
   one_of <- function(values) {
-    cli::format_inline("one of {.or {.val {values}}}")
+    force(values)
+    function() cli::format_inline("one of {.or {.val {values}}}")
   }
   crowds <- c("target", "others", "parent", "all")
-  some_crowds <- cli::format_inline("one or more of {.and {.val {crowds}}}")
+  some_crowds <- function() {
+    cli::format_inline("one or more of {.and {.val {crowds}}}")
+  }
   colours <- "`NULL`, a function, or a character vector of colours"
 
   arg_params <-
@@ -78,7 +87,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
               length(x) > 0 &&
               all(x %in% crowds))
         },
-        expected = paste0("`NULL`, or ", some_crowds)
+        expected = function() paste0("`NULL`, or ", some_crowds())
       ),
       path = list(fun = validate_string_rule(null_allowed = TRUE)),
       mesos_parent_var = list(fun = validate_string_rule(null_allowed = TRUE)),
@@ -166,11 +175,13 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
               all(x %in% int_table_column_keys()) &&
               !anyDuplicated(x))
         },
-        expected = paste0(
-          "`NULL`, or some of ",
-          cli::format_inline("{.val {int_table_column_keys()}}"),
-          ", each once"
-        )
+        expected = function() {
+          paste0(
+            "`NULL`, or some of ",
+            cli::format_inline("{.val {int_table_column_keys()}}"),
+            ", each once"
+          )
+        }
       ),
       crowd = list(
         fun = function(x) {
@@ -181,7 +192,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       # The first and last questions, and the difference from a crowd (#661)
       sort_dep_reference = list(
         fun = function(x) is.null(x) || (rlang::is_string(x) && x %in% crowds),
-        expected = paste0("`NULL` or ", one_of(crowds))
+        expected = function() paste0("`NULL` or ", one_of(crowds)())
       ),
       # The first of the choices, as for the other choices
       sort_dep_difference = list(
@@ -223,11 +234,13 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
               all(x %in% side_column_keys()) &&
               !anyDuplicated(x))
         },
-        expected = paste0(
-          "`NULL`, or some of ",
-          cli::format_inline("{.val {side_column_keys()}}"),
-          ", each once"
-        )
+        expected = function() {
+          paste0(
+            "`NULL`, or some of ",
+            cli::format_inline("{.val {side_column_keys()}}"),
+            ", each once"
+          )
+        }
       ),
       # Two survey cycles (#659). prepare_cycles() checks them against the
       # data.
