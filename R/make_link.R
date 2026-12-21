@@ -108,16 +108,20 @@ make_link.list <- function(
   link_suffix = ")",
   separator_list_items = ". "
 ) {
-  # Capture all arguments, including those in `...`
-  args <- match.call(expand.dots = TRUE)
+  # Forward only the arguments given in the call, so that make_link() takes
+  # the rest from global_settings_set(). Forward their values: forwarded as
+  # expressions, they were evaluated away from the caller, where a variable
+  # could lose to a function of the same name, such as `dir` (#697).
+  given <- setdiff(
+    names(match.call(expand.dots = FALSE))[-1],
+    c("data", "...", "separator_list_items")
+  )
+  args <- c(list(...), mget(given, envir = environment()))
 
-  # Remove the `data` argument from the list
-  args$data <- NULL
-
-  # Apply `funB` to each element in `data`
+  # Call make_link() for each element in `data`
   out <- lapply(data, function(x) {
-    args$data <- x # Set the current element of the list as `data`
-    do.call(make_link, as.list(args[-1])) # Forward all arguments to `funB`
+    args$data <- x
+    do.call(make_link, args)
   })
 
   I(paste0(out, collapse = separator_list_items))
