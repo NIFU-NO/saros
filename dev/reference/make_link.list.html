@@ -93,7 +93,11 @@ to download multiple files without worrying about accidentally overwriting them.
 <dd><p><em>Data or object</em></p>
 <p><code>&lt;data.frame|tbl|obj&gt;</code></p>
 <p>Data frame if using a tabular data <code>save_fn</code>, or possibly any
-R object, if a serializing <code>save_fn</code> is provided (e.g. <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>).</p></dd>
+R object, if a serializing <code>save_fn</code> is provided (e.g. <code><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">saveRDS()</a></code>).</p>
+<p>The data of an <code>int_plot_html</code> plot from <code><a href="makeme.html">makeme()</a></code>, <code>p$data</code>, holds the
+answer of each respondent. For it, the statistics that
+<code>makeme(type = "int_table_html")</code> gives for the same call are written
+instead.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
