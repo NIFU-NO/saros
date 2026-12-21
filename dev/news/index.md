@@ -640,6 +640,15 @@ behave differently is listed here as it lands.
   working tree, so a change can be timed before and after. It is not
   part of the package build
   ([\#709](https://github.com/NIFU-NO/saros/issues/709))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is faster on small data: it formats the texts of its argument checks,
+  such as `one of "ifany", "always", or "never"`, only when a check
+  fails. It formatted all eleven with
+  [`cli::format_inline()`](https://cli.r-lib.org/reference/format_inline.html)
+  on every call. Measured with `bench/makeme.R`, a call now takes 0.2 to
+  0.4 seconds less: 40 to 75 % of its time on `ex_survey` (300 rows),
+  and 30 to 40 % on 50 000 rows. The error messages are unchanged
+  ([\#708](https://github.com/NIFU-NO/saros/issues/708))
 
 ## saros 1.6.3
 
