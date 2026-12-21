@@ -64,14 +64,54 @@ for the plot equivalent.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-tbl_list <- list(
-  "Group A" = head(mtcars),
-  "Group B" = tail(mtcars)
-)
-crowd_tables_as_tabset(tbl_list)
+if (requireNamespace("knitr", quietly = TRUE)) {
+  tbls <- makeme(
+    data = ex_survey,
+    dep = b_1:b_3,
+    type = "cat_table_html",
+    crowd = c("target", "others"),
+    mesos_var = "f_uni",
+    mesos_group = "Uni of A"
+  )
+  # In a Quarto chunk this markdown becomes a tab for each crowd
+  crowd_tables_as_tabset(tbls)
 
-# Use gt::gt instead
-crowd_tables_as_tabset(tbl_list, table_fn = gt::gt)
-} # }
+  # Any function that makes a printable table from a data frame
+  crowd_tables_as_tabset(
+    tbls,
+    table_fn = function(x) knitr::kable(x, format = "simple")
+  )
+}
+#> ##### Target
+#> 
+#> 
+#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) |NA (%) | Total (N)|
+#> |:---------------|:--------------|:---------|:---------|:------|---------:|
+#> |Budapest        |42             |48        |9         |       |        66|
+#> |Brussels        |47             |45        |8         |       |        66|
+#> |Bejing          |48             |48        |3         |       |        66|
+#> ##### Others
+#> 
+#> 
+#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) |NA (%) | Total (N)|
+#> |:---------------|:--------------|:---------|:---------|:------|---------:|
+#> |Budapest        |47             |45        |7         |       |       234|
+#> |Brussels        |48             |41        |11        |       |       234|
+#> |Bejing          |41             |47        |11        |       |       234|
+#> ##### Target
+#> 
+#> 
+#> .variable_label   Not at all (%)   A bit (%)   A lot (%)   NA (%)    Total (N)
+#> ----------------  ---------------  ----------  ----------  -------  ----------
+#> Budapest          42               48          9                            66
+#> Brussels          47               45          8                            66
+#> Bejing            48               48          3                            66
+#> ##### Others
+#> 
+#> 
+#> .variable_label   Not at all (%)   A bit (%)   A lot (%)   NA (%)    Total (N)
+#> ----------------  ---------------  ----------  ----------  -------  ----------
+#> Budapest          47               45          7                           234
+#> Brussels          48               41          11                          234
+#> Bejing            41               47          11                          234
 ```

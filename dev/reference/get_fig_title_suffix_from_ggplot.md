@@ -123,16 +123,18 @@ get_fig_title_suffix_from_ggplot(plot)
 get_fig_title_suffix_from_ggplot(plot, n_equals_string = "Sample size: ")
 #> [1] "Sample size: 300"
 
-if (FALSE) { # \dontrun{
-# Generate with download links (saves files to disk)
-get_fig_title_suffix_from_ggplot(plot, save = TRUE)
+# With download links: the data (CSV) and the image (PNG) are saved
+# in `folder`
+get_fig_title_suffix_from_ggplot(plot, save = TRUE, folder = tempdir())
+#> [1] "N = 300, [CSV](/tmp/Rtmp1528y4/339c901428f96ea221511f99220bc60e.csv), [PNG](/tmp/Rtmp1528y4/b1b30ac828d080bd8e89fd11364bd31c.png)"
 
-# Custom separator and link prefix
+# Custom separator and link texts, one for each file
 get_fig_title_suffix_from_ggplot(
   plot,
   save = TRUE,
+  folder = tempdir(),
   sep = " | ",
-  link_prefix = "[Download PNG]("
+  link_prefixes = c("[Download data](", "[Download image](")
 )
-} # }
+#> [1] "N = 300 | [Download data](/tmp/Rtmp1528y4/339c901428f96ea221511f99220bc60e.csv) | [Download image](/tmp/Rtmp1528y4/b1b30ac828d080bd8e89fd11364bd31c.png)"
 ```

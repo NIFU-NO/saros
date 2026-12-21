@@ -1,8 +1,9 @@
 # ex_survey: Mockup dataset of a survey.
 
 A dataset containing fake respondents' answers to survey questions. The
-first two, x_sex and x_human, are intended to be independent variables,
-whereas the remaining are dependent. The underscore \_ in variable names
+first three, x1_sex, x2_human and x3_nationality, are intended to be
+independent variables, and f_uni the groups of a mesos report, whereas
+the remaining are dependent. The underscore \_ in variable names
 separates item groups (prefix) from items (suffix) (i.e. a_1-a_9 =\> a +
 1-9), whereas ' - ' separates the same for labels. The latter
 corresponds with the default in SurveyXact.
@@ -15,7 +16,7 @@ ex_survey
 
 ## Format
 
-A data frame with 100 rows and 29 variables:
+A data frame with 300 rows and 32 variables:
 
 - x1_sex:
 
@@ -150,3 +151,25 @@ A data frame with 100 rows and 29 variables:
 - resp_status:
 
   Response status
+
+## Examples
+
+``` r
+str(ex_survey[c("x1_sex", "b_1", "c_1", "f_uni")])
+#> tibble [300 × 4] (S3: tbl_df/tbl/data.frame)
+#>  $ x1_sex: Factor w/ 2 levels "Males","Females": 1 2 1 2 1 1 2 2 2 1 ...
+#>   ..- attr(*, "label")= chr "Gender"
+#>  $ b_1   : Factor w/ 3 levels "Not at all","A bit",..: 1 1 2 1 2 1 2 2 2 1 ...
+#>   ..- attr(*, "label")= chr "How much do you like living in - Bejing"
+#>  $ c_1   : num [1:300] 17.6 32.1 22.9 21.5 17.7 17.6 20.4 13.6 12.1 16.5 ...
+#>   ..- attr(*, "label")= chr "How many years of experience do you have in - Company A"
+#>  $ f_uni : chr [1:300] "Uni of E" "Uni of A" "Uni of D" "Uni of B" ...
+#>   ..- attr(*, "label")= chr "Which of the following universities would you prefer to study at?"
+makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html")
+#> # A tibble: 3 × 6
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)` `Total (N)`
+#>   <ord>           <chr>            <chr>       <chr>       <chr>          <int>
+#> 1 Budapest        46               46          8           ""               300
+#> 2 Brussels        48               42          10          ""               300
+#> 3 Bejing          43               48          9           ""               300
+```

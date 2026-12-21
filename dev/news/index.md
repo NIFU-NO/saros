@@ -500,6 +500,35 @@ behave differently is listed here as it lands.
   [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   now compares the stated defaults of every help page with the function
   ([\#673](https://github.com/NIFU-NO/saros/issues/673))
+- The examples run. Fourteen help pages had theirs in `\dontrun{}`,
+  which R CMD check skips, and two of those were wrong:
+  [`?get_fig_title_suffix_from_ggplot`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  passed `link_prefix =`, which stops with
+  `Vectorized parameters must have equal lengths`, and
+  [`?crowd_plots_as_docx`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  named a template and styles that do not exist. They now write to
+  temporary files and folders.
+  [`?crowd_plots_as_tabset`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  keeps `\dontrun{}`, with the reason: outside a Quarto render it writes
+  figures into the working directory.
+  [`?get_data_label_opts`](https://nifu-no.github.io/saros/dev/reference/get_data_label_opts.md),
+  [`?make_content`](https://nifu-no.github.io/saros/dev/reference/make_content.md),
+  [`?make_link.list`](https://nifu-no.github.io/saros/dev/reference/make_link.list.md)
+  and
+  [`?ex_survey`](https://nifu-no.github.io/saros/dev/reference/ex_survey.md)
+  have examples for the first time, so every exported topic has one, and
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  shows the arguments that 2.x adds: `side_columns`, the survey cycles,
+  `themes`, `dep_first_n`, `sort_dep_reference`, the unit coverage
+  rules, `hide_log` and survey designs.
+  [`?global_settings_set`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  and
+  [`?ggsaver`](https://nifu-no.github.io/saros/dev/reference/ggsaver.md)
+  reset the settings they change.
+  [`?ex_survey`](https://nifu-no.github.io/saros/dev/reference/ex_survey.md)
+  gives the size of the data, 300 rows and 32 variables, and the names
+  of its independent variables
+  ([\#713](https://github.com/NIFU-NO/saros/issues/713))
 
 ### Internal Improvements
 

@@ -41,11 +41,22 @@ A character vector of folder paths (relative to `path`) that contain
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Check the current project
-check_quarto_website_index()
+# A small website project in a temporary folder
+project <- tempfile("website")
+dir.create(file.path(project, "reports", "2025"), recursive = TRUE)
+invisible(file.create(file.path(project, c("index.qmd", "reports/2025/a.qmd"))))
 
-# Check a specific directory
-check_quarto_website_index("path/to/quarto-project")
-} # }
+# reports/ and reports/2025/ have .qmd files below them, but no index.qmd
+check_quarto_website_index(project)
+#> Warning: Found 2 folders with .qmd files but no index.qmd:
+#> ✖ reports
+#> ✖ reports/2025
+#> ℹ Missing index.qmd files can cause broken navigation menus in Quarto websites.
+
+# The same folders, returned without the warning
+missing <- check_quarto_website_index(project, quiet = TRUE)
+missing
+#> [1] "reports"      "reports/2025"
+
+unlink(project, recursive = TRUE)
 ```

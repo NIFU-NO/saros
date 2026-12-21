@@ -1581,14 +1581,14 @@ makeme(
 #> # A tibble: 8 × 8
 #>   .variable_label `Is respondent human?` `Strongly disagree (%)`
 #>   <ord>           <fct>                  <chr>                  
-#> 1 Blue Party      Robot?                 26.28                  
-#> 2 Blue Party      Definitely humanoid    19.44                  
-#> 3 Yellow Party    Robot?                 16.03                  
-#> 4 Yellow Party    Definitely humanoid    20.83                  
-#> 5 Green Party     Robot?                 25.00                  
-#> 6 Green Party     Definitely humanoid    13.89                  
-#> 7 Red Party       Robot?                 19.23                  
-#> 8 Red Party       Definitely humanoid    16.67                  
+#> 1 Blue Party      Robot?                 26                     
+#> 2 Blue Party      Definitely humanoid    19                     
+#> 3 Yellow Party    Robot?                 16                     
+#> 4 Yellow Party    Definitely humanoid    21                     
+#> 5 Green Party     Robot?                 25                     
+#> 6 Green Party     Definitely humanoid    14                     
+#> 7 Red Party       Robot?                 19                     
+#> 8 Red Party       Definitely humanoid    17                     
 #> # ℹ 5 more variables: `Somewhat disagree (%)` <chr>,
 #> #   `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>, `NA (%)` <chr>,
 #> #   `Total (N)` <int>
@@ -1600,10 +1600,10 @@ makeme(
 #> # A tibble: 4 × 12
 #>   .variable_label Gender      N N_valid N_missing  Mean    SD Median   MAD   IQR
 #>   <fct>           <fct>   <int>   <int>     <int> <dbl> <dbl>  <dbl> <dbl> <dbl>
-#> 1 Company A       Males     151     151         0  20.6  4.62   20.5  4.74  6.45
-#> 2 Company A       Females   149     149         0  20.4  4.96   20.6  5.34  6.9 
-#> 3 Company B       Males     151     151         0  20.1  4.54   20.2  4.74  6.45
-#> 4 Company B       Females   149     149         0  19.7  4.79   19.9  4.45  6.7 
+#> 1 Company A       Males     151     151         0    21     5     20     5     6
+#> 2 Company A       Females   149     149         0    20     5     21     5     7
+#> 3 Company B       Males     151     151         0    20     5     20     5     6
+#> 4 Company B       Females   149     149         0    20     5     20     4     7
 #> # ℹ 2 more variables: Min <dbl>, Max <dbl>
 makeme(
   data = ex_survey,
@@ -1628,7 +1628,234 @@ makeme(
 #> # A tibble: 3 × 6
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)`     N
 #>   <ord>           <chr>            <chr>       <chr>       <chr>    <int>
-#> 1 Budapest        46.33            46.00       7.67        ""         300
-#> 2 Brussels        48.00            42.00       10.00       ""         300
-#> 3 Bejing          43.00            47.67       9.33        ""         300
+#> 1 Budapest        46               46          8           ""         300
+#> 2 Brussels        48               42          10          ""         300
+#> 3 Bejing          43               48          9           ""         300
+
+# \donttest{
+# Columns beside the bars: the mean of Uni of A and the mean of everyone.
+# Their values are columns of the figure's data.
+p <- makeme(
+  data = ex_survey,
+  dep = p_1:p_4,
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  side_columns = c("mean", "mean_all")
+)
+unique(p$data[c(".variable_label", ".side_mean", ".side_mean_all")])
+#>    .variable_label .side_mean .side_mean_all
+#> 1       Blue Party   2.548387       2.593985
+#> 6     Yellow Party   2.878788       2.843333
+#> 10     Green Party   2.606061       2.773333
+#> 14       Red Party   2.575758       2.776667
+
+# The current survey cycle next to the previous one. ex_survey has no
+# cycles, so every other respondent is put in 2023 here.
+cycles <- ex_survey
+cycles$year <- rep(c(2025, 2023), length.out = nrow(cycles))
+makeme(
+  data = cycles,
+  dep = p_1:p_4,
+  type = "cat_table_html",
+  cycle_var = "year",
+  cycle_current = 2025,
+  cycle_previous = 2023,
+  cycle_comparable = c("p_1", "p_2", "p_3") # p_4 was worded differently
+)
+#> # A tibble: 7 × 8
+#>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`
+#>   <ord>           <fct> <chr>                   <chr>                  
+#> 1 Blue Party      2025  23                      13                     
+#> 2 Yellow Party    2025  20                      18                     
+#> 3 Yellow Party    2023  17                      23                     
+#> 4 Green Party     2025  22                      24                     
+#> 5 Green Party     2023  17                      22                     
+#> 6 Red Party       2025  19                      25                     
+#> 7 Red Party       2023  17                      25                     
+#> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
+#> #   `NA (%)` <chr>, `Total (N)` <int>
+# In a figure, with the change in the mean beside the bars
+p <- makeme(
+  data = cycles,
+  dep = p_1:p_4,
+  cycle_var = "year",
+  cycle_current = 2025,
+  cycle_previous = 2023,
+  side_columns = "change"
+)
+change <- unique(p$data[c(".variable_label", ".side_change")])
+change[!is.na(change$.side_change), ] # on the bar of the current cycle
+#>    .variable_label .side_change
+#> 1       Blue Party  0.035760765
+#> 11    Yellow Party  0.006666667
+#> 19     Green Party -0.160000000
+#> 27       Red Party -0.086666667
+
+# One score for each theme: the mean of the level codes, or the share
+# of positive answers
+themes <- data.frame(
+  theme = c(rep("Habits", 4), rep("Policies", 4)),
+  variable = c(paste0("e_", 1:4), paste0("p_", 1:4))
+)
+makeme(data = ex_survey, type = "theme_table_html", themes = themes)
+#> # A tibble: 2 × 3
+#>   Theme     Mean     N
+#>   <chr>    <dbl> <int>
+#> 1 Habits     3     300
+#> 2 Policies   2.7   300
+makeme(
+  data = ex_survey,
+  type = "theme_table_html",
+  themes = themes,
+  theme_score = "share",
+  theme_positive = c("Often", "Very often", "Somewhat agree", "Strongly agree")
+)
+#> # A tibble: 2 × 3
+#>   Theme    `Share (%)`     N
+#>   <chr>          <dbl> <int>
+#> 1 Habits            38   300
+#> 2 Policies          58   300
+
+# The three questions with the largest share of "Yes"
+makeme(
+  data = ex_survey,
+  dep = a_1:a_9,
+  type = "cat_table_html",
+  sort_dep_by = ".upper",
+  dep_first_n = 3
+)
+#> # A tibble: 3 × 5
+#>   .variable_label `No (%)` `Yes (%)` `NA (%)` `Total (N)`
+#>   <fct>           <chr>    <chr>     <chr>          <int>
+#> 1 Agreement #4    42       49        8                300
+#> 2 Agreement #6    45       46        9                300
+#> 3 Agreement #2    42       46        12               300
+# The two questions where Uni of A differs most from everyone
+makeme(
+  data = ex_survey,
+  dep = p_1:p_4,
+  type = "cat_table_html",
+  crowd = c("target", "all"),
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  sort_dep_by = ".upper",
+  sort_dep_reference = "all",
+  sort_dep_difference = "absolute",
+  dep_first_n = 2
+)
+#> $Target
+#> # A tibble: 2 × 7
+#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
+#>   <fct>           <chr>                   <chr>                  
+#> 1 Green Party     21                      33                     
+#> 2 Red Party       21                      32                     
+#> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
+#> #   `NA (%)` <chr>, `Total (N)` <int>
+#> 
+#> $All
+#> # A tibble: 2 × 7
+#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
+#>   <fct>           <chr>                   <chr>                  
+#> 1 Green Party     20                      23                     
+#> 2 Red Party       18                      25                     
+#> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
+#> #   `NA (%)` <chr>, `Total (N)` <int>
+#> 
+
+# Hide a question whose answers come from too few units, here the study
+# programmes of each university. Only law students were asked b_3.
+programmes <- ex_survey
+programmes$programme <- paste(
+  programmes$f_uni,
+  rep(c("Law", "Medicine", "Physics"), length.out = nrow(programmes))
+)
+programmes$b_3[!grepl("Law", programmes$programme)] <- NA
+makeme(
+  data = programmes,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  hide_coverage_unit_var = "programme",
+  hide_for_crowd_if_units_below = 2
+)
+#> # A tibble: 2 × 6
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)` `Total (N)`
+#>   <ord>           <chr>            <chr>       <chr>       <chr>          <int>
+#> 1 Brussels        47               45          8           ""                66
+#> 2 Bejing          48               48          3           ""                66
+# Or from too small a share of the units, counting the programmes
+# without respondents: Uni of A has five
+n_programmes <- data.frame(
+  f_uni = paste("Uni of", c("A", "B", "C", "D", "E")),
+  units = c(5, 3, 3, 4, 3)
+)
+makeme(
+  data = programmes,
+  dep = b_1:b_3,
+  type = "cat_table_html",
+  crowd = "target",
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  hide_coverage_unit_var = "programme",
+  hide_coverage_units = n_programmes,
+  hide_for_crowd_if_unit_coverage_below = 0.5
+)
+#> # A tibble: 2 × 6
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)` `Total (N)`
+#>   <ord>           <chr>            <chr>       <chr>       <chr>          <int>
+#> 1 Brussels        47               45          8           ""                66
+#> 2 Bejing          48               48          3           ""                66
+
+# A log of the questions that the hide rules hide, here b_1, which needs
+# 100 answers (the others 10) and has 66 at Uni of A. The log is written
+# only while a document is rendered, which knitr's option mimics here.
+if (requireNamespace("knitr", quietly = TRUE)) {
+  log_folder <- tempfile("hide_log")
+  old <- options(knitr.in.progress = TRUE)
+  tbl <- makeme(
+    data = ex_survey,
+    dep = b_1:b_3,
+    type = "cat_table_html",
+    crowd = "target",
+    mesos_var = "f_uni",
+    mesos_group = "Uni of A",
+    hide_for_crowd_if_valid_n_below = c(b_1 = 100, 10),
+    hide_log = log_folder
+  )
+  options(old)
+  print(read_hide_log(log_folder))
+  unlink(log_folder, recursive = TRUE)
+}
+#>   document chunk variable                                   label mesos_var
+#> 1 document  <NA>      b_1 How much do you like living in - Bejing     f_uni
+#>   mesos_group  crowd                            rule threshold value
+#> 1    Uni of A target hide_for_crowd_if_valid_n_below       100    66
+
+# A survey design as data: weighted proportions, and N the number of
+# respondents
+if (requireNamespace("srvyr", quietly = TRUE)) {
+  weighted <- ex_survey
+  weighted$weight <- rep(c(0.5, 1, 1.5), length.out = nrow(weighted))
+  design <- srvyr::as_survey_design(weighted, ids = 1, weights = weight)
+  makeme(
+    data = design,
+    dep = b_1:b_3,
+    indep = x1_sex,
+    type = "cat_table_html"
+  )
+}
+#> # A tibble: 6 × 7
+#>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)`
+#>   <ord>           <fct>   <chr>            <chr>       <chr>       <chr>   
+#> 1 Budapest        Males   48               47          5           ""      
+#> 2 Budapest        Females 44               48          8           ""      
+#> 3 Brussels        Males   52               39          10          ""      
+#> 4 Brussels        Females 46               46          8           ""      
+#> 5 Bejing          Males   45               44          11          ""      
+#> 6 Bejing          Females 42               50          8           ""      
+#> # ℹ 1 more variable: `Total (N)` <int>
+# }
 ```

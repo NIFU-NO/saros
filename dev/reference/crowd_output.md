@@ -136,19 +136,7 @@ different input types:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Example 1: In a Quarto document (auto-detects HTML context)
-plots <- makeme(
-  data = ex_survey,
-  dep = b_1:b_3,
-  crowd = c("target", "others"),
-  mesos_var = "f_uni",
-  mesos_group = "Uni of A",
-  type = if (is_rendering()) "cat_plot_html" else "cat_plot_docx"
-)
-crowd_output(plots)
-
-# Example 2: In an R script (auto-detects non-knitr context, writes DOCX)
+# Outside a Quarto render, crowd_output() writes a Word file
 plots <- makeme(
   data = ex_survey,
   dep = b_1:b_3,
@@ -157,9 +145,37 @@ plots <- makeme(
   mesos_group = "Uni of A",
   type = "cat_plot_docx"
 )
-crowd_output(plots, path = "my_report.docx")
+crowd_output(plots, path = tempfile(fileext = ".docx"))
 
-# Example 3: Force specific format
-crowd_output(plots, force_format = "docx", path = "forced_output.docx")
-} # }
+# Tables go to a Word file too, one table for each crowd
+tbls <- makeme(
+  data = ex_survey,
+  dep = b_1:b_3,
+  crowd = c("target", "others"),
+  mesos_var = "f_uni",
+  mesos_group = "Uni of A",
+  type = "cat_table_html"
+)
+crowd_output(tbls, path = tempfile(fileext = ".docx"))
+
+# Force the tabset that a Quarto document gets: printed as markdown
+if (requireNamespace("knitr", quietly = TRUE)) {
+  crowd_output(tbls, force_format = "html")
+}
+#> ##### Target
+#> 
+#> 
+#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) |NA (%) | Total (N)|
+#> |:---------------|:--------------|:---------|:---------|:------|---------:|
+#> |Budapest        |42             |48        |9         |       |        66|
+#> |Brussels        |47             |45        |8         |       |        66|
+#> |Bejing          |48             |48        |3         |       |        66|
+#> ##### Others
+#> 
+#> 
+#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) |NA (%) | Total (N)|
+#> |:---------------|:--------------|:---------|:---------|:------|---------:|
+#> |Budapest        |47             |45        |7         |       |       234|
+#> |Brussels        |48             |41        |11        |       |       234|
+#> |Bejing          |41             |47        |11        |       |       234|
 ```

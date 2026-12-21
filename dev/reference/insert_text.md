@@ -61,13 +61,20 @@ expanded with
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
 texts <- data.frame(
   chunk = c("intro", "intro"),
   before = c(TRUE, FALSE),
   text = c("Before the chunk.", "After the chunk.")
 )
 insert_text(texts, "intro", before = TRUE)
+#> [1] "Before the chunk."
 insert_text(texts, "intro", before = FALSE)
-} # }
+#> [1] "After the chunk."
+
+# No text for this chunk: empty by default, or a warning
+insert_text(texts, "summary")
+#> character(0)
+insert_text(texts, "summary", error_on_empty = FALSE)
+#> Warning: No text found for chunk summary and before=TRUE.
+#> character(0)
 ```

@@ -60,10 +60,9 @@ n_range2(makeme(data = ex_survey, dep = b_1:b_3))
 #> 300
 
 # With mschart (cat_plot_docx)
-if (FALSE) { # \dontrun{
 n_range2(
   makeme(data = ex_survey, dep = b_1:b_3,
          type = "cat_plot_docx", docx_return_object = TRUE)
 )
-} # }
+#> 300
 ```

@@ -113,3 +113,15 @@ make_link(
   *Separator string between multiple list items*
 
   `scalar<character>` // *default:* `". "` (`optional`)
+
+## Examples
+
+``` r
+# A file and a link for each element of the list
+make_link(
+  list(head(mtcars), tail(mtcars)),
+  folder = tempdir(),
+  separator_list_items = " | "
+)
+#> [1] "[download figure data](/tmp/Rtmp1528y4/eb75e4f9935506d843031d463fcb1494.csv) | [download figure data](/tmp/Rtmp1528y4/b5ebffb6be7b7793cbf57e5b46e7d382.csv)"
+```

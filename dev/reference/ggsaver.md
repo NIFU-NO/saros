@@ -109,7 +109,6 @@ uses for interactive plots.
 library(ggplot2)
 my_plot <- ggplot(data=mtcars, aes(x=hp, y=mpg, fill=factor(cyl))) + geom_point()
 
-if (FALSE) { # \dontrun{
 # Save with default settings
 ggsaver(my_plot, tempfile(fileext = ".png"))
 
@@ -118,6 +117,7 @@ global_settings_set(
   fn_name = "girafe",
   new = list(palette_codes = list(c("red", "blue", "green")))
 )
+#> `options('saros')$girafe_defaults` has now been set.
 ggsaver(my_plot, tempfile(fileext = ".png"))
 
 # Override global palette for specific save
@@ -126,5 +126,8 @@ ggsaver(
   tempfile(fileext = ".png"),
   palette_codes = list(c("purple", "orange", "yellow"))
 )
-} # }
+
+# Back to the default palette
+global_settings_reset(fn_name = "girafe")
+#> `options('saros')$girafe_defaults` has now been reset to package defaults.
 ```

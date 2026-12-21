@@ -21,7 +21,10 @@ another format reported by
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-output_format()
-} # }
+# "officer" at the console; in a rendered document the Pandoc format,
+# such as "html" or "docx"
+if (requireNamespace("knitr", quietly = TRUE)) {
+  output_format()
+}
+#> [1] "officer"
 ```

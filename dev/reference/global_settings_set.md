@@ -58,6 +58,12 @@ restores.
 ## Examples
 
 ``` r
-global_settings_set(new=list(digits=2))
+global_settings_set(new = list(digits = 2))
 #> `options('saros')$makeme_defaults` has now been set.
+global_settings_get()$digits
+#> [1] 2
+
+# Back to the defaults
+global_settings_reset()
+#> `options('saros')$makeme_defaults` has now been reset to package defaults.
 ```
