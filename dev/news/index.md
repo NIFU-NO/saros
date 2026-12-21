@@ -661,6 +661,18 @@ behave differently is listed here as it lands.
   seconds on 500 000 rows and takes 0.6, and on 50 000 rows 0.75 seconds
   and now 0.3. The variables hidden, and the values in the hide log, are
   unchanged ([\#709](https://github.com/NIFU-NO/saros/issues/709))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is faster on large data with categorical variables. `crosstable()`
+  grouped the rows of each variable with
+  [`stats::aggregate()`](https://rdrr.io/r/stats/aggregate.html) four
+  times, which pastes a string for each row to group them; it now groups
+  them with a number for each combination, and copies only the columns
+  it uses. The summaries are unchanged. `crosstable()` itself takes a
+  third to a half of the time it took on 50 000 and 500 000 rows.
+  Measured with `bench/makeme.R`, most categorical calls take 20 to 45 %
+  less on those sizes, and the call with three crowds 4 to 17 % less.
+  Calls on 300 rows take as long as before
+  ([\#709](https://github.com/NIFU-NO/saros/issues/709))
 
 ## saros 1.6.3
 
