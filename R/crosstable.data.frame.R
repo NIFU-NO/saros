@@ -218,11 +218,8 @@ crosstable_calculate_proportions <- function(
     levels = fct_lvls,
     exclude = character()
   )
-  summary_prop$.count_se <- NA_real_
-  summary_prop$.count_per_dep_se <- NA_real_
-  summary_prop$.count_per_indep_group_se <- NA_real_
-  summary_prop$.proportion_se <- NA_real_
-  summary_prop$.mean_se <- NA_real_
+  # The standard errors are left to new_saros_summary(), which fills them
+  # with NA (#714)
   summary_prop
 }
 
@@ -344,67 +341,36 @@ crosstable_loop_over_deps <- function(
   })
 }
 
-# Helper function: Return empty output
+# Helper function: Return empty output. The statistics are NA, filled in by
+# new_saros_summary() (#714).
 crosstable_empty_output <- function(dep_var, indep, data) {
   out <- data.frame(
     .variable_name = dep_var,
     .variable_position = match(dep_var, colnames(data)),
-    .variable_label = unname(get_raw_labels(data = data, col_pos = dep_var)),
-    .category = factor(NA),
-    .count = NA_integer_,
-    .count_se = NA_real_,
-    .count_per_dep = NA_integer_,
-    .count_per_dep_se = NA_real_,
-    .count_per_indep_group = NA_integer_,
-    .count_per_indep_group_se = NA_real_,
-    .proportion = NA_real_,
-    .proportion_se = NA_real_,
-    .mean = NA_real_,
-    .mean_se = NA_real_,
-    .median = NA_real_
+    .variable_label = unname(get_raw_labels(data = data, col_pos = dep_var))
   )
   out[, indep] <- NA_character_
-  return(out)
+  new_saros_summary(out, indep)
 }
 
 # Helper function: Finalize entire output
 crosstable_finalize_output <- function(output, indep, indep_labels, dep_cols) {
+  # Each with the columns of a summary, in their order, so that they bind.
+  # Survey data keeps `.count_respondents`, the respondents in the cell, where
+  # `.count` is weighted (#685).
+  output <- lapply(output, new_saros_summary, indep = indep)
   result <- do.call(rbind, output)
   for (indep_var in indep) {
     attr(result[[indep_var]], "label") <- indep_labels[[indep_var]]
   }
 
-  result <-
-    result[,
-      c(
-        ".variable_name",
-        ".variable_position",
-        ".variable_label",
-        ".category",
-        ".count",
-        ".count_se",
-        # Survey data only: the respondents in the cell, where `.count` is
-        # weighted (#685)
-        intersect(".count_respondents", names(result)),
-        ".count_per_dep",
-        ".count_per_dep_se",
-        ".count_per_indep_group",
-        ".count_per_indep_group_se",
-        ".proportion",
-        ".proportion_se",
-        ".mean",
-        ".mean_se",
-        ".median",
-        indep
-      ),
-      drop = FALSE
-    ]
   result <- dplyr::arrange(
     result,
     dplyr::pick(tidyselect::all_of(c(".variable_name", indep, ".category")))
   )
   rownames(result) <- NULL
-  return(result)
+  attr(result, "saros_indep") <- as.character(indep)
+  result
 }
 
 

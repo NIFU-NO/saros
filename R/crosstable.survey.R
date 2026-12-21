@@ -197,7 +197,6 @@ crosstable_calculate_proportions_svy <- function(
 
   # Summaries per dep variable (e.g. b_1, b_2): the respondents behind it
   summary_prop$.count_per_dep <- sum(summary_prop$.count_respondents)
-  summary_prop$.count_per_dep_se <- NA_real_
 
   # Summaries per indep group (e.g. males, females): its respondents
   summary_prop$.count_per_indep_group <- if (length(indep) > 0) {
@@ -209,7 +208,8 @@ crosstable_calculate_proportions_svy <- function(
   } else {
     summary_prop$.count_per_dep
   }
-  summary_prop$.count_per_indep_group_se <- NA_real_
+  # The other standard errors are left to new_saros_summary(), which fills
+  # them with NA (#714)
 
   summary_prop$.category <- factor(
     x = summary_prop$.category,
