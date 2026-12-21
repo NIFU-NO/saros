@@ -179,10 +179,19 @@ make_link.default <- function(
   # Use the save_fn passed as argument (not from global settings)
   args$save_fn <- save_fn
 
-  if (!rlang::is_string(args$folder)) {
+  # A folder or prefix that was not a string used to become "." or "" (#710)
+  for (arg in c("folder", "file_prefix")) {
+    check_arg(args[[arg]], validate_string_rule(null_allowed = TRUE), arg = arg, global = TRUE)
+  }
+  for (arg in c("file_suffix", "link_prefix", "link_suffix")) {
+    check_arg(args[[arg]], validate_string_rule(), arg = arg, global = TRUE)
+  }
+  check_arg(args$save_fn, validate_function_rule(), arg = "save_fn")
+
+  if (is.null(args$folder)) {
     args$folder <- "."
   }
-  if (!rlang::is_string(args$file_prefix)) {
+  if (is.null(args$file_prefix)) {
     args$file_prefix <- ""
   }
   if (!fs::dir_exists(args$folder)) {

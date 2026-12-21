@@ -105,7 +105,32 @@ get_fig_title_suffix_from_ggplot <- function(
     }
   }
 
-  # Validate plot and data
+  # Anything that was not a ggplot used to give "", and a `save` that was not
+  # TRUE or FALSE was taken as FALSE (#710)
+  check_arg(plot, validate_makeme_plot_rule())
+  check_arg(args$save, validate_bool_rule(), arg = "save", global = TRUE)
+  for (arg in c("n_equals_string", "sep")) {
+    check_arg(args[[arg]], validate_string_rule(), arg = arg, global = TRUE)
+  }
+  for (arg in c("folder", "file_prefix")) {
+    check_arg(args[[arg]], validate_string_rule(null_allowed = TRUE), arg = arg, global = TRUE)
+  }
+  for (arg in c("file_suffixes", "link_prefixes")) {
+    check_arg(args[[arg]], validate_character_vector_rule(), arg = arg, global = TRUE)
+  }
+  check_arg(
+    args$save_fns,
+    validate_rule(
+      function(x) {
+        is.function(x) || (is.list(x) && all(vapply(x, is.function, logical(1))))
+      },
+      "a function or a list of functions"
+    ),
+    arg = "save_fns",
+    global = TRUE
+  )
+
+  # A data frame or NULL from makeme() has no figure to describe
   if (!ggplot2::is_ggplot(plot)) {
     return(I(""))
   }

@@ -73,6 +73,16 @@ girafe <- function(
     byrow = args$byrow
   )
 
+  # An object without `$data`, such as a number, failed with "$ operator is
+  # invalid for atomic vectors" (#710)
+  check_arg(
+    ggobj,
+    validate_rule(
+      function(x) is.null(x) || ggplot2::is_ggplot(x) || is.list(x),
+      "a ggplot2 object, a list with one, a data frame or `NULL`"
+    )
+  )
+
   if (is.null(ggobj) || length(ggobj$data) == 0) {
     return(invisible(data.frame()))
   }

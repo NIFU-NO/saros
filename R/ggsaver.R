@@ -72,6 +72,11 @@ ggsaver <- function(
   byrow = TRUE,
   ...
 ) {
+  # Anything but a ggplot failed in ggplot2::ggsave(), and the error asked
+  # about write access (#710)
+  check_arg(plot, validate_rule(ggplot2::is_ggplot, "a ggplot2 object"))
+  check_arg(filename, validate_string_rule())
+
   # Validate palette parameters first (before check_options processes them)
   validate_palette_params(
     palette_codes = palette_codes,

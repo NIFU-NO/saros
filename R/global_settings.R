@@ -45,6 +45,16 @@ global_settings_set <- function(
   quiet = FALSE,
   null_deletes = FALSE
 ) {
+  # A `new` that was not a list failed in utils::modifyList() (#710)
+  check_arg(
+    new,
+    validate_rule(
+      function(x) is.list(x) && (length(x) == 0 || rlang::is_named(x)),
+      "a named list"
+    )
+  )
+  check_arg(quiet, validate_bool_rule())
+  check_arg(null_deletes, validate_bool_rule())
   store <- settings_store_name(fn_name)
   saros_options <- getOption("saros", list())
   current_options <- saros_options[[paste0(store, "_defaults")]]

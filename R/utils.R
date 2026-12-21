@@ -9,12 +9,23 @@
 #' @param path Character scalar. The file path being written to.
 #' @param call The calling environment for error reporting.
 #'
+#' Only an error from the file system gets these hints. Any other, such as
+#' an argument that the writing function rejects, is shown as the cause of
+#' "Cannot save to", without asking about write access (#710).
+#'
 #' @return The result of `expr`, invisibly.
 #' @keywords internal
 safe_file_write <- function(expr, path, call = rlang::caller_env()) {
   invisible(tryCatch(
     expr,
     error = function(cnd) {
+      if (!is_file_system_error(cnd, path)) {
+        cli::cli_abort(
+          c(x = "Cannot save to {.path {path}}."),
+          parent = cnd,
+          call = call
+        )
+      }
       hints <- character()
       if (!dir.exists(dirname(path))) {
         hints <- c(hints, i = "The directory {.path {dirname(path)}} does not exist.")
@@ -36,6 +47,32 @@ safe_file_write <- function(expr, path, call = rlang::caller_env()) {
         call = call
       )
     }
+  ))
+}
+
+# Whether an error in writing a file comes from the file system: the folder
+# is missing or not writable, the path is too long for Windows, or the error,
+# or one of its causes, says so
+is_file_system_error <- function(cnd, path) {
+  dir <- dirname(path)
+  if (
+    !dir.exists(dir) || file.access(dir, mode = 2) != 0 || nchar(path) > 260L
+  ) {
+    return(TRUE)
+  }
+  messages <- character()
+  while (inherits(cnd, "condition")) {
+    messages <- c(messages, conditionMessage(cnd))
+    cnd <- cnd$parent
+  }
+  any(grepl(
+    paste(
+      "cannot open", "permission denied", "cannot create", "no such file",
+      "read-only", "no space", "disk full", "access is denied",
+      sep = "|"
+    ),
+    messages,
+    ignore.case = TRUE
   ))
 }
 

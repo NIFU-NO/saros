@@ -103,6 +103,17 @@ crowd_output <- function(
   ...
 ) {
   force_format <- rlang::arg_match(force_format)
+  # Anything that was not a list failed in crowd_plots_as_officer() (#710)
+  check_arg(
+    plot_list,
+    validate_rule(
+      function(x) {
+        ggplot2::is_ggplot(x) || inherits(x, "ms_chart") || is.list(x)
+      },
+      "a list of plots or tables from `makeme()`, or one plot or table"
+    )
+  )
+  check_arg(path, validate_string_rule())
 
   # Determine output format
   if (force_format == "auto") {

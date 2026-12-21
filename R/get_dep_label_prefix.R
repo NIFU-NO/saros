@@ -12,7 +12,8 @@
 #' - **data.frame and other objects**: attribute stored directly on `obj`.
 #'
 #' @param obj Any object returned by [makeme()] or a `make_content.*()` method
-#'   (ggplot, data.frame, mschart, …).
+#'   (ggplot, data.frame, mschart, rdocx), or `NULL`. Anything else is an
+#'   error.
 #'
 #' @return A character scalar: the dep label prefix if present and non-empty,
 #'   otherwise `""`.
@@ -22,6 +23,8 @@
 #' p <- makeme(data = ex_survey, dep = b_1:b_3)
 #' get_dep_label_prefix(p)
 get_dep_label_prefix <- function(obj) {
+  # Anything else used to give "" (#710)
+  check_arg(obj, validate_makeme_plot_rule())
   # rlang::is_string() rejects NA_character_ and multi-element attributes;
   # nzchar(NA) is TRUE, so a bare nzchar() check would leak NA to the caller.
   is_valid <- function(x) rlang::is_string(x) && nzchar(x)

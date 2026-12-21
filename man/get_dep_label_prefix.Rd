@@ -8,7 +8,8 @@ get_dep_label_prefix(obj)
 }
 \arguments{
 \item{obj}{Any object returned by \code{\link[=makeme]{makeme()}} or a \verb{make_content.*()} method
-(ggplot, data.frame, mschart, …).}
+(ggplot, data.frame, mschart, rdocx), or \code{NULL}. Anything else is an
+error.}
 }
 \value{
 A character scalar: the dep label prefix if present and non-empty,

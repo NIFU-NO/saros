@@ -1,3 +1,17 @@
+# The templates of n_range() and n_range2(). One that is not a string used
+# to give "[300-NA]", or "" (#710).
+check_glue_templates <- function(args, call = rlang::caller_env()) {
+  for (arg in c("glue_template_1", "glue_template_2")) {
+    check_arg(
+      args[[arg]],
+      validate_string_rule(),
+      arg = arg,
+      global = TRUE,
+      call = call
+    )
+  }
+}
+
 glue_together_range <- function(
   n,
   glue_template_1,
@@ -253,6 +267,11 @@ n_range <- function(
   mesos_parent_var = NULL,
   parent_includes_target = FALSE
 ) {
+  check_arg(
+    data,
+    validate_rule(is.data.frame, "a data frame"),
+    arg = "data"
+  )
   dep_enq <- rlang::enquo(arg = dep)
   dep_pos <- tidyselect::eval_select(dep_enq, data = data)
   indep_enq <- rlang::enquo(arg = indep)
@@ -264,6 +283,8 @@ n_range <- function(
     defaults_env = global_settings_get(fn_name = "n_rng"),
     default_values = formals(n_rng)
   )
+
+  check_glue_templates(args)
 
   args$data <- data # reinsert after check_options
   args$dep <- names(dep_pos)
@@ -433,6 +454,7 @@ n_range2.ggplot <- function(
     defaults_env = global_settings_get(fn_name = "n_rng"),
     default_values = formals(n_rng)
   )
+  check_glue_templates(args)
 
   .n_rng2_impl(
     data = data,
@@ -464,6 +486,7 @@ n_range2.ms_chart <- function(
     defaults_env = global_settings_get(fn_name = "n_rng"),
     default_values = formals(n_rng)
   )
+  check_glue_templates(args)
 
   .n_rng2_impl(
     data = data,
