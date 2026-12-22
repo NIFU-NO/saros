@@ -877,11 +877,16 @@ the name of the crowd. \code{by_total} names the total group of
 \code{\link[=global_settings_set_language]{global_settings_set_language()}} sets all of them, and the texts of
 other functions, to one language.}
 
-\item{plot_height}{\emph{DOCX-setting}
+\item{plot_height}{\emph{Height of a Word chart, in centimetres}
 
 \verb{scalar<numeric>} // \emph{default:} \code{15} (\code{optional})
 
-DOCX plots need a height, which currently cannot be set easily with a Quarto chunk option.}
+The height in centimetres of the chart or figure that \code{"cat_plot_docx"}
+and \code{"int_plot_docx"} write to \code{docx_path}. \code{NULL} makes it the height of
+the text area of a page of \code{docx_template}. Its width is always that of
+the text area. A chart that is returned without \code{docx_path} has no size:
+\code{\link[=crowd_plots_as_docx]{crowd_plots_as_docx()}} sets it. Until saros 2.0.0 the height was taken
+in inches.}
 
 \item{colour_palette}{\emph{Colour palette}
 

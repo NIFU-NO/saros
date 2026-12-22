@@ -112,3 +112,22 @@ check_removed_docx_args <- function(
     call = call
   )
 }
+
+#' The Height of a Word Chart, in Inches
+#'
+#' `makeme(plot_height = )` is in centimetres, and officer and mschart take
+#' inches (#758). `NULL` is the height of the text area of a page of `doc`.
+#'
+#' @param plot_height The `plot_height` of [makeme()], in centimetres, or
+#'   `NULL`.
+#' @param doc The rdocx document the chart goes into.
+#'
+#' @return The height in inches.
+#'
+#' @keywords internal
+docx_plot_height <- function(plot_height, doc) {
+  if (is.null(plot_height)) {
+    return(get_docx_dims(doc)[["h"]])
+  }
+  plot_height / 2.54
+}
