@@ -39,11 +39,11 @@ testthat::test_that("hiding the label keeps the pre-suffix join key", {
 
   testthat::expect_equal(
     unique(as.character(plots$Target$data$.variable_label_original)),
-    "Bejing"
+    "Beijing"
   )
   testthat::expect_equal(
     unique(as.character(plots$Others$data$.variable_label_original)),
-    "Bejing"
+    "Beijing"
   )
   # The label itself is still blanked
   testthat::expect_true(all(as.character(plots$Target$data$.variable_label) == ""))
@@ -70,7 +70,7 @@ testthat::test_that("cat_plot_docx keeps the pre-suffix join key too", {
     type = "cat_plot_docx",
     add_n_to_dep_label = TRUE
   )
-  testthat::expect_equal(unique(as.character(m$data$.variable_label_original)), "Bejing")
+  testthat::expect_equal(unique(as.character(m$data$.variable_label_original)), "Beijing")
 })
 
 testthat::test_that("add_n_to_dep_label does not make a drawn label count as hidden", {

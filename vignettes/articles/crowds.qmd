@@ -291,9 +291,9 @@ With the defaults, the only variable hidden is one where everyone in the crowd
 gave the same answer. No number of respondents is too small to show until you
 set a threshold.
 
-At Uni of A two respondents answered "A lot" for Bejing, five for Brussels and
+At Uni of A two respondents answered "A lot" for Beijing, five for Brussels and
 six for Budapest. Asking for at least five in every chosen category therefore
-hides Bejing for the target:
+hides Beijing for the target:
 
 ```{r}
 tbls <- makeme(
@@ -307,7 +307,7 @@ tbls <- makeme(
 tbls
 ```
 
-Bejing is gone for the others as well, although 26 of them answered "A lot".
+Beijing is gone for the others as well, although 26 of them answered "A lot".
 The others are there to be compared with the target, so a variable hidden for
 the target is always hidden for the others, also in a call that asks for the
 others alone. It is still shown for everyone.

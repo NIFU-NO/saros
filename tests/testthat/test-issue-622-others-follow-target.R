@@ -24,7 +24,7 @@ crowd_tables <- function(data, ..., mesos_group = "Uni of A") {
   )
 }
 
-# b_1, b_2 and b_3 are labelled by city: Bejing, Brussels and Budapest
+# b_1, b_2 and b_3 are labelled by city: Beijing, Brussels and Budapest
 cities <- function(tbl) {
   sort(sub(".* - ", "", as.character(tbl[[".variable_label"]])))
 }
@@ -37,8 +37,8 @@ testthat::test_that("a variable hidden for the target is hidden for the others",
   out <- crowd_tables(data, dep = b_1:b_3, crowd = c("target", "others"))
 
   testthat::expect_named(out, c("Target", "Others"))
-  testthat::expect_equal(cities(out$Target), c("Bejing", "Budapest"))
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$Target), c("Beijing", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Beijing", "Budapest"))
 })
 
 testthat::test_that("a target hidden altogether hides the others altogether", {
@@ -71,7 +71,7 @@ testthat::test_that("the order of crowd does not matter", {
   out <- crowd_tables(data, dep = b_1:b_3, crowd = c("others", "target"))
 
   testthat::expect_named(out, c("Others", "Target"))
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Beijing", "Budapest"))
 })
 
 testthat::test_that("the all crowd follows the target only when asked to", {
@@ -79,8 +79,8 @@ testthat::test_that("the all crowd follows the target only when asked to", {
   data$b_2[data$f_uni == "Uni of A"] <- NA
 
   out <- crowd_tables(data, dep = b_1:b_3, crowd = c("target", "others", "all"))
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
-  testthat::expect_equal(cities(out$All), c("Bejing", "Brussels", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Beijing", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Brussels", "Budapest"))
 
   out <- crowd_tables(
     data,
@@ -88,7 +88,7 @@ testthat::test_that("the all crowd follows the target only when asked to", {
     crowd = c("target", "others", "all"),
     hide_for_all_crowds_if_hidden_for_crowd = "target"
   )
-  testthat::expect_equal(cities(out$All), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Budapest"))
 })
 
 testthat::test_that("the others on their own follow the target too", {
@@ -97,7 +97,7 @@ testthat::test_that("the others on their own follow the target too", {
   data$b_2[data$f_uni == "Uni of A"] <- NA
 
   out <- crowd_tables(data, dep = b_1:b_3, crowd = "others")
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Beijing", "Budapest"))
 })
 
 testthat::test_that("the others are dropped when the target yields no output at all", {

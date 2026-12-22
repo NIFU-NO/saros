@@ -62,7 +62,7 @@
 #'   Put after the path of the file in the link that is returned.
 #'
 #'
-#' @return String.
+#' @return The Markdown link to the file, as a string.
 #' @export
 #'
 #' @examples
@@ -153,7 +153,7 @@ make_link.list <- function(
 #' @inheritParams make_link
 #'
 #'
-#' @return String.
+#' @return The Markdown link to the file, as a string.
 #' @export
 #'
 #' @examples
@@ -209,7 +209,7 @@ make_link.default <- function(
 
   # save_fn <- args$save_fn
 
-  safe_file_write(
+  link <- safe_file_write(
     {
       if (!file.exists(path)) {
         args$save_fn(data, path)
@@ -218,6 +218,9 @@ make_link.default <- function(
     },
     path = path
   )
+  # safe_file_write() returns invisibly, so a chunk with make_link() alone
+  # showed nothing (#741)
+  link
 }
 
 #' The Data a Download Holds

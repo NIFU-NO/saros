@@ -20,14 +20,14 @@ dep_order <- function(...) {
 
 testthat::test_that("multi-category sort_dep_by honors descend (#599)", {
   # Summed values for these two categories, largest first:
-  #   Bejing (171) > Budapest (161) > Brussels (156)
+  #   Beijing (171) > Budapest (161) > Brussels (156)
   testthat::expect_equal(
     dep_order(sort_dep_by = c("A bit", "A lot"), descend = TRUE),
-    c("Bejing", "Budapest", "Brussels")
+    c("Beijing", "Budapest", "Brussels")
   )
   testthat::expect_equal(
     dep_order(sort_dep_by = c("A bit", "A lot"), descend = FALSE),
-    c("Brussels", "Budapest", "Bejing")
+    c("Brussels", "Budapest", "Beijing")
   )
 })
 
