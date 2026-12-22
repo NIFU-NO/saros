@@ -160,7 +160,7 @@ make_content.cat_plot_docx <-
         chart = chart,
         pos = "after",
         width = get_docx_dims(doc)[["w"]],
-        height = dots$plot_height
+        height = docx_plot_height(dots[["plot_height"]], doc)
       )
     })
   }

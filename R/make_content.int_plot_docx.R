@@ -16,7 +16,7 @@ make_content.int_plot_docx <-
         x = doc,
         value = figure,
         width = get_docx_dims(doc)[["w"]],
-        height = dots$plot_height
+        height = docx_plot_height(dots[["plot_height"]], doc)
       )
     })
   }
