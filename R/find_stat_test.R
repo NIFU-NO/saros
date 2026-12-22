@@ -70,7 +70,10 @@ find_test2 <- function(y, x = NULL) {
           },
           error = function(e) NA_real_
         )
-      result$.bi_test <- "Chi-squared Goodness-of-Fit Test"
+      # Pearson's test of independence on the cross-table, not a
+      # goodness-of-fit test, which compares one variable with given
+      # proportions (#738)
+      result$.bi_test <- "Chi-squared Test of Independence"
     } else if (y_type == "numeric" && x_type == "numeric") {
       # Correlation test
 
