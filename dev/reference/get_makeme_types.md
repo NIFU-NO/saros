@@ -106,6 +106,14 @@ arguments to make_content, with the following exceptions:
 2.  data_summary is attached, which contains many useful pieces of info
     for many (categorical) displays.
 
+3.  data holds the rows of the crowd, and only the columns that the
+    arguments of
+    [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+    name: `dep` (without the questions hidden for the crowd), `indep`,
+    `mesos_var`, `mesos_parent_var`, `cycle_var` and
+    `hide_coverage_unit_var`. Until 2.0.0 it held every column of the
+    data.
+
 ## Examples
 
 ``` r

@@ -120,7 +120,8 @@ data and about questions without valid answers.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p><code>NULL</code> when the crowd has no data or no question to show, else a
-list of</p><ul><li><p><code>data</code>: the crowd's rows, without the omitted questions</p></li>
+list of</p><ul><li><p><code>data</code>: the crowd's rows, with the columns of <code><a href="crowd_columns.html">crowd_columns()</a></code>
+that are not omitted questions</p></li>
 <li><p><code>survey</code>: for survey data, the design of the same rows, else <code>NULL</code></p></li>
 <li><p><code>dep</code>, <code>indep</code>: the dependent and independent variables</p></li>
 <li><p><code>crowd</code>: the crowd</p></li>

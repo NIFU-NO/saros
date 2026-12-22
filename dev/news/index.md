@@ -218,6 +218,27 @@ behave differently is listed here as it lands.
   another p-value, and “Kruskal-Wallis chisq (indep by dep)”. Ordered
   and integer variables get a test and a p-value where `.bi_test` or
   `.p_value` was `NA`. Other calls give the same output.
+- The `data` that
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  gives a
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  method for each crowd now holds only the columns that the arguments of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  name ([\#745](https://github.com/NIFU-NO/saros/issues/745)): `dep`,
+  without the questions hidden for the crowd, `indep`, `mesos_var`,
+  `mesos_parent_var`, `cycle_var` and `hide_coverage_unit_var`. It held
+  every other column of the data too, copied for each crowd, and a call
+  with crowds on wide data paid for each of them. With 50 000 rows and
+  300 unused columns, `crowd = c("target", "others", "all")` took 1.00 s
+  and now takes 0.72 s, against 0.64 s without the unused columns. The
+  output of the built-in types is unchanged, `.variable_position`
+  included, which is still the column of a question in the data given to
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+  **What changes for code written for 1.x:** a
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  method of your own, for a `type` of your own, gets `NULL` for a column
+  of `data` that no argument names. The built-in types do not read such
+  columns, and saros.base defines no methods.
 
 ### New Features
 

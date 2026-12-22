@@ -66,7 +66,9 @@ crowd_subset(
 
 `NULL` when the crowd has no data or no question to show, else a list of
 
-- `data`: the crowd's rows, without the omitted questions
+- `data`: the crowd's rows, with the columns of
+  [`crowd_columns()`](https://nifu-no.github.io/saros/dev/reference/crowd_columns.md)
+  that are not omitted questions
 
 - `survey`: for survey data, the design of the same rows, else `NULL`
 

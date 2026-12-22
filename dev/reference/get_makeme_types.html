@@ -191,6 +191,9 @@ which uses the S3-method system to dispatch to the relevant method (i.e.,
 <code>paste0("make_content.", type)</code>). makeme forwards all its arguments to make_content,
 with the following exceptions:</p><ol><li><p>dep and indep are converted from <code><a href="https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html" class="external-link">dplyr::dplyr_tidy_select()</a></code>-syntax to simple character vectors, for simplifying building your own functions.</p></li>
 <li><p>data_summary is attached, which contains many useful pieces of info for many (categorical) displays.</p></li>
+<li><p>data holds the rows of the crowd, and only the columns that the arguments of <code><a href="makeme.html">makeme()</a></code> name:
+<code>dep</code> (without the questions hidden for the crowd), <code>indep</code>, <code>mesos_var</code>, <code>mesos_parent_var</code>,
+<code>cycle_var</code> and <code>hide_coverage_unit_var</code>. Until 2.0.0 it held every column of the data.</p></li>
 </ol></div>
 
     <div class="section level2">
