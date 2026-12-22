@@ -65,7 +65,7 @@ make_content <- function(type, ...) {
 #' Suffix indicates output
 #' \describe{
 #' \item{"html"}{Interactive html, usually what you want for Quarto, as Quarto can usually convert to other formats when needed}
-#' \item{"docx"}{However, Quarto's and Pandoc's docx-support is currently still limited, for instance as vector graphics are converted to raster graphics for docx output. Hence, `saros` offers some types that outputs into MS Chart vector graphics. Note that this is experimental and not actively developed.}
+#' \item{"docx"}{However, Quarto's and Pandoc's docx-support is currently still limited, for instance as vector graphics are converted to raster graphics for docx output. Hence, `saros` offers some types that outputs into MS Chart vector graphics. Note that this is experimental and not actively developed. `"int_plot_docx"` is a picture of the `"int_plot_html"` figure instead: Word's box plot would store every answer in the document.}
 #' \item{"pdf"}{This is basically just a shortcut for "html" with `interactive=FALSE`}
 #' }
 #'
@@ -117,7 +117,11 @@ get_makeme_types <- function() {
 
 #' @export
 make_content.default <- function(type, ...) {
-  cli::cli_abort(
-    "Invalid make_content-type: {type}. Check that you have loaded the required packages/methods and registererd your custom method."
-  )
+  # The message named a missing package or method, also for
+  # `"int_plot_docx"`, which had no method until #717
+  cli::cli_abort(c(
+    "Invalid make_content-type: {type}.",
+    "i" = "The types are {.or {.val {get_makeme_types()}}}.",
+    "i" = "For a type of your own, define or register the method {.code make_content.{type}()}."
+  ))
 }

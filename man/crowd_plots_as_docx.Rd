@@ -20,6 +20,7 @@ crowd_plots_as_docx(
 \item{plot_list}{Either:
 \itemize{
 \item A named list of mschart objects (from \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)})
+or of ggplot2 figures (from \code{type = "int_plot_docx"}), which are inserted as pictures
 \item A \code{saros_officer_plots} object (from \code{\link[=crowd_plots_as_officer]{crowd_plots_as_officer()}})
 }}
 
@@ -51,8 +52,8 @@ Ignored if \code{plot_list} is already a \code{saros_officer_plots} object.}
 Invisible file path to the created DOCX file.
 }
 \description{
-High-level function to write a list of mschart plots directly to a Word
-document file, with optional section headings and chart labels. Simplifies
+High-level function to write a list of mschart plots, or of ggplot2
+figures, directly to a Word document file, with optional section headings and chart labels. Simplifies
 the workflow for generating DOCX reports from Quarto/RMarkdown by handling
 all officer boilerplate internally.
 }
@@ -67,12 +68,13 @@ from saros plots, ideal for Quarto workflows where you want:
 
 \strong{Typical Workflow:}
 \enumerate{
-\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)}
+\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)},
+or box plots with \code{type = "int_plot_docx"}
 \item Call \code{crowd_plots_as_docx(plots, path = "report.docx")} to write the file
 }
 
 \strong{Empty Plot Lists:}
-If \code{plot_list} contains no valid mschart objects, the function:
+If \code{plot_list} contains no valid mschart objects or ggplot2 figures, the function:
 \itemize{
 \item Issues a warning via \code{cli::cli_warn()}
 \item Creates an empty DOCX file at the specified path

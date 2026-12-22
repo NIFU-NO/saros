@@ -29,7 +29,7 @@ Prefix indicates what dependent data type it is intended for
 Suffix indicates output
 \describe{
 \item{"html"}{Interactive html, usually what you want for Quarto, as Quarto can usually convert to other formats when needed}
-\item{"docx"}{However, Quarto's and Pandoc's docx-support is currently still limited, for instance as vector graphics are converted to raster graphics for docx output. Hence, \code{saros} offers some types that outputs into MS Chart vector graphics. Note that this is experimental and not actively developed.}
+\item{"docx"}{However, Quarto's and Pandoc's docx-support is currently still limited, for instance as vector graphics are converted to raster graphics for docx output. Hence, \code{saros} offers some types that outputs into MS Chart vector graphics. Note that this is experimental and not actively developed. \code{"int_plot_docx"} is a picture of the \code{"int_plot_html"} figure instead: Word's box plot would store every answer in the document.}
 \item{"pdf"}{This is basically just a shortcut for "html" with \code{interactive=FALSE}}
 }
 }

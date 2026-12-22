@@ -160,6 +160,10 @@ detect the appropriate type based on your dependent variables:
 \code{"theme_table_html"} and \code{"theme_plot_html"} give one score for each
 theme of \code{themes}: see the section "Theme scores".
 
+\code{"int_plot_docx"} is the figure of \code{"int_plot_html"}, box plots of the
+numeric variables, for Word. Word's own charts, which \code{"cat_plot_docx"}
+makes, would store every answer in the document, so it is a picture.
+
 For a list of all registered types in your session, use \code{get_makeme_types()}.}
 
 \item{...}{\emph{Dynamic dots}
@@ -934,7 +938,7 @@ Can be either a valid character path to a reference Word file, or an existing rd
 
 \verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
 
-For DOCX output types: if TRUE, return the underlying object (mschart for plots, data.frame for tables) instead of embedding it in an rdocx document.}
+For DOCX output types: if TRUE, return the underlying object (mschart for plots, a ggplot2 figure for \code{"int_plot_docx"}, data.frame for tables) instead of embedding it in an rdocx document.}
 }
 \value{
 ggplot-object, optionally an extended ggplot object with ggiraph features.

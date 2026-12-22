@@ -78,6 +78,7 @@ if (!exists(".saros.env")) {
       "sigtest_table_html",
       "int_table_html",
       "int_plot_html",
+      "int_plot_docx",
       "chr_table_html"
     )
 
