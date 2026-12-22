@@ -26,6 +26,7 @@ would otherwise pass for a second independent variable: \code{.value}, the
 \code{int_plot_html} data column, and \verb{<indep>_original}, which
 \code{add_n_to_label()} adds to hold the labels before their \code{(N = ...)} suffix
 (#620). The \verb{.side_*} columns that \code{side_columns} adds to the data of a
-figure are left out as well (#657).
+figure are left out as well (#657), and so is \code{.x_sort_key}, which places
+the bars of \code{cat_plot_html} (#742).
 }
 \keyword{internal}

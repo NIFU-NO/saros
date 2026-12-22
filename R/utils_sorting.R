@@ -706,7 +706,8 @@ get_indep_level_order <- function(data_summary, data, indep) {
 #' `int_plot_html` data column, and `<indep>_original`, which
 #' `add_n_to_label()` adds to hold the labels before their `(N = ...)` suffix
 #' (#620). The `.side_*` columns that `side_columns` adds to the data of a
-#' figure are left out as well (#657).
+#' figure are left out as well (#657), and so is `.x_sort_key`, which places
+#' the bars of `cat_plot_html` (#742).
 #'
 #' @param data A summary, or the data of a plot built from one
 #' @return Character vector of column names, empty when there is none
@@ -723,7 +724,12 @@ get_indep_col_names <- function(data) {
   )
   companion <- endsWith(candidates, "_original") &
     sub("_original$", "", candidates) %in% cols
-  candidates[!companion & !startsWith(candidates, ".side_")]
+  # `.x_sort_key` places the bars of cat_plot_html (#742)
+  candidates[
+    !companion &
+      !startsWith(candidates, ".side_") &
+      candidates != ".x_sort_key"
+  ]
 }
 
 #' Get the name of the independent variable column
