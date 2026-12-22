@@ -88,7 +88,11 @@ make_content.sigtest_table_html <-
                   data = data, # Not data2, because we want total n
                   y_var = y_var,
                   x_var = x_var,
-                  na.rm = dots$showNA %in% c("never"),
+                  # The statistics skip missing answers; showNA decides
+                  # whether the group of a missing indep is shown. With
+                  # na.rm = FALSE, IQR() stopped at a missing answer (#734).
+                  na.rm = TRUE,
+                  drop_na_group = dots$showNA %in% c("never"),
                   table_wide = dots$table_wide,
                   n_categories_limit = dots$n_categories_limit,
                   x_levels = if (rlang::is_string(x_var)) {
