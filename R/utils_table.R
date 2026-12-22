@@ -50,9 +50,25 @@ process_categorical_na <- function(data, dots) {
     for (ind in dots$indep) {
       data[[ind]] <- forcats::fct_na_value_to_level(data[[ind]], level = "NA")
     }
+    # fct_na_value_to_level() adds the level "NA" whether or not a value is
+    # missing, and the table had an empty NA column with "ifany" (#739)
+    if (identical(dots$showNA, "ifany")) {
+      data[[".category"]] <- drop_unused_na_level(data[[".category"]])
+      for (ind in dots$indep) {
+        data[[ind]] <- drop_unused_na_level(data[[ind]])
+      }
+    }
   }
 
   data
+}
+
+# The level "NA" of a factor, dropped when no value has it
+drop_unused_na_level <- function(x) {
+  if ("NA" %in% levels(x) && !"NA" %in% as.character(x)) {
+    x <- forcats::fct_drop(x, only = "NA")
+  }
+  x
 }
 
 #' Get independent variable labels
