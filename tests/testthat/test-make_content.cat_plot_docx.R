@@ -1,4 +1,6 @@
 testthat::test_that("chart cat_docx", {
+  # Each chart is also written to a Word document with `docx_path` (#735)
+  docx_path_735 <- withr::local_tempfile(fileext = ".docx")
   library(saros)
   suppressMessages(library(dplyr))
   library(officer)
@@ -24,21 +26,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_error(
     object = makeme(
@@ -76,21 +70,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -111,21 +97,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -152,21 +130,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -195,21 +165,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -236,21 +198,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -277,21 +231,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -313,21 +259,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -350,21 +288,13 @@ testthat::test_that("chart cat_docx", {
           hide_label_if_prop_below = 0,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -388,21 +318,13 @@ testthat::test_that("chart cat_docx", {
           hide_label_if_prop_below = 0,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_s3_class(
     object = {
@@ -426,21 +348,13 @@ testthat::test_that("chart cat_docx", {
           descend = TRUE,
           height_per_col = .3,
           height_fixed = 1,
-          docx_return_object = FALSE
+          docx_path = docx_path_735
         )
     },
-    class = "rdocx",
-    exact = TRUE
+    class = "ms_chart"
   )
-  invisible(capture.output(
-    x <- withr::with_tempfile(
-      new = "test",
-      code = {
-        filepath <- print(test, target = "test.docx")
-      },
-      fileext = ".docx"
-    )
-  ))
+  testthat::expect_true(file.exists(docx_path_735))
+  unlink(docx_path_735)
 
   testthat::expect_error(
     object = {

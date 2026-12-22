@@ -68,7 +68,6 @@ testthat::test_that("cat_plot_docx keeps the pre-suffix join key too", {
     data = saros::ex_survey,
     dep = b_1,
     type = "cat_plot_docx",
-    docx_return_object = TRUE,
     add_n_to_dep_label = TRUE
   )
   testthat::expect_equal(unique(as.character(m$data$.variable_label_original)), "Bejing")
@@ -101,7 +100,7 @@ testthat::test_that("each plot type records whether the label is drawn", {
   d <- saros::ex_survey
   html <- function(...) makeme(data = d, ...)
   docx <- function(...) {
-    makeme(data = d, type = "cat_plot_docx", docx_return_object = TRUE, ...)
+    makeme(data = d, type = "cat_plot_docx", ...)
   }
 
   # cat_plot_html: blanked without an indep, strip left out with one

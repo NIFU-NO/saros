@@ -150,25 +150,17 @@ make_content.cat_plot_docx <-
       legend_position = if (checkbox) "n" else "b"
     )
 
-    # Return mschart object directly if requested
-    if (isTRUE(dots$docx_return_object)) {
-      m <- attach_dep_label_hidden(m, dep_label_is_hidden)
-      return(attach_dep_label_prefix(m, dots$main_question))
-    }
+    m <- attach_dep_label_hidden(m, dep_label_is_hidden)
+    m <- attach_dep_label_prefix(m, dots$main_question)
 
-    docx_file <- use_docx(docx_template = dots$docx_template)
-
-    docx_dims <-
-      get_docx_dims(docx_file)
-
-    docx_file <-
+    # The chart, written to a Word document with `docx_path` (#735)
+    docx_output(m, dots, function(doc, chart) {
       mschart::body_add_chart(
-        x = docx_file,
-        chart = m,
+        x = doc,
+        chart = chart,
         pos = "after",
-        width = docx_dims[["w"]],
+        width = get_docx_dims(doc)[["w"]],
         height = dots$plot_height
       )
-
-    if (!is.null(dots$path)) safe_file_write(print(docx_file, target = dots$path), path = dots$path) else docx_file
+    })
   }

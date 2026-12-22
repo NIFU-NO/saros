@@ -9,8 +9,7 @@ testthat::test_that("crowd_plots_as_docx validates inputs", {
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   # Test: path must be string
@@ -90,8 +89,7 @@ testthat::test_that("crowd_plots_as_docx works with plain list", {
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   # Write to temp file
@@ -120,8 +118,7 @@ testthat::test_that("crowd_plots_as_docx works with saros_officer_plots object",
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   officer_plots <- crowd_plots_as_officer(plots)
@@ -148,8 +145,7 @@ testthat::test_that("crowd_plots_as_docx respects add_dep_label_prefix option", 
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   # Write with and without prefix
@@ -220,8 +216,7 @@ testthat::test_that("crowd_plots_as_docx respects custom chart dimensions", {
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   # Write with custom dimensions

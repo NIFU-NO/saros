@@ -122,9 +122,8 @@ makeme(
   strip_font_size = 6,
   legend_font_size = 6,
   font_family = "sans",
-  path = NULL,
   docx_template = NULL,
-  docx_return_object = TRUE
+  docx_path = NULL
 )
 }
 \arguments{
@@ -922,23 +921,27 @@ legend text.}
 
 Word font family. See officer::fp_text.}
 
-\item{path}{\emph{Output path for DOCX}
-
-\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
-
-Path to save docx-output.}
-
 \item{docx_template}{\emph{Filename or rdocx object}
 
 \verb{scalar<character>|<rdocx>-object} // \emph{default:} \code{NULL} (\code{optional})
 
 Can be either a valid character path to a reference Word file, or an existing rdocx-object in memory.}
 
-\item{docx_return_object}{\emph{Return underlying object instead of rdocx}
+\item{docx_path}{\emph{Word document to write}
 
-\verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
+\verb{scalar<character>} // \emph{default:} \code{NULL} (\code{optional})
 
-For DOCX output types: if TRUE, return the underlying object (mschart for plots, a ggplot2 figure for \code{"int_plot_docx"}, data.frame for tables) instead of embedding it in an rdocx document.}
+For the Word types: with \code{NULL}, the chart or table is returned, an
+mschart object for \code{"cat_plot_docx"}, a ggplot2 figure for
+\code{"int_plot_docx"} and a data frame for the tables, to be put in a
+document with \code{\link[=crowd_plots_as_docx]{crowd_plots_as_docx()}} or officer. With a path, it is
+also written to a Word document there, made from \code{docx_template}. With
+several crowds, each gets a document of its own, named after the crowd,
+such as \code{report_target.docx} for \code{docx_path = "report.docx"}. The other
+types do not use it.
+
+Until saros 2.0.0 this was done by \code{path} and \code{docx_return_object},
+which now stop with an error.}
 }
 \value{
 ggplot-object, optionally an extended ggplot object with ggiraph features.

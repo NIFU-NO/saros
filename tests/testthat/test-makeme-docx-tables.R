@@ -30,9 +30,9 @@ for (type in c("cat_table_docx", "chr_table_docx")) {
 
   test_that(paste(type, "puts the table in a Word document"), {
     tbl <- as.data.frame(make(type = type))
-    doc <- make(type = type, docx_return_object = FALSE)
-    expect_s3_class(doc, "rdocx")
-    cells <- docx_table_cells(doc)
+    path <- withr::local_tempfile(fileext = ".docx")
+    make(type = type, docx_path = path)
+    cells <- docx_table_cells(officer::read_docx(path))
     # A header row and one row per row of the table
     expect_identical(max(cells$row_id), nrow(tbl) + 1L)
     expect_identical(max(cells$cell_id), ncol(tbl))
@@ -40,13 +40,11 @@ for (type in c("cat_table_docx", "chr_table_docx")) {
     expect_true(all(as.character(tbl[[1]]) %in% cells$text[cells$cell_id == 1L]))
   })
 
-  test_that(paste(type, "writes the Word document to `path`"), {
+  test_that(paste(type, "writes the Word document to `docx_path`"), {
     path <- withr::local_tempfile(fileext = ".docx")
-    out <- make(type = type, docx_return_object = FALSE, path = path)
-    expect_identical(
-      normalizePath(as.character(out), winslash = "/"),
-      normalizePath(path, winslash = "/")
-    )
+    out <- make(type = type, docx_path = path)
+    # The table is returned too (#735)
+    expect_equal(out, make(type = type))
     expect_true(file.exists(path))
     cells <- docx_table_cells(officer::read_docx(path))
     expect_gt(nrow(cells), 0)
@@ -57,10 +55,10 @@ for (type in c("cat_table_docx", "chr_table_docx")) {
     if (type == "cat_table_docx") d$b_1[] <- NA else d$open_comments <- NA_character_
     dep <- if (type == "cat_table_docx") quote(b_1) else quote(open_comments)
     path <- withr::local_tempfile(fileext = ".docx")
-    for (return_object in c(TRUE, FALSE)) {
+    for (docx_path in list(NULL, path)) {
       out <- rlang::eval_tidy(rlang::call2(
         makeme, d, dep = dep, type = type,
-        docx_return_object = return_object, path = path
+        docx_path = docx_path
       ))
       expect_identical(out, data.frame())
     }
@@ -74,20 +72,15 @@ test_that("make_content() writes an empty Word document for a summary without ro
   for (type in c("cat_table_docx", "chr_table_docx")) {
     empty <- data.frame()
     expect_equal(
-      saros::make_content(type, data_summary = empty, docx_return_object = TRUE),
+      saros::make_content(type, data_summary = empty),
       data.frame(),
       info = type
     )
-    expect_s3_class(
-      saros::make_content(type, data_summary = empty, docx_return_object = FALSE),
-      "rdocx"
-    )
     path <- withr::local_tempfile(fileext = ".docx")
-    saros::make_content(
-      type,
-      data_summary = empty,
-      docx_return_object = FALSE,
-      path = path
+    expect_equal(
+      saros::make_content(type, data_summary = empty, docx_path = path),
+      data.frame(),
+      info = type
     )
     expect_true(file.exists(path), info = type)
   }

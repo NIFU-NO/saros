@@ -422,9 +422,8 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     strip_font_size = 6,
     legend_font_size = 6,
     font_family = "sans",
-    path = NULL,
     docx_template = NULL,
-    docx_return_object = TRUE
+    docx_path = NULL
   )
 
   result_setup <- setup_and_validate_makeme_args(

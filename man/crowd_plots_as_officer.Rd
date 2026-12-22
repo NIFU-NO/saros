@@ -9,7 +9,7 @@ crowd_plots_as_officer(plot_list, extract_metadata = TRUE)
 \arguments{
 \item{plot_list}{A named list of mschart objects or ggplot2 figures. Names
 become section labels. Typically created with:
-\code{makeme(crowd = c("target", "others"), type = "cat_plot_docx", docx_return_object = TRUE)}.}
+\code{makeme(crowd = c("target", "others"), type = "cat_plot_docx")}.}
 
 \item{extract_metadata}{Logical. If \code{TRUE} (default), extracts and includes
 metadata (like \code{dep_label_prefix}) from each plot object.}
@@ -39,7 +39,7 @@ with officer to build Word documents.
 
 \strong{Typical Workflow:}
 \enumerate{
-\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)}
+\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", crowd = ...)}
 \item Pass the list to \code{crowd_plots_as_officer()} for validation and structuring
 \item Use the returned object to insert plots into a Word document via officer
 }
@@ -60,8 +60,7 @@ plots <- makeme(
   crowd = c("target", "others"),
   mesos_var = "f_uni",
   mesos_group = "Uni of A",
-  type = "cat_plot_docx",
-  docx_return_object = TRUE
+  type = "cat_plot_docx"
 )
 
 # Prepare for officer assembly

@@ -147,8 +147,7 @@ testthat::test_that("one Word chart is an error, and writes no file", {
   chart <- makeme(
     data = crowd_data(),
     dep = q1,
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
   testthat::expect_s3_class(chart, "ms_chart")
   dir <- withr::local_tempdir()
@@ -182,7 +181,7 @@ testthat::test_that("crowd_output() routes what it is documented to take", {
   dir <- withr::local_tempdir()
 
   # A list of charts, to Word
-  charts <- two_crowds(type = "cat_plot_docx", docx_return_object = TRUE)
+  charts <- two_crowds(type = "cat_plot_docx")
   path <- file.path(dir, "charts.docx")
   crowd_output(charts, path = path, force_format = "docx")
   testthat::expect_true(file.exists(path))

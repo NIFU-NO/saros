@@ -350,12 +350,6 @@
 #'
 #'   Whether to check if all items share common categories.
 #'
-#' @param path *Output path for DOCX*
-#'
-#'   `scalar<character>` // *default:* `NULL` (`optional`)
-#'
-#'   Path to save docx-output.
-#'
 #' @param inverse *Flag to swap x-axis and faceting*
 #'
 #'   `scalar<logical>` // *default:* `FALSE` (`optional`)
@@ -805,11 +799,21 @@
 #'
 #'   Can be either a valid character path to a reference Word file, or an existing rdocx-object in memory.
 #'
-#' @param docx_return_object *Return underlying object instead of rdocx*
+#' @param docx_path *Word document to write*
 #'
-#'   `scalar<logical>` // *default:* `TRUE` (`optional`)
+#'   `scalar<character>` // *default:* `NULL` (`optional`)
 #'
-#'   For DOCX output types: if TRUE, return the underlying object (mschart for plots, a ggplot2 figure for `"int_plot_docx"`, data.frame for tables) instead of embedding it in an rdocx document.
+#'   For the Word types: with `NULL`, the chart or table is returned, an
+#'   mschart object for `"cat_plot_docx"`, a ggplot2 figure for
+#'   `"int_plot_docx"` and a data frame for the tables, to be put in a
+#'   document with [crowd_plots_as_docx()] or officer. With a path, it is
+#'   also written to a Word document there, made from `docx_template`. With
+#'   several crowds, each gets a document of its own, named after the crowd,
+#'   such as `report_target.docx` for `docx_path = "report.docx"`. The other
+#'   types do not use it.
+#'
+#'   Until saros 2.0.0 this was done by `path` and `docx_return_object`,
+#'   which now stop with an error.
 #'
 #'
 #' @param ... *Dynamic dots*
@@ -1324,11 +1328,18 @@ makeme <-
     strip_font_size = 6,
     legend_font_size = 6,
     font_family = "sans",
-    path = NULL,
     docx_template = NULL,
-    docx_return_object = TRUE
+    docx_path = NULL
   ) {
     ##
+
+    # `path` and `docx_return_object` became `docx_path` in 2.0.0 (#735). In
+    # the call they would land in `...`, and as settings be left unread, and
+    # the output would change without a word.
+    check_removed_docx_args(
+      ...names(),
+      names(global_settings_get(fn_name = "makeme"))
+    )
 
     # Until #623 the ?makeme example spelled this argument without "crowds_".
     # That name lands in `...`, where it was silently ignored (#627).

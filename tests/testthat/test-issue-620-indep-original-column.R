@@ -118,8 +118,7 @@ testthat::test_that("cat_plot_docx keeps the indep on the axis as well", {
     data,
     item1,
     add_n_to_indep_label = TRUE,
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
   testthat::expect_equal(m$x, "cycle")
   testthat::expect_no_error(fig_height_h_barchart2(m))

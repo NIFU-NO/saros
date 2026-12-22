@@ -19,7 +19,7 @@ crowd_plots_as_docx(
 \arguments{
 \item{plot_list}{Either:
 \itemize{
-\item A named list of mschart objects (from \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)})
+\item A named list of mschart objects (from \code{makeme(..., type = "cat_plot_docx")})
 or of ggplot2 figures (from \code{type = "int_plot_docx"}), which are inserted as pictures
 \item A \code{saros_officer_plots} object (from \code{\link[=crowd_plots_as_officer]{crowd_plots_as_officer()}})
 }}
@@ -68,7 +68,7 @@ from saros plots, ideal for Quarto workflows where you want:
 
 \strong{Typical Workflow:}
 \enumerate{
-\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)},
+\item Generate mschart objects with \code{makeme(..., type = "cat_plot_docx", crowd = ...)},
 or box plots with \code{type = "int_plot_docx"}
 \item Call \code{crowd_plots_as_docx(plots, path = "report.docx")} to write the file
 }
@@ -89,8 +89,7 @@ plots <- makeme(
   crowd = c("target", "others"),
   mesos_var = "f_uni",
   mesos_group = "Uni of A",
-  type = "cat_plot_docx",
-  docx_return_object = TRUE
+  type = "cat_plot_docx"
 )
 
 # Write directly to a Word file

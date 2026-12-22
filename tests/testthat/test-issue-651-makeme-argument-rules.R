@@ -3,8 +3,8 @@
 # reached them. A value of the wrong kind was taken as FALSE, or passed on
 # until something else failed: `add_n_to_dep_label = "yes"` drew no N,
 # `docx_return_object = "yes"` returned a document where a chart was asked
-# for, and `x_axis_label_width = "wide"` returned a plot that failed only
-# when it was drawn.
+# for (the argument is gone since #735), and `x_axis_label_width = "wide"`
+# returned a plot that failed only when it was drawn.
 
 # Checked by the sorting code, which knows the keys of the data in hand
 checked_elsewhere <- c("sort_dep_by", "sort_indep_by", "sort_by")
@@ -45,8 +45,7 @@ testthat::test_that("the calls of the issue stop and name the argument", {
   flags <- c(
     "add_n_to_dep_label", "add_n_to_indep_label", "descend_indep",
     "hide_indep_cat_for_all_crowds_if_hidden_for_crowd",
-    "error_on_duplicates", "html_interactive", "inverse",
-    "docx_return_object"
+    "error_on_duplicates", "html_interactive", "inverse"
   )
   for (flag in flags) {
     args <- stats::setNames(list("yes"), flag)
@@ -88,8 +87,7 @@ testthat::test_that("the calls of the issue stop and name the argument", {
       data = ex_survey,
       dep = b_1,
       type = "cat_plot_docx",
-      docx_template = 5,
-      docx_return_object = FALSE
+      docx_template = 5
     ),
     "`docx_template` must be `NULL`, the path to a Word file, or an rdocx object",
     fixed = TRUE
@@ -107,8 +105,7 @@ testthat::test_that("the values these arguments take still pass", {
         hide_indep_cat_for_all_crowds_if_hidden_for_crowd = value,
         error_on_duplicates = value,
         html_interactive = value,
-        inverse = value,
-        docx_return_object = value
+        inverse = value
       )
     )
   }
@@ -131,7 +128,7 @@ testthat::test_that("the values these arguments take still pass", {
       dep = b_1,
       type = "cat_plot_docx",
       docx_template = officer::read_docx(),
-      docx_return_object = FALSE
+      docx_path = withr::local_tempfile(fileext = ".docx")
     )
   )
 })

@@ -41,8 +41,7 @@ testthat::test_that("n_range2 reads the same N from an mschart", {
     data = saros::ex_survey,
     dep = b_1:b_3,
     indep = x1_sex,
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
   testthat::expect_equal(n_range2(m), "300")
 })
