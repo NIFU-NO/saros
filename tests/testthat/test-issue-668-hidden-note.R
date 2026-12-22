@@ -50,12 +50,12 @@ test_that("a note when nothing is shown", {
 
 test_that("a line naming the questions not shown, when some are", {
   out <- suppressWarnings(mesos(data = b_1_missing(), record_hidden = TRUE))
-  # Positive control: both crowds are shown, without Bejing (b_1).
+  # Positive control: both crowds are shown, without Beijing (b_1).
   expect_named(out, c("Target", "Others"))
-  expect_false(any(grepl("Bejing", out$Target$.variable_label)))
+  expect_false(any(grepl("Beijing", out$Target$.variable_label)))
   expect_true(any(grepl("Brussels", out$Target$.variable_label)))
 
-  line <- paste0(defaults$hidden_note_some_prefix, "Bejing", defaults$hidden_note_some_suffix)
+  line <- paste0(defaults$hidden_note_some_prefix, "Beijing", defaults$hidden_note_some_suffix)
   expect_identical(hidden_note(out), line)
   expect_identical(hidden_note(out, crowd = "target"), line)
   expect_identical(hidden_note(out, crowd = "Others"), line)
@@ -78,7 +78,7 @@ test_that("a crowd on its own, and a plot, carry the record too", {
   expect_false("b_1" %in% plot$data$.variable_name)
   expect_identical(
     hidden_note(plot),
-    paste0(defaults$hidden_note_some_prefix, "Bejing", defaults$hidden_note_some_suffix)
+    paste0(defaults$hidden_note_some_prefix, "Beijing", defaults$hidden_note_some_suffix)
   )
 })
 
@@ -110,7 +110,7 @@ test_that("the texts follow translations, in the call and set globally", {
     fn_name = "makeme", quiet = TRUE
   )
   out <- suppressWarnings(mesos(data = b_1_missing(), record_hidden = TRUE))
-  expect_identical(hidden_note(out), "Ikke vist: Bejing!")
+  expect_identical(hidden_note(out), "Ikke vist: Beijing!")
 })
 
 test_that("a question without a label is named by its variable", {

@@ -36,7 +36,7 @@ testthat::test_that("the N keeps its default prefix and suffix", {
   # Was "Budapest300"
   testthat::expect_setequal(
     as.character(out$.variable_label),
-    c("Budapest (N = 300)", "Brussels (N = 300)", "Bejing (N = 300)")
+    c("Budapest (N = 300)", "Brussels (N = 300)", "Beijing (N = 300)")
   )
 })
 
@@ -49,7 +49,7 @@ testthat::test_that("plots keep the default prefix and suffix too", {
   )
   testthat::expect_setequal(
     levels(plot$data$.variable_label),
-    c("Budapest (N = 300)", "Brussels (N = 300)", "Bejing (N = 300)")
+    c("Budapest (N = 300)", "Brussels (N = 300)", "Beijing (N = 300)")
   )
 })
 

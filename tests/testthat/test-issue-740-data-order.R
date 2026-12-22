@@ -3,7 +3,7 @@
 # NULL: FALSE for the sorts by position, label and name, TRUE for a sort by
 # a value. Before, the default TRUE put the last question first (#740).
 
-data_order_740 <- c("Bejing", "Brussels", "Budapest") # b_1, b_2, b_3
+data_order_740 <- c("Beijing", "Brussels", "Budapest") # b_1, b_2, b_3
 
 # The questions from the top of a horizontal bar chart down
 chart_order_740 <- function(p) {

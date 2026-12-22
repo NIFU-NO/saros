@@ -16,9 +16,7 @@
 #'   settings or defaults to `""` (no prefix).
 #' @param file_suffixes Character vector. File extensions for the saved plot images
 #'   (default: `c(".csv", ".png")`). Should include the dot.
-#'   (default: `c(".csv", ".png")`). Should include the dot.
 #' @param link_prefixes Character vector. Markdown link text prefixes for the plot download links
-#'   (default: `c("[CSV](", "[PNG](")`).
 #'   (default: `c("[CSV](", "[PNG](")`).
 #' @param save_fns List of functions. Functions to save the plot data and images.
 #' @param sep String. Separator between N range text and download links

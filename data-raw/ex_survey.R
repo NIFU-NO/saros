@@ -144,7 +144,7 @@ labelled::var_label(ex_survey) <- c(
   paste0("Do you consent to the following? - Agreement #", 1:9),
   paste0(
     "How much do you like living in - ",
-    c("Bejing", "Brussels", "Budapest")
+    c("Beijing", "Brussels", "Budapest")
   ),
   paste0(
     "How many years of experience do you have in - ",

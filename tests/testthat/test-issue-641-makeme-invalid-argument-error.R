@@ -130,7 +130,7 @@ testthat::test_that("valid arguments pass in silence", {
       showNA = "never",
       data_label = "percentage",
       label_separator = NULL,
-      labels_always_at_top = "Bejing",
+      labels_always_at_top = "Beijing",
       colour_palette = c("red", "#00ff00", "blue"),
       colour_na = NULL,
       font_family = "serif",

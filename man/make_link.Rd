@@ -75,7 +75,7 @@ Put after the path of the file in the link that is returned.}
 Arguments forwarded to the corresponding functions that create the elements.}
 }
 \value{
-String.
+The Markdown link to the file, as a string.
 }
 \description{
 The file is automatically named by a hash of the object, removing the need

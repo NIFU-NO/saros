@@ -62,7 +62,7 @@ testthat::test_that("the dep label suffix and the caption carry the sample N", {
   )
   testthat::expect_equal(
     unique(as.character(p$data$.variable_label)),
-    "Bejing (N = 300)"
+    "Beijing (N = 300)"
   )
   testthat::expect_equal(as.character(n_range2(p)), "300")
   testthat::expect_equal(

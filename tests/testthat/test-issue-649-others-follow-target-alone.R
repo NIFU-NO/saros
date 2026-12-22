@@ -26,7 +26,7 @@ crowd_tables <- function(data, crowd, ...) {
   )
 }
 
-# b_1, b_2 and b_3 are labelled by city: Bejing, Brussels and Budapest
+# b_1, b_2 and b_3 are labelled by city: Beijing, Brussels and Budapest
 cities <- function(tbl) {
   sort(sub(".* - ", "", as.character(tbl[[".variable_label"]])))
 }
@@ -37,12 +37,12 @@ testthat::test_that("the others alone leave out what the target cannot show", {
   # Positive control: the target cannot show Brussels, and the others have
   # answers to it
   target <- crowd_tables(data, "target")
-  testthat::expect_equal(cities(target$Target), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(target$Target), c("Beijing", "Budapest"))
   testthat::expect_gt(sum(!is.na(data$b_2[data$f_uni != "Uni of A"])), 100)
 
   others <- crowd_tables(data, "others")
   testthat::expect_named(others, "Others")
-  testthat::expect_equal(cities(others$Others), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(others$Others), c("Beijing", "Budapest"))
 
   # The same as when the target is asked for too
   both <- crowd_tables(data, c("target", "others"))
@@ -52,10 +52,10 @@ testthat::test_that("the others alone leave out what the target cannot show", {
 testthat::test_that("the others and all together no longer give the target away", {
   out <- crowd_tables(mesos_data(), c("others", "all"))
   testthat::expect_named(out, c("Others", "All"))
-  testthat::expect_equal(cities(out$Others), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$Others), c("Beijing", "Budapest"))
   # all follows the target only when asked to, as before; without the others'
   # Brussels there is nothing to subtract it from
-  testthat::expect_equal(cities(out$All), c("Bejing", "Brussels", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Brussels", "Budapest"))
 })
 
 testthat::test_that("a target hidden altogether hides the others asked for alone", {
@@ -77,10 +77,10 @@ testthat::test_that("a target hidden altogether hides the others asked for alone
 testthat::test_that("calls without the others are unchanged", {
   data <- mesos_data()
   out <- crowd_tables(data, "all")
-  testthat::expect_equal(cities(out$All), c("Bejing", "Brussels", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Brussels", "Budapest"))
   out <- crowd_tables(data, c("target", "all"))
-  testthat::expect_equal(cities(out$Target), c("Bejing", "Budapest"))
-  testthat::expect_equal(cities(out$All), c("Bejing", "Brussels", "Budapest"))
+  testthat::expect_equal(cities(out$Target), c("Beijing", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Brussels", "Budapest"))
 })
 
 testthat::test_that("hide_for_all_crowds_if_hidden_for_crowd = 'target' now applies without the target too", {
@@ -91,7 +91,7 @@ testthat::test_that("hide_for_all_crowds_if_hidden_for_crowd = 'target' now appl
     c("others", "all"),
     hide_for_all_crowds_if_hidden_for_crowd = "target"
   )
-  testthat::expect_equal(cities(out$All), c("Bejing", "Budapest"))
+  testthat::expect_equal(cities(out$All), c("Beijing", "Budapest"))
 })
 
 testthat::test_that("hidden_note() names what the others leave out", {
