@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,18 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.6/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.7/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.7" id="saros-167">saros 1.6.7<a class="anchor" aria-label="anchor" href="#saros-167"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-7">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-7"></a></h3>
+<ul><li>
+<code>makeme(type = "sigtest_table_html")</code> no longer stops when a numeric or ordered <code>dep</code> has a missing answer. With <code>showNA = "ifany"</code>, the default, or <code>"always"</code>, the statistics did not skip missing answers, and the call stopped with <code>Can't compute column `iqr`</code> and <code>missing values and NaN's not allowed if 'na.rm' is FALSE</code>. The statistics now skip missing answers, as they did with <code>showNA = "never"</code>, and <code>n_miss</code> counts them. <code>showNA</code> still decides whether the respondents with a missing <code>indep</code> are shown as a group of their own. Calls that ran before give the same output, apart from the change below (<a href="https://github.com/NIFU-NO/saros/issues/734" class="external-link">#734</a>)</li>
+<li>The minimum and maximum of a group whose answers are all missing are now <code>NA</code> in <code>sigtest_table_html</code>, <code>int_table_html</code> and <code>int_plot_html</code>. They were <code>Inf</code> and <code>-Inf</code>, and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min()</a></code> and <code><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max()</a></code> warned. Only such groups change (<a href="https://github.com/NIFU-NO/saros/issues/734" class="external-link">#734</a>)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.6" id="saros-166">saros 1.6.6<a class="anchor" aria-label="anchor" href="#saros-166"></a></h2>
 <div class="section level3">
