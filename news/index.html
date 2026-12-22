@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,17 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.8/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.9/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.9" id="saros-169">saros 1.6.9<a class="anchor" aria-label="anchor" href="#saros-169"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-9">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-9"></a></h3>
+<ul><li>
+<code>"int_plot_docx"</code> is no longer one of the choices of <code>type</code> in <code><a href="../reference/makeme.html">makeme()</a></code>. It never had a method, and <code>makeme(type = "int_plot_docx")</code> stopped with an error that read as if a package were missing. It still stops, as it did, but the error for a type that has no method, <code>"int_plot_docx"</code> or any other, now names the types there are and says how to add one of your own. Calls that ran before give the same output (<a href="https://github.com/NIFU-NO/saros/issues/717" class="external-link">#717</a>)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.8" id="saros-168">saros 1.6.8<a class="anchor" aria-label="anchor" href="#saros-168"></a></h2>
 <div class="section level3">
