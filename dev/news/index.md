@@ -239,6 +239,31 @@ behave differently is listed here as it lands.
   method of your own, for a `type` of your own, gets `NULL` for a column
   of `data` that no argument names. The built-in types do not read such
   columns, and saros.base defines no methods.
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has the argument `docx_path` in place of `path` and
+  `docx_return_object`, which now stop with an error that says how to
+  rewrite the call
+  ([\#735](https://github.com/NIFU-NO/saros/issues/735)). `path` was
+  ignored without a message unless `docx_return_object = FALSE` was also
+  given, and `docx_return_object`, `TRUE` by default, returned the chart
+  or table, while `FALSE` returned an officer document. With
+  `docx_path = NULL`, the default, the Word types return the chart or
+  table, as before. With a path, they also write it to a Word document
+  there, made from `docx_template`, and return the chart or table
+  invisibly. With several crowds, each crowd gets a document of its own,
+  such as `report_target.docx` and `report_others.docx` for
+  `docx_path = "report.docx"`, where `path` wrote every crowd to the
+  same file and kept only the last. **What changes for code written for
+  1.x:** a call with `path` or `docx_return_object`, or after a
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  that sets either, stops. Drop `docx_return_object = TRUE`, and write
+  `docx_path = "x.docx"` for
+  `path = "x.docx", docx_return_object = FALSE`. An officer document in
+  memory, which `docx_return_object = FALSE` without `path` gave, is no
+  longer returned: put the chart or table in a document with
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  or officer, e.g. `officer::body_add_chart()`. A call that writes a
+  file returns the chart or table, not the path of the file.
 
 ### New Features
 

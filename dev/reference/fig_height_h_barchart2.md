@@ -169,7 +169,7 @@ fig_height_h_barchart2(makeme(data = ex_survey, dep = b_1:b_2, indep = x1_sex))
 # With mschart (cat_plot_docx)
 fig_height_h_barchart2(
   makeme(data = ex_survey, dep = b_1:b_2,
-         type = "cat_plot_docx", docx_return_object = TRUE)
+         type = "cat_plot_docx")
 )
 #> [1] 2
 ```

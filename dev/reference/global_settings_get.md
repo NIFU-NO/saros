@@ -432,13 +432,10 @@ global_settings_get()
 #> $font_family
 #> [1] "sans"
 #> 
-#> $path
-#> NULL
-#> 
 #> $docx_template
 #> NULL
 #> 
-#> $docx_return_object
-#> [1] TRUE
+#> $docx_path
+#> NULL
 #> 
 ```

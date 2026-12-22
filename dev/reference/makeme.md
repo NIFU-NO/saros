@@ -124,9 +124,8 @@ makeme(
   strip_font_size = 6,
   legend_font_size = 6,
   font_family = "sans",
-  path = NULL,
   docx_template = NULL,
-  docx_return_object = TRUE
+  docx_path = NULL
 )
 ```
 
@@ -1268,14 +1267,6 @@ makeme(
 
   Word font family. See officer::fp_text.
 
-- path:
-
-  *Output path for DOCX*
-
-  `scalar<character>` // *default:* `NULL` (`optional`)
-
-  Path to save docx-output.
-
 - docx_template:
 
   *Filename or rdocx object*
@@ -1285,15 +1276,25 @@ makeme(
   Can be either a valid character path to a reference Word file, or an
   existing rdocx-object in memory.
 
-- docx_return_object:
+- docx_path:
 
-  *Return underlying object instead of rdocx*
+  *Word document to write*
 
-  `scalar<logical>` // *default:* `TRUE` (`optional`)
+  `scalar<character>` // *default:* `NULL` (`optional`)
 
-  For DOCX output types: if TRUE, return the underlying object (mschart
-  for plots, a ggplot2 figure for `"int_plot_docx"`, data.frame for
-  tables) instead of embedding it in an rdocx document.
+  For the Word types: with `NULL`, the chart or table is returned, an
+  mschart object for `"cat_plot_docx"`, a ggplot2 figure for
+  `"int_plot_docx"` and a data frame for the tables, to be put in a
+  document with
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  or officer. With a path, it is also written to a Word document there,
+  made from `docx_template`, and returned invisibly. With several
+  crowds, each gets a document of its own, named after the crowd, such
+  as `report_target.docx` for `docx_path = "report.docx"`. The other
+  types do not use it.
+
+  Until saros 2.0.0 this was done by `path` and `docx_return_object`,
+  which now stop with an error.
 
 ## Value
 

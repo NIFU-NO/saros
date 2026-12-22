@@ -21,7 +21,7 @@ crowd_plots_as_officer(plot_list, extract_metadata = TRUE)
 
   A named list of mschart objects or ggplot2 figures. Names become
   section labels. Typically created with:
-  `makeme(crowd = c("target", "others"), type = "cat_plot_docx", docx_return_object = TRUE)`.
+  `makeme(crowd = c("target", "others"), type = "cat_plot_docx")`.
 
 - extract_metadata:
 
@@ -53,7 +53,7 @@ build Word documents.
 **Typical Workflow:**
 
 1.  Generate mschart objects with
-    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`
+    `makeme(..., type = "cat_plot_docx", crowd = ...)`
 
 2.  Pass the list to `crowd_plots_as_officer()` for validation and
     structuring
@@ -95,8 +95,7 @@ plots <- makeme(
   crowd = c("target", "others"),
   mesos_var = "f_uni",
   mesos_group = "Uni of A",
-  type = "cat_plot_docx",
-  docx_return_object = TRUE
+  type = "cat_plot_docx"
 )
 
 # Prepare for officer assembly

@@ -81,7 +81,7 @@ and go into the document as pictures, with <code><a href="https://davidgohel.git
 <dl><dt id="arg-plot-list">plot_list<a class="anchor" aria-label="anchor" href="#arg-plot-list"></a></dt>
 <dd><p>A named list of mschart objects or ggplot2 figures. Names
 become section labels. Typically created with:
-<code>makeme(crowd = c("target", "others"), type = "cat_plot_docx", docx_return_object = TRUE)</code>.</p></dd>
+<code>makeme(crowd = c("target", "others"), type = "cat_plot_docx")</code>.</p></dd>
 
 
 <dt id="arg-extract-metadata">extract_metadata<a class="anchor" aria-label="anchor" href="#arg-extract-metadata"></a></dt>
@@ -103,7 +103,7 @@ including plot names, dep_label_prefix, and other attributes; <code>NULL</code> 
 Unlike <code><a href="crowd_plots_as_tabset.html">crowd_plots_as_tabset()</a></code> which generates Quarto markdown directly,
 this function returns a structured R object that can be used programmatically
 with officer to build Word documents.</p>
-<p><strong>Typical Workflow:</strong></p><ol><li><p>Generate mschart objects with <code>makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)</code></p></li>
+<p><strong>Typical Workflow:</strong></p><ol><li><p>Generate mschart objects with <code>makeme(..., type = "cat_plot_docx", crowd = ...)</code></p></li>
 <li><p>Pass the list to <code>crowd_plots_as_officer()</code> for validation and structuring</p></li>
 <li><p>Use the returned object to insert plots into a Word document via officer</p></li>
 </ol><p><strong>Metadata Extraction:</strong>
@@ -130,8 +130,7 @@ When <code>extract_metadata = TRUE</code>, the function extracts:</p><ul><li><p>
 <span class="r-in"><span>  crowd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"target"</span>, <span class="st">"others"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  mesos_var <span class="op">=</span> <span class="st">"f_uni"</span>,</span></span>
 <span class="r-in"><span>  mesos_group <span class="op">=</span> <span class="st">"Uni of A"</span>,</span></span>
-<span class="r-in"><span>  type <span class="op">=</span> <span class="st">"cat_plot_docx"</span>,</span></span>
-<span class="r-in"><span>  docx_return_object <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span>  type <span class="op">=</span> <span class="st">"cat_plot_docx"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Prepare for officer assembly</span></span></span>

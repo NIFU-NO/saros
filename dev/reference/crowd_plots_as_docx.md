@@ -29,9 +29,8 @@ crowd_plots_as_docx(
   Either:
 
   - A named list of mschart objects (from
-    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)`) or
-    of ggplot2 figures (from `type = "int_plot_docx"`), which are
-    inserted as pictures
+    `makeme(..., type = "cat_plot_docx")`) or of ggplot2 figures (from
+    `type = "int_plot_docx"`), which are inserted as pictures
 
   - A `saros_officer_plots` object (from
     [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md))
@@ -105,8 +104,8 @@ documents from saros plots, ideal for Quarto workflows where you want:
 **Typical Workflow:**
 
 1.  Generate mschart objects with
-    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`,
-    or box plots with `type = "int_plot_docx"`
+    `makeme(..., type = "cat_plot_docx", crowd = ...)`, or box plots
+    with `type = "int_plot_docx"`
 
 2.  Call `crowd_plots_as_docx(plots, path = "report.docx")` to write the
     file
@@ -145,8 +144,7 @@ plots <- makeme(
   crowd = c("target", "others"),
   mesos_var = "f_uni",
   mesos_group = "Uni of A",
-  type = "cat_plot_docx",
-  docx_return_object = TRUE
+  type = "cat_plot_docx"
 )
 
 # Write directly to a Word file

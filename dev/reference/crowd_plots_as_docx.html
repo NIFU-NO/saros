@@ -86,7 +86,7 @@ all officer boilerplate internally.</p>
 
 
 <dl><dt id="arg-plot-list">plot_list<a class="anchor" aria-label="anchor" href="#arg-plot-list"></a></dt>
-<dd><p>Either:</p><ul><li><p>A named list of mschart objects (from <code>makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)</code>)
+<dd><p>Either:</p><ul><li><p>A named list of mschart objects (from <code>makeme(..., type = "cat_plot_docx")</code>)
 or of ggplot2 figures (from <code>type = "int_plot_docx"</code>), which are inserted as pictures</p></li>
 <li><p>A <code>saros_officer_plots</code> object (from <code><a href="crowd_plots_as_officer.html">crowd_plots_as_officer()</a></code>)</p></li>
 </ul></dd>
@@ -142,7 +142,7 @@ Ignored if <code>plot_list</code> is already a <code>saros_officer_plots</code> 
 from saros plots, ideal for Quarto workflows where you want:</p><ul><li><p><strong>One QMD file → One DOCX file</strong> (no chapter merging)</p></li>
 <li><p><strong>Minimal code in .qmd chunks</strong> (just <code><a href="makeme.html">makeme()</a></code> + <code>crowd_plots_as_docx()</code>)</p></li>
 <li><p><strong>Automatic layout handling</strong> (page dimensions, chart sizing, heading styles)</p></li>
-</ul><p><strong>Typical Workflow:</strong></p><ol><li><p>Generate mschart objects with <code>makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)</code>,
+</ul><p><strong>Typical Workflow:</strong></p><ol><li><p>Generate mschart objects with <code>makeme(..., type = "cat_plot_docx", crowd = ...)</code>,
 or box plots with <code>type = "int_plot_docx"</code></p></li>
 <li><p>Call <code>crowd_plots_as_docx(plots, path = "report.docx")</code> to write the file</p></li>
 </ol><p><strong>Empty Plot Lists:</strong>
@@ -169,8 +169,7 @@ If <code>plot_list</code> contains no valid mschart objects or ggplot2 figures, 
 <span class="r-in"><span>  crowd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"target"</span>, <span class="st">"others"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  mesos_var <span class="op">=</span> <span class="st">"f_uni"</span>,</span></span>
 <span class="r-in"><span>  mesos_group <span class="op">=</span> <span class="st">"Uni of A"</span>,</span></span>
-<span class="r-in"><span>  type <span class="op">=</span> <span class="st">"cat_plot_docx"</span>,</span></span>
-<span class="r-in"><span>  docx_return_object <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span>  type <span class="op">=</span> <span class="st">"cat_plot_docx"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Write directly to a Word file</span></span></span>

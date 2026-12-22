@@ -44,6 +44,7 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_cycles.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_dep_lists.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_quarto_website_index.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/check_removed_docx_args.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_side_columns.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/check_themes.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/choose_dep.html</loc></url>
@@ -77,6 +78,8 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/detect_ghostscript.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/detect_variable_types.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/determine_variable_basis.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/docx_crowd_path.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/docx_output.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/dot-n_rng2_impl.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/download_data.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/drop_previous_cycle.html</loc></url>
