@@ -1,7 +1,40 @@
+# The kind of a variable, for the choice of test: integers are numbers too,
+# and an ordered factor is a factor with an order (#718)
+test_var_kind <- function(v) {
+  if (is.ordered(v)) {
+    "ordered"
+  } else if (is.factor(v)) {
+    "factor"
+  } else if (is.numeric(v)) {
+    "numeric"
+  } else {
+    class(v)[1]
+  }
+}
+
+# Spearman's rank correlation, of the level codes for an ordered factor.
+# cor.test() takes no factor, and the p-value of an ordered factor was always
+# NA (#718). Survey answers have ties, for which no exact p-value exists:
+# then the normal approximation, without cor.test()'s warning.
+spearman_p_value <- function(y, x) {
+  ok <- !is.na(y) & !is.na(x)
+  y <- as.numeric(y[ok])
+  x <- as.numeric(x[ok])
+  ties <- anyDuplicated(y) > 0 || anyDuplicated(x) > 0
+  stats::cor.test(
+    y,
+    x,
+    method = "spearman",
+    exact = if (ties) FALSE
+  )$p.value
+}
+
 find_test2 <- function(y, x = NULL) {
   # Determine the type of the vectors
   y_type <- class(y)[1]
   x_type <- class(x)[1]
+  y_kind <- test_var_kind(y)
+  x_kind <- if (!is.null(x)) test_var_kind(x)
 
   # Initialize dataframe to store test results
   result <- data.frame(
@@ -12,7 +45,7 @@ find_test2 <- function(y, x = NULL) {
   )
 
   if (is.null(x)) {
-    if (y_type == "numeric") {
+    if (y_kind == "numeric") {
       # One-sample t-test against mean of 0
       result$.p_value <-
         tryCatch(
@@ -22,7 +55,7 @@ find_test2 <- function(y, x = NULL) {
           error = function(e) NA_real_
         )
       result$.bi_test <- "One-sample t-test"
-    } else if (y_type == "factor") {
+    } else if (y_kind %in% c("factor", "ordered")) {
       # Chi-squared goodness-of-fit test for uniform distribution
       result$.p_value <-
         tryCatch(
@@ -34,8 +67,8 @@ find_test2 <- function(y, x = NULL) {
       result$.bi_test <- "Chi-squared Goodness-of-Fit Test"
     }
   } else {
-    # Select the test based on the type of y and x
-    if (y_type == "numeric" && x_type == "factor") {
+    # Select the test based on the kind of y and x
+    if (y_kind == "numeric" && x_kind == "factor") {
       # ANOVA
       result$.p_value <-
         tryCatch(
@@ -45,9 +78,9 @@ find_test2 <- function(y, x = NULL) {
           error = function(e) NA_real_
         )
       result$.bi_test <- "ANOVA"
-    } else if (y_type == "factor" && x_type == "numeric") {
-      # ANOVA (factor as response variable not typical, consider logistic regression)
-
+    } else if (y_kind == "factor" && x_kind == "numeric") {
+      # The numbers of `indep` by the categories of `dep`: the roles are
+      # swapped, and the name of the test says so (#718)
       result$.p_value <-
         tryCatch(
           expr = {
@@ -55,8 +88,8 @@ find_test2 <- function(y, x = NULL) {
           },
           error = function(e) NA_real_
         )
-      result$.bi_test <- "ANOVA"
-    } else if (y_type == "factor" && x_type == "factor") {
+      result$.bi_test <- "ANOVA (indep by dep)"
+    } else if (y_kind == "factor" && x_kind == "factor") {
       # Chi-squared test
 
       result$.p_value <-
@@ -74,23 +107,8 @@ find_test2 <- function(y, x = NULL) {
       # goodness-of-fit test, which compares one variable with given
       # proportions (#738)
       result$.bi_test <- "Chi-squared Test of Independence"
-    } else if (y_type == "numeric" && x_type == "numeric") {
-      # Correlation test
-
-      result$.p_value <-
-        tryCatch(
-          expr = {
-            stats::cor.test(y, x, use = "complete.obs")$p.value
-          },
-          error = function(e) NA_real_
-        )
-      result$.bi_test <- "Pearson Correlation"
-    } else if (
-      (y_type == "ordered" && x_type == "factor") ||
-        (y_type == "factor" && x_type == "ordered")
-    ) {
-      # Kruskal-Wallis chisq test
-
+    } else if (y_kind == "ordered" && x_kind == "factor") {
+      # Kruskal-Wallis test of the ordered answers by the groups
       result$.p_value <-
         tryCatch(
           expr = {
@@ -99,51 +117,26 @@ find_test2 <- function(y, x = NULL) {
           error = function(e) NA_real_
         )
       result$.bi_test <- "Kruskal-Wallis chisq"
-    } else if (y_type == "ordered" && x_type == "numeric") {
-      # Spearman's rank correlation test
-
+    } else if (y_kind == "factor" && x_kind == "ordered") {
+      # The ordered `indep` by the categories of `dep`. The test ranked the
+      # level codes of the unordered `dep` by the groups of `indep` (#718).
       result$.p_value <-
         tryCatch(
           expr = {
-            stats::cor.test(
-              y,
-              x,
-              method = "spearman",
-              use = "complete.obs"
-            )$p.value
+            stats::kruskal.test(x ~ y)$p.value
           },
           error = function(e) NA_real_
         )
-      result$.bi_test <- "Spearman Rank Correlation"
-    } else if (y_type == "numeric" && x_type == "ordered") {
-      # Spearman's rank correlation test
-
+      result$.bi_test <- "Kruskal-Wallis chisq (indep by dep)"
+    } else if (
+      y_kind %in% c("numeric", "ordered") &&
+        x_kind %in% c("numeric", "ordered")
+    ) {
+      # Spearman's rank correlation, also for two numeric variables: survey
+      # scales are often skewed and have few distinct values (#718)
       result$.p_value <-
         tryCatch(
-          expr = {
-            stats::cor.test(
-              x,
-              y,
-              method = "spearman",
-              use = "complete.obs"
-            )$p.value
-          },
-          error = function(e) NA_real_
-        )
-      result$.bi_test <- "Spearman Rank Correlation"
-    } else if (y_type == "ordered" && x_type == "ordered") {
-      # Spearman's rank correlation test
-
-      result$.p_value <-
-        tryCatch(
-          expr = {
-            stats::cor.test(
-              x,
-              y,
-              method = "spearman",
-              use = "complete.obs"
-            )$p.value
-          },
+          expr = spearman_p_value(y, x),
           error = function(e) NA_real_
         )
       result$.bi_test <- "Spearman Rank Correlation"

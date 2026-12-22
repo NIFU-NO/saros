@@ -17,17 +17,6 @@ test_that("a numeric dep by a numeric indep names both and points to #344", {
   }
 })
 
-test_that("sigtest_table_html with two numeric variables points to #718", {
-  err <- expect_error(
-    makeme(ex_survey, dep = c_1, indep = c_2, type = "sigtest_table_html"),
-    class = "rlang_error"
-  )
-  msg <- cli::ansi_strip(conditionMessage(err))
-  expect_match(msg, "cannot yet test a numeric `dep` against a numeric")
-  expect_match(msg, "`c_1` (numeric)", fixed = TRUE)
-  expect_match(msg, "issues/718", fixed = TRUE)
-})
-
 test_that("a categorical dep by a numeric or logical indep says indep must be categorical", {
   d <- ex_survey
   d$is_male <- d$x1_sex == "Males"
@@ -47,11 +36,11 @@ test_that("a categorical dep by a numeric or logical indep says indep must be ca
 })
 
 test_that("sigtest_table_html still runs a categorical dep by a numeric indep", {
-  # Its output is one row per value of `c_2` for now (#718), but it ran
-  # before #716 and must not stop.
+  # It ran before #716 and must not stop. Its output is one row since #718,
+  # which also tests two numeric variables.
   out <- makeme(ex_survey, dep = b_1, indep = c_2, type = "sigtest_table_html")
   expect_s3_class(out, "data.frame")
-  expect_true(all(out$.bi_test == "ANOVA"))
+  expect_equal(out$.bi_test, "ANOVA (indep by dep)")
 })
 
 test_that("a factor indep still works with a numeric dep", {
