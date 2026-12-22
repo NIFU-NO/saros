@@ -17,8 +17,9 @@ simple_descriptives_int_table <- function(
         n_valid = ~ sum(!is.na(.x)),
         n_miss = ~ sum(is.na(.x)),
         n = ~ dplyr::n(),
-        min = ~ min(.x, na.rm = na.rm),
-        max = ~ max(.x, na.rm = na.rm)
+        # NA for a group without values, not Inf with a warning (#734)
+        min = ~ if (all(is.na(.x))) NA_real_ else min(.x, na.rm = na.rm),
+        max = ~ if (all(is.na(.x))) NA_real_ else max(.x, na.rm = na.rm)
       ),
       .names = "{.fn}"
     ),
@@ -48,8 +49,12 @@ simple_descriptives <- function(
   table_wide = FALSE,
   n_categories_limit = Inf,
   x_levels = NULL,
-  label_separator = NULL
+  label_separator = NULL,
+  drop_na_group = na.rm
 ) {
+  # `na.rm` is for the statistics, `drop_na_group` for the rows without a
+  # group. sigtest_table_html keeps those rows when NA is shown, but its
+  # statistics still skip missing answers (#734).
   if (length(x_var) > 1) {
     cli::cli_abort("{.arg x_var} must be of length 1 or {.code NULL}.")
   }
@@ -82,7 +87,7 @@ simple_descriptives <- function(
       # Must stay below get_raw_labels() above: `[.data.frame` drops the plain
       # `label` attribute that labelled::var_label() sets on a bare vector.
       if (
-        isTRUE(na.rm) &&
+        isTRUE(drop_na_group) &&
           rlang::is_string(group_var) &&
           group_var %in% names(data)
       ) {

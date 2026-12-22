@@ -1,3 +1,9 @@
+# saros 1.6.7
+
+## Bug Fixes
+-   `makeme(type = "sigtest_table_html")` no longer stops when a numeric or ordered `dep` has a missing answer. With `showNA = "ifany"`, the default, or `"always"`, the statistics did not skip missing answers, and the call stopped with `` Can't compute column `iqr` `` and `missing values and NaN's not allowed if 'na.rm' is FALSE`. The statistics now skip missing answers, as they did with `showNA = "never"`, and `n_miss` counts them. `showNA` still decides whether the respondents with a missing `indep` are shown as a group of their own. Calls that ran before give the same output, apart from the change below (#734)
+-   The minimum and maximum of a group whose answers are all missing are now `NA` in `sigtest_table_html`, `int_table_html` and `int_plot_html`. They were `Inf` and `-Inf`, and `min()` and `max()` warned. Only such groups change (#734)
+
 # saros 1.6.6
 
 ## Bug Fixes
