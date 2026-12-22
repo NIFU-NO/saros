@@ -4,7 +4,10 @@
 \alias{validate_bool_rule}
 \title{Create boolean validation rule}
 \usage{
-validate_bool_rule()
+validate_bool_rule(null_allowed = FALSE)
+}
+\arguments{
+\item{null_allowed}{Whether NULL is an acceptable value (default FALSE)}
 }
 \description{
 Create boolean validation rule
