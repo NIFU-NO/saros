@@ -172,6 +172,11 @@ makeme(
   `"theme_table_html"` and `"theme_plot_html"` give one score for each
   theme of `themes`: see the section "Theme scores".
 
+  `"int_plot_docx"` is the figure of `"int_plot_html"`, box plots of the
+  numeric variables, for Word. Word's own charts, which
+  `"cat_plot_docx"` makes, would store every answer in the document, so
+  it is a picture.
+
   For a list of all registered types in your session, use
   [`get_makeme_types()`](https://nifu-no.github.io/saros/dev/reference/get_makeme_types.md).
 
@@ -1287,8 +1292,8 @@ makeme(
   `scalar<logical>` // *default:* `TRUE` (`optional`)
 
   For DOCX output types: if TRUE, return the underlying object (mschart
-  for plots, data.frame for tables) instead of embedding it in an rdocx
-  document.
+  for plots, a ggplot2 figure for `"int_plot_docx"`, data.frame for
+  tables) instead of embedding it in an rdocx document.
 
 ## Value
 

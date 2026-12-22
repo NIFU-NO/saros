@@ -1,9 +1,10 @@
 # Write Plots to Word Document (DOCX)
 
-High-level function to write a list of mschart plots directly to a Word
-document file, with optional section headings and chart labels.
-Simplifies the workflow for generating DOCX reports from
-Quarto/RMarkdown by handling all officer boilerplate internally.
+High-level function to write a list of mschart plots, or of ggplot2
+figures, directly to a Word document file, with optional section
+headings and chart labels. Simplifies the workflow for generating DOCX
+reports from Quarto/RMarkdown by handling all officer boilerplate
+internally.
 
 ## Usage
 
@@ -28,7 +29,9 @@ crowd_plots_as_docx(
   Either:
 
   - A named list of mschart objects (from
-    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)`)
+    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)`) or
+    of ggplot2 figures (from `type = "int_plot_docx"`), which are
+    inserted as pictures
 
   - A `saros_officer_plots` object (from
     [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md))
@@ -102,13 +105,14 @@ documents from saros plots, ideal for Quarto workflows where you want:
 **Typical Workflow:**
 
 1.  Generate mschart objects with
-    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`
+    `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`,
+    or box plots with `type = "int_plot_docx"`
 
 2.  Call `crowd_plots_as_docx(plots, path = "report.docx")` to write the
     file
 
-**Empty Plot Lists:** If `plot_list` contains no valid mschart objects,
-the function:
+**Empty Plot Lists:** If `plot_list` contains no valid mschart objects
+or ggplot2 figures, the function:
 
 - Issues a warning via
   [`cli::cli_warn()`](https://cli.r-lib.org/reference/cli_abort.html)

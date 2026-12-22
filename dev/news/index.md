@@ -221,6 +221,25 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- `makeme(type = "int_plot_docx")` now makes the figure of
+  `"int_plot_html"`, box plots of numeric variables, for Word
+  ([\#717](https://github.com/NIFU-NO/saros/issues/717)). It was a
+  choice of `type` without a method, and stopped with an error that read
+  as if a package were missing. The figure goes into the document as a
+  picture drawn by R. A box plot of Word’s own, as
+  [`mschart::ms_boxplotchart()`](https://ardata-fr.github.io/mschart/reference/ms_boxplotchart.html)
+  makes, would compute its boxes from the answers and store each of them
+  in the document. With `docx_return_object = TRUE`, the default, the
+  figure is returned as a ggplot2 object.
+  [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md)
+  and
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  now take these next to the charts of `"cat_plot_docx"`, and insert
+  them with
+  [`officer::body_add_gg()`](https://davidgohel.github.io/officer/reference/body_add_gg.html);
+  a ggplot2 figure in their list was skipped with a warning. The error
+  for a type without a method now names the types there are, and how to
+  add one of your own.
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has two new output types that sum up each theme in one number, for the
   first page of a report: `type = "theme_table_html"`, a table with the

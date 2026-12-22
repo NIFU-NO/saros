@@ -37,7 +37,9 @@ Suffix indicates output
   limited, for instance as vector graphics are converted to raster
   graphics for docx output. Hence, `saros` offers some types that
   outputs into MS Chart vector graphics. Note that this is experimental
-  and not actively developed.
+  and not actively developed. `"int_plot_docx"` is a picture of the
+  `"int_plot_html"` figure instead: Word's box plot would store every
+  answer in the document.
 
 - "pdf":
 
@@ -110,6 +112,6 @@ arguments to make_content, with the following exceptions:
 get_makeme_types()
 #>  [1] "cat_plot_docx"      "cat_plot_html"      "cat_table_docx"    
 #>  [4] "cat_table_html"     "chr_table_docx"     "chr_table_html"    
-#>  [7] "int_plot_html"      "int_table_html"     "sigtest_table_html"
-#> [10] "theme_plot_html"    "theme_table_html"  
+#>  [7] "int_plot_docx"      "int_plot_html"      "int_table_html"    
+#> [10] "sigtest_table_html" "theme_plot_html"    "theme_table_html"  
 ```

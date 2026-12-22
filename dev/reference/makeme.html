@@ -213,6 +213,9 @@ detect the appropriate type based on your dependent variables:</p><ul><li><p>Num
 <li><p>Factor/character variables → <code>"cat_plot_html"</code></p></li>
 </ul><p><code>"theme_table_html"</code> and <code>"theme_plot_html"</code> give one score for each
 theme of <code>themes</code>: see the section "Theme scores".</p>
+<p><code>"int_plot_docx"</code> is the figure of <code>"int_plot_html"</code>, box plots of the
+numeric variables, for Word. Word's own charts, which <code>"cat_plot_docx"</code>
+makes, would store every answer in the document, so it is a picture.</p>
 <p>For a list of all registered types in your session, use <code><a href="get_makeme_types.html">get_makeme_types()</a></code>.</p></dd>
 
 
@@ -1058,7 +1061,7 @@ legend text.</p></dd>
 <dt id="arg-docx-return-object">docx_return_object<a class="anchor" aria-label="anchor" href="#arg-docx-return-object"></a></dt>
 <dd><p><em>Return underlying object instead of rdocx</em></p>
 <p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>TRUE</code> (<code>optional</code>)</p>
-<p>For DOCX output types: if TRUE, return the underlying object (mschart for plots, data.frame for tables) instead of embedding it in an rdocx document.</p></dd>
+<p>For DOCX output types: if TRUE, return the underlying object (mschart for plots, a ggplot2 figure for <code>"int_plot_docx"</code>, data.frame for tables) instead of embedding it in an rdocx document.</p></dd>
 
 </dl></div>
     <div class="section level2">
