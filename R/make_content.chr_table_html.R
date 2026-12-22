@@ -3,8 +3,9 @@ make_content.chr_table_html <-
   function(...) {
     dots <- rlang::list2(...)
 
-    # For character tables, we work with raw data, not data_summary
-    data <- dots$data
+    # For character tables, we work with raw data, not data_summary. `[[` and
+    # not `$`: without `data`, `dots$data` matched `data_summary` (#756)
+    data <- dots[["data"]]
     dep <- dots$dep
     indeps <- dots$indep %||% character(0)
 
