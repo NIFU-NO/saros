@@ -571,6 +571,17 @@ behave differently is listed here as it lands.
   data.
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   always passes `data`, and its output is unchanged.
+- [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  for `cat_plot_docx` and `int_plot_docx` now returns an empty data
+  frame when there is nothing to draw, and with `docx_path` writes an
+  empty Word document, as the Word tables do
+  ([\#736](https://github.com/NIFU-NO/saros/issues/736)).
+  `cat_plot_docx` stopped with “missing value where TRUE/FALSE needed”
+  for a summary without rows, and `int_plot_docx` with “argument `width`
+  should be a non-empty vector” for data without rows.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns an empty data frame before it gets that far, so its output is
+  unchanged.
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   no longer writes a hide log when `hide_log_columns` is set without
   `hide_log`. While a document was rendered,

@@ -89,8 +89,10 @@ useful for error messages, etc.</p></dd>
     <p>The returned object class depends on the type.
 <code>type="*_table_html"</code> always returns a <code>tibble</code>.
 <code>type="*_plot_html"</code> always returns a <code>ggplot</code>.
-<code>type="*_docx"</code> always returns a <code>rdocx</code> object if <code>path=NULL</code>,
-or has side-effect of writing docx file to disk if <code>path</code> is set.</p>
+<code>type="*_docx"</code> returns an mschart object for <code>"cat_plot_docx"</code>, a
+<code>ggplot</code> for <code>"int_plot_docx"</code> and a data frame for the tables, or an
+empty data frame when there is nothing to show. With <code>docx_path</code>, it is
+also written to a Word document there.</p>
     </div>
 
     <div class="section level2">
