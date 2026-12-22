@@ -1476,12 +1476,12 @@ makeme(
   type = "sigtest_table_html"
 )
 #>   Var 1    Var 2                         .bi_test .p_value .variable_name_Males
-#> 1   b_1   x1_sex Chi-squared Goodness-of-Fit Test    0.728                  b_1
-#> 2   b_1 x2_human Chi-squared Goodness-of-Fit Test    0.536                 <NA>
-#> 3   b_2   x1_sex Chi-squared Goodness-of-Fit Test    0.447                  b_2
-#> 4   b_2 x2_human Chi-squared Goodness-of-Fit Test    0.955                 <NA>
-#> 5   b_3   x1_sex Chi-squared Goodness-of-Fit Test    0.850                  b_3
-#> 6   b_3 x2_human Chi-squared Goodness-of-Fit Test    0.260                 <NA>
+#> 1   b_1   x1_sex Chi-squared Test of Independence    0.728                  b_1
+#> 2   b_1 x2_human Chi-squared Test of Independence    0.536                 <NA>
+#> 3   b_2   x1_sex Chi-squared Test of Independence    0.447                  b_2
+#> 4   b_2 x2_human Chi-squared Test of Independence    0.955                 <NA>
+#> 5   b_3   x1_sex Chi-squared Test of Independence    0.850                  b_3
+#> 6   b_3 x2_human Chi-squared Test of Independence    0.260                 <NA>
 #>   .variable_name_Females n_valid_Males n_valid_Females n_Males n_Females
 #> 1                    b_1           151             149     151       149
 #> 2                   <NA>            NA              NA      NA        NA

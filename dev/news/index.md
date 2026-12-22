@@ -409,6 +409,15 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- `makeme(type = "sigtest_table_html")` now names the test of a
+  categorical `dep` against a categorical `indep` “Chi-squared Test of
+  Independence” in the `.bi_test` column. It was “Chi-squared
+  Goodness-of-Fit Test”, but the test is Pearson’s chi-squared test of
+  independence on the cross-table; its p-value is unchanged. Without
+  `indep`, the test of one variable against equal proportions is a
+  goodness-of-fit test and keeps that name. Code that looks for the old
+  name in `.bi_test` must use the new one
+  ([\#738](https://github.com/NIFU-NO/saros/issues/738))
 - `makeme(type = "sigtest_table_html")` no longer stops when a numeric
   or ordered `dep` has a missing answer. With `showNA = "ifany"`, the
   default, or `"always"`, the statistics did not skip missing answers,
