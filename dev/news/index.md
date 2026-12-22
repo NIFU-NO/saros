@@ -191,6 +191,33 @@ behave differently is listed here as it lands.
   questions of the data rather than the last. `descend = TRUE` gives the
   1.x order. Calls that sort by a value, and calls that set `descend`,
   are unchanged.
+- `makeme(type = "sigtest_table_html")` now tests two numeric variables,
+  and a numeric `indep` gives one row
+  ([\#718](https://github.com/NIFU-NO/saros/issues/718)). A numeric
+  `dep` by a numeric `indep`, as in
+  `makeme(ex_survey, dep = c_1, indep = c_2, type = "sigtest_table_html")`,
+  stopped. It now gets Spearman’s rank correlation, since survey scales
+  are often skewed and have few distinct values. A categorical `dep` by
+  a numeric `indep` gave a row for each value of the `indep`, all with
+  the same p-value and with the descriptives grouped by that value. It
+  now gives one row, with the columns of the `dep` as without `indep`.
+  Both get the column `n_pairs`, the number of respondents who answered
+  both, which the test uses. Other tests were fixed on the way. An
+  ordered factor with a number or with another ordered factor got
+  Spearman’s correlation, but its p-value was always `NA`. An integer
+  variable got no test. An ordered factor without `indep` got no test,
+  and now gets the goodness-of-fit test of a factor. A factor `dep` by
+  an ordered `indep` ranked the codes of the unordered `dep`, and now
+  ranks the ordered `indep`. Where the roles are swapped, so that the
+  `indep` is tested across the categories of the `dep`, the test is
+  named “ANOVA (indep by dep)” or “Kruskal-Wallis chisq (indep by dep)”.
+  **What changes for code written for 1.x:** a categorical `dep` by a
+  numeric `indep` gives one row instead of one for each value, without
+  the column of the `indep`, and its `.bi_test` is “ANOVA (indep by
+  dep)” instead of “ANOVA”. A factor `dep` by an ordered `indep` gets
+  another p-value, and “Kruskal-Wallis chisq (indep by dep)”. Ordered
+  and integer variables get a test and a p-value where `.bi_test` or
+  `.p_value` was `NA`. Other calls give the same output.
 
 ### New Features
 

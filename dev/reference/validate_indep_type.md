@@ -3,8 +3,8 @@
 The tables and plots group the dependent variables by the categories of
 `indep`, so `indep` must be a factor, an ordered factor or a character
 vector. `sigtest_table_html` runs a test for each pair instead, and
-takes other classes too, except a numeric `indep` with a numeric `dep`
-(#718).
+takes other classes too: two numeric variables get Spearman's rank
+correlation (#718).
 
 ## Usage
 
