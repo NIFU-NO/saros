@@ -1,3 +1,9 @@
+# saros 1.6.8
+
+## Bug Fixes
+-   `makeme()` no longer stops when `indep` is an ordered factor and `totals = TRUE`, as in `makeme(d, dep = b_1:b_2, indep = ord, totals = TRUE)` where `d$ord` is `factor(d$x1_sex, ordered = TRUE)`. Every categorical type stopped with `` Can't combine `..1$ord` <ordered<...>> and `..2$ord` <ordered<...>> ``: the rows copied into the total group had the levels of the groups and of the total, the other rows only those of the groups. Both now have the levels of the groups in their order, then the total, and the output is that of an unordered `indep` except that the groups keep their order (#733)
+-   `makeme(type = "sigtest_table_html")` now names the test of a categorical `dep` against a categorical `indep` "Chi-squared Test of Independence" in the `.bi_test` column. It was "Chi-squared Goodness-of-Fit Test", but the test is Pearson's chi-squared test of independence on the cross-table; its p-value is unchanged. Without `indep`, the test of one variable against equal proportions is a goodness-of-fit test and keeps that name. Code that looks for the old name in `.bi_test` must use the new one (#738)
+
 # saros 1.6.7
 
 ## Bug Fixes

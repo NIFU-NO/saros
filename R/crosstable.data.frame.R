@@ -37,11 +37,19 @@ crosstable_add_totals <- function(data, indep, translations) {
       length(levels(data_duplicate[[indep_var]]))
     )
 
+    # Ordered factors combine only when their levels are the same: the rows
+    # and their copies both get the levels of the groups, then the total.
+    # Before, only the copies had them, so bind_rows() stopped (#733).
     if (is.ordered(data[[indep_var]])) {
-      levels(data_duplicate[[indep_var]]) <- c(
-        levels(data[[indep_var]]),
-        levels(data_duplicate[[indep_var]])
+      lvls <- unique(c(levels(data[[indep_var]]), translations$by_total))
+      levels(data[[indep_var]]) <- lvls
+      total_copy <- data_duplicate[[indep_var]]
+      data_duplicate[[indep_var]] <- factor(
+        as.character(total_copy),
+        levels = lvls,
+        ordered = TRUE
       )
+      attr(data_duplicate[[indep_var]], "label") <- attr(total_copy, "label")
     }
 
     data <- dplyr::bind_rows(data, data_duplicate)
