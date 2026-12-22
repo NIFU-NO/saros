@@ -449,6 +449,14 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  no longer writes a hide log when `hide_log_columns` is set without
+  `hide_log`. While a document was rendered,
+  `makeme(hide_log_columns = list(cycle = "2025"))` wrote the log to a
+  folder named after the value, `2025/` in the Quarto project:
+  `hide_log` was not set, and `args$hide_log` matched `hide_log_columns`
+  by partial matching. The log is now written only when `hide_log` is
+  set ([\#753](https://github.com/NIFU-NO/saros/issues/753))
 - `makeme(type = "sigtest_table_html")` now names the test of a
   categorical `dep` against a categorical `indep` “Chi-squared Test of
   Independence” in the `.bi_test` column. It was “Chi-squared
