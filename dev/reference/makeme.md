@@ -1625,12 +1625,12 @@ makeme(
   type = "cat_table_html",
   translations = list(table_heading_N = "N")
 )
-#> # A tibble: 3 × 6
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)`     N
-#>   <ord>           <chr>            <chr>       <chr>       <chr>    <int>
-#> 1 Budapest        46               46          8           ""         300
-#> 2 Brussels        48               42          10          ""         300
-#> 3 Bejing          43               48          9           ""         300
+#> # A tibble: 3 × 5
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)`     N
+#>   <ord>           <chr>            <chr>       <chr>       <int>
+#> 1 Budapest        46               46          8             300
+#> 2 Brussels        48               42          10            300
+#> 3 Bejing          43               48          9             300
 
 # \donttest{
 # Columns beside the bars: the mean of Uni of A and the mean of everyone.
@@ -1745,22 +1745,22 @@ makeme(
   dep_first_n = 2
 )
 #> $Target
-#> # A tibble: 2 × 7
+#> # A tibble: 2 × 6
 #>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
 #>   <fct>           <chr>                   <chr>                  
 #> 1 Green Party     21                      33                     
 #> 2 Red Party       21                      32                     
-#> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
-#> #   `NA (%)` <chr>, `Total (N)` <int>
+#> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
+#> #   `Total (N)` <int>
 #> 
 #> $All
-#> # A tibble: 2 × 7
+#> # A tibble: 2 × 6
 #>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
 #>   <fct>           <chr>                   <chr>                  
 #> 1 Green Party     20                      23                     
 #> 2 Red Party       18                      25                     
-#> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
-#> #   `NA (%)` <chr>, `Total (N)` <int>
+#> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
+#> #   `Total (N)` <int>
 #> 
 
 # Hide a question whose answers come from too few units, here the study
@@ -1781,11 +1781,11 @@ makeme(
   hide_coverage_unit_var = "programme",
   hide_for_crowd_if_units_below = 2
 )
-#> # A tibble: 2 × 6
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>       <chr>          <int>
-#> 1 Brussels        47               45          8           ""                66
-#> 2 Bejing          48               48          3           ""                66
+#> # A tibble: 2 × 5
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>           <chr>            <chr>       <chr>             <int>
+#> 1 Brussels        47               45          8                    66
+#> 2 Bejing          48               48          3                    66
 # Or from too small a share of the units, counting the programmes
 # without respondents: Uni of A has five
 n_programmes <- data.frame(
@@ -1803,11 +1803,11 @@ makeme(
   hide_coverage_units = n_programmes,
   hide_for_crowd_if_unit_coverage_below = 0.5
 )
-#> # A tibble: 2 × 6
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>       <chr>          <int>
-#> 1 Brussels        47               45          8           ""                66
-#> 2 Bejing          48               48          3           ""                66
+#> # A tibble: 2 × 5
+#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>           <chr>            <chr>       <chr>             <int>
+#> 1 Brussels        47               45          8                    66
+#> 2 Bejing          48               48          3                    66
 
 # A log of the questions that the hide rules hide, here b_1, which needs
 # 100 answers (the others 10) and has 66 at Uni of A. The log is written
@@ -1847,15 +1847,14 @@ if (requireNamespace("srvyr", quietly = TRUE)) {
     type = "cat_table_html"
   )
 }
-#> # A tibble: 6 × 7
-#>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `NA (%)`
-#>   <ord>           <fct>   <chr>            <chr>       <chr>       <chr>   
-#> 1 Budapest        Males   48               47          5           ""      
-#> 2 Budapest        Females 44               48          8           ""      
-#> 3 Brussels        Males   52               39          10          ""      
-#> 4 Brussels        Females 46               46          8           ""      
-#> 5 Bejing          Males   45               44          11          ""      
-#> 6 Bejing          Females 42               50          8           ""      
-#> # ℹ 1 more variable: `Total (N)` <int>
+#> # A tibble: 6 × 6
+#>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
+#> 1 Budapest        Males   48               47          5                   151
+#> 2 Budapest        Females 44               48          8                   149
+#> 3 Brussels        Males   52               39          10                  151
+#> 4 Brussels        Females 46               46          8                   149
+#> 5 Bejing          Males   45               44          11                  151
+#> 6 Bejing          Females 42               50          8                   149
 # }
 ```

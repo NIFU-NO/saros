@@ -151,6 +151,15 @@ behave differently is listed here as it lands.
   now fails; `folder = NULL` and `file_prefix = NULL`, the defaults of
   [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md),
   still mean the working directory and no prefix.
+- With `showNA = "ifany"`, the default, `cat_table_html` and
+  `cat_table_docx` now have an `NA (%)` column only when an answer is
+  missing ([\#739](https://github.com/NIFU-NO/saros/issues/739)). The
+  column was there in every table, empty when no answer was missing, as
+  if `showNA` were `"always"`. **What changes for code written for
+  1.x:** a table of variables without missing answers has one column
+  fewer. Code that selects the `NA (%)` column by name, or the columns
+  after it by position, must allow for that; `showNA = "always"` keeps
+  the column.
 
 ### New Features
 
