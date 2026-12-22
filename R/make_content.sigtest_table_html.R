@@ -78,16 +78,25 @@ make_content.sigtest_table_html <-
               names(.x) == "x"
             ] <- dots$translations$sigtest_variable_header_2
 
+            # A numeric `indep` has no groups: the descriptives are those of
+            # `dep` without `indep`, and `n_pairs` is the number who answered
+            # both, which the test used. They were grouped by each value of
+            # `indep`, a row for each (#718).
+            x_is_numeric <- !is.null(x) && is.numeric(x)
+
             if (nrow(stat_result) >= 1) {
               .x[[".bi_test"]] <- stat_result$.bi_test
               .x[[".p_value"]] <- stat_result$.p_value
+              if (x_is_numeric) {
+                .x[["n_pairs"]] <- nrow(data2)
+              }
 
               .x <- cbind(
                 .x,
                 simple_descriptives(
                   data = data, # Not data2, because we want total n
                   y_var = y_var,
-                  x_var = x_var,
+                  x_var = if (!x_is_numeric) x_var,
                   # The statistics skip missing answers; showNA decides
                   # whether the group of a missing indep is shown. With
                   # na.rm = FALSE, IQR() stopped at a missing answer (#734).
@@ -95,7 +104,7 @@ make_content.sigtest_table_html <-
                   drop_na_group = dots$showNA %in% c("never"),
                   table_wide = dots$table_wide,
                   n_categories_limit = dots$n_categories_limit,
-                  x_levels = if (rlang::is_string(x_var)) {
+                  x_levels = if (rlang::is_string(x_var) && !x_is_numeric) {
                     indep_levels[[x_var]]
                   }
                 )

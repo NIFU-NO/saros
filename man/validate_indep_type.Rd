@@ -20,6 +20,7 @@ NULL (function used for side effects - validation errors)
 The tables and plots group the dependent variables by the categories of
 \code{indep}, so \code{indep} must be a factor, an ordered factor or a character
 vector. \code{sigtest_table_html} runs a test for each pair instead, and takes
-other classes too, except a numeric \code{indep} with a numeric \code{dep} (#718).
+other classes too: two numeric variables get Spearman's rank correlation
+(#718).
 }
 \keyword{internal}

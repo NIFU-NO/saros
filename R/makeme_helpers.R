@@ -274,7 +274,8 @@ validate_type_variable_compatibility <- function(type, dep_types, dep_names) {
 #' The tables and plots group the dependent variables by the categories of
 #' `indep`, so `indep` must be a factor, an ordered factor or a character
 #' vector. `sigtest_table_html` runs a test for each pair instead, and takes
-#' other classes too, except a numeric `indep` with a numeric `dep` (#718).
+#' other classes too: two numeric variables get Spearman's rank correlation
+#' (#718).
 #'
 #' @param type Character string of the requested output type
 #' @param variable_types List from [detect_variable_types()].
@@ -292,22 +293,13 @@ validate_indep_type <- function(type, variable_types, dep_names, indep_names) {
   numeric_classes <- c("integer", "numeric", "double")
   both_numeric <- all(variable_types$dep %in% numeric_classes) &&
     all(indep_types[bad] %in% numeric_classes)
-  is_sigtest <- identical(type, "sigtest_table_html")
-  if (is_sigtest && !both_numeric) {
+  if (identical(type, "sigtest_table_html")) {
     return(invisible(NULL))
   }
 
   dep_desc <- paste0("`", dep_names, "` (", variable_types$dep, ")")
   indep_desc <- paste0("`", indep_names, "` (", indep_types, ")")
   bad_indep <- indep_names[bad]
-  if (is_sigtest) {
-    cli::cli_abort(c(
-      "x" = "{.arg type} = {.val {type}} cannot yet test a numeric {.arg dep} against a numeric {.arg indep}.",
-      "i" = "{.arg dep}: {dep_desc}.",
-      "i" = "{.arg indep}: {indep_desc}.",
-      "i" = "See {.url https://github.com/NIFU-NO/saros/issues/718}."
-    ))
-  }
   if (both_numeric) {
     cli::cli_abort(c(
       "x" = "{.fn makeme} cannot yet show a numeric {.arg dep} by a numeric {.arg indep}.",
@@ -997,11 +989,24 @@ crowd_data_summary <- function(crowd, args, full_category_levels = NULL, ...) {
   # A numeric indep gave misleading errors further down (#716)
   validate_indep_type(args$type, variable_types, crowd$dep, crowd$indep)
 
+  # sigtest_table_html tests a numeric indep without groups, and reads the
+  # summary only for the order of the groups of an indep. A numeric indep is
+  # left out of it, which could not summarise a numeric dep by it (#718).
+  indep <- crowd$indep
+  if (identical(args$type, "sigtest_table_html") && length(indep) > 0) {
+    grouped <- !variable_types$indep %in% c("integer", "numeric", "double")
+    indep <- indep[grouped]
+    variable_types$indep <- variable_types$indep[grouped]
+    if (length(indep) == 0) {
+      indep <- NULL
+    }
+  }
+
   summary <- generate_data_summary(
     variable_types,
     crowd$data,
     crowd$dep,
-    crowd$indep,
+    indep,
     args,
     full_category_levels = full_category_levels,
     ...,
