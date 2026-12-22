@@ -427,6 +427,17 @@ behave differently is listed here as it lands.
   goodness-of-fit test and keeps that name. Code that looks for the old
   name in `.bi_test` must use the new one
   ([\#738](https://github.com/NIFU-NO/saros/issues/738))
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  no longer stops when `indep` is an ordered factor and `totals = TRUE`,
+  as in `makeme(d, dep = b_1:b_2, indep = ord, totals = TRUE)` where
+  `d$ord` is `factor(d$x1_sex, ordered = TRUE)`. Every categorical type
+  stopped with
+  `` Can't combine `..1$ord` <ordered<...>> and `..2$ord` <ordered<...>> ``:
+  the rows copied into the total group had the levels of the groups and
+  of the total, the other rows only those of the groups. Both now have
+  the levels of the groups in their order, then the total, and the
+  output is that of an unordered `indep` except that the groups keep
+  their order ([\#733](https://github.com/NIFU-NO/saros/issues/733))
 - `makeme(type = "sigtest_table_html")` no longer stops when a numeric
   or ordered `dep` has a missing answer. With `showNA = "ifany"`, the
   default, or `"always"`, the statistics did not skip missing answers,
