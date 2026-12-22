@@ -1206,12 +1206,17 @@ makeme(
 
 - plot_height:
 
-  *DOCX-setting*
+  *Height of a Word chart, in centimetres*
 
   `scalar<numeric>` // *default:* `15` (`optional`)
 
-  DOCX plots need a height, which currently cannot be set easily with a
-  Quarto chunk option.
+  The height in centimetres of the chart or figure that
+  `"cat_plot_docx"` and `"int_plot_docx"` write to `docx_path`. `NULL`
+  makes it the height of the text area of a page of `docx_template`. Its
+  width is always that of the text area. A chart that is returned
+  without `docx_path` has no size:
+  [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  sets it. Until saros 2.0.0 the height was taken in inches.
 
 - colour_palette:
 

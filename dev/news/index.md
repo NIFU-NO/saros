@@ -264,6 +264,26 @@ behave differently is listed here as it lands.
   [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
   or officer, e.g. `officer::body_add_chart()`. A call that writes a
   file returns the chart or table, not the path of the file.
+- `plot_height` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is now in centimetres, and `NULL` makes a Word chart as tall as the
+  text area of a page
+  ([\#758](https://github.com/NIFU-NO/saros/issues/758)). It was passed
+  on as inches, without a unit in
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  so the default, 15, made the chart or figure that `"cat_plot_docx"`
+  and `"int_plot_docx"` write to `docx_path` 38.1 cm tall, more than an
+  A4 or Letter page. With the same default it is now 15 cm. The width is
+  still that of the text area of `docx_template`, and a chart returned
+  without `docx_path` still has no size of its own. **What changes for
+  code written for 1.x:** a chart that
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  writes to a Word document is 2.54 times less tall for the same
+  `plot_height`. Multiply a height meant in inches by 2.54, or use
+  `plot_height = NULL` for the height of the page. (1.x wrote the
+  document with `path`, which since
+  [\#735](https://github.com/NIFU-NO/saros/issues/735) stops with an
+  error that points to `docx_path`.)
 
 ### New Features
 

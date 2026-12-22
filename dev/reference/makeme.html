@@ -1002,9 +1002,14 @@ other functions, to one language.</p></dd>
 
 
 <dt id="arg-plot-height">plot_height<a class="anchor" aria-label="anchor" href="#arg-plot-height"></a></dt>
-<dd><p><em>DOCX-setting</em></p>
+<dd><p><em>Height of a Word chart, in centimetres</em></p>
 <p><code>scalar&lt;numeric&gt;</code> // <em>default:</em> <code>15</code> (<code>optional</code>)</p>
-<p>DOCX plots need a height, which currently cannot be set easily with a Quarto chunk option.</p></dd>
+<p>The height in centimetres of the chart or figure that <code>"cat_plot_docx"</code>
+and <code>"int_plot_docx"</code> write to <code>docx_path</code>. <code>NULL</code> makes it the height of
+the text area of a page of <code>docx_template</code>. Its width is always that of
+the text area. A chart that is returned without <code>docx_path</code> has no size:
+<code><a href="crowd_plots_as_docx.html">crowd_plots_as_docx()</a></code> sets it. Until saros 2.0.0 the height was taken
+in inches.</p></dd>
 
 
 <dt id="arg-colour-palette">colour_palette<a class="anchor" aria-label="anchor" href="#arg-colour-palette"></a></dt>
