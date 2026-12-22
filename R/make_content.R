@@ -104,7 +104,11 @@ get_makeme_types <- function() {
 
 #' @export
 make_content.default <- function(type, ...) {
-  cli::cli_abort(
-    "Invalid make_content-type: {type}. Check that you have loaded the required packages/methods and registererd your custom method."
-  )
+  # The message named a missing package or method, also for a type that
+  # saros offered but never had, `"int_plot_docx"` (#717)
+  cli::cli_abort(c(
+    "Invalid make_content-type: {type}.",
+    "i" = "The types are {.or {.val {get_makeme_types()}}}.",
+    "i" = "For a type of your own, define or register the method {.code make_content.{type}()}."
+  ))
 }

@@ -538,7 +538,6 @@ makeme <-
       "int_table_html",
       "sigtest_table_html",
       "cat_plot_docx",
-      "int_plot_docx",
       "cat_table_docx",
       "chr_table_docx"
     ),
