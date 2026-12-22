@@ -1,3 +1,8 @@
+# saros 1.6.9
+
+## Bug Fixes
+-   `"int_plot_docx"` is no longer one of the choices of `type` in `makeme()`. It never had a method, and `makeme(type = "int_plot_docx")` stopped with an error that read as if a package were missing. It still stops, as it did, but the error for a type that has no method, `"int_plot_docx"` or any other, now names the types there are and says how to add one of your own. Calls that ran before give the same output (#717)
+
 # saros 1.6.8
 
 ## Bug Fixes
