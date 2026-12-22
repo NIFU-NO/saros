@@ -841,7 +841,8 @@ process_crowd_data <- function(
 #'
 #' @return `NULL` when the crowd has no data or no question to show, else a
 #'   list of
-#'   - `data`: the crowd's rows, without the omitted questions
+#'   - `data`: the crowd's rows, with the columns of [crowd_columns()]
+#'     that are not omitted questions
 #'   - `survey`: for survey data, the design of the same rows, else `NULL`
 #'   - `dep`, `indep`: the dependent and independent variables
 #'   - `crowd`: the crowd
@@ -892,10 +893,21 @@ crowd_subset <- function(
     }
   }
 
-  # Create subset data for this crowd
+  # Create subset data for this crowd, with the columns that the arguments
+  # name. Each crowd copied every column of the data that the hide rules
+  # kept, used or not (#745).
+  keep_cols <- setdiff(
+    crowd_columns(args, dep_crwd, indep_crwd),
+    omitted_vars_crwd
+  )
   subset_data <- dplyr::filter(
-    args$data[, !colnames(args$data) %in% omitted_vars_crwd, drop = FALSE],
+    args$data[, colnames(args$data) %in% keep_cols, drop = FALSE],
     keep_rows
+  )
+  # `.variable_position` is the column of a question in the data of makeme()
+  attr(subset_data, "saros_column_positions") <- stats::setNames(
+    match(colnames(subset_data), colnames(args$data)),
+    colnames(subset_data)
   )
   # The same rows of a survey design, which keeps the whole design for the
   # standard errors (#685). srvyr::filter() and not `[`, which drops the
@@ -947,6 +959,49 @@ crowd_subset <- function(
     indep = indep_crwd,
     crowd = crwd
   )
+}
+
+#' The Columns of a Crowd's Data
+#'
+#' The data of each crowd, which [make_content()] gets as `data`, holds the
+#' columns that the arguments of [makeme()] name and no others (#745).
+#'
+#' @param args List of makeme function arguments.
+#' @param dep,indep The dependent and independent variables of the crowd.
+#'
+#' @return A character vector of column names.
+#'
+#' @keywords internal
+crowd_columns <- function(args, dep, indep) {
+  unique(c(
+    dep,
+    indep,
+    args[["mesos_var"]],
+    args[["mesos_parent_var"]],
+    args[["cycle_var"]],
+    args[["hide_coverage_unit_var"]]
+  ))
+}
+
+#' The Columns of Variables in the Data of makeme()
+#'
+#' A crowd's data holds only some of the columns of the data given to
+#' [makeme()] (#745), and keeps their positions there in the attribute
+#' `saros_column_positions`, for `.variable_position`. Other data has no such
+#' attribute, and the positions are those of its own columns.
+#'
+#' @param data A data frame.
+#' @param vars Character vector of column names.
+#'
+#' @return An integer vector of positions, `NA` for a name not found.
+#'
+#' @keywords internal
+column_positions <- function(data, vars) {
+  positions <- attr(data, "saros_column_positions")
+  if (is.null(positions)) {
+    return(match(vars, colnames(data)))
+  }
+  unname(positions[match(vars, names(positions))])
 }
 
 #' The Crowds Whose Hidden Questions a Crowd Hides Too

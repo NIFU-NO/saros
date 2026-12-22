@@ -41,7 +41,8 @@ data and about questions without valid answers.}
 \code{NULL} when the crowd has no data or no question to show, else a
 list of
 \itemize{
-\item \code{data}: the crowd's rows, without the omitted questions
+\item \code{data}: the crowd's rows, with the columns of \code{\link[=crowd_columns]{crowd_columns()}}
+that are not omitted questions
 \item \code{survey}: for survey data, the design of the same rows, else \code{NULL}
 \item \code{dep}, \code{indep}: the dependent and independent variables
 \item \code{crowd}: the crowd
