@@ -214,13 +214,16 @@ validate_double_rule <- function(min = -Inf, max = Inf, null_allowed = FALSE) {
 }
 
 #' Create boolean validation rule
+#'
+#' @param null_allowed Whether NULL is an acceptable value (default FALSE)
 #' @keywords internal
-validate_bool_rule <- function() {
+validate_bool_rule <- function(null_allowed = FALSE) {
   structure(
     function(x) {
+      if (null_allowed && is.null(x)) return(TRUE)
       is.logical(x) && length(x) == 1 && !is.na(x)
     },
-    expected = "`TRUE` or `FALSE`"
+    expected = paste0("`TRUE` or `FALSE`", describe_rule_null(null_allowed))
   )
 }
 

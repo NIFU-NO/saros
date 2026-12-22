@@ -71,10 +71,11 @@ test_that("makeme cat_table_html with multiple variables", {
   expect_equal(nrow(result), 2) # Two variables: a_1 and a_2
   expect_true(all(result$`Total (N)` == 300))
 
-  # Check that a_1 values are present (second row due to ordering)
-  expect_equal(result$`No (%)`[2], "55") # a_1
-  expect_equal(result$`Yes (%)`[2], "36") # a_1
-  expect_equal(result$`NA (%)`[2], "8") # a_1
+  # a_1 is in the first row: the questions come in the order of the data
+  # (#740)
+  expect_equal(result$`No (%)`[1], "55") # a_1
+  expect_equal(result$`Yes (%)`[1], "36") # a_1
+  expect_equal(result$`NA (%)`[1], "8") # a_1
 })
 
 test_that("makeme int_table_html basic functionality", {

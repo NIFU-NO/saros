@@ -61,7 +61,7 @@ makeme(
   sort_dep_by = ".variable_position",
   sort_indep_by = ".factor_order",
   sort_by = NULL,
-  descend = TRUE,
+  descend = NULL,
   descend_indep = FALSE,
   sort_dep_reference = NULL,
   sort_dep_difference = c("signed", "absolute"),
@@ -578,7 +578,8 @@ the base order). Unordered factors will be reordered by \code{sort_dep_by}.
 variable: a measure of consensus, not of direction. A variable where one
 category dominates has a large range; a variable whose answers are spread
 evenly across all categories has a range near zero. With the default
-\code{descend = TRUE} the most concentrated variables come first; use
+\code{descend}, \code{TRUE} for this sort, the most concentrated variables come
+first; use
 \code{descend = FALSE} to surface the most evenly split ones. It says nothing
 about which category dominates -- use \code{.top} or \code{.bottom} for that.}
 \item{".count"}{Sort by the cell count column.}
@@ -665,12 +666,22 @@ If \code{NULL} (default), dependent variables will be sorted by \code{.variable_
 
 \item{descend}{\emph{Sorting order}
 
-\verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
+\verb{scalar<logical>} // \emph{default:} \code{NULL} (\code{optional})
 
-Reverse sorting of \code{sort_by} in figures and tables. Works with both
-ordered and unordered factors - for ordered factors, it reverses the
-display order while preserving the inherent level ordering.
-See \code{arrange_section_by} for sorting of report sections.}
+With \code{TRUE}, the largest value of \code{sort_dep_by} comes first, and with
+\code{FALSE} the smallest. First means the top of a horizontal bar chart and
+the first row of a table, so that the two show the questions in the
+same order. Works with both ordered and unordered factors - for
+ordered factors, it reverses the display order while preserving the
+inherent level ordering. See \code{arrange_section_by} for sorting of report
+sections.
+
+\code{NULL}, the default, depends on \code{sort_dep_by}: \code{FALSE} when it sorts by
+\code{".variable_position"}, \code{".variable_label"} or \code{".variable_name"}, so
+that the questions come in the order of the data or from A to Z, and
+\code{TRUE} when it sorts by a value, such as \code{".top"} or \code{".mean"}, so that
+the largest comes first. Before saros 2.0.0 the default was \code{TRUE},
+which put the last question first (#740).}
 
 \item{descend_indep}{\emph{Sorting order for independent variables}
 
@@ -1021,8 +1032,9 @@ none for a share, which is shown in percent.
 
 \code{dep_first_n} and \code{dep_last_n} keep the first or last \emph{n} questions in
 the order of \code{sort_dep_by} and \code{descend}, or of the difference from
-\code{sort_dep_reference}. With \code{descend = TRUE}, the default, and
-\code{sort_dep_by = ".upper"}, \code{dep_first_n = 5} keeps the five questions with
+\code{sort_dep_reference}. With \code{sort_dep_by = ".upper"} and the default
+\code{descend}, which is \code{TRUE} for a sort by value, \code{dep_first_n = 5} keeps
+the five questions with
 the largest share in the upper categories and \code{dep_last_n = 5} the five
 with the smallest. The first come first in a table and at the top of a
 figure.

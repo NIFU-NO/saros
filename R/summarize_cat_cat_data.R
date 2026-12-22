@@ -421,8 +421,8 @@ apply_legacy_sorting_adjustments <- function(
 #'
 #'   `scalar<logical>` // *default:* `FALSE` (`optional`)
 #'
-#'   As in [makeme()], which passes its own `descend`, whose default is
-#'   `TRUE`.
+#'   As in [makeme()], which passes its own `descend`, resolved from its
+#'   default `NULL` by `sort_dep_by` (#740).
 #' @param translations List of translations. [makeme()] passes its own, with
 #'   the defaults already filled in. This function fills in nothing itself:
 #'   called directly with a partial list, the entries left out are `NULL`.

@@ -510,7 +510,8 @@
 #'   variable: a measure of consensus, not of direction. A variable where one
 #'   category dominates has a large range; a variable whose answers are spread
 #'   evenly across all categories has a range near zero. With the default
-#'   `descend = TRUE` the most concentrated variables come first; use
+#'   `descend`, `TRUE` for this sort, the most concentrated variables come
+#'   first; use
 #'   `descend = FALSE` to surface the most evenly split ones. It says nothing
 #'   about which category dominates -- use `.top` or `.bottom` for that.}
 #' \item{".count"}{Sort by the cell count column.}
@@ -597,12 +598,22 @@
 #'
 #' @param descend *Sorting order*
 #'
-#'   `scalar<logical>` // *default:* `TRUE` (`optional`)
+#'   `scalar<logical>` // *default:* `NULL` (`optional`)
 #'
-#'   Reverse sorting of `sort_by` in figures and tables. Works with both
-#'   ordered and unordered factors - for ordered factors, it reverses the
-#'   display order while preserving the inherent level ordering.
-#'   See `arrange_section_by` for sorting of report sections.
+#'   With `TRUE`, the largest value of `sort_dep_by` comes first, and with
+#'   `FALSE` the smallest. First means the top of a horizontal bar chart and
+#'   the first row of a table, so that the two show the questions in the
+#'   same order. Works with both ordered and unordered factors - for
+#'   ordered factors, it reverses the display order while preserving the
+#'   inherent level ordering. See `arrange_section_by` for sorting of report
+#'   sections.
+#'
+#'   `NULL`, the default, depends on `sort_dep_by`: `FALSE` when it sorts by
+#'   `".variable_position"`, `".variable_label"` or `".variable_name"`, so
+#'   that the questions come in the order of the data or from A to Z, and
+#'   `TRUE` when it sorts by a value, such as `".top"` or `".mean"`, so that
+#'   the largest comes first. Before saros 2.0.0 the default was `TRUE`,
+#'   which put the last question first (#740).
 #'
 #' @param descend_indep *Sorting order for independent variables*
 #'
@@ -887,8 +898,9 @@
 #' @section First and last questions:
 #' `dep_first_n` and `dep_last_n` keep the first or last *n* questions in
 #' the order of `sort_dep_by` and `descend`, or of the difference from
-#' `sort_dep_reference`. With `descend = TRUE`, the default, and
-#' `sort_dep_by = ".upper"`, `dep_first_n = 5` keeps the five questions with
+#' `sort_dep_reference`. With `sort_dep_by = ".upper"` and the default
+#' `descend`, which is `TRUE` for a sort by value, `dep_first_n = 5` keeps
+#' the five questions with
 #' the largest share in the upper categories and `dep_last_n = 5` the five
 #' with the smallest. The first come first in a table and at the top of a
 #' figure.
@@ -1212,7 +1224,7 @@ makeme <-
     sort_dep_by = ".variable_position",
     sort_indep_by = ".factor_order",
     sort_by = NULL,
-    descend = TRUE,
+    descend = NULL,
     descend_indep = FALSE,
     sort_dep_reference = NULL,
     sort_dep_difference = c("signed", "absolute"),

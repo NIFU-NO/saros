@@ -188,8 +188,8 @@ own \code{label_separator}, whose default is \code{" - "}.}
 
 \verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
 
-As in \code{\link[=makeme]{makeme()}}, which passes its own \code{descend}, whose default is
-\code{TRUE}.}
+As in \code{\link[=makeme]{makeme()}}, which passes its own \code{descend}, resolved from its
+default \code{NULL} by \code{sort_dep_by} (#740).}
 
 \item{descend_indep}{\emph{Sorting order for independent variables}
 

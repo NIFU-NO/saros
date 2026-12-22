@@ -1074,6 +1074,11 @@ setup_and_validate_makeme_args <- function(
     call = rlang::caller_env()
   )
 
+  # The direction of the questions, where it depends on the sort (#740)
+  # args[[ ]], not args$: a NULL setting is not in `args`, and `$` would
+  # match `descend_indep` partially
+  args$descend <- resolve_descend(args[["descend"]], args$sort_dep_by)
+
   # Perform type-specific validation checks
   validate_type_specific_constraints(args, data, {{ indep }}, dep_pos)
 
@@ -1129,6 +1134,29 @@ resolve_digits <- function(digits, data_label, call = rlang::caller_env()) {
     )
   }
   digits
+}
+
+#' The Direction of the Questions
+#'
+#' Internal helper for `makeme(descend = )` (#740). With `NULL`, the default,
+#' the questions sorted by `".variable_position"`, `".variable_label"` or
+#' `".variable_name"` come in the order of the data or from A to Z, and those
+#' sorted by a value, such as `".top"` or the sum of categories, come largest
+#' first. Until #740 the default was `TRUE` for every sort, which put the
+#' last question first.
+#'
+#' @param descend `NULL`, `TRUE` or `FALSE`, as validated.
+#' @param sort_dep_by The sort of the questions, set by now.
+#'
+#' @return `TRUE` or `FALSE`.
+#'
+#' @keywords internal
+resolve_descend <- function(descend, sort_dep_by) {
+  if (!is.null(descend)) {
+    return(descend)
+  }
+  identity_sorts <- c(".variable_position", ".variable_label", ".variable_name")
+  !(length(sort_dep_by) > 0 && all(sort_dep_by %in% identity_sorts))
 }
 
 #' Process All Crowds and Generate Output
