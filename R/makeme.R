@@ -32,6 +32,10 @@
 #'   `"theme_table_html"` and `"theme_plot_html"` give one score for each
 #'   theme of `themes`: see the section "Theme scores".
 #'
+#'   `"int_plot_docx"` is the figure of `"int_plot_html"`, box plots of the
+#'   numeric variables, for Word. Word's own charts, which `"cat_plot_docx"`
+#'   makes, would store every answer in the document, so it is a picture.
+#'
 #'   For a list of all registered types in your session, use `get_makeme_types()`.
 #'
 #' @param categories_treated_as_na *NA categories*
@@ -805,7 +809,7 @@
 #'
 #'   `scalar<logical>` // *default:* `TRUE` (`optional`)
 #'
-#'   For DOCX output types: if TRUE, return the underlying object (mschart for plots, data.frame for tables) instead of embedding it in an rdocx document.
+#'   For DOCX output types: if TRUE, return the underlying object (mschart for plots, a ggplot2 figure for `"int_plot_docx"`, data.frame for tables) instead of embedding it in an rdocx document.
 #'
 #'
 #' @param ... *Dynamic dots*

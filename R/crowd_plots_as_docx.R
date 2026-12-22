@@ -1,13 +1,14 @@
 #' Write Plots to Word Document (DOCX)
 #'
 #' @description
-#' High-level function to write a list of mschart plots directly to a Word
-#' document file, with optional section headings and chart labels. Simplifies
+#' High-level function to write a list of mschart plots, or of ggplot2
+#' figures, directly to a Word document file, with optional section headings and chart labels. Simplifies
 #' the workflow for generating DOCX reports from Quarto/RMarkdown by handling
 #' all officer boilerplate internally.
 #'
 #' @param plot_list Either:
 #'   - A named list of mschart objects (from `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)`)
+#'     or of ggplot2 figures (from `type = "int_plot_docx"`), which are inserted as pictures
 #'   - A `saros_officer_plots` object (from [crowd_plots_as_officer()])
 #' @param path Character. File path where the DOCX should be saved (e.g., `"output.docx"`).
 #' @param docx_template Optional template passed to saros' internal `use_docx()` helper.
@@ -36,11 +37,12 @@
 #' - **Automatic layout handling** (page dimensions, chart sizing, heading styles)
 #'
 #' **Typical Workflow:**
-#' 1. Generate mschart objects with `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`
+#' 1. Generate mschart objects with `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`,
+#'    or box plots with `type = "int_plot_docx"`
 #' 2. Call `crowd_plots_as_docx(plots, path = "report.docx")` to write the file
 #'
 #' **Empty Plot Lists:**
-#' If `plot_list` contains no valid mschart objects, the function:
+#' If `plot_list` contains no valid mschart objects or ggplot2 figures, the function:
 #' - Issues a warning via `cli::cli_warn()`
 #' - Creates an empty DOCX file at the specified path
 #' - Returns the path invisibly
@@ -197,13 +199,23 @@ crowd_plots_as_docx <- function(
       }
     }
 
-    # Add chart
-    doc <- mschart::body_add_chart(
-      doc,
-      chart = plot_list$plots[[plot_name]],
-      width = chart_width,
-      height = chart_height
-    )
+    # Add chart. A ggplot2 figure, from int_plot_docx, is a picture (#717).
+    plot <- plot_list$plots[[plot_name]]
+    if (ggplot2::is_ggplot(plot)) {
+      doc <- officer::body_add_gg(
+        doc,
+        value = plot,
+        width = chart_width,
+        height = chart_height
+      )
+    } else {
+      doc <- mschart::body_add_chart(
+        doc,
+        chart = plot,
+        width = chart_width,
+        height = chart_height
+      )
+    }
   }
 
   # Write file

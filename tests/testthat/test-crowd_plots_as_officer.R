@@ -106,7 +106,8 @@ testthat::test_that("crowd_plots_as_officer skips NULL and invalid objects", {
   plot_list <- list(
     "Valid" = chart1,
     "NULL plot" = NULL,
-    "Invalid plot" = ggplot2::ggplot(),
+    # A ggplot2 figure is valid since int_plot_docx (#717)
+    "Invalid plot" = "not a plot",
     "Another invalid" = data.frame(x = 1)
   )
 
@@ -114,9 +115,9 @@ testthat::test_that("crowd_plots_as_officer skips NULL and invalid objects", {
   testthat::expect_warning(
     testthat::expect_warning(
       result <- crowd_plots_as_officer(plot_list),
-      "not a valid mschart object"
+      "not a valid mschart object or ggplot2 figure"
     ),
-    "not a valid mschart object"
+    "not a valid mschart object or ggplot2 figure"
   )
 
   # Only valid plot should remain

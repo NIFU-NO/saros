@@ -15,7 +15,7 @@ test_that("make_content.default provides helpful error message", {
 
   expect_error(
     make_content.default("another_invalid"),
-    "Check that you have loaded the required packages"
+    "define or register the method"
   )
 })
 
