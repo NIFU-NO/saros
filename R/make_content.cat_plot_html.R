@@ -96,13 +96,20 @@ make_content.cat_plot_html <-
     }
 
     needs_reorder <- !is.ordered(data[[x_axis_var]]) && length(indep_vars) > 0
+    # The bars are placed by `x_col`. Sorted within each facet, that is a key
+    # of its own, the group pasted to its facet with "___", which
+    # scale_x_reorder() strips for the axis. The column of the variable keeps
+    # its groups: the data of the figure, which make_link() writes for
+    # download, had the keys there (#742).
+    x_col <- x_axis_var
     if (isTRUE(needs_reorder)) {
+      x_col <- ".x_sort_key"
       # When the x-axis is the independent variable, leverage centralized
       # .indep_order (which already respects descend_indep and per-dep logic).
       if (
         identical(x_axis_var, indep_vars) && ".indep_order" %in% names(data)
       ) {
-        data[[x_axis_var]] <- reorder_within(
+        data[[x_col]] <- reorder_within(
           x = data[[x_axis_var]],
           by = data[[".indep_order"]],
           within = data[, facet_var, drop = FALSE],
@@ -111,7 +118,7 @@ make_content.cat_plot_html <-
         )
       } else {
         # Fallback: order by .sum_value within each facet (legacy behavior)
-        data[[x_axis_var]] <- reorder_within(
+        data[[x_col]] <- reorder_within(
           x = data[[x_axis_var]],
           by = ifelse(is.na(data[[".sum_value"]]), 0, data[[".sum_value"]]),
           within = data[, facet_var, drop = FALSE],
@@ -127,12 +134,7 @@ make_content.cat_plot_html <-
         "{(.category)}",
         paste0("{(", dep_var, ")}"),
         if (length(indep_vars)) {
-          paste0(
-            "{stringi::stri_replace_all_regex(",
-            indep_vars,
-            ", pattern = '___.+$', replacement = '')}",
-            collapse = ", "
-          )
+          paste0("{(", indep_vars, ")}", collapse = ", ")
         },
         "{(.percentage)}",
         # The respondents: for survey data `.count` is weighted (#685)
@@ -226,7 +228,7 @@ make_content.cat_plot_html <-
       ggplot2::ggplot(
         mapping = ggplot2::aes(
           y = .data[[stat_col]],
-          x = .data[[x_axis_var]],
+          x = .data[[x_col]],
           fill = .data$.category,
           group = .data$.category,
           label = .data$.data_label,
@@ -406,7 +408,7 @@ make_content.cat_plot_html <-
       # From the data of the figure, whose labels of the facets are wrapped
       # by now
       side_by <- intersect(
-        unique(c(".variable_name", x_axis_var, dep_var, indep_vars)),
+        unique(c(".variable_name", x_col, x_axis_var, dep_var, indep_vars)),
         names(p$data)
       )
       p <- p +
@@ -419,7 +421,7 @@ make_content.cat_plot_html <-
             decimal_symbol = dots$data_label_decimal_symbol %||% "."
           ),
           mapping = ggplot2::aes(
-            x = .data[[x_axis_var]],
+            x = .data[[x_col]],
             y = .data$.side_y,
             label = .data$.side_label
           ),
@@ -431,6 +433,12 @@ make_content.cat_plot_html <-
       # For fig_height_h_barchart2(): the headings take room above the bars
       attr(p$data, "side_heading_lines") <-
         max(stringi::stri_count_fixed(side$headings, "\n") + 1L)
+    }
+
+    # The axis is titled by the variable, not by the key that places the
+    # bars (#742)
+    if (!identical(x_col, x_axis_var)) {
+      p <- p + ggplot2::labs(x = x_axis_var)
     }
 
     p <- attach_dep_label_prefix(p, dots$main_question)
