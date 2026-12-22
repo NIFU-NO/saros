@@ -127,12 +127,10 @@ test_that("summarize_int_cat_data handles edge cases", {
   # Empty data frame - this will actually cause an error in data processing
   data <- data.frame(x = numeric(0), y = factor())
 
-  expect_warning(
-    expect_error(
-      summarize_int_cat_data(data, dep = "x", indep = "y"),
-      "replacement has 1 row, data has 0"
-    ),
-    "no non-missing arguments to min"
+  # min() and max() no longer warn on no values (#734)
+  expect_error(
+    summarize_int_cat_data(data, dep = "x", indep = "y"),
+    "replacement has 1 row, data has 0"
   )
 
   # Single row
