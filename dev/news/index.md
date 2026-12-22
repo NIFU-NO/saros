@@ -409,6 +409,16 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- `makeme(type = "sigtest_table_html")` no longer stops when a numeric
+  or ordered `dep` has a missing answer. With `showNA = "ifany"`, the
+  default, or `"always"`, the statistics did not skip missing answers,
+  and the call stopped with `` Can't compute column `iqr` `` and
+  `missing values and NaN's not allowed if 'na.rm' is FALSE`. The
+  statistics now skip missing answers, as they did with
+  `showNA = "never"`, and `n_miss` counts them. `showNA` still decides
+  whether the respondents with a missing `indep` are shown as a group of
+  their own. Calls that ran before give the same output
+  ([\#734](https://github.com/NIFU-NO/saros/issues/734))
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   now says why it stops when `indep` is not a factor or a character
   vector. A numeric `dep` with a numeric `indep`, as in
