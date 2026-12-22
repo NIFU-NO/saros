@@ -7,7 +7,7 @@
 #' all officer boilerplate internally.
 #'
 #' @param plot_list Either:
-#'   - A named list of mschart objects (from `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE)`)
+#'   - A named list of mschart objects (from `makeme(..., type = "cat_plot_docx")`)
 #'     or of ggplot2 figures (from `type = "int_plot_docx"`), which are inserted as pictures
 #'   - A `saros_officer_plots` object (from [crowd_plots_as_officer()])
 #' @param path Character. File path where the DOCX should be saved (e.g., `"output.docx"`).
@@ -37,7 +37,7 @@
 #' - **Automatic layout handling** (page dimensions, chart sizing, heading styles)
 #'
 #' **Typical Workflow:**
-#' 1. Generate mschart objects with `makeme(..., type = "cat_plot_docx", docx_return_object = TRUE, crowd = ...)`,
+#' 1. Generate mschart objects with `makeme(..., type = "cat_plot_docx", crowd = ...)`,
 #'    or box plots with `type = "int_plot_docx"`
 #' 2. Call `crowd_plots_as_docx(plots, path = "report.docx")` to write the file
 #'
@@ -63,8 +63,7 @@
 #'   crowd = c("target", "others"),
 #'   mesos_var = "f_uni",
 #'   mesos_group = "Uni of A",
-#'   type = "cat_plot_docx",
-#'   docx_return_object = TRUE
+#'   type = "cat_plot_docx"
 #' )
 #'
 #' # Write directly to a Word file

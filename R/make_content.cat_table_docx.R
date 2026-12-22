@@ -6,28 +6,13 @@ make_content.cat_table_docx <-
     # Call HTML version to get data.frame
     df <- make_content.cat_table_html(...)
 
-    # Early exit if empty
+    # An empty table, with `docx_path` an empty Word document (#735)
     if (nrow(df) == 0) {
-      if (isTRUE(dots$docx_return_object)) {
-        return(data.frame())
-      }
-      docx_file <- use_docx(docx_template = dots$docx_template)
-      if (!is.null(dots$path)) {
-        safe_file_write(print(docx_file, target = dots$path), path = dots$path)
-      } else {
-        docx_file
-      }
-      return(docx_file)
+      return(docx_output(data.frame(), dots))
     }
 
-    # Return data.frame if requested
-    if (isTRUE(dots$docx_return_object)) {
-      return(df)
-    }
-
-    # Embed in rdocx using officer::body_add_table()
-    docx_file <- use_docx(docx_template = dots$docx_template)
-    docx_file <- officer::body_add_table(docx_file, df)
-
-    if (!is.null(dots$path)) safe_file_write(print(docx_file, target = dots$path), path = dots$path) else docx_file
+    # The table, written to a Word document with `docx_path` (#735)
+    docx_output(df, dots, function(doc, table) {
+      officer::body_add_table(doc, table)
+    })
   }

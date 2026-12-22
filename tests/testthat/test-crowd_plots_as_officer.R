@@ -58,19 +58,17 @@ testthat::test_that("crowd_plots_as_officer handles mschart objects", {
   library(saros)
   suppressMessages(library(dplyr))
 
-  # Create valid mschart objects with docx_return_object = TRUE
+  # Create valid mschart objects
   chart1 <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_1,
-    docx_return_object = TRUE
+    dep = b_1
   )
 
   chart2 <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_2,
-    docx_return_object = TRUE
+    dep = b_2
   )
 
   plot_list <- list(
@@ -99,8 +97,7 @@ testthat::test_that("crowd_plots_as_officer skips NULL and invalid objects", {
   chart1 <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_1,
-    docx_return_object = TRUE
+    dep = b_1
   )
 
   plot_list <- list(
@@ -131,8 +128,7 @@ testthat::test_that("crowd_plots_as_officer works without metadata extraction", 
   chart1 <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_1,
-    docx_return_object = TRUE
+    dep = b_1
   )
 
   result <- crowd_plots_as_officer(
@@ -151,8 +147,7 @@ testthat::test_that("crowd_plots_as_officer preserves dep_label_prefix", {
   chart <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_1:b_3,
-    docx_return_object = TRUE
+    dep = b_1:b_3
   )
 
   result <- crowd_plots_as_officer(list("Test" = chart))
@@ -179,8 +174,7 @@ testthat::test_that("crowd_plots_as_officer works with crowd parameter", {
     crowd = c("target", "others"),
     mesos_var = "f_uni",
     mesos_group = "Uni of A",
-    type = "cat_plot_docx",
-    docx_return_object = TRUE
+    type = "cat_plot_docx"
   )
 
   result <- crowd_plots_as_officer(plots)
@@ -201,8 +195,7 @@ testthat::test_that("print.saros_officer_plots works", {
   chart <- makeme(
     data = ex_survey,
     type = "cat_plot_docx",
-    dep = b_1,
-    docx_return_object = TRUE
+    dep = b_1
   )
 
   result <- crowd_plots_as_officer(list("Test" = chart))

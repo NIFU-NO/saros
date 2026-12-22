@@ -17,23 +17,16 @@ test_that("int_plot_docx returns the figure of int_plot_html (#717)", {
 })
 
 test_that("int_plot_docx puts a picture in Word, without the answers (#717)", {
-  doc <- makeme(
-    ex_survey,
-    dep = c_1:c_2,
-    type = "int_plot_docx",
-    docx_return_object = FALSE
-  )
-  expect_s3_class(doc, "rdocx")
-
   path <- withr::local_tempfile(fileext = ".docx")
-  makeme(
+  out <- makeme(
     ex_survey,
     dep = c_1:c_2,
     type = "int_plot_docx",
-    docx_return_object = FALSE,
-    path = path,
+    docx_path = path,
     plot_height = 4
   )
+  # The figure is returned too (#735)
+  expect_true(ggplot2::is_ggplot(out))
   parts <- docx_parts_717(path)
   expect_length(grep("^word/media/", parts), 1)
   expect_length(grep("^word/(charts|embeddings)/", parts), 0)

@@ -813,6 +813,10 @@ process_crowd_data <- function(
   args_crwd$data <- subset_data # Use filtered data for this crowd
   args_crwd$dep <- dep_crwd
   args_crwd$indep <- indep_crwd
+  # A Word document for each crowd, named after it (#735)
+  if (!is.null(args$docx_path) && length(args$crowd) > 1) {
+    args_crwd$docx_path <- docx_crowd_path(args$docx_path, crwd)
+  }
 
   # Generate final output
   out <- suppressPackageStartupMessages(

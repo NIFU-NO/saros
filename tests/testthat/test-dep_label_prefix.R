@@ -182,14 +182,13 @@ test_that("makeme sigtest_table_html attaches dep_label_prefix", {
   expect_type(prefix, "character")
 })
 
-test_that("makeme cat_plot_docx docx_return_object=TRUE attaches dep_label_prefix on $data", {
+test_that("makeme cat_plot_docx attaches dep_label_prefix on $data", {
   out <- saros::makeme(
     data = saros::ex_survey,
     dep = b_1:b_3,
     type = "cat_plot_docx",
     label_separator = " - ",
-    showNA = "never",
-    docx_return_object = TRUE
+    showNA = "never"
   )
   expect_true(inherits(out, "ms_barchart"))
   expect_true(nzchar(saros::get_dep_label_prefix(out)))
@@ -201,18 +200,23 @@ test_that("makeme cat_plot_docx docx_return_object=TRUE attaches dep_label_prefi
   expect_null(attr(out, "dep_label_prefix", exact = TRUE))
 })
 
-test_that("makeme cat_plot_docx rdocx path does NOT expose dep_label_prefix", {
-  # When returning a full rdocx, no attribute should be set (can't carry one)
-  out <- saros::makeme(
+test_that("makeme cat_plot_docx with docx_path still returns the chart and its dep_label_prefix", {
+  # An rdocx, which could not carry the prefix, is no longer returned (#735)
+  args <- list(
     data = saros::ex_survey,
-    dep = b_1:b_3,
+    dep = c("b_1", "b_2", "b_3"),
     type = "cat_plot_docx",
     label_separator = " - ",
-    showNA = "never",
-    docx_return_object = FALSE
+    showNA = "never"
   )
-  expect_s3_class(out, "rdocx")
-  expect_equal(saros::get_dep_label_prefix(out), "")
+  path <- withr::local_tempfile(fileext = ".docx")
+  out <- do.call(saros::makeme, c(args, list(docx_path = path)))
+  expect_true(file.exists(path))
+  expect_true(inherits(out, "ms_barchart"))
+  expect_equal(
+    saros::get_dep_label_prefix(out),
+    saros::get_dep_label_prefix(do.call(saros::makeme, args))
+  )
 })
 
 # ---------------------------------------------------------------------------
@@ -261,8 +265,7 @@ test_that("get_dep_label_prefix always returns a length-1 non-NA character scala
       dep = b_1:b_3,
       type = "cat_plot_docx",
       label_separator = " - ",
-      showNA = "never",
-      docx_return_object = TRUE
+      showNA = "never"
     )
   )
 

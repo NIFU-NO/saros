@@ -89,7 +89,7 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
         },
         expected = function() paste0("`NULL`, or ", some_crowds())
       ),
-      path = list(fun = validate_string_rule(null_allowed = TRUE)),
+      docx_path = list(fun = validate_string_rule(null_allowed = TRUE)),
       mesos_parent_var = list(fun = validate_string_rule(null_allowed = TRUE)),
       hide_log = list(fun = validate_string_rule(null_allowed = TRUE)),
       label_separator = list(fun = validate_character_vector_rule(null_allowed = TRUE)),
@@ -122,7 +122,6 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       error_on_duplicates = list(fun = validate_bool_rule()),
       html_interactive = list(fun = validate_bool_rule()),
       inverse = list(fun = validate_bool_rule()),
-      docx_return_object = list(fun = validate_bool_rule()),
 
       # Numeric and integer with ranges
       hide_label_if_prop_below = list(fun = validate_double_rule(min = 0, max = 1)),

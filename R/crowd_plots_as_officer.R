@@ -9,7 +9,7 @@
 #'
 #' @param plot_list A named list of mschart objects or ggplot2 figures. Names
 #'   become section labels. Typically created with:
-#'   `makeme(crowd = c("target", "others"), type = "cat_plot_docx", docx_return_object = TRUE)`.
+#'   `makeme(crowd = c("target", "others"), type = "cat_plot_docx")`.
 #' @param extract_metadata Logical. If `TRUE` (default), extracts and includes
 #'   metadata (like `dep_label_prefix`) from each plot object.
 #'
@@ -28,7 +28,7 @@
 #'
 #' **Typical Workflow:**
 #' 1. Generate mschart objects with `makeme(..., type = "cat_plot_docx",
-#'    docx_return_object = TRUE, crowd = ...)`
+#'    crowd = ...)`
 #' 2. Pass the list to `crowd_plots_as_officer()` for validation and structuring
 #' 3. Use the returned object to insert plots into a Word document via officer
 #'
@@ -54,8 +54,7 @@
 #'   crowd = c("target", "others"),
 #'   mesos_var = "f_uni",
 #'   mesos_group = "Uni of A",
-#'   type = "cat_plot_docx",
-#'   docx_return_object = TRUE
+#'   type = "cat_plot_docx"
 #' )
 #'
 #' # Prepare for officer assembly
@@ -137,7 +136,7 @@ crowd_plots_as_officer <- function(
       cli::cli_warn(c(
         "Plot {.val {plot_name}} is not a valid mschart object or ggplot2 figure (class: {.cls {class(plot)}}).",
         "i" = "Skipping this plot.",
-        "i" = "Ensure plots are created with {.code type = 'cat_plot_docx'} or {.code type = 'int_plot_docx'}, and {.code docx_return_object = TRUE}."
+        "i" = "Ensure plots are created with {.code type = 'cat_plot_docx'} or {.code type = 'int_plot_docx'}, and without {.arg docx_path}."
       ))
       next
     }
