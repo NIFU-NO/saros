@@ -49,7 +49,7 @@ test_that("find_test2 handles chi-squared test (factor ~ factor)", {
   x <- factor(c("X", "Y", "X", "Y", "X", "Y"))
   result <- saros:::find_test2(y, x)
 
-  expect_equal(result$.bi_test, "Chi-squared Goodness-of-Fit Test")
+  expect_equal(result$.bi_test, "Chi-squared Test of Independence")
   expect_type(result$.p_value, "double")
 })
 
