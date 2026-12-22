@@ -160,7 +160,7 @@ str(ex_survey[c("x1_sex", "b_1", "c_1", "f_uni")])
 #>  $ x1_sex: Factor w/ 2 levels "Males","Females": 1 2 1 2 1 1 2 2 2 1 ...
 #>   ..- attr(*, "label")= chr "Gender"
 #>  $ b_1   : Factor w/ 3 levels "Not at all","A bit",..: 1 1 2 1 2 1 2 2 2 1 ...
-#>   ..- attr(*, "label")= chr "How much do you like living in - Bejing"
+#>   ..- attr(*, "label")= chr "How much do you like living in - Beijing"
 #>  $ c_1   : num [1:300] 17.6 32.1 22.9 21.5 17.7 17.6 20.4 13.6 12.1 16.5 ...
 #>   ..- attr(*, "label")= chr "How many years of experience do you have in - Company A"
 #>  $ f_uni : chr [1:300] "Uni of E" "Uni of A" "Uni of D" "Uni of B" ...
@@ -169,7 +169,7 @@ makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html")
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          43               48          9                   300
+#> 1 Beijing         43               48          9                   300
 #> 2 Brussels        48               42          10                  300
 #> 3 Budapest        46               46          8                   300
 ```

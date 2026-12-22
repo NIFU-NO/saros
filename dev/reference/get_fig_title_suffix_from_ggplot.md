@@ -50,14 +50,12 @@ get_fig_title_suffix_from_ggplot(
 - file_suffixes:
 
   Character vector. File extensions for the saved plot images (default:
-  `c(".csv", ".png")`). Should include the dot. (default:
   `c(".csv", ".png")`). Should include the dot.
 
 - link_prefixes:
 
   Character vector. Markdown link text prefixes for the plot download
-  links (default: `c("[CSV](", "[PNG](")`). (default:
-  `c("[CSV](", "[PNG](")`).
+  links (default: `c("[CSV](", "[PNG](")`).
 
 - save_fns:
 
@@ -126,7 +124,7 @@ get_fig_title_suffix_from_ggplot(plot, n_equals_string = "Sample size: ")
 # With download links: the data (CSV) and the image (PNG) are saved
 # in `folder`
 get_fig_title_suffix_from_ggplot(plot, save = TRUE, folder = tempdir())
-#> [1] "N = 300, [CSV](/tmp/RtmpGCmV0y/2936b161d1f0af431d6ae2ae2515daf9.csv), [PNG](/tmp/RtmpGCmV0y/ddfa8c623559594d090505330b696eb8.png)"
+#> [1] "N = 300, [CSV](/tmp/RtmpeaoO0o/ea346d1878c854272a4c37838a01fd8a.csv), [PNG](/tmp/RtmpeaoO0o/b76f3a21e5235a26b4c8de4a7a4617d6.png)"
 
 # Custom separator and link texts, one for each file
 get_fig_title_suffix_from_ggplot(
@@ -136,5 +134,5 @@ get_fig_title_suffix_from_ggplot(
   sep = " | ",
   link_prefixes = c("[Download data](", "[Download image](")
 )
-#> [1] "N = 300 | [Download data](/tmp/RtmpGCmV0y/2936b161d1f0af431d6ae2ae2515daf9.csv) | [Download image](/tmp/RtmpGCmV0y/ddfa8c623559594d090505330b696eb8.png)"
+#> [1] "N = 300 | [Download data](/tmp/RtmpeaoO0o/ea346d1878c854272a4c37838a01fd8a.csv) | [Download image](/tmp/RtmpeaoO0o/b76f3a21e5235a26b4c8de4a7a4617d6.png)"
 ```

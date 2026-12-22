@@ -74,7 +74,7 @@ tbls
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          48               48          3                    66
+#> 1 Beijing         48               48          3                    66
 #> 2 Brussels        47               45          8                    66
 #> 3 Budapest        42               48          9                    66
 #> 
@@ -82,7 +82,7 @@ tbls
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          41               47          11                  234
+#> 1 Beijing         41               47          11                  234
 #> 2 Brussels        48               41          11                  234
 #> 3 Budapest        47               45          7                   234
 ```
@@ -127,7 +127,7 @@ makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html", crowd = "target
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          48               48          3                    66
+#> 1 Beijing         48               48          3                    66
 #> 2 Brussels        47               45          8                    66
 #> 3 Budapest        42               48          9                    66
 ```
@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "For Bejing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
+#> [1] "The statement Beijing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -320,7 +320,7 @@ txt_from_cat_mesos_plots(
   glue_str_pos = "{var}: {group_1} at Uni of A answered {selected_categories}, more than the {group_2} elsewhere.",
   glue_str_neg = "{var}: {group_1} at Uni of A answered {selected_categories}, fewer than the {group_2} elsewhere."
 )
-#> [1] "Bejing: 0.03 at Uni of A answered A lot, fewer than the 0.11 elsewhere."
+#> [1] "Beijing: 0.03 at Uni of A answered A lot, fewer than the 0.11 elsewhere."
 ```
 
 `n_highest_categories` widens the comparison to the top two or more
@@ -345,9 +345,9 @@ With the defaults, the only variable hidden is one where everyone in the
 crowd gave the same answer. No number of respondents is too small to
 show until you set a threshold.
 
-At Uni of A two respondents answered “A lot” for Bejing, five for
+At Uni of A two respondents answered “A lot” for Beijing, five for
 Brussels and six for Budapest. Asking for at least five in every chosen
-category therefore hides Bejing for the target:
+category therefore hides Beijing for the target:
 
 ``` r
 
@@ -378,12 +378,12 @@ tbls
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          43               48          9                   300
+#> 1 Beijing         43               48          9                   300
 #> 2 Brussels        48               42          10                  300
 #> 3 Budapest        46               46          8                   300
 ```
 
-Bejing is gone for the others as well, although 26 of them answered “A
+Beijing is gone for the others as well, although 26 of them answered “A
 lot”. The others are there to be compared with the target, so a variable
 hidden for the target is always hidden for the others, also in a call
 that asks for the others alone. It is still shown for everyone.

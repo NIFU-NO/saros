@@ -440,7 +440,7 @@ plots <- makeme(
   record_hidden = TRUE
 )
 hidden_note(plots, crowd = "target")
-#> [1] "Not shown, as too few have answered or the answers vary too little: Bejing."
+#> [1] "Not shown, as too few have answered or the answers vary too little: Beijing."
 ```
 
 When nothing at all is left, the note says so without naming questions:

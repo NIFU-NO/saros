@@ -66,9 +66,9 @@ out <- makeme(
 names(out)
 #> [1] "Target" "Others"
 hidden_note(out)
-#> [1] "Not shown, as too few have answered or the answers vary too little: Bejing."
+#> [1] "Not shown, as too few have answered or the answers vary too little: Beijing."
 hidden_note(out, crowd = "target")
-#> [1] "Not shown, as too few have answered or the answers vary too little: Bejing."
+#> [1] "Not shown, as too few have answered or the answers vary too little: Beijing."
 
 # Nothing shown for the target or the others
 none <- makeme(

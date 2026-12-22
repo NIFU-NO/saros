@@ -167,7 +167,7 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> 
 #> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
 #> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Bejing          |48             |48        |3         |        66|
+#> |Beijing         |48             |48        |3         |        66|
 #> |Brussels        |47             |45        |8         |        66|
 #> |Budapest        |42             |48        |9         |        66|
 #> ##### Others
@@ -175,7 +175,7 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> 
 #> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
 #> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Bejing          |41             |47        |11        |       234|
+#> |Beijing         |41             |47        |11        |       234|
 #> |Brussels        |48             |41        |11        |       234|
 #> |Budapest        |47             |45        |7         |       234|
 ```

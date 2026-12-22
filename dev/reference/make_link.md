@@ -108,10 +108,11 @@ make_link(
 
 ## Value
 
-String.
+The Markdown link to the file, as a string.
 
 ## Examples
 
 ``` r
 make_link(mtcars, folder = tempdir())
+#> [1] "[download figure data](/tmp/RtmpeaoO0o/6755d143ff87b73a1196c186cec7e86a.csv)"
 ```

@@ -284,6 +284,20 @@ behave differently is listed here as it lands.
   document with `path`, which since
   [\#735](https://github.com/NIFU-NO/saros/issues/735) stops with an
   error that points to `docx_path`.)
+- [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  now returns its link visibly
+  ([\#741](https://github.com/NIFU-NO/saros/issues/741)). It returned it
+  invisibly, so a chunk that called
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  alone showed nothing, though the link is what the function is for.
+  [`get_fig_title_suffix_from_ggplot()`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  already returned its text visibly. **What changes for code written for
+  1.x:** a chunk that calls
+  [`make_link()`](https://nifu-no.github.io/saros/dev/reference/make_link.md)
+  without assigning the result now shows the link in the document, as
+  `[1] "[download figure data](...)"`. The chapters drafted by
+  saros.base assign it, as in `link <- saros::make_link(...)`, and use
+  it in inline R, which is unchanged.
 
 ### New Features
 
@@ -738,6 +752,13 @@ behave differently is listed here as it lands.
   adds a `type`, with what the method gets in `...`, `data` and
   `data_summary`, how global settings work, and how to contribute. Its
   examples run when the vignette is built.
+- The label of `ex_survey$b_1` now spells the city Beijing, not “Bejing”
+  ([\#744](https://github.com/NIFU-NO/saros/issues/744)). Figures and
+  tables made from `ex_survey`, as in the examples and articles, show
+  the new spelling.
+- [`?get_fig_title_suffix_from_ggplot`](https://nifu-no.github.io/saros/dev/reference/get_fig_title_suffix_from_ggplot.md)
+  no longer gives the defaults of `file_suffixes` and `link_prefixes`
+  twice ([\#743](https://github.com/NIFU-NO/saros/issues/743)).
 - New article on the website, “Comparing groups, questions and survey
   cycles”. It covers the comparisons that 2.x adds to
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md):

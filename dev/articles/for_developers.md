@@ -39,8 +39,8 @@ makeme(
 #> # A tibble: 6 × 6
 #>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          Males   42               48          11                  151
-#> 2 Bejing          Females 44               48          8                   149
+#> 1 Beijing         Males   42               48          11                  151
+#> 2 Beijing         Females 44               48          8                   149
 #> 3 Brussels        Males   51               38          11                  151
 #> 4 Brussels        Females 45               46          9                   149
 #> 5 Budapest        Males   48               44          8                   151
@@ -215,12 +215,12 @@ names(smry)
 #> [23] ".category_order"
 head(smry[c(".variable_label", "x1_sex", ".category", ".count", ".proportion")])
 #>   .variable_label  x1_sex  .category .count .proportion
-#> 1          Bejing   Males Not at all     63  0.41721854
-#> 2          Bejing   Males      A bit     72  0.47682119
-#> 3          Bejing   Males      A lot     16  0.10596026
-#> 4          Bejing Females Not at all     66  0.44295302
-#> 5          Bejing Females      A bit     71  0.47651007
-#> 6          Bejing Females      A lot     12  0.08053691
+#> 1         Beijing   Males Not at all     63  0.41721854
+#> 2         Beijing   Males      A bit     72  0.47682119
+#> 3         Beijing   Males      A lot     16  0.10596026
+#> 4         Beijing Females Not at all     66  0.44295302
+#> 5         Beijing Females      A bit     71  0.47651007
+#> 6         Beijing Females      A lot     12  0.08053691
 ```
 
 For numeric questions it has statistics instead:

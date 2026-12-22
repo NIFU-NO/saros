@@ -1518,28 +1518,28 @@ makeme(
 #> 5                       15                         15
 #> 6                       NA                         NA
 #>                       .variable_label_Males
-#> 1   How much do you like living in - Bejing
+#> 1  How much do you like living in - Beijing
 #> 2                                      <NA>
 #> 3 How much do you like living in - Brussels
 #> 4                                      <NA>
 #> 5 How much do you like living in - Budapest
 #> 6                                      <NA>
 #>                     .variable_label_Females
-#> 1   How much do you like living in - Bejing
+#> 1  How much do you like living in - Beijing
 #> 2                                      <NA>
 #> 3 How much do you like living in - Brussels
 #> 4                                      <NA>
 #> 5 How much do you like living in - Budapest
 #> 6                                      <NA>
 #>                .variable_label_prefix_Males
-#> 1   How much do you like living in - Bejing
+#> 1  How much do you like living in - Beijing
 #> 2                                      <NA>
 #> 3 How much do you like living in - Brussels
 #> 4                                      <NA>
 #> 5 How much do you like living in - Budapest
 #> 6                                      <NA>
 #>              .variable_label_prefix_Females .variable_name_Robot?
-#> 1   How much do you like living in - Bejing                  <NA>
+#> 1  How much do you like living in - Beijing                  <NA>
 #> 2                                      <NA>                   b_1
 #> 3 How much do you like living in - Brussels                  <NA>
 #> 4                                      <NA>                   b_2
@@ -1568,28 +1568,28 @@ makeme(
 #> 6                                     15
 #>                      .variable_label_Robot?
 #> 1                                      <NA>
-#> 2   How much do you like living in - Bejing
+#> 2  How much do you like living in - Beijing
 #> 3                                      <NA>
 #> 4 How much do you like living in - Brussels
 #> 5                                      <NA>
 #> 6 How much do you like living in - Budapest
 #>         .variable_label_Definitely humanoid
 #> 1                                      <NA>
-#> 2   How much do you like living in - Bejing
+#> 2  How much do you like living in - Beijing
 #> 3                                      <NA>
 #> 4 How much do you like living in - Brussels
 #> 5                                      <NA>
 #> 6 How much do you like living in - Budapest
 #>               .variable_label_prefix_Robot?
 #> 1                                      <NA>
-#> 2   How much do you like living in - Bejing
+#> 2  How much do you like living in - Beijing
 #> 3                                      <NA>
 #> 4 How much do you like living in - Brussels
 #> 5                                      <NA>
 #> 6 How much do you like living in - Budapest
 #>   .variable_label_prefix_Definitely humanoid
 #> 1                                       <NA>
-#> 2    How much do you like living in - Bejing
+#> 2   How much do you like living in - Beijing
 #> 3                                       <NA>
 #> 4  How much do you like living in - Brussels
 #> 5                                       <NA>
@@ -1649,7 +1649,7 @@ makeme(
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)`     N
 #>   <ord>           <chr>            <chr>       <chr>       <int>
-#> 1 Bejing          43               48          9             300
+#> 1 Beijing         43               48          9             300
 #> 2 Brussels        48               42          10            300
 #> 3 Budapest        46               46          8             300
 
@@ -1805,7 +1805,7 @@ makeme(
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          48               48          3                    66
+#> 1 Beijing         48               48          3                    66
 #> 2 Brussels        47               45          8                    66
 # Or from too small a share of the units, counting the programmes
 # without respondents: Uni of A has five
@@ -1827,7 +1827,7 @@ makeme(
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          48               48          3                    66
+#> 1 Beijing         48               48          3                    66
 #> 2 Brussels        47               45          8                    66
 
 # A log of the questions that the hide rules hide, here b_1, which needs
@@ -1850,8 +1850,8 @@ if (requireNamespace("knitr", quietly = TRUE)) {
   print(read_hide_log(log_folder))
   unlink(log_folder, recursive = TRUE)
 }
-#>   document chunk variable                                   label mesos_var
-#> 1 document  <NA>      b_1 How much do you like living in - Bejing     f_uni
+#>   document chunk variable                                    label mesos_var
+#> 1 document  <NA>      b_1 How much do you like living in - Beijing     f_uni
 #>   mesos_group  crowd                            rule threshold value
 #> 1    Uni of A target hide_for_crowd_if_valid_n_below       100    66
 
@@ -1871,8 +1871,8 @@ if (requireNamespace("srvyr", quietly = TRUE)) {
 #> # A tibble: 6 × 6
 #>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
-#> 1 Bejing          Males   45               44          11                  151
-#> 2 Bejing          Females 42               50          8                   149
+#> 1 Beijing         Males   45               44          11                  151
+#> 2 Beijing         Females 42               50          8                   149
 #> 3 Brussels        Males   52               39          10                  151
 #> 4 Brussels        Females 46               46          8                   149
 #> 5 Budapest        Males   48               47          5                   151

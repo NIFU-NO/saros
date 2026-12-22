@@ -29,7 +29,7 @@ makeme(
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all` `A bit` `A lot` `Total (N)`
 #>   <ord>           <chr>        <chr>   <chr>         <int>
-#> 1 Bejing          129          143     28              300
+#> 1 Beijing         129          143     28              300
 #> 2 Brussels        144          126     30              300
 #> 3 Budapest        139          138     23              300
 ```

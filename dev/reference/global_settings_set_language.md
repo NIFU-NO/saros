@@ -66,7 +66,7 @@ makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html")
 #> # A tibble: 3 × 5
 #>   Spørsmål `Not at all (%)` `A bit (%)` `A lot (%)` `Totalt (N)`
 #>   <ord>    <chr>            <chr>       <chr>              <int>
-#> 1 Bejing   43               48          9                    300
+#> 1 Beijing  43               48          9                    300
 #> 2 Brussels 48               42          10                   300
 #> 3 Budapest 46               46          8                    300
 global_settings_set_language("en")

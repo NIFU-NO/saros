@@ -108,13 +108,11 @@ settings or defaults to <code>""</code> (no prefix).</p></dd>
 
 <dt id="arg-file-suffixes">file_suffixes<a class="anchor" aria-label="anchor" href="#arg-file-suffixes"></a></dt>
 <dd><p>Character vector. File extensions for the saved plot images
-(default: <code>c(".csv", ".png")</code>). Should include the dot.
 (default: <code>c(".csv", ".png")</code>). Should include the dot.</p></dd>
 
 
 <dt id="arg-link-prefixes">link_prefixes<a class="anchor" aria-label="anchor" href="#arg-link-prefixes"></a></dt>
 <dd><p>Character vector. Markdown link text prefixes for the plot download links
-(default: <code>c("[CSV](", "[PNG](")</code>).
 (default: <code>c("[CSV](", "[PNG](")</code>).</p></dd>
 
 
@@ -168,7 +166,7 @@ in markdown/HTML contexts.</p>
 <span class="r-in"><span><span class="co"># With download links: the data (CSV) and the image (PNG) are saved</span></span></span>
 <span class="r-in"><span><span class="co"># in `folder`</span></span></span>
 <span class="r-in"><span><span class="fu">get_fig_title_suffix_from_ggplot</span><span class="op">(</span><span class="va">plot</span>, save <span class="op">=</span> <span class="cn">TRUE</span>, folder <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "N = 300, [CSV](/tmp/RtmpGCmV0y/2936b161d1f0af431d6ae2ae2515daf9.csv), [PNG](/tmp/RtmpGCmV0y/ddfa8c623559594d090505330b696eb8.png)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "N = 300, [CSV](/tmp/RtmpeaoO0o/ea346d1878c854272a4c37838a01fd8a.csv), [PNG](/tmp/RtmpeaoO0o/b76f3a21e5235a26b4c8de4a7a4617d6.png)"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Custom separator and link texts, one for each file</span></span></span>
 <span class="r-in"><span><span class="fu">get_fig_title_suffix_from_ggplot</span><span class="op">(</span></span></span>
@@ -178,7 +176,7 @@ in markdown/HTML contexts.</p>
 <span class="r-in"><span>  sep <span class="op">=</span> <span class="st">" | "</span>,</span></span>
 <span class="r-in"><span>  link_prefixes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"[Download data]("</span>, <span class="st">"[Download image]("</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "N = 300 | [Download data](/tmp/RtmpGCmV0y/2936b161d1f0af431d6ae2ae2515daf9.csv) | [Download image](/tmp/RtmpGCmV0y/ddfa8c623559594d090505330b696eb8.png)"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "N = 300 | [Download data](/tmp/RtmpeaoO0o/ea346d1878c854272a4c37838a01fd8a.csv) | [Download image](/tmp/RtmpeaoO0o/b76f3a21e5235a26b4c8de4a7a4617d6.png)"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
