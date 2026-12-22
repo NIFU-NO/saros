@@ -34,6 +34,12 @@ make_link(
   object, if a serializing `save_fn` is provided (e.g.
   [`saveRDS()`](https://rdrr.io/r/base/readRDS.html)).
 
+  The data of an `int_plot_html` plot from
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md),
+  `p$data`, holds the answer of each respondent. For it, the statistics
+  that `makeme(type = "int_table_html")` gives for the same call are
+  written instead.
+
 - folder:
 
   *Where to store file*

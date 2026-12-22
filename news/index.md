@@ -1,5 +1,27 @@
 # Changelog
 
+## saros 1.6.6
+
+### Bug Fixes
+
+- The download of an `int_plot_html` figure’s data now holds the
+  statistics of the figure, not the answer of each respondent
+  ([\#715](https://github.com/NIFU-NO/saros/issues/715)). The plot is
+  drawn from the answers, and its `$data` holds one row per respondent
+  and variable, with the exact value and the respondent’s group of
+  `indep`. `make_link(data = p$data)`, which the report chunks drafted
+  by saros.base write under every such figure, and
+  `crowd_plots_as_tabset(save = TRUE)`, through
+  `get_fig_title_suffix_from_ggplot(save = TRUE)`, wrote that table to a
+  CSV that readers could download, so a report on a small group offered
+  each member’s answers. They now write the table
+  `makeme(type = "int_table_html")` gives for the same call: N, mean,
+  SD, median, MAD, IQR, minimum and maximum for each variable and group.
+  The CSV next to an `int_plot_html` figure therefore has these columns
+  and one row per variable and group, and its file name, a hash of the
+  content, changes. The plot and the values in its `$data` are
+  unchanged. Other data is written as before.
+
 ## saros 1.6.5
 
 ### Bug Fixes
