@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,19 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.7/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.8/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.8" id="saros-168">saros 1.6.8<a class="anchor" aria-label="anchor" href="#saros-168"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-8">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-8"></a></h3>
+<ul><li>
+<code><a href="../reference/makeme.html">makeme()</a></code> no longer stops when <code>indep</code> is an ordered factor and <code>totals = TRUE</code>, as in <code>makeme(d, dep = b_1:b_2, indep = ord, totals = TRUE)</code> where <code>d$ord</code> is <code>factor(d$x1_sex, ordered = TRUE)</code>. Every categorical type stopped with <code>Can't combine `..1$ord` &lt;ordered&lt;...&gt;&gt; and `..2$ord` &lt;ordered&lt;...&gt;&gt;</code>: the rows copied into the total group had the levels of the groups and of the total, the other rows only those of the groups. Both now have the levels of the groups in their order, then the total, and the output is that of an unordered <code>indep</code> except that the groups keep their order (<a href="https://github.com/NIFU-NO/saros/issues/733" class="external-link">#733</a>)</li>
+<li>
+<code>makeme(type = "sigtest_table_html")</code> now names the test of a categorical <code>dep</code> against a categorical <code>indep</code> “Chi-squared Test of Independence” in the <code>.bi_test</code> column. It was “Chi-squared Goodness-of-Fit Test”, but the test is Pearson’s chi-squared test of independence on the cross-table; its p-value is unchanged. Without <code>indep</code>, the test of one variable against equal proportions is a goodness-of-fit test and keeps that name. Code that looks for the old name in <code>.bi_test</code> must use the new one (<a href="https://github.com/NIFU-NO/saros/issues/738" class="external-link">#738</a>)</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.7" id="saros-167">saros 1.6.7<a class="anchor" aria-label="anchor" href="#saros-167"></a></h2>
 <div class="section level3">
