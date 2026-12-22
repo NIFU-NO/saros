@@ -697,6 +697,16 @@ behave differently is listed here as it lands.
 
 ### Documentation
 
+- [`vignette("for_developers")`](https://nifu-no.github.io/saros/dev/articles/for_developers.md)
+  now has its text
+  ([\#334](https://github.com/NIFU-NO/saros/issues/334)). It describes
+  what
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  does between the call and the output, how a method of
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  adds a `type`, with what the method gets in `...`, `data` and
+  `data_summary`, how global settings work, and how to contribute. Its
+  examples run when the vignette is built.
 - New article on the website, “Comparing groups, questions and survey
   cycles”. It covers the comparisons that 2.x adds to
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md):
