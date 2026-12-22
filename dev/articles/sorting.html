@@ -126,7 +126,7 @@
 </td>
 <td>The direction of each of the above</td>
 <td>
-<code>TRUE</code> / <code>FALSE</code>
+<code>NULL</code> (by <code>sort_dep_by</code>) / <code>FALSE</code>
 </td>
 </tr>
 </tbody>
@@ -384,7 +384,8 @@
 </section></section><section class="section level2"><h2 id="direction">Direction<a class="anchor" aria-label="anchor" href="#direction"></a>
 </h2>
 <p><code>descend</code> reverses <code>sort_dep_by</code>; <code>descend_indep</code> reverses <code>sort_indep_by</code>.</p>
-<p>Note the asymmetry in the defaults: <strong><code>descend</code> defaults to <code>TRUE</code></strong> (largest first, which is what you normally want for a response-pattern sort), while <code>descend_indep</code> defaults to <code>FALSE</code>.</p>
+<p>The default of <code>descend</code>, <code>NULL</code>, depends on <code>sort_dep_by</code>. For <code>".variable_position"</code>, <code>".variable_label"</code> and <code>".variable_name"</code> it is <code>FALSE</code>: the questions come in the order of the data, or from A to Z. For a sort by a value, such as <code>".top"</code> or <code>".mean"</code>, it is <code>TRUE</code>: the largest comes first, which is what you normally want for a response-pattern sort. <code>descend_indep</code> defaults to <code>FALSE</code>.</p>
+<p>First means the top of a horizontal bar chart and the first row of a table, so a figure and a table of the same questions list them in the same order, and <code>descend</code> reverses both. Before saros 2.0.0 the default of <code>descend</code> was <code>TRUE</code> for every sort, which put the last question first.</p>
 </section><section class="section level2"><h2 id="when-a-key-is-not-recognized">When a key is not recognized<a class="anchor" aria-label="anchor" href="#when-a-key-is-not-recognized"></a>
 </h2>
 <p>Sort keys are validated against a whitelist. Passing a key that is neither a recognized <code>.</code>-prefixed option nor a category present in the data raises an error that lists both sets:</p>

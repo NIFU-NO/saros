@@ -74,17 +74,17 @@ tbls
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        42               48          9                    66
+#> 1 Bejing          48               48          3                    66
 #> 2 Brussels        47               45          8                    66
-#> 3 Bejing          48               48          3                    66
+#> 3 Budapest        42               48          9                    66
 #> 
 #> $Others
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        47               45          7                   234
+#> 1 Bejing          41               47          11                  234
 #> 2 Brussels        48               41          11                  234
-#> 3 Bejing          41               47          11                  234
+#> 3 Budapest        47               45          7                   234
 ```
 
 A call for several crowds returns a named list with one output per
@@ -127,9 +127,9 @@ makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html", crowd = "target
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        42               48          9                    66
+#> 1 Bejing          48               48          3                    66
 #> 2 Brussels        47               45          8                    66
-#> 3 Bejing          48               48          3                    66
+#> 3 Budapest        42               48          9                    66
 ```
 
 The group is usually a parameter of the document, so that the same file
@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "The statement Bejing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
+#> [1] "Fewer respondents answered A lot for Bejing in the target group (0.03) than in other groups (0.11)."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -364,23 +364,23 @@ tbls
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        42               48          9                    66
-#> 2 Brussels        47               45          8                    66
+#> 1 Brussels        47               45          8                    66
+#> 2 Budapest        42               48          9                    66
 #> 
 #> $Others
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        47               45          7                   234
-#> 2 Brussels        48               41          11                  234
+#> 1 Brussels        48               41          11                  234
+#> 2 Budapest        47               45          7                   234
 #> 
 #> $All
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        46               46          8                   300
+#> 1 Bejing          43               48          9                   300
 #> 2 Brussels        48               42          10                  300
-#> 3 Bejing          43               48          9                   300
+#> 3 Budapest        46               46          8                   300
 ```
 
 Bejing is gone for the others as well, although 26 of them answered “A
@@ -404,8 +404,8 @@ tbls$All
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        46               46          8                   300
-#> 2 Brussels        48               42          10                  300
+#> 1 Brussels        48               42          10                  300
+#> 2 Budapest        46               46          8                   300
 ```
 
 The same idea extends to the categories of `indep`. With `indep` as

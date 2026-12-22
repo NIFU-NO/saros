@@ -172,6 +172,25 @@ behave differently is listed here as it lands.
   changes for code written for 1.x:** `p$data` and the CSV have the
   groups, such as `"Males"`, and one column more. Code that stripped the
   suffix from the keys still works, as there is none to strip.
+- The questions now come in the order of the data by default, the first
+  at the top of a figure and in the first row of a table
+  ([\#740](https://github.com/NIFU-NO/saros/issues/740)). The default of
+  `descend` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is now `NULL`, which depends on `sort_dep_by`: `FALSE` for
+  `".variable_position"`, the default sort, and for `".variable_label"`
+  and `".variable_name"`, so that these come in the order of the data or
+  from A to Z, and `TRUE` for a sort by a value, such as `".top"` or
+  `".mean"`, so that the largest still comes first. With the old
+  default, `TRUE`, every figure and table sorted by position put the
+  last question first. A figure and a table of the same questions list
+  them in the same order, and `descend` reverses both. **What changes
+  for code written for 1.x:** a call that leaves out `descend` and sorts
+  by position, label or name shows its questions in the reverse of their
+  1.x order, and `dep_first_n` with such a sort keeps the first
+  questions of the data rather than the last. `descend = TRUE` gives the
+  1.x order. Calls that sort by a value, and calls that set `descend`,
+  are unchanged.
 
 ### New Features
 

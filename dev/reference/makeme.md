@@ -63,7 +63,7 @@ makeme(
   sort_dep_by = ".variable_position",
   sort_indep_by = ".factor_order",
   sort_by = NULL,
-  descend = TRUE,
+  descend = NULL,
   descend_indep = FALSE,
   sort_dep_reference = NULL,
   sort_dep_difference = c("signed", "absolute"),
@@ -746,10 +746,10 @@ makeme(
       variable: a measure of consensus, not of direction. A variable
       where one category dominates has a large range; a variable whose
       answers are spread evenly across all categories has a range near
-      zero. With the default `descend = TRUE` the most concentrated
-      variables come first; use `descend = FALSE` to surface the most
-      evenly split ones. It says nothing about which category dominates
-      – use `.top` or `.bottom` for that.
+      zero. With the default `descend`, `TRUE` for this sort, the most
+      concentrated variables come first; use `descend = FALSE` to
+      surface the most evenly split ones. It says nothing about which
+      category dominates – use `.top` or `.bottom` for that.
 
   ".count"
 
@@ -948,12 +948,22 @@ makeme(
 
   *Sorting order*
 
-  `scalar<logical>` // *default:* `TRUE` (`optional`)
+  `scalar<logical>` // *default:* `NULL` (`optional`)
 
-  Reverse sorting of `sort_by` in figures and tables. Works with both
-  ordered and unordered factors - for ordered factors, it reverses the
-  display order while preserving the inherent level ordering. See
-  `arrange_section_by` for sorting of report sections.
+  With `TRUE`, the largest value of `sort_dep_by` comes first, and with
+  `FALSE` the smallest. First means the top of a horizontal bar chart
+  and the first row of a table, so that the two show the questions in
+  the same order. Works with both ordered and unordered factors - for
+  ordered factors, it reverses the display order while preserving the
+  inherent level ordering. See `arrange_section_by` for sorting of
+  report sections.
+
+  `NULL`, the default, depends on `sort_dep_by`: `FALSE` when it sorts
+  by `".variable_position"`, `".variable_label"` or `".variable_name"`,
+  so that the questions come in the order of the data or from A to Z,
+  and `TRUE` when it sorts by a value, such as `".top"` or `".mean"`, so
+  that the largest comes first. Before saros 2.0.0 the default was
+  `TRUE`, which put the last question first (#740).
 
 - descend_indep:
 
@@ -1384,11 +1394,11 @@ other types.
 
 `dep_first_n` and `dep_last_n` keep the first or last *n* questions in
 the order of `sort_dep_by` and `descend`, or of the difference from
-`sort_dep_reference`. With `descend = TRUE`, the default, and
-`sort_dep_by = ".upper"`, `dep_first_n = 5` keeps the five questions
-with the largest share in the upper categories and `dep_last_n = 5` the
-five with the smallest. The first come first in a table and at the top
-of a figure.
+`sort_dep_reference`. With `sort_dep_by = ".upper"` and the default
+`descend`, which is `TRUE` for a sort by value, `dep_first_n = 5` keeps
+the five questions with the largest share in the upper categories and
+`dep_last_n = 5` the five with the smallest. The first come first in a
+table and at the top of a figure.
 
 - The first crowd in `crowd` chooses the questions; with
   `sort_dep_reference`, the first crowd in `crowd` that is not the
@@ -1581,14 +1591,14 @@ makeme(
 #> # A tibble: 8 × 8
 #>   .variable_label `Is respondent human?` `Strongly disagree (%)`
 #>   <ord>           <fct>                  <chr>                  
-#> 1 Blue Party      Robot?                 26                     
-#> 2 Blue Party      Definitely humanoid    19                     
-#> 3 Yellow Party    Robot?                 16                     
-#> 4 Yellow Party    Definitely humanoid    21                     
-#> 5 Green Party     Robot?                 25                     
-#> 6 Green Party     Definitely humanoid    14                     
-#> 7 Red Party       Robot?                 19                     
-#> 8 Red Party       Definitely humanoid    17                     
+#> 1 Red Party       Robot?                 19                     
+#> 2 Red Party       Definitely humanoid    17                     
+#> 3 Green Party     Robot?                 25                     
+#> 4 Green Party     Definitely humanoid    14                     
+#> 5 Yellow Party    Robot?                 16                     
+#> 6 Yellow Party    Definitely humanoid    21                     
+#> 7 Blue Party      Robot?                 26                     
+#> 8 Blue Party      Definitely humanoid    19                     
 #> # ℹ 5 more variables: `Somewhat disagree (%)` <chr>,
 #> #   `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>, `NA (%)` <chr>,
 #> #   `Total (N)` <int>
@@ -1628,9 +1638,9 @@ makeme(
 #> # A tibble: 3 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)`     N
 #>   <ord>           <chr>            <chr>       <chr>       <int>
-#> 1 Budapest        46               46          8             300
+#> 1 Bejing          43               48          9             300
 #> 2 Brussels        48               42          10            300
-#> 3 Bejing          43               48          9             300
+#> 3 Budapest        46               46          8             300
 
 # \donttest{
 # Columns beside the bars: the mean of Uni of A and the mean of everyone.
@@ -1645,10 +1655,10 @@ p <- makeme(
 )
 unique(p$data[c(".variable_label", ".side_mean", ".side_mean_all")])
 #>    .variable_label .side_mean .side_mean_all
-#> 1       Blue Party   2.548387       2.593985
-#> 6     Yellow Party   2.878788       2.843333
-#> 10     Green Party   2.606061       2.773333
-#> 14       Red Party   2.575758       2.776667
+#> 1        Red Party   2.575758       2.776667
+#> 5      Green Party   2.606061       2.773333
+#> 9     Yellow Party   2.878788       2.843333
+#> 13      Blue Party   2.548387       2.593985
 
 # The current survey cycle next to the previous one. ex_survey has no
 # cycles, so every other respondent is put in 2023 here.
@@ -1666,13 +1676,13 @@ makeme(
 #> # A tibble: 7 × 8
 #>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`
 #>   <ord>           <fct> <chr>                   <chr>                  
-#> 1 Blue Party      2025  23                      13                     
-#> 2 Yellow Party    2025  20                      18                     
-#> 3 Yellow Party    2023  17                      23                     
-#> 4 Green Party     2025  22                      24                     
-#> 5 Green Party     2023  17                      22                     
-#> 6 Red Party       2025  19                      25                     
-#> 7 Red Party       2023  17                      25                     
+#> 1 Red Party       2025  19                      25                     
+#> 2 Red Party       2023  17                      25                     
+#> 3 Green Party     2025  22                      24                     
+#> 4 Green Party     2023  17                      22                     
+#> 5 Yellow Party    2025  20                      18                     
+#> 6 Yellow Party    2023  17                      23                     
+#> 7 Blue Party      2025  23                      13                     
 #> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `NA (%)` <chr>, `Total (N)` <int>
 # In a figure, with the change in the mean beside the bars
@@ -1687,10 +1697,10 @@ p <- makeme(
 change <- unique(p$data[c(".variable_label", ".side_change")])
 change[!is.na(change$.side_change), ] # on the bar of the current cycle
 #>    .variable_label .side_change
-#> 1       Blue Party  0.035760765
-#> 11    Yellow Party  0.006666667
-#> 19     Green Party -0.160000000
-#> 27       Red Party -0.086666667
+#> 1        Red Party -0.086666667
+#> 9      Green Party -0.160000000
+#> 17    Yellow Party  0.006666667
+#> 25      Blue Party  0.035760765
 
 # One score for each theme: the mean of the level codes, or the share
 # of positive answers
@@ -1784,8 +1794,8 @@ makeme(
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Brussels        47               45          8                    66
-#> 2 Bejing          48               48          3                    66
+#> 1 Bejing          48               48          3                    66
+#> 2 Brussels        47               45          8                    66
 # Or from too small a share of the units, counting the programmes
 # without respondents: Uni of A has five
 n_programmes <- data.frame(
@@ -1806,8 +1816,8 @@ makeme(
 #> # A tibble: 2 × 5
 #>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Brussels        47               45          8                    66
-#> 2 Bejing          48               48          3                    66
+#> 1 Bejing          48               48          3                    66
+#> 2 Brussels        47               45          8                    66
 
 # A log of the questions that the hide rules hide, here b_1, which needs
 # 100 answers (the others 10) and has 66 at Uni of A. The log is written
@@ -1850,11 +1860,11 @@ if (requireNamespace("srvyr", quietly = TRUE)) {
 #> # A tibble: 6 × 6
 #>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
 #>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
-#> 1 Budapest        Males   48               47          5                   151
-#> 2 Budapest        Females 44               48          8                   149
+#> 1 Bejing          Males   45               44          11                  151
+#> 2 Bejing          Females 42               50          8                   149
 #> 3 Brussels        Males   52               39          10                  151
 #> 4 Brussels        Females 46               46          8                   149
-#> 5 Bejing          Males   45               44          11                  151
-#> 6 Bejing          Females 42               50          8                   149
+#> 5 Budapest        Males   48               47          5                   151
+#> 6 Budapest        Females 44               48          8                   149
 # }
 ```

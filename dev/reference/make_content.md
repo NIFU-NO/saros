@@ -52,7 +52,7 @@ n_table <- function(type, ...) {
 #> [1] TRUE
 makeme(data = ex_survey, dep = b_1:b_3, type = "n_table_html")
 #>   .variable_label .count_per_dep
-#> 1        Budapest            300
+#> 1          Bejing            300
 #> 4        Brussels            300
-#> 7          Bejing            300
+#> 7        Budapest            300
 ```

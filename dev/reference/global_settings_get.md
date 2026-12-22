@@ -179,7 +179,7 @@ global_settings_get()
 #> NULL
 #> 
 #> $descend
-#> [1] TRUE
+#> NULL
 #> 
 #> $descend_indep
 #> [1] FALSE

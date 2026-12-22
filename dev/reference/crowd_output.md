@@ -167,15 +167,15 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> 
 #> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
 #> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Budapest        |42             |48        |9         |        66|
-#> |Brussels        |47             |45        |8         |        66|
 #> |Bejing          |48             |48        |3         |        66|
+#> |Brussels        |47             |45        |8         |        66|
+#> |Budapest        |42             |48        |9         |        66|
 #> ##### Others
 #> 
 #> 
 #> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
 #> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Budapest        |47             |45        |7         |       234|
-#> |Brussels        |48             |41        |11        |       234|
 #> |Bejing          |41             |47        |11        |       234|
+#> |Brussels        |48             |41        |11        |       234|
+#> |Budapest        |47             |45        |7         |       234|
 ```

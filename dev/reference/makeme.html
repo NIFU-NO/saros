@@ -116,7 +116,7 @@
 <span>  sort_dep_by <span class="op">=</span> <span class="st">".variable_position"</span>,</span>
 <span>  sort_indep_by <span class="op">=</span> <span class="st">".factor_order"</span>,</span>
 <span>  sort_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  descend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  descend <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  descend_indep <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  sort_dep_reference <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  sort_dep_difference <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"signed"</span>, <span class="st">"absolute"</span><span class="op">)</span>,</span>
@@ -644,7 +644,8 @@ the base order). Unordered factors will be reordered by <code>sort_dep_by</code>
 variable: a measure of consensus, not of direction. A variable where one
 category dominates has a large range; a variable whose answers are spread
 evenly across all categories has a range near zero. With the default
-<code>descend = TRUE</code> the most concentrated variables come first; use
+<code>descend</code>, <code>TRUE</code> for this sort, the most concentrated variables come
+first; use
 <code>descend = FALSE</code> to surface the most evenly split ones. It says nothing
 about which category dominates – use <code>.top</code> or <code>.bottom</code> for that.</p></dd>
 
@@ -793,11 +794,20 @@ If <code>NULL</code> (default), dependent variables will be sorted by <code>.var
 
 <dt id="arg-descend">descend<a class="anchor" aria-label="anchor" href="#arg-descend"></a></dt>
 <dd><p><em>Sorting order</em></p>
-<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>TRUE</code> (<code>optional</code>)</p>
-<p>Reverse sorting of <code>sort_by</code> in figures and tables. Works with both
-ordered and unordered factors - for ordered factors, it reverses the
-display order while preserving the inherent level ordering.
-See <code>arrange_section_by</code> for sorting of report sections.</p></dd>
+<p><code>scalar&lt;logical&gt;</code> // <em>default:</em> <code>NULL</code> (<code>optional</code>)</p>
+<p>With <code>TRUE</code>, the largest value of <code>sort_dep_by</code> comes first, and with
+<code>FALSE</code> the smallest. First means the top of a horizontal bar chart and
+the first row of a table, so that the two show the questions in the
+same order. Works with both ordered and unordered factors - for
+ordered factors, it reverses the display order while preserving the
+inherent level ordering. See <code>arrange_section_by</code> for sorting of report
+sections.</p>
+<p><code>NULL</code>, the default, depends on <code>sort_dep_by</code>: <code>FALSE</code> when it sorts by
+<code>".variable_position"</code>, <code>".variable_label"</code> or <code>".variable_name"</code>, so
+that the questions come in the order of the data or from A to Z, and
+<code>TRUE</code> when it sorts by a value, such as <code>".top"</code> or <code>".mean"</code>, so that
+the largest comes first. Before saros 2.0.0 the default was <code>TRUE</code>,
+which put the last question first (#740).</p></dd>
 
 
 <dt id="arg-descend-indep">descend_indep<a class="anchor" aria-label="anchor" href="#arg-descend-indep"></a></dt>
@@ -1141,8 +1151,9 @@ none for a share, which is shown in percent.</p></li>
 
 <p><code>dep_first_n</code> and <code>dep_last_n</code> keep the first or last <em>n</em> questions in
 the order of <code>sort_dep_by</code> and <code>descend</code>, or of the difference from
-<code>sort_dep_reference</code>. With <code>descend = TRUE</code>, the default, and
-<code>sort_dep_by = ".upper"</code>, <code>dep_first_n = 5</code> keeps the five questions with
+<code>sort_dep_reference</code>. With <code>sort_dep_by = ".upper"</code> and the default
+<code>descend</code>, which is <code>TRUE</code> for a sort by value, <code>dep_first_n = 5</code> keeps
+the five questions with
 the largest share in the upper categories and <code>dep_last_n = 5</code> the five
 with the smallest. The first come first in a table and at the top of a
 figure.</p><ul><li><p>The first crowd in <code>crowd</code> chooses the questions; with
@@ -1318,14 +1329,14 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 8 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label `Is respondent human?` `Strongly disagree (%)`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Blue Party      Robot?                 26                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Blue Party      Definitely humanoid    19                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Yellow Party    Robot?                 16                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Yellow Party    Definitely humanoid    21                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Green Party     Robot?                 25                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Green Party     Definitely humanoid    14                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> Red Party       Robot?                 19                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> Red Party       Definitely humanoid    17                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Red Party       Robot?                 19                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Red Party       Definitely humanoid    17                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Green Party     Robot?                 25                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Green Party     Definitely humanoid    14                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Yellow Party    Robot?                 16                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Yellow Party    Definitely humanoid    21                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> Blue Party      Robot?                 26                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">8</span> Blue Party      Definitely humanoid    19                     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: `Somewhat disagree (%)` &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `Somewhat agree (%)` &lt;chr&gt;, `Strongly agree (%)` &lt;chr&gt;, `NA (%)` &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `Total (N)` &lt;int&gt;</span></span>
@@ -1365,9 +1376,9 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)`     N</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Budapest        46               46          8             300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Bejing          43               48          9             300</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Brussels        48               42          10            300</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Bejing          43               48          9             300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Budapest        46               46          8             300</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># Columns beside the bars: the mean of Uni of A and the mean of everyone.</span></span></span>
@@ -1382,10 +1393,10 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">data</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">".variable_label"</span>, <span class="st">".side_mean"</span>, <span class="st">".side_mean_all"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    .variable_label .side_mean .side_mean_all</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       Blue Party   2.548387       2.593985</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     Yellow Party   2.878788       2.843333</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10     Green Party   2.606061       2.773333</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14       Red Party   2.575758       2.776667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        Red Party   2.575758       2.776667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      Green Party   2.606061       2.773333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     Yellow Party   2.878788       2.843333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      Blue Party   2.548387       2.593985</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The current survey cycle next to the previous one. ex_survey has no</span></span></span>
 <span class="r-in"><span><span class="co"># cycles, so every other respondent is put in 2023 here.</span></span></span>
@@ -1403,13 +1414,13 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 7 × 8</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Blue Party      2025  23                      13                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Yellow Party    2025  20                      18                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Yellow Party    2023  17                      23                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Green Party     2025  22                      24                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Green Party     2023  17                      22                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Red Party       2025  19                      25                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> Red Party       2023  17                      25                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Red Party       2025  19                      25                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Red Party       2023  17                      25                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Green Party     2025  22                      24                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Green Party     2023  17                      22                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Yellow Party    2025  20                      18                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Yellow Party    2023  17                      23                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">7</span> Blue Party      2025  23                      13                     </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: `Somewhat agree (%)` &lt;chr&gt;, `Strongly agree (%)` &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   `NA (%)` &lt;chr&gt;, `Total (N)` &lt;int&gt;</span></span>
 <span class="r-in"><span><span class="co"># In a figure, with the change in the mean beside the bars</span></span></span>
@@ -1424,10 +1435,10 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-in"><span><span class="va">change</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">p</span><span class="op">$</span><span class="va">data</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">".variable_label"</span>, <span class="st">".side_change"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">change</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">change</span><span class="op">$</span><span class="va">.side_change</span><span class="op">)</span>, <span class="op">]</span> <span class="co"># on the bar of the current cycle</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    .variable_label .side_change</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       Blue Party  0.035760765</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11    Yellow Party  0.006666667</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19     Green Party -0.160000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 27       Red Party -0.086666667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1        Red Party -0.086666667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      Green Party -0.160000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17    Yellow Party  0.006666667</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25      Blue Party  0.035760765</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># One score for each theme: the mean of the level codes, or the share</span></span></span>
 <span class="r-in"><span><span class="co"># of positive answers</span></span></span>
@@ -1521,8 +1532,8 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Brussels        47               45          8                    66</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Bejing          48               48          3                    66</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Bejing          48               48          3                    66</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Brussels        47               45          8                    66</span>
 <span class="r-in"><span><span class="co"># Or from too small a share of the units, counting the programmes</span></span></span>
 <span class="r-in"><span><span class="co"># without respondents: Uni of A has five</span></span></span>
 <span class="r-in"><span><span class="va">n_programmes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
@@ -1543,8 +1554,8 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 5</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Brussels        47               45          8                    66</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Bejing          48               48          3                    66</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Bejing          48               48          3                    66</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Brussels        47               45          8                    66</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A log of the questions that the hide rules hide, here b_1, which needs</span></span></span>
 <span class="r-in"><span><span class="co"># 100 answers (the others 10) and has 66 at Uni of A. The log is written</span></span></span>
@@ -1587,12 +1598,12 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 × 6</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;ord&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Budapest        Males   48               47          5                   151</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Budapest        Females 44               48          8                   149</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> Bejing          Males   45               44          11                  151</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> Bejing          Females 42               50          8                   149</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> Brussels        Males   52               39          10                  151</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> Brussels        Females 46               46          8                   149</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Bejing          Males   45               44          11                  151</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Bejing          Females 42               50          8                   149</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> Budapest        Males   48               47          5                   151</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> Budapest        Females 44               48          8                   149</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

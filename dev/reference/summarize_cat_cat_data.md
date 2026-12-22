@@ -292,7 +292,8 @@ summarize_cat_cat_data(
 
   As in
   [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
-  which passes its own `descend`, whose default is `TRUE`.
+  which passes its own `descend`, resolved from its default `NULL` by
+  `sort_dep_by` (#740).
 
 - descend_indep:
 

@@ -120,10 +120,10 @@ with `make_link(p$data)` has them:
 
 unique(p$data[c(".variable_label", ".side_mean", ".side_mean_all")])
 #>    .variable_label .side_mean .side_mean_all
-#> 1       Blue Party   2.548387       2.593985
-#> 5     Yellow Party   2.878788       2.843333
-#> 9      Green Party   2.606061       2.773333
-#> 13       Red Party   2.575758       2.776667
+#> 1        Red Party   2.575758       2.776667
+#> 5      Green Party   2.606061       2.773333
+#> 9     Yellow Party   2.878788       2.843333
+#> 13      Blue Party   2.548387       2.593985
 ```
 
 ## The rest of the unit above
@@ -148,10 +148,10 @@ tbls$Parent
 #> # A tibble: 4 × 6
 #>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
 #>   <ord>           <chr>                   <chr>                  
-#> 1 Blue Party      27                      16                     
-#> 2 Yellow Party    19                      15                     
-#> 3 Green Party     20                      21                     
-#> 4 Red Party       16                      19                     
+#> 1 Red Party       16                      19                     
+#> 2 Green Party     20                      21                     
+#> 3 Yellow Party    19                      15                     
+#> 4 Blue Party      27                      16                     
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 ```
@@ -287,14 +287,14 @@ makeme(
 #> # A tibble: 8 × 7
 #>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`
 #>   <ord>           <fct> <chr>                   <chr>                  
-#> 1 Blue Party      2025  27                      16                     
-#> 2 Blue Party      2023  25                      21                     
-#> 3 Yellow Party    2025  20                      18                     
-#> 4 Yellow Party    2023  17                      23                     
-#> 5 Green Party     2025  22                      24                     
-#> 6 Green Party     2023  17                      22                     
-#> 7 Red Party       2025  19                      25                     
-#> 8 Red Party       2023  17                      25                     
+#> 1 Red Party       2025  19                      25                     
+#> 2 Red Party       2023  17                      25                     
+#> 3 Green Party     2025  22                      24                     
+#> 4 Green Party     2023  17                      22                     
+#> 5 Yellow Party    2025  20                      18                     
+#> 6 Yellow Party    2023  17                      23                     
+#> 7 Blue Party      2025  27                      16                     
+#> 8 Blue Party      2023  25                      21                     
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 ```
@@ -346,13 +346,13 @@ tbl[1:3]
 #> # A tibble: 7 × 3
 #>   .variable_label year  `Strongly disagree (%)`
 #>   <ord>           <fct> <chr>                  
-#> 1 Blue Party      2025  27                     
-#> 2 Yellow Party    2025  20                     
-#> 3 Yellow Party    2023  17                     
-#> 4 Green Party     2025  22                     
-#> 5 Green Party     2023  17                     
-#> 6 Red Party       2025  19                     
-#> 7 Red Party       2023  17
+#> 1 Red Party       2025  19                     
+#> 2 Red Party       2023  17                     
+#> 3 Green Party     2025  22                     
+#> 4 Green Party     2023  17                     
+#> 5 Yellow Party    2025  20                     
+#> 6 Yellow Party    2023  17                     
+#> 7 Blue Party      2025  27
 ```
 
 The hide rules are applied to each cycle on its own. A question hidden

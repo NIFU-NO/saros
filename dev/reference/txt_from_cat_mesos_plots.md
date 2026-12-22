@@ -139,8 +139,8 @@ plots <- makeme(
 # The share in the two highest categories, where the groups differ by
 # more than 5 percentage points
 txt_from_cat_mesos_plots(plots, n_highest_categories = 2, min_prop_diff = 0.05)
-#> [1] "The statement Green Party shows Somewhat agree or Strongly agree responses are less common in the target group (0.45) compared to others (0.61)." 
-#> [2] "For Red Party, the target group has a lower proportion of respondents (0.47) than all others (0.6) who answered Somewhat agree or Strongly agree."
+#> [1] "For Red Party, the target group has a lower proportion of respondents (0.47) than all others (0.6) who answered Somewhat agree or Strongly agree."
+#> [2] "The statement Green Party shows Somewhat agree or Strongly agree responses are less common in the target group (0.45) compared to others (0.61)." 
 
 # Plot data made by hand: the target group first, the others second
 plot_data_1 <- data.frame(

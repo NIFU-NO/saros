@@ -31,7 +31,7 @@ call exposes three sorting arguments:
 |----|----|----|
 | `sort_dep_by` | The order of the dependent variables (the rows/bars) | `".variable_position"` |
 | `sort_indep_by` | The order of the independent variable’s categories (the groups/facets) | `".factor_order"` |
-| `descend` / `descend_indep` | The direction of each of the above | `TRUE` / `FALSE` |
+| `descend` / `descend_indep` | The direction of each of the above | `NULL` (by `sort_dep_by`) / `FALSE` |
 
 ``` r
 
@@ -242,9 +242,18 @@ being accepted and quietly dropped.
 `descend` reverses `sort_dep_by`; `descend_indep` reverses
 `sort_indep_by`.
 
-Note the asymmetry in the defaults: **`descend` defaults to `TRUE`**
-(largest first, which is what you normally want for a response-pattern
-sort), while `descend_indep` defaults to `FALSE`.
+The default of `descend`, `NULL`, depends on `sort_dep_by`. For
+`".variable_position"`, `".variable_label"` and `".variable_name"` it is
+`FALSE`: the questions come in the order of the data, or from A to Z.
+For a sort by a value, such as `".top"` or `".mean"`, it is `TRUE`: the
+largest comes first, which is what you normally want for a
+response-pattern sort. `descend_indep` defaults to `FALSE`.
+
+First means the top of a horizontal bar chart and the first row of a
+table, so a figure and a table of the same questions list them in the
+same order, and `descend` reverses both. Before saros 2.0.0 the default
+of `descend` was `TRUE` for every sort, which put the last question
+first.
 
 ## When a key is not recognized
 
