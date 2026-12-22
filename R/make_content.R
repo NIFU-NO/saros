@@ -18,8 +18,10 @@
 #' @returns The returned object class depends on the type.
 #'   `type="*_table_html"` always returns a `tibble`.
 #'   `type="*_plot_html"` always returns a `ggplot`.
-#'   `type="*_docx"` always returns a `rdocx` object if `path=NULL`,
-#'    or has side-effect of writing docx file to disk if `path` is set.
+#'   `type="*_docx"` returns an mschart object for `"cat_plot_docx"`, a
+#'   `ggplot` for `"int_plot_docx"` and a data frame for the tables, or an
+#'   empty data frame when there is nothing to show. With `docx_path`, it is
+#'   also written to a Word document there.
 #'
 #' @export
 #' @examples
