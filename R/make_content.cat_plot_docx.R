@@ -5,6 +5,13 @@ make_content.cat_plot_docx <-
 
     data <- dots$data_summary
 
+    # Nothing to draw: an empty data frame, as from the Word tables, and with
+    # `docx_path` an empty Word document. It stopped with "missing value where
+    # TRUE/FALSE needed" (#736).
+    if (is.null(data) || nrow(data) == 0) {
+      return(docx_output(data.frame(), dots))
+    }
+
     # Pull girafe global settings for color consistency
     girafe_settings <- global_settings_get(fn_name = "girafe")
 
