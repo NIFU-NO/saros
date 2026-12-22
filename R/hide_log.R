@@ -144,7 +144,8 @@ write_hide_log <- function(rows, args, call = rlang::caller_env()) {
     )
     return(invisible(NULL))
   }
-  folder <- hide_log_folder(args$hide_log, place$project_dir)
+  # Not args$hide_log, which can match `hide_log_columns` partially (#753)
+  folder <- hide_log_folder(args[["hide_log"]], place$project_dir)
   check_hide_log_folder(folder, place$project_dir, call = call)
   file <- file.path(
     folder,
