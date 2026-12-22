@@ -541,6 +541,16 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- `get_fig_title_suffix_from_ggplot(save = NULL)` now says that `NULL`
+  was supplied. It stopped, as it should, but said “You supplied a
+  list”: with `save` absent, the check read `save_fns`
+  ([\#756](https://github.com/NIFU-NO/saros/issues/756)).
+  [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  for `chr_table_html` and `chr_table_docx`, called directly with
+  `data_summary` and without `data`, no longer reads the summary as the
+  data.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  always passes `data`, and its output is unchanged.
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   no longer writes a hide log when `hide_log_columns` is set without
   `hide_log`. While a document was rendered,
