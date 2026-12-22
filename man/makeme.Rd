@@ -935,7 +935,8 @@ For the Word types: with \code{NULL}, the chart or table is returned, an
 mschart object for \code{"cat_plot_docx"}, a ggplot2 figure for
 \code{"int_plot_docx"} and a data frame for the tables, to be put in a
 document with \code{\link[=crowd_plots_as_docx]{crowd_plots_as_docx()}} or officer. With a path, it is
-also written to a Word document there, made from \code{docx_template}. With
+also written to a Word document there, made from \code{docx_template}, and
+returned invisibly. With
 several crowds, each gets a document of its own, named after the crowd,
 such as \code{report_target.docx} for \code{docx_path = "report.docx"}. The other
 types do not use it.

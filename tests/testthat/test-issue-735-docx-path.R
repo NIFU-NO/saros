@@ -56,6 +56,26 @@ test_that("docx_path writes the Word document and returns the object (#735)", {
   }
 })
 
+test_that("makeme() returns the output invisibly when it writes it (#735)", {
+  path <- withr::local_tempfile(fileext = ".docx")
+  expect_invisible(
+    makeme(ex_survey, dep = b_1:b_2, type = "cat_plot_docx", docx_path = path)
+  )
+  expect_invisible(makeme(
+    ex_survey,
+    dep = b_1:b_2,
+    type = "cat_plot_docx",
+    crowd = c("target", "others"),
+    mesos_var = "f_uni",
+    mesos_group = "Uni of A",
+    docx_path = path
+  ))
+  expect_visible(makeme(ex_survey, dep = b_1:b_2, type = "cat_plot_docx"))
+  expect_visible(
+    makeme(ex_survey, dep = b_1:b_2, type = "cat_table_html", docx_path = path)
+  )
+})
+
 test_that("with several crowds, each crowd gets a document of its own (#735)", {
   folder <- withr::local_tempdir()
   out <- makeme(

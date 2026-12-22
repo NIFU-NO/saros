@@ -807,7 +807,8 @@
 #'   mschart object for `"cat_plot_docx"`, a ggplot2 figure for
 #'   `"int_plot_docx"` and a data frame for the tables, to be put in a
 #'   document with [crowd_plots_as_docx()] or officer. With a path, it is
-#'   also written to a Word document there, made from `docx_template`. With
+#'   also written to a Word document there, made from `docx_template`, and
+#'   returned invisibly. With
 #'   several crowds, each gets a document of its own, named after the crowd,
 #'   such as `report_target.docx` for `docx_path = "report.docx"`. The other
 #'   types do not use it.
@@ -1529,5 +1530,10 @@ makeme <-
       ...,
       survey = survey
     )
-    process_output_results(out, args)
+    out <- process_output_results(out, args)
+    # Written to a Word document, the output is returned invisibly (#735)
+    if (!is.null(args[["docx_path"]]) && grepl("_docx$", args$type[1])) {
+      return(invisible(out))
+    }
+    out
   }
