@@ -64,6 +64,9 @@ with the following exceptions:
 \enumerate{
 \item dep and indep are converted from \code{\link[dplyr:dplyr_tidy_select]{dplyr::dplyr_tidy_select()}}-syntax to simple character vectors, for simplifying building your own functions.
 \item data_summary is attached, which contains many useful pieces of info for many (categorical) displays.
+\item data holds the rows of the crowd, and only the columns that the arguments of \code{\link[=makeme]{makeme()}} name:
+\code{dep} (without the questions hidden for the crowd), \code{indep}, \code{mesos_var}, \code{mesos_parent_var},
+\code{cycle_var} and \code{hide_coverage_unit_var}. Until 2.0.0 it held every column of the data.
 }
 }
 

@@ -507,8 +507,9 @@ crosstable.data.frame <- function(
     return()
   }
 
-  # The columns of the variables in the data as given
-  positions <- stats::setNames(match(dep_cols, colnames(data)), dep_cols)
+  # The columns of the variables in the data as given, or in the data of
+  # makeme() for a crowd's data (#745)
+  positions <- stats::setNames(column_positions(data, dep_cols), dep_cols)
 
   # Handle totals for independent variables. Only the columns used: the
   # totals copy every column, once for each indep (#709).

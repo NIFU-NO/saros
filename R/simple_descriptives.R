@@ -76,7 +76,7 @@ simple_descriptives <- function(
           label_separator = label_separator,
           ordered = FALSE
         )
-      yvar_variable_position <- which(names(data) == yvar)
+      yvar_variable_position <- column_positions(data, yvar)
       # The categories of an ordered factor that are treated as NA are left
       # out of the statistics and counted in a column each (#656)
       na_categories <- character()

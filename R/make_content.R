@@ -100,6 +100,9 @@ make_content <- function(type, ...) {
 #'
 #'  1. dep and indep are converted from [dplyr::dplyr_tidy_select()]-syntax to simple character vectors, for simplifying building your own functions.
 #'  1. data_summary is attached, which contains many useful pieces of info for many (categorical) displays.
+#'  1. data holds the rows of the crowd, and only the columns that the arguments of [makeme()] name:
+#'     `dep` (without the questions hidden for the crowd), `indep`, `mesos_var`, `mesos_parent_var`,
+#'     `cycle_var` and `hide_coverage_unit_var`. Until 2.0.0 it held every column of the data.
 #'
 #' @return Character vector
 #' @export
