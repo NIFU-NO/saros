@@ -31,4 +31,5 @@ pass for a second independent variable: `.value`, the `int_plot_html`
 data column, and `<indep>_original`, which `add_n_to_label()` adds to
 hold the labels before their `(N = ...)` suffix (#620). The `.side_*`
 columns that `side_columns` adds to the data of a figure are left out as
-well (#657).
+well (#657), and so is `.x_sort_key`, which places the bars of
+`cat_plot_html` (#742).

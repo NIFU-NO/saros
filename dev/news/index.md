@@ -160,6 +160,18 @@ behave differently is listed here as it lands.
   fewer. Code that selects the `NA (%)` column by name, or the columns
   after it by position, must allow for that; `showNA = "always"` keeps
   the column.
+- The data of a `cat_plot_html` figure with an `indep` now holds the
+  groups in the column of the independent variable, not the keys that
+  sort the bars within each panel, such as `"Males___Budapest"`
+  ([\#742](https://github.com/NIFU-NO/saros/issues/742)).
+  `make_link(data = p$data)`, which the report chunks drafted by
+  saros.base write under every such figure, put the keys in the CSV for
+  download, as did the survey cycles, with values such as
+  `"2025___Budapest"`. The keys are now in a column of their own,
+  `.x_sort_key`, which places the bars; the figure is unchanged. **What
+  changes for code written for 1.x:** `p$data` and the CSV have the
+  groups, such as `"Males"`, and one column more. Code that stripped the
+  suffix from the keys still works, as there is none to strip.
 
 ### New Features
 
