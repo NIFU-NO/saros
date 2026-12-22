@@ -1450,7 +1450,9 @@ makeme <-
       args$cycle_dropped <- cycle_dropped(filtered_crowds, args)
     }
     # The questions hidden, and why, to the hide log (#665)
-    if (!is.null(args$hide_log)) {
+    # args[[ ]], not args$: a NULL setting is not in `args`, and `$` would
+    # match `hide_log_columns` partially (#753)
+    if (!is.null(args[["hide_log"]])) {
       write_hide_log(hide_log_rows(crowd_filtering, args), args)
     }
     kept_cols_list <- crowd_filtering$kept_cols_list
