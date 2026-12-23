@@ -1,7 +1,7 @@
 # #792: with an indep, the plot data has one set of proportions for each category of
 # indep. The text added them up, which gave shares above 1.
 
-mesos_plots <- function(data = saros.base::ex_survey, dep = c("a_1", "a_2"), ...) {
+mesos_plots <- function(data = saros::ex_survey, dep = c("a_1", "a_2"), ...) {
   makeme(
     data = data,
     dep = tidyselect::all_of(dep),
@@ -27,7 +27,7 @@ shares <- function(plots, ...) {
 
 # Some respondents without a value of indep
 missing_indep <- function() {
-  data <- saros.base::ex_survey
+  data <- saros::ex_survey
   data$x1_sex[seq(1, nrow(data), by = 5)] <- NA
   data
 }
@@ -63,7 +63,7 @@ testthat::test_that("the shares are those of the plots without an indep", {
 })
 
 testthat::test_that("no share is above 1 with an indep", {
-  for (data in list(saros.base::ex_survey, missing_indep())) {
+  for (data in list(saros::ex_survey, missing_indep())) {
     for (showNA in c("ifany", "never", "always")) {
       for (totals in c(FALSE, TRUE)) {
         txt <- shares(
@@ -101,7 +101,7 @@ testthat::test_that("the total group gives the share when the plot has one", {
 })
 
 testthat::test_that("the groups of indep need not have a category in common", {
-  data <- saros.base::ex_survey
+  data <- saros::ex_survey
   target <- data$f_uni == "Uni of A"
   data$a_1[target] <- ifelse(data$x1_sex[target] == "Males", "No", "Yes")
   # 32 women of 66 answered Yes, and all of the women did
