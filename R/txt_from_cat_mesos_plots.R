@@ -66,23 +66,65 @@ get_common_variable_label_column <- function(dat_1, dat_2) {
   return(list(var_col = ".variable_label", dat_1 = dat_1, dat_2 = dat_2))
 }
 
+# The share of the respondents who chose one of the selected categories.
+#
+# With an `indep`, the plot data has one set of proportions for each group of
+# `indep`, and each set adds up to 1. Adding them up over the groups gave
+# shares above 1, so there the share comes from the counts.
 get_prop_for_highest_categories <- function(
   plot_data,
   var,
   selected_categories,
   var_col
 ) {
-  data.frame(
-    var = var,
-    value = plot_data |>
-      dplyr::filter(
-        .data[[var_col]] == var,
-        as.character(.data$.category) %in% selected_categories
-      ) |>
-      dplyr::pull(.data$.proportion) |>
-      as.numeric() |>
-      sum(na.rm = TRUE)
-  )
+  rows <- dplyr::filter(plot_data, .data[[var_col]] == var)
+  selected <- as.character(rows$.category) %in% selected_categories
+
+  value <- if (has_several_groups(rows)) {
+    get_prop_over_groups(rows, selected)
+  } else {
+    # Proportions rounded by the user can add up to slightly more than 1
+    min(1, sum(as.numeric(rows$.proportion[selected]), na.rm = TRUE))
+  }
+  data.frame(var = var, value = value)
+}
+
+# Whether the rows of a variable hold the proportions of several groups. A
+# category then usually has several rows, but not when the groups have no
+# category in common, so the sum of the proportions is checked as well. The
+# margin is for proportions that were rounded.
+has_several_groups <- function(rows) {
+  categories <- as.character(rows$.category)
+  anyDuplicated(categories[!is.na(categories)]) > 0 ||
+    sum(as.numeric(rows$.proportion), na.rm = TRUE) > 1.05
+}
+
+# The share over all groups of `indep`, or NA without the counts it takes.
+get_prop_over_groups <- function(rows, selected) {
+  if (!".count" %in% colnames(rows)) {
+    return(NA_real_)
+  }
+
+  # With `totals = TRUE`, one of the groups is everyone. The counts then add up
+  # to more than the respondents behind the variable, and that group is the
+  # largest. It is used alone: it can include respondents without a value of
+  # `indep`, whom the other groups leave out with `showNA = "never"`.
+  if (all(c(".count_per_dep", ".count_per_indep_group") %in% colnames(rows))) {
+    # For survey data `.count` is weighted, and `.count_per_dep` is not
+    n_col <- if (".count_respondents" %in% colnames(rows)) {
+      ".count_respondents"
+    } else {
+      ".count"
+    }
+    if (sum(rows[[n_col]], na.rm = TRUE) > max(rows$.count_per_dep)) {
+      is_total <- rows$.count_per_indep_group ==
+        max(rows$.count_per_indep_group)
+      rows <- rows[is_total, ]
+      selected <- selected[is_total]
+    }
+  }
+
+  sum(rows$.count[selected], na.rm = TRUE) / sum(rows$.count, na.rm = TRUE)
 }
 
 #' Extract Text Summary from Categorical Mesos Plots
@@ -93,7 +135,8 @@ get_prop_for_highest_categories <- function(
 #' of respondents selecting specific categories and produces narrative text descriptions.
 #'
 #' @param plots A list of two plot objects (or data frames with plot data) to compare.
-#'   Each must contain columns: `.variable_label`, `.category`, `.category_order`, `.proportion`.
+#'   Each must contain columns: `.variable_label`, `.category`, `.category_order`, `.proportion`,
+#'   and also `.count` when the plots have an `indep`. Plots from [makeme()] have them all.
 #' @param min_prop_diff Numeric. Minimum proportion difference (default 0.10) required
 #'   between groups to generate text. Differences below this threshold are ignored.
 #' @param n_highest_categories Integer. Number of top categories to include in the
@@ -123,6 +166,11 @@ get_prop_for_highest_categories <- function(
 #' @details
 #' The function compares proportions between two groups for each variable in the plot data.
 #' One template is randomly selected from the provided vectors for variety in output text.
+#'
+#' **Plots with an `indep`**: The text compares the two groups as a whole, not within each
+#' category of `indep`. The proportion is that of all respondents in the plot, from the counts
+#' of the categories of `indep` together, or that of the total group when the plot was made
+#' with `totals = TRUE`.
 #'
 #' **Checkbox (checked/not_checked) variables**: When `checked` and `not_checked` are both
 #' strings, any variable whose categories exactly match that pair is treated as a checkbox
@@ -430,6 +478,18 @@ txt_from_cat_mesos_plots <- function(
     props
   }) |>
     dplyr::bind_rows()
+
+  # Only plot data made by hand lacks the counts
+  no_share <- out$var[is.na(out[[2]]) | is.na(out[[3]])]
+  if (length(no_share) > 0) {
+    cli::cli_warn(
+      c(
+        "Cannot work out the proportions for {.val {no_share}}.",
+        "i" = "The plot data has the proportions of several groups, as with an {.arg indep}, but no {.field .count} column.",
+        "i" = "Returning no text for {cli::qty(no_share)}{?this variable/these variables}."
+      )
+    )
+  }
 
   # Generate text based on differences
   out[["txt"]] <- dplyr::case_when(

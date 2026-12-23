@@ -33,7 +33,8 @@ txt_from_cat_mesos_plots(
 }
 \arguments{
 \item{plots}{A list of two plot objects (or data frames with plot data) to compare.
-Each must contain columns: \code{.variable_label}, \code{.category}, \code{.category_order}, \code{.proportion}.}
+Each must contain columns: \code{.variable_label}, \code{.category}, \code{.category_order}, \code{.proportion},
+and also \code{.count} when the plots have an \code{indep}. Plots from \code{\link[=makeme]{makeme()}} have them all.}
 
 \item{min_prop_diff}{Numeric. Minimum proportion difference (default 0.10) required
 between groups to generate text. Differences below this threshold are ignored.}
@@ -79,6 +80,11 @@ of respondents selecting specific categories and produces narrative text descrip
 \details{
 The function compares proportions between two groups for each variable in the plot data.
 One template is randomly selected from the provided vectors for variety in output text.
+
+\strong{Plots with an \code{indep}}: The text compares the two groups as a whole, not within each
+category of \code{indep}. The proportion is that of all respondents in the plot, from the counts
+of the categories of \code{indep} together, or that of the total group when the plot was made
+with \code{totals = TRUE}.
 
 \strong{Checkbox (checked/not_checked) variables}: When \code{checked} and \code{not_checked} are both
 strings, any variable whose categories exactly match that pair is treated as a checkbox

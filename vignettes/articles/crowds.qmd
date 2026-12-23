@@ -249,7 +249,7 @@ txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
 No variable differs by 10 percentage points here, so the first call returns
 nothing. With the threshold at 5, one variable does.
 
-Three things are worth knowing:
+Four things are worth knowing:
 
 - The function compares the first two plots in the list, and its sentences call
   the first one the target group. Keep `crowd = c("target", "others")` in that
@@ -257,6 +257,9 @@ Three things are worth knowing:
 - The wording is drawn at random from three templates, so that a report with
   many such sentences does not repeat itself. Rendering again can change the
   wording, never the numbers.
+- It compares the crowds as a whole, also when the plots have an `indep`. The
+  shares are then those of all respondents in the plot, not of each category of
+  `indep`.
 - It needs plots. Given tables, it stops with an error.
 
 Supply your own templates to change the wording or the language.
