@@ -1,5 +1,25 @@
 # Changelog
 
+## saros 1.6.11
+
+### Bug Fixes
+
+- [`txt_from_cat_mesos_plots()`](https://nifu-no.github.io/saros/reference/txt_from_cat_mesos_plots.md)
+  now gives the right shares when the plots have an `indep`
+  ([\#792](https://github.com/NIFU-NO/saros/issues/792)). The plot data
+  then has a set of proportions for each category of `indep`, and the
+  text added them up: with 0.47 of the men and 0.56 of the women in the
+  target group, it said that 1.03 of the group had answered so. The
+  differences between the crowds were inflated too, so there were
+  sentences on questions where the crowds hardly differ. The text now
+  gives the share among all the respondents in the plot, or in the total
+  group with `totals = TRUE`, and the wording is unchanged. **Reports
+  with such plots, among them those from chunk template variant 4 of
+  saros.base, get other numbers and usually fewer sentences** when they
+  are rendered again. Plots without an `indep` give the same text as
+  before. Plot data made by hand with the proportions of several groups
+  needs the column `.count`; without it there is a warning and no text.
+
 ## saros 1.6.10
 
 ### Documentation

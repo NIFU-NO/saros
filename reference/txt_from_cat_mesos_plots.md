@@ -42,7 +42,10 @@ txt_from_cat_mesos_plots(
 
   A list of two plot objects (or data frames with plot data) to compare.
   Each must contain columns: `.variable_label`, `.category`,
-  `.category_order`, `.proportion`.
+  `.category_order`, `.proportion`, and also `.count` when the plots
+  have an `indep`. Plots from
+  [`makeme()`](https://nifu-no.github.io/saros/reference/makeme.md) have
+  them all.
 
 - min_prop_diff:
 
@@ -113,6 +116,12 @@ meaningful differences found.
 The function compares proportions between two groups for each variable
 in the plot data. One template is randomly selected from the provided
 vectors for variety in output text.
+
+**Plots with an `indep`**: The text compares the two groups as a whole,
+not within each category of `indep`. The proportion is that of all
+respondents in the plot, from the counts of the categories of `indep`
+together, or that of the total group when the plot was made with
+`totals = TRUE`.
 
 **Checkbox (checked/not_checked) variables**: When `checked` and
 `not_checked` are both strings, any variable whose categories exactly

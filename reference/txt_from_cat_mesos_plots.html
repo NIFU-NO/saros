@@ -11,7 +11,7 @@ of respondents selecting specific categories and produces narrative text descrip
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,7 +52,7 @@ of respondents selecting specific categories and produces narrative text descrip
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Extract Text Summary from Categorical Mesos Plots</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.10/R/txt_from_cat_mesos_plots.R" class="external-link"><code>R/txt_from_cat_mesos_plots.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.11/R/txt_from_cat_mesos_plots.R" class="external-link"><code>R/txt_from_cat_mesos_plots.R</code></a></small>
       <div class="d-none name"><code>txt_from_cat_mesos_plots.Rd</code></div>
     </div>
 
@@ -98,7 +98,8 @@ of respondents selecting specific categories and produces narrative text descrip
 
 <dl><dt id="arg-plots">plots<a class="anchor" aria-label="anchor" href="#arg-plots"></a></dt>
 <dd><p>A list of two plot objects (or data frames with plot data) to compare.
-Each must contain columns: <code>.variable_label</code>, <code>.category</code>, <code>.category_order</code>, <code>.proportion</code>.</p></dd>
+Each must contain columns: <code>.variable_label</code>, <code>.category</code>, <code>.category_order</code>, <code>.proportion</code>,
+and also <code>.count</code> when the plots have an <code>indep</code>. Plots from <code><a href="makeme.html">makeme()</a></code> have them all.</p></dd>
 
 
 <dt id="arg-min-prop-diff">min_prop_diff<a class="anchor" aria-label="anchor" href="#arg-min-prop-diff"></a></dt>
@@ -162,6 +163,10 @@ Returns empty character vector if no plots provided or no meaningful differences
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The function compares proportions between two groups for each variable in the plot data.
 One template is randomly selected from the provided vectors for variety in output text.</p>
+<p><strong>Plots with an <code>indep</code></strong>: The text compares the two groups as a whole, not within each
+category of <code>indep</code>. The proportion is that of all respondents in the plot, from the counts
+of the categories of <code>indep</code> together, or that of the total group when the plot was made
+with <code>totals = TRUE</code>.</p>
 <p><strong>Checkbox (checked/not_checked) variables</strong>: When <code>checked</code> and <code>not_checked</code> are both
 strings, any variable whose categories exactly match that pair is treated as a checkbox
 variable.  For such variables the comparison is always made on the <code>checked</code> category,
