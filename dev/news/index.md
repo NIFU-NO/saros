@@ -780,6 +780,15 @@ behave differently is listed here as it lands.
 
 ### Documentation
 
+- [`vignette("for_readers")`](https://nifu-no.github.io/saros/dev/articles/for_readers.md)
+  now has its text
+  ([\#771](https://github.com/NIFU-NO/saros/issues/771)). It is for
+  readers of a report made with saros: what the figures and tables show,
+  what the tooltips, the highlighting, a click and the toolbar of the
+  web version give, the box plots of numbers, the N in the captions, why
+  some results are not shown, the reports for one group, and the Word
+  and PDF versions. Its figures and tables are made when the vignette is
+  built.
 - [`vignette("for_developers")`](https://nifu-no.github.io/saros/dev/articles/for_developers.md)
   now has its text
   ([\#334](https://github.com/NIFU-NO/saros/issues/334)). It describes
