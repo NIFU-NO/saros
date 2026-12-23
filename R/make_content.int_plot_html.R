@@ -69,6 +69,14 @@ make_content.int_plot_html <-
   function(type, ..., min_value = -Inf, max_value = Inf) {
     dots <- rlang::list2(...)
 
+    # No answers to draw: an empty data frame, as makeme() returns for an
+    # empty result and the Word types since #736. The box plots are drawn
+    # from `data`, and without rows this stopped with "argument `width`
+    # should be a non-empty vector" (#770).
+    if (is.null(dots[["data"]]) || nrow(dots[["data"]]) == 0) {
+      return(data.frame())
+    }
+
     # The plot data holds the answer of each respondent, with their group of
     # `indep`, so a download of the figure's data gets the statistics of
     # `int_table_html` for the same call instead (#715). Made before `dots`

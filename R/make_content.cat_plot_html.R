@@ -5,6 +5,13 @@ make_content.cat_plot_html <-
 
     data <- dots$data_summary
 
+    # Nothing to draw: an empty data frame, as makeme() returns for an empty
+    # result and the Word types since #736. It stopped with "missing value
+    # where TRUE/FALSE needed" (#770).
+    if (is.null(data) || nrow(data) == 0) {
+      return(data.frame())
+    }
+
     if (
       dots$showNA %in% c("never") && length(levels(data[[".category"]])) == 0
     ) {
