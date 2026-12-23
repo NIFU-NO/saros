@@ -1,6 +1,7 @@
 # The hide log of makeme(hide_log = ) (#665): for each rendered document, a
 # CSV file with a row for each question and crowd that the hide rules hide,
-# and why. See the section "Hide log" of ?makeme.
+# and why, and another with the settings of the rules in each call (#516).
+# See the section "Hide log" of ?makeme.
 
 # The rows written in this R session, by file, with the render they belong
 # to. An environment, as the package's `.saros.env` is a list that a
@@ -21,6 +22,24 @@ hide_log_standard_columns <- c(
   "value"
 )
 
+# The arguments that decide what is hidden, in the file of the settings
+# (#516), in the order of its columns
+hide_log_setting_args <- function() {
+  c(
+    threshold_args(),
+    "hide_for_all_crowds_if_hidden_for_crowd",
+    "categories_treated_as_na",
+    "hide_prop_numerator",
+    "hide_prop_denominator",
+    "hide_coverage_unit_var",
+    "hide_coverage_units",
+    "hide_coverage_unit_min_n"
+  )
+}
+
+# The end of the name of the file of the settings, after the document
+hide_log_settings_ext <- ".hide-settings.csv"
+
 # The rule of `hide_log_columns`: NULL, or single values named by column,
 # with names that are not taken by the log itself
 is_hide_log_columns <- function(x) {
@@ -34,7 +53,10 @@ is_hide_log_columns <- function(x) {
     length(x) > 0 &&
     rlang::is_named(x) &&
     !anyDuplicated(names(x)) &&
-    !any(names(x) %in% hide_log_standard_columns) &&
+    !any(
+      names(x) %in%
+        c(hide_log_standard_columns, "type", hide_log_setting_args())
+    ) &&
     all(vapply(x, function(v) is.atomic(v) && length(v) == 1, logical(1)))
 }
 
@@ -117,12 +139,75 @@ hide_log_rows <- function(crowd_filtering, args) {
   out
 }
 
+#' Settings of the Hide Rules for the Hide Log
+#'
+#' Internal helper for `makeme(hide_log = )` (#516). The settings of the hide
+#' rules in a call, whether given in the call, set with
+#' [global_settings_set()] or left at their defaults.
+#'
+#' @param args List of makeme function arguments.
+#'
+#' @return A data frame with one row: `type`, `mesos_var`, `mesos_group`,
+#'   `crowd`, a column for each of the arguments and those of
+#'   `hide_log_columns`. All are text, as a threshold can differ between
+#'   variables.
+#'
+#' @keywords internal
+hide_log_settings <- function(args) {
+  as_text <- function(x) {
+    if (is.data.frame(x)) {
+      return("data frame")
+    }
+    if (length(x) == 0) {
+      return(NA_character_)
+    }
+    # Numbers one at a time, so that c(100, 0.5) does not become "100.0, 0.5"
+    text <- if (is.numeric(x)) {
+      vapply(
+        unname(x),
+        format,
+        character(1),
+        digits = 15,
+        scientific = FALSE
+      )
+    } else {
+      as.character(x)
+    }
+    nms <- names(x) %||% rep("", length(x))
+    named <- !is.na(nms) & nzchar(nms)
+    text[named] <- paste(nms[named], "=", text[named])
+    paste(text, collapse = ", ")
+  }
+  values <- c(
+    list(
+      type = args[["type"]][1],
+      mesos_var = args[["mesos_var"]],
+      mesos_group = args[["mesos_group"]],
+      crowd = unique(args[["crowd"]])
+    ),
+    # args[[ ]], not args$: a NULL setting is not in `args` (#753)
+    lapply(
+      rlang::set_names(hide_log_setting_args()),
+      function(arg) args[[arg]]
+    ),
+    as.list(args[["hide_log_columns"]])
+  )
+  as.data.frame(
+    lapply(values, as_text),
+    stringsAsFactors = FALSE,
+    check.names = FALSE,
+    optional = TRUE
+  )
+}
+
 #' Write to the Hide Log
 #'
 #' Internal helper for `makeme(hide_log = )` (#665). Adds the rows of a call
-#' to the file of the document being rendered, `<hide_log>/<document>.csv`.
-#' The first call of a render replaces the file; the later calls add their
-#' rows to it, without duplicates. At the console, it writes nothing.
+#' to the file of the document being rendered, `<hide_log>/<document>.csv`,
+#' and the settings of the rules in the call to
+#' `<hide_log>/<document>.hide-settings.csv` (#516). The first call of a render
+#' replaces the files; the later calls add their rows to them, without
+#' duplicates. At the console, it writes nothing.
 #'
 #' @param rows The result of [hide_log_rows()].
 #' @param args List of makeme function arguments.
@@ -147,11 +232,21 @@ write_hide_log <- function(rows, args, call = rlang::caller_env()) {
   # Not args$hide_log, which can match `hide_log_columns` partially (#753)
   folder <- hide_log_folder(args[["hide_log"]], place$project_dir)
   check_hide_log_folder(folder, place$project_dir, call = call)
-  file <- file.path(
-    folder,
-    paste0(fs::path_ext_remove(place$document), ".csv")
+  stem <- file.path(folder, fs::path_ext_remove(place$document))
+  file <- paste0(stem, ".csv")
+  sep <- if (identical(args$data_label_decimal_symbol, ",")) ";" else ","
+  add_to_hide_log(rows, file, place = place, sep = sep)
+  add_to_hide_log(
+    hide_log_settings(args),
+    paste0(stem, hide_log_settings_ext),
+    place = place,
+    sep = sep
   )
+  invisible(file)
+}
 
+# Adds rows to a file of the log, after the document and the chunk
+add_to_hide_log <- function(rows, file, place, sep = ",") {
   rows <- cbind(
     data.frame(
       document = rep(place$document, nrow(rows)),
@@ -171,7 +266,6 @@ write_hide_log <- function(rows, args, call = rlang::caller_env()) {
   assign(file, list(render = place$render, rows = rows), envir = hide_log_state)
 
   fs::dir_create(fs::path_dir(file))
-  sep <- if (identical(args$data_label_decimal_symbol, ",")) ";" else ","
   write_hide_log_file(rows, file, sep = sep)
   invisible(file)
 }
@@ -371,14 +465,21 @@ read_hide_log_file <- function(file) {
 #'
 #' Reads the log that `makeme(hide_log = )` writes, the questions that the
 #' `hide_for_crowd_if_*` rules hid when the documents were rendered, into one
-#' table. See the section *Hide log* of [makeme()] for the columns.
+#' table, or the settings of those rules in each call. See the section *Hide
+#' log* of [makeme()] for the columns.
 #'
 #' @param folder The folder of the log, as given to `hide_log`. Its CSV files
 #'   are read, also those in subfolders.
+#' @param what `"hidden"`, the default, for the questions that were hidden, or
+#'   `"settings"` for the settings of the rules, such as the thresholds, in
+#'   each call of `makeme()`.
 #'
-#' @return A data frame with a row for each question and crowd that is
-#'   hidden. The columns of `hide_log_columns` come after the others, and
-#'   are empty for the rows of documents that did not set them.
+#' @return With `what = "hidden"`, a data frame with a row for each question
+#'   and crowd that is hidden. With `what = "settings"`, a data frame with a
+#'   row for each call, or one for several calls in a chunk with the same
+#'   settings; all its columns are text. The columns of `hide_log_columns`
+#'   come after the others, and are empty for the rows of documents that did
+#'   not set them.
 #'
 #' @export
 #'
@@ -387,12 +488,14 @@ read_hide_log_file <- function(file) {
 #' dir.create(log_folder)
 #' read_hide_log(log_folder) # nothing logged yet
 #' unlink(log_folder, recursive = TRUE)
-read_hide_log <- function(folder) {
+read_hide_log <- function(folder, what = c("hidden", "settings")) {
+  what <- rlang::arg_match(what)
   if (!rlang::is_string(folder)) {
     cli::cli_abort(
       "{.arg folder} must be a single string, not {.obj_type_friendly {folder}}."
     )
   }
+  settings <- identical(what, "settings")
   empty <- data.frame(
     document = character(),
     chunk = character(),
@@ -406,6 +509,16 @@ read_hide_log <- function(folder) {
     value = numeric(),
     stringsAsFactors = FALSE
   )
+  if (settings) {
+    columns <- c(
+      "document", "chunk", "type", "mesos_var", "mesos_group", "crowd",
+      hide_log_setting_args()
+    )
+    empty <- as.data.frame(
+      rlang::rep_named(columns, list(character())),
+      stringsAsFactors = FALSE
+    )
+  }
   if (!dir.exists(folder)) {
     cli::cli_abort(
       c(
@@ -420,6 +533,7 @@ read_hide_log <- function(folder) {
     recursive = TRUE,
     full.names = TRUE
   )
+  files <- files[endsWith(files, hide_log_settings_ext) == settings]
   tables <- lapply(sort(files), read_hide_log_file)
   out <- do.call(vctrs::vec_rbind, c(list(empty), tables))
   rownames(out) <- NULL

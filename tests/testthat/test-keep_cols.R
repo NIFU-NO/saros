@@ -87,7 +87,7 @@ testthat::test_that("keep_cols omits columns if category count is below threshol
 })
 
 testthat::test_that("keep_cols omits columns if category N is below threshold", {
-  data <- data.frame(dep1 = c(1, 1, 2), mesos_var = c("A", "B", "A"))
+  data <- data.frame(dep1 = c("a", "a", "b"), mesos_var = c("A", "B", "A"))
   result <- saros:::keep_cols(
     data,
     dep = "dep1",
@@ -101,7 +101,7 @@ testthat::test_that("keep_cols omits columns if category N is below threshold", 
 
 testthat::test_that("keep_cols omits columns if cell N is below threshold", {
   data <- data.frame(
-    dep1 = c(1, 1, 2),
+    dep1 = c("a", "a", "b"),
     indep1 = c(1, 1, 2),
     mesos_var = c("A", "B", "A")
   )
@@ -119,7 +119,7 @@ testthat::test_that("keep_cols omits columns if cell N is below threshold", {
 
 
 testthat::test_that("keep_cols omits columns if cell N is above threshold", {
-  data <- data.frame(dep1 = c(1, 1, 2, 2), indep1 = c(1, 1, 2, 2))
+  data <- data.frame(dep1 = c("a", "a", "b", "b"), indep1 = c(1, 1, 2, 2))
   result <- saros:::keep_cols(
     data,
     dep = "dep1",

@@ -42,7 +42,10 @@ test_that("hide_log_columns without hide_log writes no log (#753)", {
 test_that("hide_log with hide_log_columns writes the log to hide_log (#753)", {
   project <- local_render_753()
   call_753(hide_log = "logs", hide_log_columns = list(cycle = "2025"))
-  expect_equal(list.files(project, recursive = TRUE), "logs/report.csv")
+  expect_setequal(
+    list.files(project, recursive = TRUE),
+    c("logs/report.csv", "logs/report.hide-settings.csv")
+  )
   log <- read_hide_log(file.path(project, "logs"))
   expect_equal(log$variable, "b_1")
   expect_equal(unique(log$cycle), "2025")
