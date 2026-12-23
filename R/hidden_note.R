@@ -25,6 +25,11 @@
 #'     and some are not;
 #'   - `""` when every question is shown.
 #'
+#'   Questions that only `hide_against_subtraction` hides have their own texts,
+#'   `translations$hidden_note_subtraction` and
+#'   `translations$hidden_note_subtraction_some_prefix`. With questions of both
+#'   kinds, the note has a sentence for each.
+#'
 #'   The texts are those in effect for the call of [makeme()], from its
 #'   `translations` or from [global_settings_set()]. A label is given as the
 #'   output shows it: the part after `label_separator`. The note never states
@@ -75,12 +80,35 @@ hidden_note <- function(x, crowd = NULL) {
   if (length(hidden) == 0) {
     return("")
   }
+  # Hidden to protect another group in one of the crowds, and for no other
+  # reason in any of them (#779)
+  other_reason <- unlist(lapply(ids, function(id) {
+    setdiff(record$hidden[[id]], record$subtraction[[id]])
+  }))
+  subtraction <- setdiff(hidden, other_reason)
+  too_few <- setdiff(hidden, subtraction)
   if (length(hidden) == length(record$dep)) {
-    return(record$note)
+    if (length(subtraction) == 0) {
+      return(record$note)
+    }
+    if (length(too_few) == 0) {
+      return(record$note_subtraction)
+    }
   }
-  paste0(
-    record$note_some_prefix,
-    paste(record$label[hidden], collapse = ", "),
-    record$note_some_suffix
+  some <- function(prefix, vars) {
+    if (length(vars) > 0) {
+      paste0(
+        prefix,
+        paste(record$label[vars], collapse = ", "),
+        record$note_some_suffix
+      )
+    }
+  }
+  paste(
+    c(
+      some(record$note_some_prefix, too_few),
+      some(record$note_subtraction_some_prefix, subtraction)
+    ),
+    collapse = " "
   )
 }

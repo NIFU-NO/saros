@@ -169,6 +169,33 @@
 #'
 #'   Whether to hide text on the y-axis label if just a single variable.
 #'
+#' @param hide_against_subtraction *Protect hidden groups from being worked out*
+#'
+#'   `scalar<character>` // *default:* `"no"` (`optional`)
+#'
+#'   When a question is hidden in the report of one group of `mesos_var`, its
+#'   result can often be worked out from the reports of the others: everyone
+#'   minus the groups that are shown. This hides more, where it is needed:
+#'
+#'   * `"no"`: nothing more is hidden.
+#'   * `"next_group"`: the question is hidden also for the smallest group that
+#'     still shows it, and for more groups if needed. The other reports keep
+#'     their comparison.
+#'   * `"comparison"`: the question is hidden for the others, the parent and
+#'     everyone, in the reports of all groups. Each group that is large enough
+#'     keeps its own result.
+#'
+#'   It is needed when the hidden groups, taken together, do not pass the
+#'   `hide_for_crowd_if_*` rules, those for the share who answered and for
+#'   units aside. With `mesos_parent_var`, the hidden groups of each parent
+#'   must pass them too.
+#'
+#'   Each call works this out from the groups in `data`, so all the reports
+#'   must be made from the same data, with the same thresholds, and `data` must
+#'   hold all the groups. Set it once for the whole project, with `mesos_var`
+#'   and `mesos_group`, also for the calls that show only everyone. Does nothing
+#'   without `mesos_var`.
+#'
 #' @param hide_for_all_crowds_if_hidden_for_crowd *Conditional hiding*
 #'
 #'   `scalar<character>` // *default:* `NULL` (`optional`)
@@ -436,8 +463,9 @@
 #'   A list of translations where the name is the code and the value is the translation. See the examples.
 #'   The list only needs the entries you want to change: an entry you leave out
 #'   keeps its value from [global_settings_set()], or else its default.
-#'   `hidden_note`, `hidden_note_some_prefix` and `hidden_note_some_suffix`
-#'   are the texts of [hidden_note()].
+#'   `hidden_note`, `hidden_note_some_prefix`, `hidden_note_some_suffix`,
+#'   `hidden_note_subtraction` and `hidden_note_subtraction_some_prefix` are
+#'   the texts of [hidden_note()].
 #'
 #'   The entries starting with `tooltip_` are the headings of the tooltip of
 #'   `cat_plot_html`, and `onclick_dep_name` and `onclick_indep_name` two
@@ -1061,8 +1089,9 @@
 #' For the median, and for the minimum, maximum and outliers, the defaults of
 #' `hide_median_if_n_below` and `show_extremes` follow the table. In the box
 #' plots, though, the coloured shape still ends at the smallest and the largest
-#' answer. The rules see one call: they do not stop a reader from subtracting
-#' the results of one report from another's. The article [*Reporting on one
+#' answer. When there is a report for each group, set
+#' `hide_against_subtraction` too: without it, a reader can subtract the results
+#' of the other reports from those of everyone. The article [*Reporting on one
 #' group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has the
 #' sources.
 #'
@@ -1081,12 +1110,12 @@
 #'   `"hide_for_crowd_if_valid_n_below"`; `"no_valid_answers"` when the crowd
 #'   has no valid answers to it; `"others_follow_target"` or
 #'   `"parent_follows_target"` when the others or the parent leave out what
-#'   the target leaves out; or
+#'   the target leaves out; `"hide_against_subtraction"`; or
 #'   `"hide_for_all_crowds_if_hidden_for_crowd"`. A question that fails
 #'   several rules gets the first of them, in the order of the arguments.
 #' * `threshold`, `value`: the threshold of the rule for the question and the
 #'   value observed, such as the number of valid answers. Both are empty
-#'   for the last three rules.
+#'   for the last four rules.
 #' * the columns of `hide_log_columns`.
 #'
 #' The settings of the rules go to `<hide_log>/<document>.hide-settings.csv`,
@@ -1351,6 +1380,7 @@ makeme <-
     hide_coverage_units = NULL,
     hide_coverage_unit_min_n = 1,
     hide_for_all_crowds_if_hidden_for_crowd = NULL,
+    hide_against_subtraction = "no",
     hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
     add_n_to_dep_label = FALSE,
     add_n_to_indep_label = FALSE,
@@ -1431,6 +1461,9 @@ makeme <-
       hidden_note = "Not shown, as too few have answered or the answers vary too little.",
       hidden_note_some_prefix = "Not shown, as too few have answered or the answers vary too little: ",
       hidden_note_some_suffix = ".",
+      # For questions hidden by `hide_against_subtraction` (#779)
+      hidden_note_subtraction = "Not shown, as the result of a small group could be worked out from it.",
+      hidden_note_subtraction_some_prefix = "Not shown, as the result of a small group could be worked out from them: ",
       # The tooltip of cat_plot_html, and the text shown on click (#666)
       tooltip_category = "Category",
       tooltip_dependent = "Dependent",
@@ -1617,6 +1650,9 @@ makeme <-
     )
     if (cycles_on(args)) {
       args$cycle_dropped <- cycle_dropped(filtered_crowds, args)
+    }
+    if (isTRUE(args$record_hidden)) {
+      args$hidden_by_subtraction <- hidden_by_subtraction(crowd_filtering, args)
     }
     # The questions hidden, and why, to the hide log (#665)
     # args[[ ]], not args$: a NULL setting is not in `args`, and `$` would

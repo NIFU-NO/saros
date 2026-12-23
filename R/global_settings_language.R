@@ -78,6 +78,7 @@ language_settings <- function(language) {
 # CMD check asks for ASCII in R code.
 language_settings_nb <- function() {
   fail <- "Vises ikke, fordi for f\u00e5 har svart eller svarene varierer for lite"
+  found <- "Vises ikke, fordi resultatet til en liten gruppe kunne regnes ut fra"
   list(
     makeme = list(
       data_label_decimal_symbol = ",",
@@ -92,6 +93,8 @@ language_settings_nb <- function() {
         hidden_note = paste0(fail, "."),
         hidden_note_some_prefix = paste0(fail, ": "),
         hidden_note_some_suffix = ".",
+        hidden_note_subtraction = paste0(found, " det."),
+        hidden_note_subtraction_some_prefix = paste0(found, " dem: "),
         tooltip_category = "Kategori",
         tooltip_dependent = "Sp\u00f8rsm\u00e5l",
         tooltip_independent = "Gruppe(r)",

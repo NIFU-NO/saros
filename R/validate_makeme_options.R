@@ -80,6 +80,12 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       # Keyed on a misspelling, `hide_for_all_if_hidden_for_crowd`, until
       # #627, so the argument was never checked and a typo silently turned
       # the rule off.
+      hide_against_subtraction = list(
+        fun = function(x) {
+          rlang::is_string(x) && x %in% c("no", "next_group", "comparison")
+        },
+        expected = one_of(c("no", "next_group", "comparison"))
+      ),
       hide_for_all_crowds_if_hidden_for_crowd = list(
         fun = function(x) {
           is.null(x) ||
