@@ -114,5 +114,5 @@ The Markdown link to the file, as a string.
 
 ``` r
 make_link(mtcars, folder = tempdir())
-#> [1] "[download figure data](/tmp/RtmpSBgn5V/6755d143ff87b73a1196c186cec7e86a.csv)"
+#> [1] "[download figure data](/tmp/Rtmpj33mWy/6755d143ff87b73a1196c186cec7e86a.csv)"
 ```

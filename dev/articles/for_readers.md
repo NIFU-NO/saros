@@ -65,13 +65,16 @@ their spread:
   value.
 - The box inside it covers the middle half of the answers, and the line
   across the box is the median: half answered less, half more. The lines
-  out of the box reach the answers that are not far from the rest, and a
-  point beyond them is an answer far from the rest.
+  out of the box reach the answers that are not far from the rest. If
+  the report shows them, a point beyond the lines is an answer far from
+  the rest.
 - The label gives the median. In the web version, pointing at it shows
   more: the mean (M), the standard deviation (SD), the median and its
-  absolute deviation (MAD), the range of the middle half (IQR), the
-  number of answers and of missing answers, and the lowest and highest
-  answer.
+  absolute deviation (MAD), the range of the middle half (IQR), and the
+  number of answers and of missing answers.
+- A group with few answers, usually fewer than 20, has no shape and no
+  box, only a label with its mean. Its median could reveal what one
+  person answered.
 
 ## How many answered
 

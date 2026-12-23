@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "Fewer respondents answered A lot for Beijing in the target group (0.03) than in other groups (0.11)."
+#> [1] "For Beijing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -489,8 +489,11 @@ For the other rules of
 
 ### What the rules do not cover
 
-- `int_table_html` shows the minimum, the maximum and the median, and
-  the box plots show outliers, whatever the number of respondents.
+- The interval outputs leave out the minimum, the maximum and the
+  outliers (`show_extremes = FALSE`), and the median of groups with
+  fewer than 20 answers (`hide_median_if_n_below = 20`). But the
+  coloured shape in a box plot still ends at the smallest and the
+  largest answer. Use `int_table_html` when those must not be seen.
 - The rules see one call. When a group is hidden in its own report, but
   counted among everyone in all the reports, readers with several
   reports may find its result by subtraction.

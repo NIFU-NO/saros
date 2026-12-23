@@ -86,6 +86,8 @@ makeme(
   table_wide = TRUE,
   table_main_question_as_header = FALSE,
   table_columns = NULL,
+  show_extremes = FALSE,
+  hide_median_if_n_below = 20,
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "%", add_n_to_dep_label_prefix = " (N = ",
@@ -106,16 +108,17 @@ makeme(
     "N (per independent var; valid)", 
      tooltip_n_dep = "N (total; valid)",
     onclick_dep_name = "Dependent variable name", onclick_indep_name =
-    "Independent variable name", int_plot_label = "Median: %.*f", int_plot_tooltip =
+    "Independent variable name", int_plot_label = "Median: %.*f", int_plot_label_mean =
+    "Mean: %.*f", int_plot_tooltip =
     "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
     table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
-    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean",
-    table_heading_mean_se = "Mean_SE", 
-     table_heading_median = "Median",
-    table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
-    table_heading_min = "Min", table_heading_max = "Max", table_heading_theme = "Theme",
-    table_heading_share = "Share (%)", side_heading_mean = "Mean", side_heading_share_na
-    = "Don't know (%)", side_heading_mean_crowd = "Mean, %s", side_heading_change =
+    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean", 
+   
+     table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
+    = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min =
+    "Min", table_heading_max = "Max", table_heading_theme = "Theme", table_heading_share
+    = "Share (%)", side_heading_mean = "Mean", side_heading_share_na =
+    "Don't know (%)", side_heading_mean_crowd = "Mean, %s", side_heading_change =
     "Change", side_heading_change_pp = "Change (pp)", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
@@ -1192,12 +1195,40 @@ makeme(
   `"categories_treated_as_na"` is a column for each category of
   `categories_treated_as_na` that an ordered factor has, with the number
   of answers in it and the category as its heading. `NULL`, the default,
-  shows them all, in the order above.
+  shows them all, in the order above, but `"min"` and `"max"` only with
+  `show_extremes = TRUE`.
 
   `int_table_html` takes ordered factors as well as numbers. The
   statistics are of the level codes, 1 for the first level and so on,
   without the categories of `categories_treated_as_na`, which are
   counted instead. `n_missing` is then the answers that are `NA`.
+
+- show_extremes:
+
+  *Show the minimum, maximum and outliers*
+
+  `scalar<logical>` // *default:* `FALSE` (`optional`)
+
+  A minimum, a maximum or an outlier is usually the answer of one
+  respondent. With `FALSE`, the default, `int_table_html` has no columns
+  for the minimum and maximum, unless `table_columns` names them, and
+  the box plots of `int_plot_html` and `int_plot_docx` have no points
+  for outliers and no minimum and maximum in the tooltips. The violin
+  behind each box still spans all the answers, so its ends are at the
+  smallest and the largest of them, and the lines out of the box also
+  end at an answer.
+
+- hide_median_if_n_below:
+
+  *The median only for groups with enough answers*
+
+  `scalar<integer>` // *default:* `20` (`optional`)
+
+  In the interval outputs, the median, MAD and IQR of a group with fewer
+  valid answers than this are not shown: they are close to the answers
+  of single respondents. They are `NA` in `int_table_html`. The box
+  plots have a label with the mean for such a group, without a box and a
+  violin. `0` shows them for every group.
 
 - n_categories_limit:
 
@@ -1227,12 +1258,15 @@ makeme(
 
   The entries starting with `tooltip_` are the headings of the tooltip
   of `cat_plot_html`, and `onclick_dep_name` and `onclick_indep_name`
-  two more headings of the text shown on click. `int_plot_label` and
-  `int_plot_tooltip` are the label and the tooltip of `int_plot_html`,
+  two more headings of the text shown on click. `int_plot_label`,
+  `int_plot_label_mean` and `int_plot_tooltip` are the label, the label
+  of a group whose median is hidden, and the tooltip of `int_plot_html`,
   as templates for [`sprintf()`](https://rdrr.io/r/base/sprintf.html):
-  keep the placeholders, in their order. The entries starting with
-  `table_heading_` are the column headings of the tables:
-  `table_heading_N` and `table_heading_data_label` those of
+  keep the placeholders, in their order. Statistics that `show_extremes`
+  and `hide_median_if_n_below` hide are left out of the tooltip, with
+  the text around them up to the nearest comma or line break. The
+  entries starting with `table_heading_` are the column headings of the
+  tables: `table_heading_N` and `table_heading_data_label` those of
   `cat_table_*`, the others those of `int_table_html`, and
   `table_heading_variable` the heading of the column of the questions in
   both; with its default, `NA`, that column keeps its internal name,
@@ -1534,9 +1568,10 @@ basis (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and
   the respondents: the more of a group that answered, the easier it is
   to know who is behind a result.
 
-The rules do not cover the whole table. The interval outputs show
-minimum, maximum, median and outliers whatever the number of
-respondents. The rules see one call: they do not stop a reader from
+For the median, and for the minimum, maximum and outliers, the defaults
+of `hide_median_if_n_below` and `show_extremes` follow the table. In the
+box plots, though, the coloured shape still ends at the smallest and the
+largest answer. The rules see one call: they do not stop a reader from
 subtracting the results of one report from another's. The article
 [*Reporting on one
 group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has
@@ -1740,14 +1775,13 @@ makeme(
   dep = c_1:c_2, indep = x1_sex,
   type = "int_table_html"
 )
-#> # A tibble: 4 × 12
+#> # A tibble: 4 × 10
 #>   .variable_label Gender      N N_valid N_missing  Mean    SD Median   MAD   IQR
 #>   <fct>           <fct>   <int>   <int>     <int> <dbl> <dbl>  <dbl> <dbl> <dbl>
 #> 1 Company A       Males     151     151         0    21     5     20     5     6
 #> 2 Company A       Females   149     149         0    20     5     21     5     7
 #> 3 Company B       Males     151     151         0    20     5     20     5     6
 #> 4 Company B       Females   149     149         0    20     5     20     4     7
-#> # ℹ 2 more variables: Min <dbl>, Max <dbl>
 makeme(
   data = ex_survey,
   dep = b_1:b_2,

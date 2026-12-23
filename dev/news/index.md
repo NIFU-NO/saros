@@ -355,6 +355,28 @@ behave differently is listed here as it lands.
   the threshold hid. To hide a numeric question in a small group, use
   `hide_for_crowd_if_valid_n_below`. It counts the whole crowd, not each
   category of `indep`.
+- The interval outputs no longer show the minimum, maximum and outliers,
+  nor the median of small groups, as these can be the answers of single
+  respondents ([\#778](https://github.com/NIFU-NO/saros/issues/778)).
+  `"int_table_html"` has no columns for the minimum and maximum, and the
+  median, MAD and IQR are `NA` for groups with fewer than 20 valid
+  answers. The box plots of `"int_plot_html"` and `"int_plot_docx"` have
+  no points for outliers and no minimum and maximum in the tooltips, and
+  a group with fewer than 20 valid answers is a label with its mean,
+  without a box and a violin. The violins of the other groups still end
+  at the smallest and the largest answer. Downloads of the figures’ data
+  follow the table. The new arguments `show_extremes = FALSE` and
+  `hide_median_if_n_below = 20` of
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  control this, and `int_plot_label_mean` in `translations` is the new
+  label. **What changes for code written for 1.x:** the same call gives
+  a table with two columns fewer and with `NA` for small groups, and
+  plots without outliers and without boxes for small groups.
+  `show_extremes = TRUE` and `hide_median_if_n_below = 0`, in the call
+  or for a whole report with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
+  give the output of 1.x. `table_columns` that names `"min"` and `"max"`
+  still shows them.
 
 ### New Features
 

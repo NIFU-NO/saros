@@ -247,6 +247,12 @@ global_settings_get()
 #> $table_columns
 #> NULL
 #> 
+#> $show_extremes
+#> [1] FALSE
+#> 
+#> $hide_median_if_n_below
+#> [1] 20
+#> 
 #> $n_categories_limit
 #> [1] 12
 #> 
@@ -346,6 +352,9 @@ global_settings_get()
 #> 
 #> $translations$int_plot_label
 #> [1] "Median: %.*f"
+#> 
+#> $translations$int_plot_label_mean
+#> [1] "Mean: %.*f"
 #> 
 #> $translations$int_plot_tooltip
 #> [1] "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"
