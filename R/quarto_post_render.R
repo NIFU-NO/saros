@@ -21,8 +21,11 @@
 #' ```yaml
 #' project:
 #'   post-render:
-#'     - "Rscript -e 'saros::quarto_pdf_post_render()'"
+#'     - Rscript -e "saros::quarto_pdf_post_render()"
 #' ```
+#'
+#' The quotes around the code must be double quotes. With single quotes, R on
+#' Windows gets them as part of the code, and does nothing.
 #'
 #' **Processing steps for each `.pdf` file:**
 #' 1. Checks if a `.docx` with the same base name exists in the same directory
@@ -41,7 +44,8 @@
 #' If Ghostscript is not found, a warning is issued and only the HTML link
 #' text update is performed.
 #'
-#' @seealso [extract_docx_title()] for the DOCX title extraction logic.
+#' @seealso [extract_docx_title()] for the DOCX title extraction logic, and
+#'   [quarto_docx_post_render()] for the tables of Word files.
 #'
 #' @export
 #' @examples
@@ -70,19 +74,7 @@ quarto_pdf_post_render <- function(
     "\n"
   )[[1L]]
 ) {
-  if (length(output_files) == 0L || all(output_files == "")) {
-    # Avoid blocking on stdin in interactive / TTY contexts where Quarto
-    # is not piping output file paths.
-    if (interactive() || isatty(stdin())) {
-      cli::cli_inform(c(
-        "No Quarto output files were detected from the environment or stdin.",
-        "i" = "When calling {.fn quarto_pdf_post_render} interactively,",
-        "i" = "please provide {.arg output_files} explicitly."
-      ))
-      return(invisible(NULL))
-    }
-    output_files <- read_quarto_post_render_input()
-  }
+  output_files <- quarto_output_files(output_files, "quarto_pdf_post_render")
 
   # Keep only PDF files
   pdf_files <- output_files[grepl("\\.pdf$", output_files, ignore.case = TRUE)]

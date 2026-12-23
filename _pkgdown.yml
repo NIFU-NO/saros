@@ -36,6 +36,7 @@ reference:
   - make_file_links
   - ggsaver
   - quarto_pdf_post_render
+  - quarto_docx_post_render
   - check_quarto_website_index
 - title: "Advanced Palette-Retrieving ggiraph::girafe wrapper"
   contents:
