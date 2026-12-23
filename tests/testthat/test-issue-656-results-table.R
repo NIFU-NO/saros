@@ -37,7 +37,9 @@ results_table <- function(...) {
 }
 
 testthat::test_that("one call gives mean, SD, valid N and a count for each category treated as NA", {
-  out <- results_table()
+  # Few answers, so `show_extremes` and `hide_median_if_n_below` are needed for
+  # all the columns (#778)
+  out <- results_table(show_extremes = TRUE, hide_median_if_n_below = 0)
   testthat::expect_equal(
     names(out),
     c(
@@ -106,7 +108,8 @@ testthat::test_that("without categories_treated_as_na, an ordered factor is summ
     data = scale_data(),
     dep = c(q1, q2),
     type = "int_table_html",
-    digits = 3
+    digits = 3,
+    show_extremes = TRUE
   )
   q1 <- out[out$.variable_label == "First", ]
   testthat::expect_equal(q1$N_valid, 7)
@@ -119,8 +122,13 @@ testthat::test_that("the questions are hidden one by one by the hide rules", {
   testthat::expect_equal(as.character(out$.variable_label), "Second")
 })
 
-testthat::test_that("numeric output is as before", {
-  out <- makeme(data = ex_survey, dep = c_1:c_2, type = "int_table_html")
+testthat::test_that("numeric output is as before, with show_extremes = TRUE", {
+  out <- makeme(
+    data = ex_survey,
+    dep = c_1:c_2,
+    type = "int_table_html",
+    show_extremes = TRUE
+  )
   testthat::expect_equal(
     names(out),
     c(".variable_label", "N", "N_valid", "N_missing", "Mean", "SD", "Median", "MAD", "IQR", "Min", "Max")

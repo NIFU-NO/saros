@@ -84,6 +84,8 @@ makeme(
   table_wide = TRUE,
   table_main_question_as_header = FALSE,
   table_columns = NULL,
+  show_extremes = FALSE,
+  hide_median_if_n_below = 20,
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "\%", add_n_to_dep_label_prefix = " (N = ",
@@ -104,16 +106,17 @@ makeme(
     "N (per independent var; valid)", 
      tooltip_n_dep = "N (total; valid)",
     onclick_dep_name = "Dependent variable name", onclick_indep_name =
-    "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_tooltip =
+    "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_label_mean =
+    "Mean: \%.*f", int_plot_tooltip =
     "M = \%.*f, SD = \%.*f\\nMedian = \%.*f, MAD = \%.*f\\nIQR = \%.*f\\nN = \%d (valid), \%d (miss)\\nMin = \%.*f, Max = \%.*f",
     table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
-    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean",
-    table_heading_mean_se = "Mean_SE", 
-     table_heading_median = "Median",
-    table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR",
-    table_heading_min = "Min", table_heading_max = "Max", table_heading_theme = "Theme",
-    table_heading_share = "Share (\%)", side_heading_mean = "Mean", side_heading_share_na
-    = "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", side_heading_change =
+    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean", 
+   
+     table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
+    = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min =
+    "Min", table_heading_max = "Max", table_heading_theme = "Theme", table_heading_share
+    = "Share (\%)", side_heading_mean = "Mean", side_heading_share_na =
+    "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", side_heading_change =
     "Change", side_heading_change_pp = "Change (pp)", totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
@@ -867,12 +870,35 @@ The statistics to show, in this order, from \code{"n"}, \code{"n_valid"},
 \code{"categories_treated_as_na"} is a column for each category of
 \code{categories_treated_as_na} that an ordered factor has, with the number
 of answers in it and the category as its heading. \code{NULL}, the default,
-shows them all, in the order above.
+shows them all, in the order above, but \code{"min"} and \code{"max"} only with
+\code{show_extremes = TRUE}.
 
 \code{int_table_html} takes ordered factors as well as numbers. The
 statistics are of the level codes, 1 for the first level and so on,
 without the categories of \code{categories_treated_as_na}, which are counted
 instead. \code{n_missing} is then the answers that are \code{NA}.}
+
+\item{show_extremes}{\emph{Show the minimum, maximum and outliers}
+
+\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
+
+A minimum, a maximum or an outlier is usually the answer of one
+respondent. With \code{FALSE}, the default, \code{int_table_html} has no columns for
+the minimum and maximum, unless \code{table_columns} names them, and the box
+plots of \code{int_plot_html} and \code{int_plot_docx} have no points for outliers
+and no minimum and maximum in the tooltips. The violin behind each box
+still spans all the answers, so its ends are at the smallest and the
+largest of them, and the lines out of the box also end at an answer.}
+
+\item{hide_median_if_n_below}{\emph{The median only for groups with enough answers}
+
+\verb{scalar<integer>} // \emph{default:} \code{20} (\code{optional})
+
+In the interval outputs, the median, MAD and IQR of a group with fewer
+valid answers than this are not shown: they are close to the answers of
+single respondents. They are \code{NA} in \code{int_table_html}. The box plots have a
+label with the mean for such a group, without a box and a violin. \code{0}
+shows them for every group.}
 
 \item{n_categories_limit}{\emph{Limit for table wide format}
 
@@ -895,9 +921,13 @@ are the texts of \code{\link[=hidden_note]{hidden_note()}}.
 
 The entries starting with \code{tooltip_} are the headings of the tooltip of
 \code{cat_plot_html}, and \code{onclick_dep_name} and \code{onclick_indep_name} two
-more headings of the text shown on click. \code{int_plot_label} and
-\code{int_plot_tooltip} are the label and the tooltip of \code{int_plot_html},
-as templates for \code{\link[=sprintf]{sprintf()}}: keep the placeholders, in their order.
+more headings of the text shown on click. \code{int_plot_label},
+\code{int_plot_label_mean} and \code{int_plot_tooltip} are the label, the label of
+a group whose median is hidden, and the tooltip of \code{int_plot_html}, as
+templates for \code{\link[=sprintf]{sprintf()}}: keep the placeholders, in their order.
+Statistics that \code{show_extremes} and \code{hide_median_if_n_below} hide are
+left out of the tooltip, with the text around them up to the nearest
+comma or line break.
 The entries starting with \code{table_heading_} are the column headings of
 the tables: \code{table_heading_N} and \code{table_heading_data_label} those of
 \verb{cat_table_*}, the others those of \code{int_table_html}, and
@@ -1161,10 +1191,11 @@ the respondents: the more of a group that answered, the easier it is to
 know who is behind a result.
 }
 
-The rules do not cover the whole table. The interval outputs show minimum, maximum, median and outliers
-whatever the number of respondents. The rules see one call: they do not
-stop a reader from subtracting the results of one report from another's.
-The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the
+For the median, and for the minimum, maximum and outliers, the defaults of
+\code{hide_median_if_n_below} and \code{show_extremes} follow the table. In the box
+plots, though, the coloured shape still ends at the smallest and the largest
+answer. The rules see one call: they do not stop a reader from subtracting
+the results of one report from another's. The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the
 sources.
 }
 

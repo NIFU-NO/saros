@@ -10,6 +10,10 @@ make_content.int_table_html <-
     }
     out <- setup_result$data
 
+    # The median, MAD and IQR only for groups with enough answers (#778)
+    limits <- interval_limits(dots)
+    out <- hide_small_medians(out, limits$median_min_n)
+
     # Get independent variable labels
     indep_label <- get_indep_labels(dots)
 
@@ -30,7 +34,8 @@ make_content.int_table_html <-
     stat_columns <- int_table_stat_columns(
       dots$table_columns,
       data_cols = colnames(out),
-      categories_treated_as_na = dots$categories_treated_as_na
+      categories_treated_as_na = dots$categories_treated_as_na,
+      show_extremes = limits$show_extremes
     )
 
     # Process main data
@@ -56,7 +61,8 @@ make_content.int_table_html <-
         dots$dep,
         indep = NULL,
         categories_treated_as_na = dots$categories_treated_as_na
-      )
+      ) |>
+        hide_small_medians(limits$median_min_n)
       totals_data[[dots$indep[1]]] <- dots$translations$totals_name %||% "Total"
 
       if (

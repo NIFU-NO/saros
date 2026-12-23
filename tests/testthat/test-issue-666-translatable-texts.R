@@ -34,7 +34,7 @@ testthat::test_that("the defaults are the English texts as before", {
     fixed = TRUE
   )))
 
-  tab <- makeme(ex_survey, dep = c_1:c_2, indep = x1_sex, type = "int_table_html")
+  tab <- makeme(ex_survey, dep = c_1:c_2, indep = x1_sex, type = "int_table_html", show_extremes = TRUE)
   testthat::expect_equal(
     names(tab),
     c(".variable_label", "Gender", "N", "N_valid", "N_missing", "Mean", "SD", "Median", "MAD", "IQR", "Min", "Max")
@@ -87,6 +87,7 @@ testthat::test_that("translations change the headings of the tables", {
     dep = c_1:c_2,
     indep = x1_sex,
     type = "int_table_html",
+    show_extremes = TRUE,
     digits = 1,
     translations = list(
       table_heading_variable = "Sp\u00f8rsm\u00e5l",

@@ -159,6 +159,8 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
           "column `units` without `NA` or negative values"
         )
       ),
+      show_extremes = list(fun = validate_bool_rule()),
+      hide_median_if_n_below = list(fun = validate_integerish_rule(min = 0)),
       hide_coverage_unit_min_n = list(fun = validate_integerish_rule(min = 1)),
       hide_prop_denominator = list(
         fun = is_prop_denominator,
