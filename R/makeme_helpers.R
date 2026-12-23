@@ -624,6 +624,10 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
         hide_coverage_unit_min_n = args$hide_coverage_unit_min_n,
         mesos_parent_var = args$mesos_parent_var,
         parent_includes_target = args$parent_includes_target,
+        # These types list the values one by one, numeric ones too (#516)
+        numeric_as_categories = any(
+          args[["type"]] %in% c("chr_table_html", "chr_table_docx")
+        ),
         call = call
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]

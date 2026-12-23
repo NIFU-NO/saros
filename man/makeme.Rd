@@ -245,7 +245,8 @@ without it. With \code{FALSE}, the default, the result has no record.}
 A folder for a log of the questions that the \verb{hide_for_crowd_if_*}
 rules hide when a document is rendered: one CSV file for each document,
 with a row for each question and crowd that is hidden, and the rule,
-threshold and value that hid it. Set it with \code{\link[=global_settings_set]{global_settings_set()}} to
+threshold and value that hid it, and another with the settings of the
+rules in each call. Set it with \code{\link[=global_settings_set]{global_settings_set()}} to
 log a whole report, and read the log with \code{\link[=read_hide_log]{read_hide_log()}}. See the
 section \emph{Hide log}. \code{NULL}, the default, writes no log.}
 
@@ -272,6 +273,7 @@ a future version.}
 \verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
 
 Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).
+The default hides nothing; see the section \emph{Choosing thresholds}.
 
 Like the other \verb{hide_for_crowd_if_*} thresholds, it can differ between
 variables: give whole numbers named by variable, and at most one value
@@ -297,6 +299,8 @@ Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Does not apply to a numeric variable, which has no categories, except in
+\code{type = "chr_table_html"} and \code{"chr_table_docx"}, which list its values.
 Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_crowd_if_cell_n_below}{\emph{Hide variable if having a cell with < n}
@@ -305,6 +309,8 @@ Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Does not apply to a numeric \code{dep}, as for
+\code{hide_for_crowd_if_category_n_below}.
 Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_crowd_if_valid_prop_below}{\emph{Hide variable if too few of those who could have answered did}
@@ -1073,6 +1079,62 @@ take the first half, rounded up, and the last the rest.
 question and sorts them by the difference.
 }
 
+\section{Choosing thresholds}{
+
+With the defaults, only a question to which everyone in the crowd gave the
+same answer is hidden, and no group is too small to show. What is safe to
+publish depends on the survey and its readers, so the thresholds are for
+the owner of the data to choose. For a public report on groups, these are
+suggested, set once for the document:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{global_settings_set(
+  new = list(
+    hide_for_crowd_if_valid_n_below = 10,
+    hide_for_crowd_if_cell_n_below = 3
+  ),
+  fn_name = "makeme"
+)
+}\if{html}{\out{</div>}}
+
+Statistical offices, archives and school authorities share these rules:\tabular{ll}{
+   Output \tab Common rule \cr
+   Frequencies for a group \tab at least 10 respondents; not all in one category; no cells of 1 or 2 \cr
+   Cross table by a background variable \tab at least 10 respondents in each background group; cells of at least 3; no group with all, or 90 \% or more, in one category \cr
+   Mean \tab at least 10 respondents behind each value \cr
+   Median \tab at least 20 respondents \cr
+   Minimum, maximum, outliers \tab not shown \cr
+   Groups that overlap \tab hide a second group, or the total, too \cr
+}
+
+
+The numbers are conventions. Three is the lowest with a statistical basis
+(Ritchie 2022, \url{http://www.tdp.cat/issues21/abs.a445a21.php}), and 10 is the
+rule of thumb of the European guidelines for output checking (Bond, Brandt
+and de Wolf 2015,
+\url{https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf}).
+\itemize{
+\item Leave \code{hide_for_crowd_if_category_k_below} at 2: a number of respondents
+does not protect a group in which everyone gave the same answer.
+\item \code{hide_for_crowd_if_category_n_below} hides a whole question for one rare
+answer, in a group of any size. Use 3 for small groups and sensitive
+questions.
+\item \code{hide_for_crowd_if_valid_prop_below} and the rules for units guard
+against answers that do not represent the group. They do not protect
+the respondents: the more of a group that answered, the easier it is to
+know who is behind a result.
+}
+
+The rules do not cover the whole table.
+\code{hide_for_crowd_if_valid_n_below} counts the crowd, not each category of
+\code{indep}, so an \code{indep} category with one respondent still has a mean, and
+no rule looks for an \code{indep} category in which everyone gave the same
+answer. The interval outputs show minimum, maximum, median and outliers
+whatever the number of respondents. The rules see one call: they do not
+stop a reader from subtracting the results of one report from another's.
+The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the
+sources.
+}
+
 \section{Hide log}{
 
 With \code{hide_log} set, every call made while a document is rendered writes
@@ -1098,10 +1160,24 @@ for the last three rules.
 \item the columns of \code{hide_log_columns}.
 }
 
-The first call of a render replaces the document's file, so a document
+The settings of the rules go to \verb{<hide_log>/<document>.hide-settings.csv},
+also when nothing is hidden, so that the log shows which thresholds a
+report was made with: those in the call, those set with
+\code{\link[=global_settings_set]{global_settings_set()}} and the defaults. It has a row for each call, or
+one for several calls in a chunk with the same settings, with \code{document},
+\code{chunk}, \code{type}, \code{mesos_var}, \code{mesos_group} and \code{crowd}, a column for each
+\verb{hide_for_crowd_if_*} threshold, and the columns
+\code{hide_for_all_crowds_if_hidden_for_crowd}, \code{categories_treated_as_na},
+\code{hide_prop_numerator}, \code{hide_prop_denominator}, \code{hide_coverage_unit_var},
+\code{hide_coverage_units} and \code{hide_coverage_unit_min_n}, and those of
+\code{hide_log_columns}. A threshold that differs between variables is written
+as in the call, \verb{b_1 = 100, 10}, and a data frame as \verb{data frame}.
+\code{read_hide_log(what = "settings")} reads it.
+
+The first call of a render replaces the document's files, so a document
 rendered again does not add its rows twice, and documents rendered at the
 same time write to files of their own. A document that is not rendered
-again, such as one Quarto takes from its freeze, keeps its file.
+again, such as one Quarto takes from its freeze, keeps its files.
 
 A relative \code{hide_log} is taken from the folder of the Quarto project, so
 that every document writes to the same folder. It is an error if the
@@ -1109,7 +1185,7 @@ folder is inside the output folder of the project (\verb{_site} for a website,
 \verb{_book} for a book, or the \code{output-dir} of \verb{_quarto.yml}): the values in
 the log are what the rules keep from the readers.
 
-The file is UTF-8 with a byte order mark, for spreadsheets. Its separator
+The files are UTF-8 with a byte order mark, for spreadsheets. Their separator
 is \verb{;} when \code{data_label_decimal_symbol} is \code{","}, as spreadsheets expect
 where the decimal mark is a comma, and \verb{,} otherwise.
 }
@@ -1278,6 +1354,7 @@ if (requireNamespace("knitr", quietly = TRUE)) {
   )
   options(old)
   print(read_hide_log(log_folder))
+  print(read_hide_log(log_folder, what = "settings"))
   unlink(log_folder, recursive = TRUE)
 }
 

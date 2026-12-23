@@ -21,6 +21,7 @@ keep_cols <- function(
   hide_coverage_unit_min_n = 1,
   mesos_parent_var = NULL,
   parent_includes_target = FALSE,
+  numeric_as_categories = FALSE,
   call = rlang::caller_env()
 ) {
   # The rows of the crowd, with only the columns the rules read: the row
@@ -119,6 +120,11 @@ keep_cols <- function(
     units_below <- threshold_for(hide_for_crowd_if_units_below, d)
     unit_coverage_below <- threshold_for(hide_for_crowd_if_unit_coverage_below, d)
 
+    # A numeric variable has no categories: each of its values would count as
+    # one, and rules 4 and 5 would hide nearly every numeric variable (#516).
+    # They apply only where the output lists the values themselves.
+    has_categories <- numeric_as_categories || !is.numeric(out[[d]])
+
     # The answers as as.character() writes them, without writing each of
     # them: `v$key` holds the strings, `v$id` the string of each answer
     # (#709)
@@ -144,7 +150,7 @@ keep_cols <- function(
     x <- x[x > 0]
     keep_4 <-
       length(x) > 0 &&
-      min(x, na.rm = TRUE) >= category_n_below
+      (!has_categories || min(x, na.rm = TRUE) >= category_n_below)
 
     keep_5 <- TRUE
     min_cell_n <- NA_real_
@@ -158,7 +164,8 @@ keep_cols <- function(
         }) |>
         unlist() |>
         min()
-      keep_5 <- min_cell_n > 0 && min_cell_n >= cell_n_below
+      keep_5 <- min_cell_n > 0 &&
+        (!has_categories || min_cell_n >= cell_n_below)
     }
 
     keep_6 <- !d %in% hide_for_all_crowds_if_hidden_for_crowd_vars

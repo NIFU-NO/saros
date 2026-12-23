@@ -78,7 +78,17 @@ test_that("keep_cols() counts the categories of a numeric column as before (#709
     d = c(0.1 + 0.2, 0.3, 1, 1, NaN, NA),
     g = factor(c("m", "m", "f", "f", "f", "m"))
   )
-  keep <- function(...) saros:::keep_cols(data, dep = "d", indep = "g", ...)
+  # As for a type that lists the values of a numeric column; for the others,
+  # the category and cell rules do not apply to it (#516)
+  keep <- function(...) {
+    saros:::keep_cols(
+      data,
+      dep = "d",
+      indep = "g",
+      numeric_as_categories = TRUE,
+      ...
+    )
+  }
 
   expect_identical(keep()$kept_vars, "d")
 

@@ -93,7 +93,8 @@
 #'   A folder for a log of the questions that the `hide_for_crowd_if_*`
 #'   rules hide when a document is rendered: one CSV file for each document,
 #'   with a row for each question and crowd that is hidden, and the rule,
-#'   threshold and value that hid it. Set it with [global_settings_set()] to
+#'   threshold and value that hid it, and another with the settings of the
+#'   rules in each call. Set it with [global_settings_set()] to
 #'   log a whole report, and read the log with [read_hide_log()]. See the
 #'   section *Hide log*. `NULL`, the default, writes no log.
 #'
@@ -199,6 +200,7 @@
 #'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
 #'
 #'   Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).
+#'   The default hides nothing; see the section *Choosing thresholds*.
 #'
 #'   Like the other `hide_for_crowd_if_*` thresholds, it can differ between
 #'   variables: give whole numbers named by variable, and at most one value
@@ -224,6 +226,8 @@
 #'
 #'   Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+#'   Does not apply to a numeric variable, which has no categories, except in
+#'   `type = "chr_table_html"` and `"chr_table_docx"`, which list its values.
 #'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
 #' @param hide_for_crowd_if_cell_n_below *Hide variable if having a cell with < n*
@@ -232,6 +236,8 @@
 #'
 #'   Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+#'   Does not apply to a numeric `dep`, as for
+#'   `hide_for_crowd_if_category_n_below`.
 #'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.
 #'
 #' @param hide_for_crowd_if_valid_prop_below *Hide variable if too few of those who could have answered did*
@@ -938,6 +944,61 @@
 #' `sort_dep_reference` without `dep_first_n` and `dep_last_n` keeps every
 #' question and sorts them by the difference.
 #'
+#' @section Choosing thresholds:
+#' With the defaults, only a question to which everyone in the crowd gave the
+#' same answer is hidden, and no group is too small to show. What is safe to
+#' publish depends on the survey and its readers, so the thresholds are for
+#' the owner of the data to choose. For a public report on groups, these are
+#' suggested, set once for the document:
+#'
+#' ```r
+#' global_settings_set(
+#'   new = list(
+#'     hide_for_crowd_if_valid_n_below = 10,
+#'     hide_for_crowd_if_cell_n_below = 3
+#'   ),
+#'   fn_name = "makeme"
+#' )
+#' ```
+#'
+#' Statistical offices, archives and school authorities share these rules:
+#'
+#' | Output | Common rule |
+#' |---|---|
+#' | Frequencies for a group | at least 10 respondents; not all in one category; no cells of 1 or 2 |
+#' | Cross table by a background variable | at least 10 respondents in each background group; cells of at least 3; no group with all, or 90 % or more, in one category |
+#' | Mean | at least 10 respondents behind each value |
+#' | Median | at least 20 respondents |
+#' | Minimum, maximum, outliers | not shown |
+#' | Groups that overlap | hide a second group, or the total, too |
+#'
+#' The numbers are conventions. Three is the lowest with a statistical basis
+#' (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and 10 is the
+#' rule of thumb of the European guidelines for output checking (Bond, Brandt
+#' and de Wolf 2015,
+#' <https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf>).
+#'
+#' * Leave `hide_for_crowd_if_category_k_below` at 2: a number of respondents
+#'   does not protect a group in which everyone gave the same answer.
+#' * `hide_for_crowd_if_category_n_below` hides a whole question for one rare
+#'   answer, in a group of any size. Use 3 for small groups and sensitive
+#'   questions.
+#' * `hide_for_crowd_if_valid_prop_below` and the rules for units guard
+#'   against answers that do not represent the group. They do not protect
+#'   the respondents: the more of a group that answered, the easier it is to
+#'   know who is behind a result.
+#'
+#' The rules do not cover the whole table.
+#' `hide_for_crowd_if_valid_n_below` counts the crowd, not each category of
+#' `indep`, so an `indep` category with one respondent still has a mean, and
+#' no rule looks for an `indep` category in which everyone gave the same
+#' answer. The interval outputs show minimum, maximum, median and outliers
+#' whatever the number of respondents. The rules see one call: they do not
+#' stop a reader from subtracting the results of one report from another's.
+#' The article [*Reporting on one
+#' group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has the
+#' sources.
+#'
 #' @section Hide log:
 #' With `hide_log` set, every call made while a document is rendered writes
 #' the questions it hides to `<hide_log>/<document>.csv`, where `<document>`
@@ -961,10 +1022,24 @@
 #'   for the last three rules.
 #' * the columns of `hide_log_columns`.
 #'
-#' The first call of a render replaces the document's file, so a document
+#' The settings of the rules go to `<hide_log>/<document>.hide-settings.csv`,
+#' also when nothing is hidden, so that the log shows which thresholds a
+#' report was made with: those in the call, those set with
+#' [global_settings_set()] and the defaults. It has a row for each call, or
+#' one for several calls in a chunk with the same settings, with `document`,
+#' `chunk`, `type`, `mesos_var`, `mesos_group` and `crowd`, a column for each
+#' `hide_for_crowd_if_*` threshold, and the columns
+#' `hide_for_all_crowds_if_hidden_for_crowd`, `categories_treated_as_na`,
+#' `hide_prop_numerator`, `hide_prop_denominator`, `hide_coverage_unit_var`,
+#' `hide_coverage_units` and `hide_coverage_unit_min_n`, and those of
+#' `hide_log_columns`. A threshold that differs between variables is written
+#' as in the call, `b_1 = 100, 10`, and a data frame as `data frame`.
+#' `read_hide_log(what = "settings")` reads it.
+#'
+#' The first call of a render replaces the document's files, so a document
 #' rendered again does not add its rows twice, and documents rendered at the
 #' same time write to files of their own. A document that is not rendered
-#' again, such as one Quarto takes from its freeze, keeps its file.
+#' again, such as one Quarto takes from its freeze, keeps its files.
 #'
 #' A relative `hide_log` is taken from the folder of the Quarto project, so
 #' that every document writes to the same folder. It is an error if the
@@ -972,7 +1047,7 @@
 #' `_book` for a book, or the `output-dir` of `_quarto.yml`): the values in
 #' the log are what the rules keep from the readers.
 #'
-#' The file is UTF-8 with a byte order mark, for spreadsheets. Its separator
+#' The files are UTF-8 with a byte order mark, for spreadsheets. Their separator
 #' is `;` when `data_label_decimal_symbol` is `","`, as spreadsheets expect
 #' where the decimal mark is a comma, and `,` otherwise.
 #'
@@ -1143,6 +1218,7 @@
 #'   )
 #'   options(old)
 #'   print(read_hide_log(log_folder))
+#'   print(read_hide_log(log_folder, what = "settings"))
 #'   unlink(log_folder, recursive = TRUE)
 #' }
 #'

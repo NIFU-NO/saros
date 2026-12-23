@@ -284,12 +284,12 @@ Four arguments of `makeme()` hide a variable for a crowd:
 |---|---|---|
 | `hide_for_crowd_if_valid_n_below` | fewer respondents than this answered it | `0` |
 | `hide_for_crowd_if_category_k_below` | fewer categories than this were chosen | `2` |
-| `hide_for_crowd_if_category_n_below` | a chosen category has fewer respondents than this | `0` |
-| `hide_for_crowd_if_cell_n_below` | a combination of `dep` and `indep` that occurs has fewer respondents than this | `0` |
+| `hide_for_crowd_if_category_n_below` | a chosen category has fewer respondents than this. Not for numeric questions | `0` |
+| `hide_for_crowd_if_cell_n_below` | a combination of `dep` and `indep` that occurs has fewer respondents than this. Not for numeric questions | `0` |
 
 With the defaults, the only variable hidden is one where everyone in the crowd
 gave the same answer. No number of respondents is too small to show until you
-set a threshold.
+set a threshold; [Choosing thresholds](#choosing-thresholds) suggests some.
 
 At Uni of A two respondents answered "A lot" for Beijing, five for Brussels and
 six for Budapest. Asking for at least five in every chosen category therefore
@@ -332,6 +332,114 @@ fields it does not offer. Setting
 `hide_indep_cat_for_all_crowds_if_hidden_for_crowd = TRUE` together with
 `hide_for_all_crowds_if_hidden_for_crowd = "target"` removes those categories
 from the other crowds.
+
+## Choosing thresholds
+
+What is safe to publish depends on the survey, the groups and the readers, so
+the owner of the data decides. For a public report on groups such as
+universities or study programmes, start with these, set once at the top of the
+document:
+
+```{r}
+#| eval: false
+global_settings_set(
+  new = list(
+    hide_for_crowd_if_valid_n_below = 10,
+    hide_for_crowd_if_cell_n_below = 3
+  ),
+  fn_name = "makeme"
+)
+```
+
+They follow the rules that statistical offices, data archives and school
+authorities have in common:
+
+| Output | Common rule |
+|---|---|
+| Frequencies for a group | At least 10 respondents. Not all in one category. No cells of 1 or 2 |
+| Cross table by a background variable | At least 10 respondents in each background group. Cells of at least 3. No group with all, or 90 % or more, in one category |
+| Mean | At least 10 respondents behind each value |
+| Median | At least 20 respondents |
+| Minimum, maximum, outliers | Not shown |
+| Groups that overlap | Hide a second group, or the total, too |
+
+The numbers are conventions. Three is the only threshold with a statistical
+basis, and "ten is popular because it is popular" (Ritchie 2022). European
+guidelines for research output use 10 as a rule of thumb for each cell and each
+statistic, and 90 % for the largest share of a row or column (Bond et al. 2015).
+Statistics Netherlands (2026) uses the same two and asks for 20 respondents
+behind a median. For tables from surveys, Statistics Sweden (2015) advises that
+the group should usually have no fewer than 10. The UK National Student
+Survey hides results for fewer than 10 respondents (Office for Students 2026),
+and 10 is the group size that American education authorities use most (Seastrom
+2010). The Norwegian pupil survey hides small counts in groups under 20, and any
+question to which all pupils gave the same answer (Utdanningsdirektoratet 2025).
+
+For the other rules of `makeme()`:
+
+- Leave `hide_for_crowd_if_category_k_below` at `2`. A number of respondents does
+  not protect a group in which everyone gave the same answer: whoever knows
+  that a person is in the group then knows the answer
+  (Machanavajjhala et al. 2007).
+- `hide_for_crowd_if_category_n_below` hides a whole question for one rare answer,
+  in a group of any size. Set it to `3` for small groups and sensitive questions.
+- `hide_for_crowd_if_valid_prop_below` hides a question that too few of the group
+  answered. That guards against results that do not represent the group, not
+  against recognising respondents. The more of a group that answered, the
+  easier it is to know who is behind a result.
+
+### What the rules do not cover
+
+- `hide_for_crowd_if_valid_n_below` counts the respondents of the crowd, not of each
+  category of `indep`. A category with one respondent still gets a mean. Merge
+  small categories first, or leave out `indep` for small groups.
+- No rule looks for a category of `indep` in which everyone gave the same answer.
+- `int_table_html` shows the minimum, the maximum and the median, and the box plots
+  show outliers, whatever the number of respondents.
+- The rules see one call. When a group is hidden in its own report, but counted
+  among everyone in all the reports, readers with several reports may find its
+  result by subtraction.
+
+### Keeping a record
+
+With `hide_log` set, each rendered document writes a log of the questions that were
+hidden, and of the thresholds in every call, also when nothing was hidden:
+
+```{r}
+#| eval: false
+global_settings_set(new = list(hide_log = "logs"), fn_name = "makeme")
+
+# After rendering
+read_hide_log("logs")
+read_hide_log("logs", what = "settings")
+```
+
+The log holds the values that the rules keep from the readers, so do not publish
+it. See the section *Hide log* of `?makeme`.
+
+### Sources
+
+- Bond, S., Brandt, M. & de Wolf, P.-P. (2015). *Guidelines for the checking of
+  output based on microdata research*. Data without Boundaries, D11.8.
+  <https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf>
+- Machanavajjhala, A., Kifer, D., Gehrke, J. & Venkitasubramaniam, M. (2007).
+  ℓ-diversity: Privacy beyond k-anonymity. *ACM Transactions on Knowledge
+  Discovery from Data* 1(1), article 3. <https://doi.org/10.1145/1217299.1217302>
+- Office for Students (2026). *Technical algorithms for 2026 National Student
+  Survey measures*.
+  <https://www.officeforstudents.org.uk/media/z2yg5j3h/technical-algorithms-for-2026-nss.pdf>
+- Ritchie, F. (2022). "10 is the safest number that there's ever been".
+  *Transactions on Data Privacy* 15(2), 109–140.
+  <http://www.tdp.cat/issues21/abs.a445a21.php>
+- Seastrom, M. (2010). *Statistical Methods for Protecting Personally Identifiable
+  Information in Aggregate Reporting*. NCES 2011-603.
+  <https://nces.ed.gov/pubs2011/2011603.pdf>
+- Statistics Netherlands (2026). *Guidelines for microdata environment output*.
+  <https://www.cbs.nl/-/media/cbs-op-maat/zelf-onderzoek-doen/microdataportaal/guidelines-on-output-of-the-microdataenvironment-of-cbs-version-january-2026.pdf>
+- Statistics Sweden (2015). *Handbok i statistisk röjandekontroll*.
+  <https://scb.se/contentassets/0cd92207266d40eb8829244d51d90b94/handbok-i-statistisk-rojandekontroll.pdf>
+- Utdanningsdirektoratet (2025). *Visning av resultater og skjermingsregler*.
+  <https://www.udir.no/tall-og-forskning/brukerundersokelser/elevundersokelsen/visning-av-resultater-og-skjermingsregler/>
 
 ## When a crowd has nothing left to show
 
