@@ -330,7 +330,7 @@ instead.
 ## Hiding what rests on too few respondents
 
 A group can be small enough that a figure would show how individuals
-answered. Four arguments of
+answered. Six arguments of
 [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
 hide a variable for a crowd:
 
@@ -340,6 +340,8 @@ hide a variable for a crowd:
 | `hide_for_crowd_if_category_k_below` | fewer categories than this were chosen | `2` |
 | `hide_for_crowd_if_category_n_below` | a chosen category has fewer respondents than this. Not for numeric questions | `0` |
 | `hide_for_crowd_if_cell_n_below` | a combination of `dep` and `indep` that occurs has fewer respondents than this. Not for numeric questions | `0` |
+| `hide_for_crowd_if_indep_n_below` | a category of `indep` has fewer respondents with an answer than this | `0` |
+| `hide_for_crowd_if_other_answers_n_below` | fewer respondents than this gave another answer than the most common one, in the crowd or in a category of `indep` | `0` |
 
 With the defaults, the only variable hidden is one where everyone in the
 crowd gave the same answer. No number of respondents is too small to
@@ -428,7 +430,9 @@ the top of the document:
 global_settings_set(
   new = list(
     hide_for_crowd_if_valid_n_below = 10,
-    hide_for_crowd_if_cell_n_below = 3
+    hide_for_crowd_if_indep_n_below = 10,
+    hide_for_crowd_if_cell_n_below = 3,
+    hide_for_crowd_if_other_answers_n_below = 2
   ),
   fn_name = "makeme"
 )
@@ -463,10 +467,18 @@ any question to which all pupils gave the same answer
 For the other rules of
 [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md):
 
-- Leave `hide_for_crowd_if_category_k_below` at `2`. A number of
-  respondents does not protect a group in which everyone gave the same
-  answer: whoever knows that a person is in the group then knows the
-  answer (Machanavajjhala et al. 2007).
+- A number of respondents does not protect a group in which everyone
+  gave the same answer: whoever knows that a person is in the group then
+  knows the answer (Machanavajjhala et al. 2007).
+  `hide_for_crowd_if_other_answers_n_below = 1` hides such a question,
+  and `2` also one where all but one gave the same answer, since that
+  one person then knows what all the others answered. It is a number and
+  not a share, so that a large group in which 95 % agree is still shown.
+  `hide_for_crowd_if_category_k_below = 2`, the default, does the same
+  as `1` for the crowd, but does not look at the categories of `indep`.
+- The rules on `indep` hide the whole question when one category is too
+  small, since that category could often be worked out from the total.
+  Merge small categories first, or leave out `indep` for small groups.
 - `hide_for_crowd_if_category_n_below` hides a whole question for one
   rare answer, in a group of any size. Set it to `3` for small groups
   and sensitive questions.
@@ -477,12 +489,6 @@ For the other rules of
 
 ### What the rules do not cover
 
-- `hide_for_crowd_if_valid_n_below` counts the respondents of the crowd,
-  not of each category of `indep`. A category with one respondent still
-  gets a mean. Merge small categories first, or leave out `indep` for
-  small groups.
-- No rule looks for a category of `indep` in which everyone gave the
-  same answer.
 - `int_table_html` shows the minimum, the maximum and the median, and
   the box plots show outliers, whatever the number of respondents.
 - The rules see one call. When a group is hidden in its own report, but

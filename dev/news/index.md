@@ -358,6 +358,27 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  has two new hide rules that also look at each category of `indep`.
+  Both are off by default. `hide_for_crowd_if_indep_n_below` hides a
+  question when a category of `indep` has fewer respondents with an
+  answer than this
+  ([\#776](https://github.com/NIFU-NO/saros/issues/776)).
+  `hide_for_crowd_if_valid_n_below` counts the crowd as a whole, so a
+  category with one respondent was shown, with that person’s answer as
+  mean, minimum and maximum. `hide_for_crowd_if_other_answers_n_below`
+  hides a question when fewer respondents than this gave another answer
+  than the most common one, in the crowd or in a category of `indep`
+  ([\#777](https://github.com/NIFU-NO/saros/issues/777)): with 1 when
+  everyone in a group gave the same answer, with 2 also when all but one
+  did. Both hide the whole question, as one category could often be
+  worked out from the total, and both apply to numeric questions.
+  Respondents without a value of `indep` count as a category when the
+  output shows them as one. As the other rules, they can differ between
+  questions, count for the others when they hide a question for the
+  target, and are in the hide log. The section *Choosing thresholds* of
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  suggests 10 and 2 for public reports.
 - The hide log now also records the settings of the hide rules
   ([\#516](https://github.com/NIFU-NO/saros/issues/516)). With
   `hide_log` set, every rendered document writes

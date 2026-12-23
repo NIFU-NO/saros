@@ -82,6 +82,8 @@
 <span>  hide_for_crowd_if_category_k_below <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  hide_for_crowd_if_category_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_for_crowd_if_cell_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_for_crowd_if_indep_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  hide_for_crowd_if_other_answers_n_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_for_crowd_if_valid_prop_below <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  hide_prop_numerator <span class="op">=</span> <span class="st">"valid"</span>,</span>
 <span>  hide_prop_denominator <span class="op">=</span> <span class="st">"asked"</span>,</span>
@@ -365,6 +367,35 @@ Cells with a 0 count is not considered as these are usually not a problem for an
 Does not apply to a numeric <code>dep</code>, as for
 <code>hide_for_crowd_if_category_n_below</code>.
 Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
+
+
+<dt id="arg-hide-for-crowd-if-indep-n-below">hide_for_crowd_if_indep_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-indep-n-below"></a></dt>
+<dd><p><em>Hide variable if a category of <code>indep</code> has &lt; n observations</em></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>Whether to hide a variable for a crowd if fewer than n respondents in a
+category of <code>indep</code> have answered it. <code>hide_for_crowd_if_valid_n_below</code>
+counts the crowd as a whole, so without this rule an <code>indep</code> category with
+one respondent is shown. The whole variable is hidden, not only the
+category, since the category could often be worked out from the total.
+Categories without any answers are not considered. Respondents without a
+value of <code>indep</code> count as a category when the output shows them as one.
+Applies to numeric variables too, and does nothing without a categorical
+<code>indep</code>. Can differ between variables, as
+<code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
+
+
+<dt id="arg-hide-for-crowd-if-other-answers-n-below">hide_for_crowd_if_other_answers_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-other-answers-n-below"></a></dt>
+<dd><p><em>Hide variable if (nearly) everyone gave the same answer</em></p>
+<p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
+<p>Whether to hide a variable for a crowd if fewer than n respondents gave
+another answer than the most common one, in the crowd as a whole or in a
+category of <code>indep</code>. With <code>1</code>, a variable is hidden when everyone in one of
+these groups gave the same answer, and with <code>2</code> also when all but one did.
+It is a number, not a share, so that a large group in which 95 % agree is
+shown. Applies to numeric variables too, where equal numbers are the same
+answer. Categories of <code>indep</code> are considered as for
+<code>hide_for_crowd_if_indep_n_below</code>. Can differ between variables, as
+<code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
 <dt id="arg-hide-for-crowd-if-valid-prop-below">hide_for_crowd_if_valid_prop_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-valid-prop-below"></a></dt>
@@ -1203,7 +1234,9 @@ suggested, set once for the document:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/global_settings_set.html">global_settings_set</a></span><span class="op">(</span></span>
 <span>  new <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    hide_for_crowd_if_valid_n_below <span class="op">=</span> <span class="fl">10</span>,</span>
-<span>    hide_for_crowd_if_cell_n_below <span class="op">=</span> <span class="fl">3</span></span>
+<span>    hide_for_crowd_if_indep_n_below <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>    hide_for_crowd_if_cell_n_below <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>    hide_for_crowd_if_other_answers_n_below <span class="op">=</span> <span class="fl">2</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  fn_name <span class="op">=</span> <span class="st">"makeme"</span></span>
 <span><span class="op">)</span></span></code></pre><p></p></div>
@@ -1211,8 +1244,12 @@ suggested, set once for the document:</p>
 (Ritchie 2022, <a href="http://www.tdp.cat/issues21/abs.a445a21.php" class="external-link">http://www.tdp.cat/issues21/abs.a445a21.php</a>), and 10 is the
 rule of thumb of the European guidelines for output checking (Bond, Brandt
 and de Wolf 2015,
-<a href="https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf" class="external-link">https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf</a>).</p><ul><li><p>Leave <code>hide_for_crowd_if_category_k_below</code> at 2: a number of respondents
-does not protect a group in which everyone gave the same answer.</p></li>
+<a href="https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf" class="external-link">https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf</a>).</p><ul><li><p>A number of respondents does not protect a group in which everyone gave
+the same answer. <code>hide_for_crowd_if_other_answers_n_below</code> covers that, for
+the crowd and for each category of <code>indep</code>; so does
+<code>hide_for_crowd_if_category_k_below</code>, for the crowd only.</p></li>
+<li><p>Both rules on <code>indep</code> hide the whole question for one category. Merge
+small categories first, or leave out <code>indep</code> for small groups.</p></li>
 <li><p><code>hide_for_crowd_if_category_n_below</code> hides a whole question for one rare
 answer, in a group of any size. Use 3 for small groups and sensitive
 questions.</p></li>
@@ -1220,11 +1257,7 @@ questions.</p></li>
 against answers that do not represent the group. They do not protect
 the respondents: the more of a group that answered, the easier it is to
 know who is behind a result.</p></li>
-</ul><p>The rules do not cover the whole table.
-<code>hide_for_crowd_if_valid_n_below</code> counts the crowd, not each category of
-<code>indep</code>, so an <code>indep</code> category with one respondent still has a mean, and
-no rule looks for an <code>indep</code> category in which everyone gave the same
-answer. The interval outputs show minimum, maximum, median and outliers
+</ul><p>The rules do not cover the whole table. The interval outputs show minimum, maximum, median and outliers
 whatever the number of respondents. The rules see one call: they do not
 stop a reader from subtracting the results of one report from another's.
 The article <a href="https://nifu-no.github.io/saros/dev/articles/crowds.html"><em>Reporting on one group</em></a> has the
@@ -1657,6 +1690,8 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                   b_1 = 100, 10                                  2</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_category_n_below hide_for_crowd_if_cell_n_below</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                  0                              0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_indep_n_below hide_for_crowd_if_other_answers_n_below</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                               0                                       0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_valid_prop_below hide_for_crowd_if_units_below</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                  0                             0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_unit_coverage_below hide_for_all_crowds_if_hidden_for_crowd</span>

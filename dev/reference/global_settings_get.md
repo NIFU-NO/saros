@@ -79,6 +79,12 @@ global_settings_get()
 #> $hide_for_crowd_if_cell_n_below
 #> [1] 0
 #> 
+#> $hide_for_crowd_if_indep_n_below
+#> [1] 0
+#> 
+#> $hide_for_crowd_if_other_answers_n_below
+#> [1] 0
+#> 
 #> $hide_for_crowd_if_valid_prop_below
 #> [1] 0
 #> 

@@ -29,6 +29,8 @@ makeme(
   hide_for_crowd_if_category_k_below = 2,
   hide_for_crowd_if_category_n_below = 0,
   hide_for_crowd_if_cell_n_below = 0,
+  hide_for_crowd_if_indep_n_below = 0,
+  hide_for_crowd_if_other_answers_n_below = 0,
   hide_for_crowd_if_valid_prop_below = 0,
   hide_prop_numerator = "valid",
   hide_prop_denominator = "asked",
@@ -374,6 +376,42 @@ makeme(
   for anonymity. Does not apply to a numeric `dep`, as for
   `hide_for_crowd_if_category_n_below`. Can differ between variables, as
   `hide_for_crowd_if_valid_n_below` can.
+
+- hide_for_crowd_if_indep_n_below:
+
+  *Hide variable if a category of `indep` has \< n observations*
+
+  `scalar<integer>` or `vector<integer>` named by variable // *default:*
+  `0`
+
+  Whether to hide a variable for a crowd if fewer than n respondents in
+  a category of `indep` have answered it.
+  `hide_for_crowd_if_valid_n_below` counts the crowd as a whole, so
+  without this rule an `indep` category with one respondent is shown.
+  The whole variable is hidden, not only the category, since the
+  category could often be worked out from the total. Categories without
+  any answers are not considered. Respondents without a value of `indep`
+  count as a category when the output shows them as one. Applies to
+  numeric variables too, and does nothing without a categorical `indep`.
+  Can differ between variables, as `hide_for_crowd_if_valid_n_below`
+  can.
+
+- hide_for_crowd_if_other_answers_n_below:
+
+  *Hide variable if (nearly) everyone gave the same answer*
+
+  `scalar<integer>` or `vector<integer>` named by variable // *default:*
+  `0`
+
+  Whether to hide a variable for a crowd if fewer than n respondents
+  gave another answer than the most common one, in the crowd as a whole
+  or in a category of `indep`. With `1`, a variable is hidden when
+  everyone in one of these groups gave the same answer, and with `2`
+  also when all but one did. It is a number, not a share, so that a
+  large group in which 95 % agree is shown. Applies to numeric variables
+  too, where equal numbers are the same answer. Categories of `indep`
+  are considered as for `hide_for_crowd_if_indep_n_below`. Can differ
+  between variables, as `hide_for_crowd_if_valid_n_below` can.
 
 - hide_for_crowd_if_valid_prop_below:
 
@@ -1454,7 +1492,9 @@ these are suggested, set once for the document:
     global_settings_set(
       new = list(
         hide_for_crowd_if_valid_n_below = 10,
-        hide_for_crowd_if_cell_n_below = 3
+        hide_for_crowd_if_indep_n_below = 10,
+        hide_for_crowd_if_cell_n_below = 3,
+        hide_for_crowd_if_other_answers_n_below = 2
       ),
       fn_name = "makeme"
     )
@@ -1477,9 +1517,13 @@ basis (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and
 (Bond, Brandt and de Wolf 2015,
 <https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf>).
 
-- Leave `hide_for_crowd_if_category_k_below` at 2: a number of
-  respondents does not protect a group in which everyone gave the same
-  answer.
+- A number of respondents does not protect a group in which everyone
+  gave the same answer. `hide_for_crowd_if_other_answers_n_below` covers
+  that, for the crowd and for each category of `indep`; so does
+  `hide_for_crowd_if_category_k_below`, for the crowd only.
+
+- Both rules on `indep` hide the whole question for one category. Merge
+  small categories first, or leave out `indep` for small groups.
 
 - `hide_for_crowd_if_category_n_below` hides a whole question for one
   rare answer, in a group of any size. Use 3 for small groups and
@@ -1490,14 +1534,11 @@ basis (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and
   the respondents: the more of a group that answered, the easier it is
   to know who is behind a result.
 
-The rules do not cover the whole table.
-`hide_for_crowd_if_valid_n_below` counts the crowd, not each category of
-`indep`, so an `indep` category with one respondent still has a mean,
-and no rule looks for an `indep` category in which everyone gave the
-same answer. The interval outputs show minimum, maximum, median and
-outliers whatever the number of respondents. The rules see one call:
-they do not stop a reader from subtracting the results of one report
-from another's. The article [*Reporting on one
+The rules do not cover the whole table. The interval outputs show
+minimum, maximum, median and outliers whatever the number of
+respondents. The rules see one call: they do not stop a reader from
+subtracting the results of one report from another's. The article
+[*Reporting on one
 group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has
 the sources.
 
@@ -1942,6 +1983,8 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> 1                   b_1 = 100, 10                                  2
 #>   hide_for_crowd_if_category_n_below hide_for_crowd_if_cell_n_below
 #> 1                                  0                              0
+#>   hide_for_crowd_if_indep_n_below hide_for_crowd_if_other_answers_n_below
+#> 1                               0                                       0
 #>   hide_for_crowd_if_valid_prop_below hide_for_crowd_if_units_below
 #> 1                                  0                             0
 #>   hide_for_crowd_if_unit_coverage_below hide_for_all_crowds_if_hidden_for_crowd
