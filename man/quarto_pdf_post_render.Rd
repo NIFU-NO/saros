@@ -30,8 +30,11 @@ To use as a Quarto post-render script, add to \verb{_quarto.yml}:
 
 \if{html}{\out{<div class="sourceCode yaml">}}\preformatted{project:
   post-render:
-    - "Rscript -e 'saros::quarto_pdf_post_render()'"
+    - Rscript -e "saros::quarto_pdf_post_render()"
 }\if{html}{\out{</div>}}
+
+The quotes around the code must be double quotes. With single quotes, R on
+Windows gets them as part of the code, and does nothing.
 
 \strong{Processing steps for each \code{.pdf} file:}
 \enumerate{
