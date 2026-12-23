@@ -376,6 +376,8 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     hide_for_crowd_if_category_k_below = 2,
     hide_for_crowd_if_category_n_below = 0,
     hide_for_crowd_if_cell_n_below = 0,
+    hide_for_crowd_if_indep_n_below = 0,
+    hide_for_crowd_if_other_answers_n_below = 0,
     hide_for_crowd_if_valid_prop_below = 0,
     hide_prop_numerator = "valid",
     hide_prop_denominator = "asked",

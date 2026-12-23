@@ -139,6 +139,9 @@ validate_makeme_options <- function(params, call = rlang::caller_env()) {
       hide_for_crowd_if_category_k_below = list(fun = validate_threshold_rule()),
       hide_for_crowd_if_category_n_below = list(fun = validate_threshold_rule()),
       hide_for_crowd_if_cell_n_below = list(fun = validate_threshold_rule()),
+      # The rules on the groups of indep (#776, #777)
+      hide_for_crowd_if_indep_n_below = list(fun = validate_threshold_rule()),
+      hide_for_crowd_if_other_answers_n_below = list(fun = validate_threshold_rule()),
       # A share, or shares named by variable (#663)
       hide_for_crowd_if_valid_prop_below = list(fun = validate_threshold_rule(share = TRUE)),
       hide_prop_numerator = list(
