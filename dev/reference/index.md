@@ -64,6 +64,9 @@ specified.
 - [`quarto_pdf_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.md)
   : Quarto Post-Render: Enrich PDF Files with DOCX Titles
 
+- [`quarto_docx_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_docx_post_render.md)
+  : Quarto Post-Render: Repair Tables in Word Files
+
 - [`check_quarto_website_index()`](https://nifu-no.github.io/saros/dev/reference/check_quarto_website_index.md)
   : Check Quarto Website Folders for Missing index.qmd
 

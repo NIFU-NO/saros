@@ -34,7 +34,10 @@ To use as a Quarto post-render script, add to `_quarto.yml`:
 
     project:
       post-render:
-        - "Rscript -e 'saros::quarto_pdf_post_render()'"
+        - Rscript -e "saros::quarto_pdf_post_render()"
+
+The quotes around the code must be double quotes. With single quotes, R
+on Windows gets them as part of the code, and does nothing.
 
 **Processing steps for each `.pdf` file:**
 
@@ -65,7 +68,9 @@ text update is performed.
 ## See also
 
 [`extract_docx_title()`](https://nifu-no.github.io/saros/dev/reference/extract_docx_title.md)
-for the DOCX title extraction logic.
+for the DOCX title extraction logic, and
+[`quarto_docx_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_docx_post_render.md)
+for the tables of Word files.
 
 ## Examples
 

@@ -370,6 +370,22 @@ behave differently is listed here as it lands.
   that the log shows which thresholds a report was made with.
   `read_hide_log(folder, what = "settings")` reads it;
   `read_hide_log(folder)` reads the hidden questions, as before.
+- [`quarto_docx_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_docx_post_render.md)
+  repairs the tables of Word files that Quarto renders
+  ([\#362](https://github.com/NIFU-NO/saros/issues/362)). In Word,
+  Quarto puts each table with a `tbl-` label inside a table with one
+  cell. The columns then do not fit their contents, every column is
+  centred, also those that are to be left-aligned, and Word reports the
+  file as damaged when the table comes from gt, flextable or tinytable
+  0.20.0, or when a callout with `appearance="simple"` ends with a
+  table. Add `Rscript -e "saros::quarto_docx_post_render()"` to
+  `post-render` in `_quarto.yml`, next to
+  [`quarto_pdf_post_render()`](https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.md),
+  or call the function with the paths of the files. It changes nothing
+  else in the file, and leaves a file with nothing to repair as it is.
+  Font, size and bold headings still come from the package that makes
+  the table, or from the “Table” style of the `reference-doc`. The
+  package now imports xml2, which officer already needs.
 - `makeme(type = "int_plot_docx")` now makes the figure of
   `"int_plot_html"`, box plots of numeric variables, for Word
   ([\#717](https://github.com/NIFU-NO/saros/issues/717)). It was a
@@ -644,6 +660,14 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`?quarto_pdf_post_render`](https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.md)
+  now gives a line for `post-render` in `_quarto.yml` that also works on
+  Windows ([\#782](https://github.com/NIFU-NO/saros/issues/782)). With
+  the line it gave, `"Rscript -e 'saros::quarto_pdf_post_render()'"`, R
+  on Windows took the code as a string and printed it, so the PDF files
+  got no titles, without an error. Write
+  `Rscript -e "saros::quarto_pdf_post_render()"`, with double quotes
+  around the code.
 - [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
   for `cat_plot_html` and `int_plot_html` now returns an empty data
   frame when there is nothing to draw, as

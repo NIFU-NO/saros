@@ -160,6 +160,8 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_output_results.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_single_pdf_post_render.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/process_table_data.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/quarto_docx_post_render.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/quarto_output_files.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/quarto_pdf_post_render.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/rank_labels_alphabetically.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/read_hide_log.html</loc></url>
@@ -167,6 +169,8 @@
 <url><loc>https://nifu-no.github.io/saros/dev/reference/relevel_preserving_attributes.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/reorder_crowd_array.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/reorder_within.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/repair_docx_tables.html</loc></url>
+<url><loc>https://nifu-no.github.io/saros/dev/reference/repair_table_floats.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_category_colors.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_descend.html</loc></url>
 <url><loc>https://nifu-no.github.io/saros/dev/reference/resolve_digits.html</loc></url>

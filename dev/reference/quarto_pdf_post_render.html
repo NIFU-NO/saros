@@ -97,7 +97,9 @@ by Quarto's post-render hook.</p></dd>
     <p>To use as a Quarto post-render script, add to <code>_quarto.yml</code>:</p>
 <p></p><div class="sourceCode yaml"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="at">  </span><span class="fu">post-render</span><span class="kw">:</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Rscript -e 'saros::quarto_pdf_post_render()'"</span></span></code></pre><p></p></div>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Rscript -e "saros::quarto_pdf_post_render()"</span></span></code></pre><p></p></div>
+<p>The quotes around the code must be double quotes. With single quotes, R on
+Windows gets them as part of the code, and does nothing.</p>
 <p><strong>Processing steps for each <code>.pdf</code> file:</strong></p><ol><li><p>Checks if a <code>.docx</code> with the same base name exists in the same directory</p></li>
 <li><p>Extracts the title from the DOCX document properties (via <code>officer</code>)</p></li>
 <li><p>Sets the extracted title as the PDF file's metadata title (requires
@@ -117,7 +119,8 @@ text update is performed.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="extract_docx_title.html">extract_docx_title()</a></code> for the DOCX title extraction logic.</p></div>
+    <div class="dont-index"><p><code><a href="extract_docx_title.html">extract_docx_title()</a></code> for the DOCX title extraction logic, and
+<code><a href="quarto_docx_post_render.html">quarto_docx_post_render()</a></code> for the tables of Word files.</p></div>
     </div>
 
     <div class="section level2">
