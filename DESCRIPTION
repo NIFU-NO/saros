@@ -52,7 +52,8 @@ Imports:
     tidyr,
     tidyselect,
     utils,
-    vctrs
+    vctrs,
+    xml2
 Suggests:
     covr,
     labelled,
