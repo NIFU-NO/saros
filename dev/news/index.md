@@ -323,6 +323,20 @@ behave differently is listed here as it lands.
   it used to run with the default. To go back to the default, remove the
   setting with `null_deletes = TRUE` or
   [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md).
+- [`crowd_plots_as_docx()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_docx.md)
+  has the arguments `plot_width` and `plot_height`, in centimetres, in
+  place of `chart_width` and `chart_height`, which were in inches
+  ([\#769](https://github.com/NIFU-NO/saros/issues/769)). They now use
+  the unit of `makeme(plot_height = )`
+  ([\#758](https://github.com/NIFU-NO/saros/issues/758)). `NULL`, the
+  default, is still the width or the height of the text area of a page
+  of `docx_template`, and
+  [`crowd_output()`](https://nifu-no.github.io/saros/dev/reference/crowd_output.md)
+  passes them on as before. **What changes for code written for 1.x:** a
+  call with `chart_width` or `chart_height`, by name or by position,
+  stops with an error that names the new arguments. Write
+  `plot_width = 15.24` for `chart_width = 6`: multiply a size in inches
+  by 2.54.
 
 ### New Features
 

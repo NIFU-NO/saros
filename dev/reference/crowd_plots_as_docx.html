@@ -77,7 +77,9 @@ all officer boilerplate internally.</p>
 <span>  add_dep_label_prefix <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  chart_width <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  chart_height <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  extract_metadata <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  extract_metadata <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  plot_width <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  plot_height <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -116,20 +118,23 @@ Default is <code>"Normal"</code>. Only used when <code>add_dep_label_prefix = TR
 (from <code><a href="get_dep_label_prefix.html">get_dep_label_prefix()</a></code>) as a paragraph before each chart.</p></dd>
 
 
-<dt id="arg-chart-width">chart_width<a class="anchor" aria-label="anchor" href="#arg-chart-width"></a></dt>
-<dd><p>Numeric or <code>NULL</code>. Width in inches for charts. If <code>NULL</code> (default),
-uses saros' internal <code>get_docx_dims()</code> helper based on template page layout.</p></dd>
-
-
-<dt id="arg-chart-height">chart_height<a class="anchor" aria-label="anchor" href="#arg-chart-height"></a></dt>
-<dd><p>Numeric or <code>NULL</code>. Height in inches for charts. If <code>NULL</code> (default),
-uses saros' internal <code>get_docx_dims()</code> helper based on template page layout.</p></dd>
+<dt id="arg-chart-width-chart-height">chart_width, chart_height<a class="anchor" aria-label="anchor" href="#arg-chart-width-chart-height"></a></dt>
+<dd><p>Removed in saros 2.0.0, and stop with an
+error: they were in inches. Use <code>plot_width</code> and <code>plot_height</code>, in
+centimetres.</p></dd>
 
 
 <dt id="arg-extract-metadata">extract_metadata<a class="anchor" aria-label="anchor" href="#arg-extract-metadata"></a></dt>
 <dd><p>Logical. If <code>TRUE</code> (default), automatically extracts metadata
 from plots using <code><a href="crowd_plots_as_officer.html">crowd_plots_as_officer()</a></code> when <code>plot_list</code> is a plain list.
 Ignored if <code>plot_list</code> is already a <code>saros_officer_plots</code> object.</p></dd>
+
+
+<dt id="arg-plot-width-plot-height">plot_width, plot_height<a class="anchor" aria-label="anchor" href="#arg-plot-width-plot-height"></a></dt>
+<dd><p>Numeric or <code>NULL</code>. The width and the height of
+each chart, in centimetres, as <code>plot_height</code> in <code><a href="makeme.html">makeme()</a></code>. With <code>NULL</code>
+(default), the width or the height of the text area of a page of
+<code>docx_template</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -183,8 +188,8 @@ If <code>plot_list</code> contains no valid mschart objects or ggplot2 figures, 
 <span class="r-in"><span>  path <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".docx"</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>  heading_style <span class="op">=</span> <span class="st">"heading 1"</span>,</span></span>
 <span class="r-in"><span>  prefix_style <span class="op">=</span> <span class="st">"centered"</span>,</span></span>
-<span class="r-in"><span>  chart_width <span class="op">=</span> <span class="fl">6</span>,</span></span>
-<span class="r-in"><span>  chart_height <span class="op">=</span> <span class="fl">4</span></span></span>
+<span class="r-in"><span>  plot_width <span class="op">=</span> <span class="fl">15</span>,</span></span>
+<span class="r-in"><span>  plot_height <span class="op">=</span> <span class="fl">10</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Without prefix labels</span></span></span>

@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "For Beijing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
+#> [1] "The statement Beijing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
 ```
 
 No variable differs by 10 percentage points here, so the first call

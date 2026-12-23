@@ -18,7 +18,9 @@ crowd_plots_as_docx(
   add_dep_label_prefix = TRUE,
   chart_width = NULL,
   chart_height = NULL,
-  extract_metadata = TRUE
+  extract_metadata = TRUE,
+  plot_width = NULL,
+  plot_height = NULL
 )
 ```
 
@@ -63,17 +65,10 @@ crowd_plots_as_docx(
   [`get_dep_label_prefix()`](https://nifu-no.github.io/saros/dev/reference/get_dep_label_prefix.md))
   as a paragraph before each chart.
 
-- chart_width:
+- chart_width, chart_height:
 
-  Numeric or `NULL`. Width in inches for charts. If `NULL` (default),
-  uses saros' internal `get_docx_dims()` helper based on template page
-  layout.
-
-- chart_height:
-
-  Numeric or `NULL`. Height in inches for charts. If `NULL` (default),
-  uses saros' internal `get_docx_dims()` helper based on template page
-  layout.
+  Removed in saros 2.0.0, and stop with an error: they were in inches.
+  Use `plot_width` and `plot_height`, in centimetres.
 
 - extract_metadata:
 
@@ -82,6 +77,14 @@ crowd_plots_as_docx(
   [`crowd_plots_as_officer()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_officer.md)
   when `plot_list` is a plain list. Ignored if `plot_list` is already a
   `saros_officer_plots` object.
+
+- plot_width, plot_height:
+
+  Numeric or `NULL`. The width and the height of each chart, in
+  centimetres, as `plot_height` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+  With `NULL` (default), the width or the height of the text area of a
+  page of `docx_template`.
 
 ## Value
 
@@ -158,8 +161,8 @@ crowd_plots_as_docx(
   path = tempfile(fileext = ".docx"),
   heading_style = "heading 1",
   prefix_style = "centered",
-  chart_width = 6,
-  chart_height = 4
+  plot_width = 15,
+  plot_height = 10
 )
 
 # Without prefix labels
