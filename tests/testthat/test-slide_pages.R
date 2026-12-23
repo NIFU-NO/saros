@@ -135,13 +135,12 @@ test_that("girafe() leaves a figure whole when it fits or cannot be divided", {
 
 test_that("printing the slides draws one figure for each", {
   pages <- in_pptx(girafe(makeme(battery(), dep = q_1:q_10)))
-  file <- withr::local_tempfile(fileext = ".pdf")
-  pattern <- sub("\\.pdf$", "_%d.svg", file)
-  grDevices::svg(pattern, onefile = FALSE)
+  # A file for each figure. Not svg(), which needs Cairo.
+  dir <- withr::local_tempdir()
+  grDevices::pdf(file.path(dir, "figure_%d.pdf"), onefile = FALSE)
   print(pages)
   grDevices::dev.off()
-  drawn <- Sys.glob(sub("%d", "*", pattern, fixed = TRUE))
-  withr::defer(unlink(drawn))
+  drawn <- list.files(dir)
   expect_length(drawn, length(pages))
 })
 
