@@ -298,6 +298,31 @@ behave differently is listed here as it lands.
   `[1] "[download figure data](...)"`. The chapters drafted by
   saros.base assign it, as in `link <- saros::make_link(...)`, and use
   it in inline R, which is unchanged.
+- A setting of `NULL` made with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  is now used, as
+  [`?global_settings_set`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  says, instead of the default of the argument
+  ([\#768](https://github.com/NIFU-NO/saros/issues/768)). The `NULL` was
+  stored, but
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  and the other functions with settings took it as “not set”:
+  `global_settings_set(list(plot_height = NULL))` gave charts of 15 cm,
+  not the height of the page
+  ([\#758](https://github.com/NIFU-NO/saros/issues/758)).
+  `global_settings_set(..., null_deletes = TRUE)` removes a setting, so
+  that the default is used. **What changes for code written for 1.x:**
+  after
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  with a `NULL` for an argument, calls get `NULL` for it. Where `NULL`
+  is allowed, as for `digits` or `plot_height`, that is the meaning that
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  gives `NULL`. Where it is not, as for `showNA`, the call stops with an
+  error that names the argument and says that it may come from
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md);
+  it used to run with the default. To go back to the default, remove the
+  setting with `null_deletes = TRUE` or
+  [`global_settings_reset()`](https://nifu-no.github.io/saros/dev/reference/global_settings_reset.md).
 
 ### New Features
 
