@@ -1031,6 +1031,7 @@
 #' | Median | at least 20 respondents |
 #' | Minimum, maximum, outliers | not shown |
 #' | Groups that overlap | hide a second group, or the total, too |
+#' | Sensitive questions, such as bullying | at least 30 respondents; a suggestion that rests on one source |
 #'
 #' The numbers are conventions. Three is the lowest with a statistical basis
 #' (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and 10 is the
@@ -1047,6 +1048,11 @@
 #' * `hide_for_crowd_if_category_n_below` hides a whole question for one rare
 #'   answer, in a group of any size. Use 3 for small groups and sensitive
 #'   questions.
+#' * For sensitive questions, name them in the thresholds, e.g.
+#'   `hide_for_crowd_if_valid_n_below = c(bullying_1 = 30, bullying_2 = 30, 10)`.
+#'   The 30 is from the Norwegian pupil survey, which hides small counts in
+#'   groups under 30 for bullying (Utdanningsdirektoratet 2025). The article
+#'   shows how to list the questions once.
 #' * `hide_for_crowd_if_valid_prop_below` and the rules for units guard
 #'   against answers that do not represent the group. They do not protect
 #'   the respondents: the more of a group that answered, the easier it is to

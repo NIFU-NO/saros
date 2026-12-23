@@ -1169,6 +1169,7 @@ Statistical offices, archives and school authorities share these rules:\tabular{
    Median \tab at least 20 respondents \cr
    Minimum, maximum, outliers \tab not shown \cr
    Groups that overlap \tab hide a second group, or the total, too \cr
+   Sensitive questions, such as bullying \tab at least 30 respondents; a suggestion that rests on one source \cr
 }
 
 
@@ -1187,6 +1188,11 @@ small categories first, or leave out \code{indep} for small groups.
 \item \code{hide_for_crowd_if_category_n_below} hides a whole question for one rare
 answer, in a group of any size. Use 3 for small groups and sensitive
 questions.
+\item For sensitive questions, name them in the thresholds, e.g.
+\code{hide_for_crowd_if_valid_n_below = c(bullying_1 = 30, bullying_2 = 30, 10)}.
+The 30 is from the Norwegian pupil survey, which hides small counts in
+groups under 30 for bullying (Utdanningsdirektoratet 2025). The article
+shows how to list the questions once.
 \item \code{hide_for_crowd_if_valid_prop_below} and the rules for units guard
 against answers that do not represent the group. They do not protect
 the respondents: the more of a group that answered, the easier it is to
