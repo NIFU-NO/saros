@@ -13,7 +13,9 @@ crowd_plots_as_docx(
   add_dep_label_prefix = TRUE,
   chart_width = NULL,
   chart_height = NULL,
-  extract_metadata = TRUE
+  extract_metadata = TRUE,
+  plot_width = NULL,
+  plot_height = NULL
 )
 }
 \arguments{
@@ -38,15 +40,18 @@ Default is \code{"Normal"}. Only used when \code{add_dep_label_prefix = TRUE}.}
 \item{add_dep_label_prefix}{Logical. If \code{TRUE} (default), adds the main question text
 (from \code{\link[=get_dep_label_prefix]{get_dep_label_prefix()}}) as a paragraph before each chart.}
 
-\item{chart_width}{Numeric or \code{NULL}. Width in inches for charts. If \code{NULL} (default),
-uses saros' internal \code{get_docx_dims()} helper based on template page layout.}
-
-\item{chart_height}{Numeric or \code{NULL}. Height in inches for charts. If \code{NULL} (default),
-uses saros' internal \code{get_docx_dims()} helper based on template page layout.}
+\item{chart_width, chart_height}{Removed in saros 2.0.0, and stop with an
+error: they were in inches. Use \code{plot_width} and \code{plot_height}, in
+centimetres.}
 
 \item{extract_metadata}{Logical. If \code{TRUE} (default), automatically extracts metadata
 from plots using \code{\link[=crowd_plots_as_officer]{crowd_plots_as_officer()}} when \code{plot_list} is a plain list.
 Ignored if \code{plot_list} is already a \code{saros_officer_plots} object.}
+
+\item{plot_width, plot_height}{Numeric or \code{NULL}. The width and the height of
+each chart, in centimetres, as \code{plot_height} in \code{\link[=makeme]{makeme()}}. With \code{NULL}
+(default), the width or the height of the text area of a page of
+\code{docx_template}.}
 }
 \value{
 Invisible file path to the created DOCX file.
@@ -102,8 +107,8 @@ crowd_plots_as_docx(
   path = tempfile(fileext = ".docx"),
   heading_style = "heading 1",
   prefix_style = "centered",
-  chart_width = 6,
-  chart_height = 4
+  plot_width = 15,
+  plot_height = 10
 )
 
 # Without prefix labels
