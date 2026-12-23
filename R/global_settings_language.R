@@ -102,6 +102,7 @@ language_settings_nb <- function() {
         onclick_dep_name = "Variabelnavn, sp\u00f8rsm\u00e5l",
         onclick_indep_name = "Variabelnavn, grupper",
         int_plot_label = "Median: %.*f",
+        int_plot_label_mean = "Gjennomsnitt: %.*f",
         int_plot_tooltip = paste0(
           "Gjennomsnitt = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\n",
           "IQR = %.*f\nN = %d (gyldige), %d (mangler)\nMin = %.*f, Maks = %.*f"

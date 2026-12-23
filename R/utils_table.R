@@ -447,12 +447,14 @@ int_table_column_keys <- function() {
 }
 
 # The columns of the summary that int_table_html shows, in their order: those
-# of `table_columns`, or all of them. `data_cols` are the columns of the
+# of `table_columns`, or all of them, the minimum and maximum only with
+# `show_extremes` (#778). `data_cols` are the columns of the
 # summary, for the counts of the categories treated as NA.
 int_table_stat_columns <- function(
   table_columns = NULL,
   data_cols = character(),
-  categories_treated_as_na = NULL
+  categories_treated_as_na = NULL,
+  show_extremes = FALSE
 ) {
   na_counts <- intersect(
     na_count_column(as.character(categories_treated_as_na)),
@@ -473,8 +475,7 @@ int_table_stat_columns <- function(
       "median",
       "mad",
       "iqr",
-      "min",
-      "max"
+      if (show_extremes) c("min", "max")
     ))
   }
   unlist(lapply(table_columns, function(key) {

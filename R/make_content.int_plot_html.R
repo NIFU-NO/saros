@@ -2,30 +2,49 @@ add_label_tooltip <- function(
   desc_tbl,
   digits = 2,
   label_glue_exp = "Median: %.*f",
-  tooltip_glue_exp = "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"
+  tooltip_glue_exp = "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
+  label_mean_glue_exp = "Mean: %.*f",
+  show_extremes = FALSE,
+  median_min_n = 20
 ) {
+  stats <- as.data.frame(desc_tbl)[c(
+    "mean",
+    "sd",
+    "median",
+    "mad",
+    "iqr",
+    "n_valid",
+    "n_miss",
+    "min",
+    "max"
+  )]
+  stats$n_valid <- as.integer(stats$n_valid)
+  stats$n_miss <- as.integer(stats$n_miss)
+  stats[-(6:7)] <- lapply(stats[-(6:7)], as.numeric)
+  small <- stats$n_valid < median_min_n
+  hidden <- matrix(
+    FALSE,
+    nrow = nrow(stats),
+    ncol = ncol(stats),
+    dimnames = list(NULL, names(stats))
+  )
+  hidden[, c("median", "mad", "iqr")] <- small
+  hidden[, c("min", "max")] <- !show_extremes
+
+  # A small group is a label with its mean, at the mean (#778)
   desc_tbl |>
     dplyr::mutate(
-      .tooltip = sprintf(
-        tooltip_glue_exp,
-        digits,
-        .data$mean,
-        digits,
-        .data$sd,
-        digits,
-        .data$median,
-        digits,
-        .data$mad,
-        digits,
-        .data$iqr,
-        .data$n_valid,
-        .data$n_miss,
-        digits,
-        .data$min,
-        digits,
-        .data$max
+      .tooltip = fill_stat_template(tooltip_glue_exp, stats, hidden, digits),
+      .label = dplyr::if_else(
+        small,
+        sprintf(label_mean_glue_exp, digits, .data$mean),
+        sprintf(label_glue_exp, digits, .data$median)
       ),
-      .label = sprintf(label_glue_exp, digits, .data$median)
+      .label_y = dplyr::if_else(
+        small,
+        as.numeric(.data$mean),
+        as.numeric(.data$median)
+      )
     )
 }
 
@@ -87,6 +106,8 @@ make_content.int_plot_html <-
       suppressWarnings(make_content.int_table_html(...)),
       error = function(e) NULL
     )
+
+    limits <- interval_limits(dots)
 
     dep_labels <- get_raw_labels(dots$data, col_pos = dots$dep)
     dep_axis_text_var <- get_dep_display_column(length(dots$dep), dep_labels)
@@ -163,7 +184,11 @@ make_content.int_plot_html <-
     ) |>
       add_label_tooltip(
         label_glue_exp = dots$translations$int_plot_label,
-        tooltip_glue_exp = dots$translations$int_plot_tooltip
+        tooltip_glue_exp = dots$translations$int_plot_tooltip,
+        label_mean_glue_exp = dots$translations[["int_plot_label_mean"]] %||%
+          "Mean: %.*f",
+        show_extremes = limits$show_extremes,
+        median_min_n = limits$median_min_n
       )
 
     # Apply same label wrapping to desc_tbl
@@ -199,6 +224,13 @@ make_content.int_plot_html <-
     attr(p_data, "saros_row_level") <- TRUE
     attr(p_data, "saros_download") <- download
 
+    # The box is drawn from the median and the quartiles, so groups with too
+    # few answers get none, and no violin (#778)
+    group <- vctrs::vec_group_id(p_data[c(".variable_name", dots$indep)])
+    n_valid <- tabulate(group[!is.na(p_data$.value)], nbins = max(group))
+    drawn <- p_data[n_valid[group] >= limits$median_min_n, ]
+    all_drawn <- nrow(drawn) == nrow(p_data)
+
     out <-
       p_data |>
       ggplot2::ggplot(
@@ -207,22 +239,65 @@ make_content.int_plot_html <-
           x = .data[[x_axis_var]],
           fill = .data[[x_axis_var]]
         )
-      ) +
-      ggiraph::geom_violin_interactive(
-        scale = "count",
-        na.rm = TRUE
-      ) +
-      ggiraph::geom_boxplot_interactive(
-        staplewidth = .1,
-        width = .1,
-        fill = "white",
-        na.rm = TRUE
-      ) +
+      )
+    if (!all_drawn) {
+      # Every group in every panel, before the others are left out, keeps
+      # their order and colours. Without `y`, as the axis would otherwise
+      # show the smallest and the largest answer.
+      out <- out +
+        ggplot2::geom_blank(
+          data = dplyr::distinct(
+            p_data,
+            dplyr::pick(tidyselect::all_of(c(x_axis_var, facet_var)))
+          ),
+          mapping = ggplot2::aes(
+            x = .data[[x_axis_var]],
+            fill = .data[[x_axis_var]]
+          ),
+          inherit.aes = FALSE
+        )
+    }
+    if (nrow(drawn) == 0) {
+      # Only labels: an axis from a standard deviation below the means to one
+      # above has room for them
+      spread <- dplyr::coalesce(as.numeric(desc_tbl[["sd"]]), 0)
+      out <- out +
+        ggplot2::geom_blank(
+          data = dplyr::bind_rows(
+            dplyr::mutate(desc_tbl, .value = .data[["mean"]] - spread),
+            dplyr::mutate(desc_tbl, .value = .data[["mean"]] + spread)
+          ),
+          mapping = ggplot2::aes(
+            x = .data[[x_axis_var]],
+            y = .data[[".value"]]
+          ),
+          inherit.aes = FALSE,
+          na.rm = TRUE
+        )
+    } else {
+      out <- out +
+        ggiraph::geom_violin_interactive(
+          data = if (!all_drawn) drawn,
+          scale = "count",
+          # The default of ggplot2, which warns of a panel without violins
+          width = .9,
+          na.rm = TRUE
+        ) +
+        ggiraph::geom_boxplot_interactive(
+          data = if (!all_drawn) drawn,
+          staplewidth = .1,
+          width = .1,
+          fill = "white",
+          outlier.shape = if (limits$show_extremes) 19 else NA,
+          na.rm = TRUE
+        )
+    }
+    out <- out +
       ggiraph::geom_label_interactive(
         data = desc_tbl,
         mapping = ggplot2::aes(
           x = .data[[x_axis_var]],
-          y = .data[["median"]],
+          y = .data[[".label_y"]],
           label = .data[[".label"]],
           tooltip = .data[[".tooltip"]]
         ),

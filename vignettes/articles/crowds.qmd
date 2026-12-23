@@ -401,8 +401,11 @@ For the other rules of `makeme()`:
 
 ### What the rules do not cover
 
-- `int_table_html` shows the minimum, the maximum and the median, and the box plots
-  show outliers, whatever the number of respondents.
+- The interval outputs leave out the minimum, the maximum and the outliers
+  (`show_extremes = FALSE`), and the median of groups with fewer than 20 answers
+  (`hide_median_if_n_below = 20`). But the coloured shape in a box plot still ends
+  at the smallest and the largest answer. Use `int_table_html` when those must
+  not be seen.
 - The rules see one call. When a group is hidden in its own report, but counted
   among everyone in all the reports, readers with several reports may find its
   result by subtraction.

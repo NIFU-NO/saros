@@ -384,6 +384,8 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     hide_for_crowd_if_units_below = 0,
     hide_for_crowd_if_unit_coverage_below = 0,
     hide_coverage_unit_min_n = 1,
+    show_extremes = FALSE,
+    hide_median_if_n_below = 20,
     hide_for_all_crowds_if_hidden_for_crowd = NULL,
     hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
     add_n_to_dep_label = FALSE,

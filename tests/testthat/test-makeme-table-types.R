@@ -85,7 +85,8 @@ test_that("makeme int_table_html basic functionality", {
   result <- makeme(
     data = ex_survey,
     dep = c_1,
-    type = "int_table_html"
+    type = "int_table_html",
+    show_extremes = TRUE
   )
 
   expect_true(is.data.frame(result))
@@ -115,7 +116,7 @@ test_that("makeme int_table_html with independent variable", {
 
   expect_true(is.data.frame(result))
   expect_equal(nrow(result), 2) # Males and Females
-  expect_equal(ncol(result), 12) # Additional Gender column
+  expect_equal(ncol(result), 10) # Additional Gender column
   expect_true("Gender" %in% colnames(result))
   expect_equal(as.character(result$Gender), c("Males", "Females"))
   # Should have valid sample sizes for both groups
@@ -135,7 +136,7 @@ test_that("makeme int_table_html with multiple variables", {
 
   expect_true(is.data.frame(result))
   expect_equal(nrow(result), 2) # Two variables: c_1 and c_2
-  expect_equal(ncol(result), 11) # Same column structure
+  expect_equal(ncol(result), 9) # Same columns, without Min and Max (#778)
   expect_true(all(result$N == 300))
   expect_true(all(result$N_valid == 300))
   expect_true(all(result$N_missing == 0))

@@ -439,9 +439,13 @@
 #'
 #'   The entries starting with `tooltip_` are the headings of the tooltip of
 #'   `cat_plot_html`, and `onclick_dep_name` and `onclick_indep_name` two
-#'   more headings of the text shown on click. `int_plot_label` and
-#'   `int_plot_tooltip` are the label and the tooltip of `int_plot_html`,
-#'   as templates for [sprintf()]: keep the placeholders, in their order.
+#'   more headings of the text shown on click. `int_plot_label`,
+#'   `int_plot_label_mean` and `int_plot_tooltip` are the label, the label of
+#'   a group whose median is hidden, and the tooltip of `int_plot_html`, as
+#'   templates for [sprintf()]: keep the placeholders, in their order.
+#'   Statistics that `show_extremes` and `hide_median_if_n_below` hide are
+#'   left out of the tooltip, with the text around them up to the nearest
+#'   comma or line break.
 #'   The entries starting with `table_heading_` are the column headings of
 #'   the tables: `table_heading_N` and `table_heading_data_label` those of
 #'   `cat_table_*`, the others those of `int_table_html`, and
@@ -786,12 +790,35 @@
 #'   `"categories_treated_as_na"` is a column for each category of
 #'   `categories_treated_as_na` that an ordered factor has, with the number
 #'   of answers in it and the category as its heading. `NULL`, the default,
-#'   shows them all, in the order above.
+#'   shows them all, in the order above, but `"min"` and `"max"` only with
+#'   `show_extremes = TRUE`.
 #'
 #'   `int_table_html` takes ordered factors as well as numbers. The
 #'   statistics are of the level codes, 1 for the first level and so on,
 #'   without the categories of `categories_treated_as_na`, which are counted
 #'   instead. `n_missing` is then the answers that are `NA`.
+#'
+#' @param show_extremes *Show the minimum, maximum and outliers*
+#'
+#'   `scalar<logical>` // *default:* `FALSE` (`optional`)
+#'
+#'   A minimum, a maximum or an outlier is usually the answer of one
+#'   respondent. With `FALSE`, the default, `int_table_html` has no columns for
+#'   the minimum and maximum, unless `table_columns` names them, and the box
+#'   plots of `int_plot_html` and `int_plot_docx` have no points for outliers
+#'   and no minimum and maximum in the tooltips. The violin behind each box
+#'   still spans all the answers, so its ends are at the smallest and the
+#'   largest of them, and the lines out of the box also end at an answer.
+#'
+#' @param hide_median_if_n_below *The median only for groups with enough answers*
+#'
+#'   `scalar<integer>` // *default:* `20` (`optional`)
+#'
+#'   In the interval outputs, the median, MAD and IQR of a group with fewer
+#'   valid answers than this are not shown: they are close to the answers of
+#'   single respondents. They are `NA` in `int_table_html`. The box plots have a
+#'   label with the mean for such a group, without a box and a violin. `0`
+#'   shows them for every group.
 #'
 #' @param n_categories_limit *Limit for table wide format*
 #'
@@ -1023,10 +1050,11 @@
 #'   the respondents: the more of a group that answered, the easier it is to
 #'   know who is behind a result.
 #'
-#' The rules do not cover the whole table. The interval outputs show minimum, maximum, median and outliers
-#' whatever the number of respondents. The rules see one call: they do not
-#' stop a reader from subtracting the results of one report from another's.
-#' The article [*Reporting on one
+#' For the median, and for the minimum, maximum and outliers, the defaults of
+#' `hide_median_if_n_below` and `show_extremes` follow the table. In the box
+#' plots, though, the coloured shape still ends at the smallest and the largest
+#' answer. The rules see one call: they do not stop a reader from subtracting
+#' the results of one report from another's. The article [*Reporting on one
 #' group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has the
 #' sources.
 #'
@@ -1369,6 +1397,8 @@ makeme <-
     table_wide = TRUE,
     table_main_question_as_header = FALSE,
     table_columns = NULL,
+    show_extremes = FALSE,
+    hide_median_if_n_below = 20,
     n_categories_limit = 12,
     translations = list(
       last_sep = " and ", # Not in use
@@ -1405,6 +1435,7 @@ makeme <-
       onclick_indep_name = "Independent variable name",
       # The label and tooltip of int_plot_html, sprintf() templates (#666)
       int_plot_label = "Median: %.*f",
+      int_plot_label_mean = "Mean: %.*f",
       int_plot_tooltip = "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
       # The column headings of the tables (#666). NA keeps the name of the
       # column of the questions as it is.
