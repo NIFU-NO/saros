@@ -234,8 +234,10 @@
 #'
 #'   `scalar<integer>` or `vector<integer>` named by variable // *default:* `0`
 #'
-#'   Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
+#'   Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA in `dep`).
 #'   Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+#'   Respondents without a value of `indep` count as a category when the output
+#'   shows them as one.
 #'   Does not apply to a numeric `dep`, as for
 #'   `hide_for_crowd_if_category_n_below`.
 #'   Can differ between variables, as `hide_for_crowd_if_valid_n_below` can.

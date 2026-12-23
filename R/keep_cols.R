@@ -110,8 +110,17 @@ keep_cols <- function(
   }
 
   # The category of each value of each indep, as table() counts them, for
-  # the cell rule. Worked out once, not for each dep (#709).
-  indep_ids <- lapply(indep, function(i) table_ids(out[[i]]))
+  # the cell rule. Worked out once, not for each dep (#709). Those without a
+  # value are a category of their own, the last, where the output shows them
+  # as one (#785). A numeric indep has no such category.
+  indep_ids <- lapply(indep, function(i) {
+    ids <- table_ids(out[[i]])
+    last <- max(0L, ids, na.rm = TRUE)
+    if (count_missing_indep && !is.numeric(out[[i]])) {
+      ids[is.na(ids)] <- last + 1L
+    }
+    list(ids = ids, last = last)
+  })
 
   # The group of each respondent for each categorical indep, for the rules on
   # the groups (#776, #777). Those without a value are a group of their own
@@ -177,12 +186,15 @@ keep_cols <- function(
     keep_5 <- TRUE
     min_cell_n <- NA_real_
     if (length(indep) > 0) {
-      # The smallest cell with something in it, over all indep; 0 when there
-      # is no such cell
+      # The smallest cell with something in it, over all indep; 0 when only
+      # respondents without a value of the indep answered, or nobody
       min_cell_n <-
         lapply(indep_ids, function(i) {
-          cells <- cell_counts(dep_ids, i[!is_na_like], length(v$key))
-          if (length(cells) > 0) min(cells) else 0
+          ids <- i$ids[!is_na_like]
+          if (!any(ids <= i$last & !is.na(dep_ids), na.rm = TRUE)) {
+            return(0)
+          }
+          min(cell_counts(dep_ids, ids, length(v$key)))
         }) |>
         unlist() |>
         min()
