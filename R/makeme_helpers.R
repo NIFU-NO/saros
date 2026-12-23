@@ -613,6 +613,8 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
         hide_for_crowd_if_category_k_below = args$hide_for_crowd_if_category_k_below,
         hide_for_crowd_if_category_n_below = args$hide_for_crowd_if_category_n_below,
         hide_for_crowd_if_cell_n_below = args$hide_for_crowd_if_cell_n_below,
+        hide_for_crowd_if_indep_n_below = args$hide_for_crowd_if_indep_n_below,
+        hide_for_crowd_if_other_answers_n_below = args$hide_for_crowd_if_other_answers_n_below,
         categories_treated_as_na = args$categories_treated_as_na,
         hide_for_crowd_if_valid_prop_below = args$hide_for_crowd_if_valid_prop_below,
         hide_prop_numerator = args$hide_prop_numerator,
@@ -628,6 +630,7 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
         numeric_as_categories = any(
           args[["type"]] %in% c("chr_table_html", "chr_table_docx")
         ),
+        count_missing_indep = shows_missing_indep(args),
         call = call
       )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
@@ -1512,12 +1515,25 @@ resolve_thresholds <- function(args, data, call = rlang::caller_env()) {
   args
 }
 
+# Whether the output has a group for the respondents without a value of
+# `indep`: always in the box plots, never in their table, and as `showNA` says
+# in the others (#776)
+shows_missing_indep <- function(args) {
+  type <- as.character(args[["type"]])[1]
+  if (type %in% c("int_plot_html", "int_plot_docx")) {
+    return(TRUE)
+  }
+  !type %in% "int_table_html" && !identical(args[["showNA"]][1], "never")
+}
+
 threshold_args <- function() {
   c(
     "hide_for_crowd_if_valid_n_below",
     "hide_for_crowd_if_category_k_below",
     "hide_for_crowd_if_category_n_below",
     "hide_for_crowd_if_cell_n_below",
+    "hide_for_crowd_if_indep_n_below",
+    "hide_for_crowd_if_other_answers_n_below",
     "hide_for_crowd_if_valid_prop_below",
     "hide_for_crowd_if_units_below",
     "hide_for_crowd_if_unit_coverage_below"

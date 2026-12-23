@@ -27,6 +27,8 @@ makeme(
   hide_for_crowd_if_category_k_below = 2,
   hide_for_crowd_if_category_n_below = 0,
   hide_for_crowd_if_cell_n_below = 0,
+  hide_for_crowd_if_indep_n_below = 0,
+  hide_for_crowd_if_other_answers_n_below = 0,
   hide_for_crowd_if_valid_prop_below = 0,
   hide_prop_numerator = "valid",
   hide_prop_denominator = "asked",
@@ -312,6 +314,35 @@ Cells with a 0 count is not considered as these are usually not a problem for an
 Does not apply to a numeric \code{dep}, as for
 \code{hide_for_crowd_if_category_n_below}.
 Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
+
+\item{hide_for_crowd_if_indep_n_below}{\emph{Hide variable if a category of \code{indep} has < n observations}
+
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
+
+Whether to hide a variable for a crowd if fewer than n respondents in a
+category of \code{indep} have answered it. \code{hide_for_crowd_if_valid_n_below}
+counts the crowd as a whole, so without this rule an \code{indep} category with
+one respondent is shown. The whole variable is hidden, not only the
+category, since the category could often be worked out from the total.
+Categories without any answers are not considered. Respondents without a
+value of \code{indep} count as a category when the output shows them as one.
+Applies to numeric variables too, and does nothing without a categorical
+\code{indep}. Can differ between variables, as
+\code{hide_for_crowd_if_valid_n_below} can.}
+
+\item{hide_for_crowd_if_other_answers_n_below}{\emph{Hide variable if (nearly) everyone gave the same answer}
+
+\verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
+
+Whether to hide a variable for a crowd if fewer than n respondents gave
+another answer than the most common one, in the crowd as a whole or in a
+category of \code{indep}. With \code{1}, a variable is hidden when everyone in one of
+these groups gave the same answer, and with \code{2} also when all but one did.
+It is a number, not a share, so that a large group in which 95 \% agree is
+shown. Applies to numeric variables too, where equal numbers are the same
+answer. Categories of \code{indep} are considered as for
+\code{hide_for_crowd_if_indep_n_below}. Can differ between variables, as
+\code{hide_for_crowd_if_valid_n_below} can.}
 
 \item{hide_for_crowd_if_valid_prop_below}{\emph{Hide variable if too few of those who could have answered did}
 
@@ -1090,7 +1121,9 @@ suggested, set once for the document:
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{global_settings_set(
   new = list(
     hide_for_crowd_if_valid_n_below = 10,
-    hide_for_crowd_if_cell_n_below = 3
+    hide_for_crowd_if_indep_n_below = 10,
+    hide_for_crowd_if_cell_n_below = 3,
+    hide_for_crowd_if_other_answers_n_below = 2
   ),
   fn_name = "makeme"
 )
@@ -1113,8 +1146,12 @@ rule of thumb of the European guidelines for output checking (Bond, Brandt
 and de Wolf 2015,
 \url{https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf}).
 \itemize{
-\item Leave \code{hide_for_crowd_if_category_k_below} at 2: a number of respondents
-does not protect a group in which everyone gave the same answer.
+\item A number of respondents does not protect a group in which everyone gave
+the same answer. \code{hide_for_crowd_if_other_answers_n_below} covers that, for
+the crowd and for each category of \code{indep}; so does
+\code{hide_for_crowd_if_category_k_below}, for the crowd only.
+\item Both rules on \code{indep} hide the whole question for one category. Merge
+small categories first, or leave out \code{indep} for small groups.
 \item \code{hide_for_crowd_if_category_n_below} hides a whole question for one rare
 answer, in a group of any size. Use 3 for small groups and sensitive
 questions.
@@ -1124,11 +1161,7 @@ the respondents: the more of a group that answered, the easier it is to
 know who is behind a result.
 }
 
-The rules do not cover the whole table.
-\code{hide_for_crowd_if_valid_n_below} counts the crowd, not each category of
-\code{indep}, so an \code{indep} category with one respondent still has a mean, and
-no rule looks for an \code{indep} category in which everyone gave the same
-answer. The interval outputs show minimum, maximum, median and outliers
+The rules do not cover the whole table. The interval outputs show minimum, maximum, median and outliers
 whatever the number of respondents. The rules see one call: they do not
 stop a reader from subtracting the results of one report from another's.
 The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the

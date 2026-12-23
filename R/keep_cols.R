@@ -9,6 +9,8 @@ keep_cols <- function(
   hide_for_crowd_if_category_k_below = 0, # 3
   hide_for_crowd_if_category_n_below = 0, # 4
   hide_for_crowd_if_cell_n_below = 0, # 5
+  hide_for_crowd_if_indep_n_below = 0, # 10
+  hide_for_crowd_if_other_answers_n_below = 0, # 11
   hide_for_all_crowds_if_hidden_for_crowd_vars = NULL, # 6
   categories_treated_as_na = NULL,
   hide_for_crowd_if_valid_prop_below = 0, # 7
@@ -22,6 +24,7 @@ keep_cols <- function(
   mesos_parent_var = NULL,
   parent_includes_target = FALSE,
   numeric_as_categories = FALSE,
+  count_missing_indep = TRUE,
   call = rlang::caller_env()
 ) {
   # The rows of the crowd, with only the columns the rules read: the row
@@ -110,12 +113,31 @@ keep_cols <- function(
   # the cell rule. Worked out once, not for each dep (#709).
   indep_ids <- lapply(indep, function(i) table_ids(out[[i]]))
 
+  # The group of each respondent for each categorical indep, for the rules on
+  # the groups (#776, #777). Those without a value are a group of their own
+  # where the output shows them as one.
+  indep_groups <- lapply(
+    indep[!vapply(indep, function(i) is.numeric(out[[i]]), logical(1))],
+    function(i) {
+      ids <- table_ids(out[[i]])
+      if (count_missing_indep) {
+        ids[is.na(ids)] <- 0L
+      }
+      ids
+    }
+  )
+
   for (d in dep) {
     # The thresholds of this variable: named, or else the unnamed (#662)
     valid_n_below <- threshold_for(hide_for_crowd_if_valid_n_below, d)
     category_k_below <- threshold_for(hide_for_crowd_if_category_k_below, d)
     category_n_below <- threshold_for(hide_for_crowd_if_category_n_below, d)
     cell_n_below <- threshold_for(hide_for_crowd_if_cell_n_below, d)
+    indep_n_below <- threshold_for(hide_for_crowd_if_indep_n_below, d)
+    other_answers_n_below <- threshold_for(
+      hide_for_crowd_if_other_answers_n_below,
+      d
+    )
     valid_prop_below <- threshold_for(hide_for_crowd_if_valid_prop_below, d)
     units_below <- threshold_for(hide_for_crowd_if_units_below, d)
     unit_coverage_below <- threshold_for(hide_for_crowd_if_unit_coverage_below, d)
@@ -202,9 +224,39 @@ keep_cols <- function(
       }
     }
 
+    # The number of valid answers in the smallest group of an indep that has
+    # any (#776)
+    keep_10 <- TRUE
+    min_indep_n <- NA_real_
+    if (indep_n_below > 0 && keep_1) {
+      n_by_group <- unlist(lapply(
+        indep_groups,
+        function(g) table(g[!is_na_like], useNA = "no")
+      ))
+      if (length(n_by_group) > 0) {
+        min_indep_n <- min(n_by_group)
+        keep_10 <- min_indep_n >= indep_n_below
+      }
+    }
+
+    # The number who gave another answer than the most common one, in the
+    # crowd and in each group of an indep: the smallest of them (#777). With
+    # none, everyone in the group gave the same answer.
+    keep_11 <- TRUE
+    min_other_answers <- NA_real_
+    if (other_answers_n_below > 0 && keep_1) {
+      answers <- v$id[!is_na_like]
+      min_other_answers <- min(vapply(
+        c(list(rep(0L, length(answers))), lapply(indep_groups, function(g) g[!is_na_like])),
+        function(g) fewest_other_answers(answers, g),
+        numeric(1)
+      ))
+      keep_11 <- min_other_answers >= other_answers_n_below
+    }
+
     if (
       keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6 && keep_7 &&
-        keep_8 && keep_9
+        keep_8 && keep_9 && keep_10 && keep_11
     ) {
       kept_vars <- c(kept_vars, d)
     } else {
@@ -237,6 +289,20 @@ keep_cols <- function(
           "hide_for_crowd_if_cell_n_below",
           cell_n_below,
           min_cell_n
+        )
+      } else if (!keep_10) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_indep_n_below",
+          indep_n_below,
+          min_indep_n
+        )
+      } else if (!keep_11) {
+        hidden_reasons(
+          d,
+          "hide_for_crowd_if_other_answers_n_below",
+          other_answers_n_below,
+          min_other_answers
         )
       } else if (!keep_7) {
         hidden_reasons(
@@ -325,6 +391,21 @@ cell_counts <- function(x_ids, y_ids, nx) {
     return(n[n > 0])
   }
   tabulate(match(cells, unique(cells)))
+}
+
+# In each group, the number of answers that are not the most common answer of
+# the group; the smallest of these numbers. Groups that are NA are left out,
+# and without any group it is Inf. `answers` and `groups` are whole numbers.
+fewest_other_answers <- function(answers, groups) {
+  answers <- answers[!is.na(groups)]
+  groups <- groups[!is.na(groups)]
+  if (length(groups) == 0) {
+    return(Inf)
+  }
+  cells <- groups * (max(answers) + 1) + answers
+  first <- !duplicated(cells)
+  n <- tabulate(match(cells, cells[first]))
+  min(vapply(split(n, groups[first]), function(x) sum(x) - max(x), numeric(1)))
 }
 
 # Why variables are hidden, one row each: the rule (the name of the argument
