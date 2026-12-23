@@ -1,5 +1,18 @@
 # Changelog
 
+## saros 1.6.10
+
+### Documentation
+
+- [`?quarto_pdf_post_render`](https://nifu-no.github.io/saros/reference/quarto_pdf_post_render.md)
+  now gives a line for `post-render` in `_quarto.yml` that also works on
+  Windows ([\#782](https://github.com/NIFU-NO/saros/issues/782)). With
+  the line it gave, `"Rscript -e 'saros::quarto_pdf_post_render()'"`, R
+  on Windows took the code as a string and printed it, so the PDF files
+  got no titles, without an error. Write
+  `Rscript -e "saros::quarto_pdf_post_render()"`, with double quotes
+  around the code.
+
 ## saros 1.6.9
 
 ### Bug Fixes

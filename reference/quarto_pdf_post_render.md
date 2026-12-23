@@ -34,7 +34,10 @@ To use as a Quarto post-render script, add to `_quarto.yml`:
 
     project:
       post-render:
-        - "Rscript -e 'saros::quarto_pdf_post_render()'"
+        - Rscript -e "saros::quarto_pdf_post_render()"
+
+The quotes around the code must be double quotes. With single quotes, R
+on Windows gets them as part of the code, and does nothing.
 
 **Processing steps for each `.pdf` file:**
 

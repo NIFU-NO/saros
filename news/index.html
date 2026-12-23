@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,9 +48,17 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.9/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.10/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.6.10" id="saros-1610">saros 1.6.10<a class="anchor" aria-label="anchor" href="#saros-1610"></a></h2>
+<div class="section level3">
+<h3 id="documentation-1-6-10">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-6-10"></a></h3>
+<ul><li>
+<code><a href="../reference/quarto_pdf_post_render.html">?quarto_pdf_post_render</a></code> now gives a line for <code>post-render</code> in <code>_quarto.yml</code> that also works on Windows (<a href="https://github.com/NIFU-NO/saros/issues/782" class="external-link">#782</a>). With the line it gave, <code>"Rscript -e 'saros::quarto_pdf_post_render()'"</code>, R on Windows took the code as a string and printed it, so the PDF files got no titles, without an error. Write <code>Rscript -e "saros::quarto_pdf_post_render()"</code>, with double quotes around the code.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.9" id="saros-169">saros 1.6.9<a class="anchor" aria-label="anchor" href="#saros-169"></a></h2>
 <div class="section level3">

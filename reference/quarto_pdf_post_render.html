@@ -15,7 +15,7 @@ in the accompanying index.html."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">saros</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.6.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,7 +56,7 @@ in the accompanying index.html."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Quarto Post-Render: Enrich PDF Files with DOCX Titles</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.9/R/quarto_post_render.R" class="external-link"><code>R/quarto_post_render.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NIFU-NO/saros/blob/v1.6.10/R/quarto_post_render.R" class="external-link"><code>R/quarto_post_render.R</code></a></small>
       <div class="d-none name"><code>quarto_pdf_post_render.Rd</code></div>
     </div>
 
@@ -96,7 +96,9 @@ by Quarto's post-render hook.</p></dd>
     <p>To use as a Quarto post-render script, add to <code>_quarto.yml</code>:</p>
 <p></p><div class="sourceCode yaml"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">project</span><span class="kw">:</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="at">  </span><span class="fu">post-render</span><span class="kw">:</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="st">"Rscript -e 'saros::quarto_pdf_post_render()'"</span></span></code></pre><p></p></div>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Rscript -e "saros::quarto_pdf_post_render()"</span></span></code></pre><p></p></div>
+<p>The quotes around the code must be double quotes. With single quotes, R on
+Windows gets them as part of the code, and does nothing.</p>
 <p><strong>Processing steps for each <code>.pdf</code> file:</strong></p><ol><li><p>Checks if a <code>.docx</code> with the same base name exists in the same directory</p></li>
 <li><p>Extracts the title from the DOCX document properties (via <code>officer</code>)</p></li>
 <li><p>Sets the extracted title as the PDF file's metadata title (requires
