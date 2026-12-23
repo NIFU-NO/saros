@@ -51,30 +51,29 @@ testthat::test_that("crowd_plots_as_docx validates inputs", {
     "must be TRUE or FALSE"
   )
 
-  # Test: chart_width must be NULL or single numeric
+  # Test: plot_width and plot_height must be NULL or a single number (#769)
   testthat::expect_error(
-    crowd_plots_as_docx(valid_plots, path = "test.docx", chart_width = "wide"),
-    "must be NULL or a single numeric value"
+    crowd_plots_as_docx(valid_plots, path = "test.docx", plot_width = "wide"),
+    "`plot_width` must be"
   )
 
   testthat::expect_error(
-    crowd_plots_as_docx(valid_plots, path = "test.docx", chart_width = c(5, 6)),
-    "must be NULL or a single numeric value"
+    crowd_plots_as_docx(valid_plots, path = "test.docx", plot_width = c(5, 6)),
+    "`plot_width` must be"
   )
 
-  # Test: chart_height must be NULL or single numeric
   testthat::expect_error(
-    crowd_plots_as_docx(valid_plots, path = "test.docx", chart_height = "tall"),
-    "must be NULL or a single numeric value"
+    crowd_plots_as_docx(valid_plots, path = "test.docx", plot_height = "tall"),
+    "`plot_height` must be"
   )
 
   testthat::expect_error(
     crowd_plots_as_docx(
       valid_plots,
       path = "test.docx",
-      chart_height = c(4, 5)
+      plot_height = c(4, 5)
     ),
-    "must be NULL or a single numeric value"
+    "`plot_height` must be"
   )
 })
 
@@ -226,8 +225,8 @@ testthat::test_that("crowd_plots_as_docx respects custom chart dimensions", {
   result <- crowd_plots_as_docx(
     plots,
     path = output_path,
-    chart_width = 5,
-    chart_height = 3.5
+    plot_width = 12.7,
+    plot_height = 9
   )
 
   # File should be created

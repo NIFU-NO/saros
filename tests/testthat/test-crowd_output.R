@@ -100,8 +100,8 @@ testthat::test_that("crowd_output() passes additional arguments through", {
   result <- crowd_output(
     plots,
     path = output_path,
-    chart_width = 5,
-    chart_height = 3,
+    plot_width = 12.7,
+    plot_height = 7.6,
     add_dep_label_prefix = FALSE
   )
 
