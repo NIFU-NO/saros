@@ -575,6 +575,19 @@ behave differently is listed here as it lands.
 
 ### Bug Fixes
 
+- [`make_content()`](https://nifu-no.github.io/saros/dev/reference/make_content.md)
+  for `cat_plot_html` and `int_plot_html` now returns an empty data
+  frame when there is nothing to draw, as
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  does and the Word types do since
+  [\#736](https://github.com/NIFU-NO/saros/issues/736)
+  ([\#770](https://github.com/NIFU-NO/saros/issues/770)).
+  `cat_plot_html` stopped with “missing value where TRUE/FALSE needed”
+  for a summary without rows, and `int_plot_html` with “argument `width`
+  should be a non-empty vector” for data without rows.
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  returns an empty data frame before it gets that far, so its output is
+  unchanged.
 - `get_fig_title_suffix_from_ggplot(save = NULL)` now says that `NULL`
   was supplied. It stopped, as it should, but said “You supplied a
   list”: with `save` absent, the check read `save_fns`
