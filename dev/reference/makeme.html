@@ -1272,7 +1272,7 @@ suggested, set once for the document:</p>
 <span>  <span class="op">)</span>,</span>
 <span>  fn_name <span class="op">=</span> <span class="st">"makeme"</span></span>
 <span><span class="op">)</span></span></code></pre><p></p></div>
-<p>Statistical offices, archives and school authorities share these rules:</p><table class="table table"><tr><td>Output</td><td>Common rule</td></tr><tr><td>Frequencies for a group</td><td>at least 10 respondents; not all in one category; no cells of 1 or 2</td></tr><tr><td>Cross table by a background variable</td><td>at least 10 respondents in each background group; cells of at least 3; no group with all, or 90 % or more, in one category</td></tr><tr><td>Mean</td><td>at least 10 respondents behind each value</td></tr><tr><td>Median</td><td>at least 20 respondents</td></tr><tr><td>Minimum, maximum, outliers</td><td>not shown</td></tr><tr><td>Groups that overlap</td><td>hide a second group, or the total, too</td></tr></table><p>The numbers are conventions. Three is the lowest with a statistical basis
+<p>Statistical offices, archives and school authorities share these rules:</p><table class="table table"><tr><td>Output</td><td>Common rule</td></tr><tr><td>Frequencies for a group</td><td>at least 10 respondents; not all in one category; no cells of 1 or 2</td></tr><tr><td>Cross table by a background variable</td><td>at least 10 respondents in each background group; cells of at least 3; no group with all, or 90 % or more, in one category</td></tr><tr><td>Mean</td><td>at least 10 respondents behind each value</td></tr><tr><td>Median</td><td>at least 20 respondents</td></tr><tr><td>Minimum, maximum, outliers</td><td>not shown</td></tr><tr><td>Groups that overlap</td><td>hide a second group, or the total, too</td></tr><tr><td>Sensitive questions, such as bullying</td><td>at least 30 respondents; a suggestion that rests on one source</td></tr></table><p>The numbers are conventions. Three is the lowest with a statistical basis
 (Ritchie 2022, <a href="http://www.tdp.cat/issues21/abs.a445a21.php" class="external-link">http://www.tdp.cat/issues21/abs.a445a21.php</a>), and 10 is the
 rule of thumb of the European guidelines for output checking (Bond, Brandt
 and de Wolf 2015,
@@ -1285,6 +1285,11 @@ small categories first, or leave out <code>indep</code> for small groups.</p></l
 <li><p><code>hide_for_crowd_if_category_n_below</code> hides a whole question for one rare
 answer, in a group of any size. Use 3 for small groups and sensitive
 questions.</p></li>
+<li><p>For sensitive questions, name them in the thresholds, e.g.
+<code>hide_for_crowd_if_valid_n_below = c(bullying_1 = 30, bullying_2 = 30, 10)</code>.
+The 30 is from the Norwegian pupil survey, which hides small counts in
+groups under 30 for bullying (Utdanningsdirektoratet 2025). The article
+shows how to list the questions once.</p></li>
 <li><p><code>hide_for_crowd_if_valid_prop_below</code> and the rules for units guard
 against answers that do not represent the group. They do not protect
 the respondents: the more of a group that answered, the easier it is to

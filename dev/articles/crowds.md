@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "For Beijing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
+#> [1] "The statement Beijing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -449,6 +449,7 @@ authorities have in common:
 | Median | At least 20 respondents |
 | Minimum, maximum, outliers | Not shown |
 | Groups that overlap | Hide a second group, or the total, too |
+| Sensitive questions, such as bullying | At least 30 respondents. A suggestion, see [below](#sensitive-questions) |
 
 The numbers are conventions. Three is the only threshold with a
 statistical basis, and “ten is popular because it is popular” (Ritchie
@@ -481,11 +482,51 @@ For the other rules of
   Merge small categories first, or leave out `indep` for small groups.
 - `hide_for_crowd_if_category_n_below` hides a whole question for one
   rare answer, in a group of any size. Set it to `3` for small groups
-  and sensitive questions.
+  and [sensitive questions](#sensitive-questions).
 - `hide_for_crowd_if_valid_prop_below` hides a question that too few of
   the group answered. That guards against results that do not represent
   the group, not against recognising respondents. The more of a group
   that answered, the easier it is to know who is behind a result.
+
+### Sensitive questions
+
+Some answers do more harm than others when they can be traced to a
+person: bullying, harassment, health. For such questions we suggest at
+least 30 respondents in a group, and at least 3 in each category that
+someone chose.
+
+The 30 rests on one source. The Norwegian pupil survey hides counts of 1
+to 5 pupils in groups under 30 for questions on bullying, and in groups
+under 20 for other questions (Utdanningsdirektoratet 2025). To hide the
+whole question for every group under 30, as
+[`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+does, is stricter.
+
+Each threshold can differ between questions. List the sensitive ones
+once, and use the list in each threshold. The number without a name is
+for all the other questions:
+
+``` r
+
+sensitive <- c("bullying_1", "bullying_2", "harassment")
+
+global_settings_set(
+  new = list(
+    hide_for_crowd_if_valid_n_below =
+      c(setNames(rep(30, length(sensitive)), sensitive), 10),
+    hide_for_crowd_if_category_n_below =
+      c(setNames(rep(3, length(sensitive)), sensitive), 0)
+  ),
+  fn_name = "makeme"
+)
+```
+
+The names are columns of the data. A name that is not a column stops
+with an error, so a misspelled question is not left unprotected. A call
+that does not use a question ignores its threshold. In a project made
+with saros.base, the [display
+rules](https://nifu-no.github.io/saros.base/dev/reference/read_display_rules.html)
+of a report take thresholds by question in the same way.
 
 ### What the rules do not cover
 

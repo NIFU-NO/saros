@@ -902,6 +902,13 @@ behave differently is listed here as it lands.
 
 ### Documentation
 
+- *Choosing thresholds*, in the article *Reporting on one group* and in
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
+  now covers sensitive questions, such as those on bullying
+  ([\#780](https://github.com/NIFU-NO/saros/issues/780)). It suggests at
+  least 30 respondents for them, says what that number rests on, and
+  shows how to list the questions once and use the list in each
+  threshold.
 - The article *Reporting on one group* and
   [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   have a new section, *Choosing thresholds*
