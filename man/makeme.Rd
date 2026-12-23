@@ -312,8 +312,10 @@ Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
 
 \verb{scalar<integer>} or \verb{vector<integer>} named by variable // \emph{default:} \code{0}
 
-Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
+Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA in \code{dep}).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Respondents without a value of \code{indep} count as a category when the output
+shows them as one.
 Does not apply to a numeric \code{dep}, as for
 \code{hide_for_crowd_if_category_n_below}.
 Can differ between variables, as \code{hide_for_crowd_if_valid_n_below} can.}
