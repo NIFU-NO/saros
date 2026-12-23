@@ -2,9 +2,10 @@
 
 Internal helper for `makeme(hide_log = )` (#665). Adds the rows of a
 call to the file of the document being rendered,
-`<hide_log>/<document>.csv`. The first call of a render replaces the
-file; the later calls add their rows to it, without duplicates. At the
-console, it writes nothing.
+`<hide_log>/<document>.csv`, and the settings of the rules in the call
+to `<hide_log>/<document>.hide-settings.csv` (#516). The first call of a
+render replaces the files; the later calls add their rows to them,
+without duplicates. At the console, it writes nothing.
 
 ## Usage
 

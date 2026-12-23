@@ -337,9 +337,39 @@ behave differently is listed here as it lands.
   stops with an error that names the new arguments. Write
   `plot_width = 15.24` for `chart_width = 6`: multiply a size in inches
   by 2.54.
+- The thresholds `hide_for_crowd_if_category_n_below` and
+  `hide_for_crowd_if_cell_n_below` no longer apply to numeric questions
+  ([\#516](https://github.com/NIFU-NO/saros/issues/516)). Each distinct
+  number counted as a category, so a threshold set for a whole report
+  with
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  hid nearly every numeric question: in `ex_survey`,
+  `hide_for_crowd_if_category_n_below = 3` removed every table and box
+  plot of `c_1`, which has 151 different values. The other rules apply
+  to numeric questions as before, `hide_for_crowd_if_valid_n_below`
+  included. `"chr_table_html"` and `"chr_table_docx"`, which list the
+  values themselves, still follow both rules. **What changes for code
+  written for 1.x:** a call with one of these thresholds, for a numeric
+  `dep` in `"int_table_html"`, `"int_plot_html"`, `"int_plot_docx"`,
+  `"sigtest_table_html"` or a theme score, now shows the questions that
+  the threshold hid. To hide a numeric question in a small group, use
+  `hide_for_crowd_if_valid_n_below`. It counts the whole crowd, not each
+  category of `indep`.
 
 ### New Features
 
+- The hide log now also records the settings of the hide rules
+  ([\#516](https://github.com/NIFU-NO/saros/issues/516)). With
+  `hide_log` set, every rendered document writes
+  `<document>.hide-settings.csv` next to its log, with the thresholds
+  and the other settings of the rules in each
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  call, whether they come from the call, from
+  [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md)
+  or from the defaults. It is written also when nothing is hidden, so
+  that the log shows which thresholds a report was made with.
+  `read_hide_log(folder, what = "settings")` reads it;
+  `read_hide_log(folder)` reads the hidden questions, as before.
 - `makeme(type = "int_plot_docx")` now makes the figure of
   `"int_plot_html"`, box plots of numeric variables, for Word
   ([\#717](https://github.com/NIFU-NO/saros/issues/717)). It was a
@@ -794,6 +824,15 @@ behave differently is listed here as it lands.
 
 ### Documentation
 
+- The article *Reporting on one group* and
+  [`?makeme`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  have a new section, *Choosing thresholds*
+  ([\#516](https://github.com/NIFU-NO/saros/issues/516)). It suggests at
+  least 10 respondents in a group and 3 in a cell for public reports,
+  sums up the rules of statistical offices, archives and school
+  authorities, with sources, and says what the hide rules do not cover.
+  The defaults are unchanged: only a question to which everyone in the
+  crowd gave the same answer is hidden.
 - [`vignette("for_readers")`](https://nifu-no.github.io/saros/dev/articles/for_readers.md)
   now has its text
   ([\#771](https://github.com/NIFU-NO/saros/issues/771)). It is for

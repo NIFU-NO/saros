@@ -299,7 +299,8 @@ without it. With <code>FALSE</code>, the default, the result has no record.</p><
 <p>A folder for a log of the questions that the <code>hide_for_crowd_if_*</code>
 rules hide when a document is rendered: one CSV file for each document,
 with a row for each question and crowd that is hidden, and the rule,
-threshold and value that hid it. Set it with <code><a href="global_settings_set.html">global_settings_set()</a></code> to
+threshold and value that hid it, and another with the settings of the
+rules in each call. Set it with <code><a href="global_settings_set.html">global_settings_set()</a></code> to
 log a whole report, and read the log with <code><a href="read_hide_log.html">read_hide_log()</a></code>. See the
 section <em>Hide log</em>. <code>NULL</code>, the default, writes no log.</p></dd>
 
@@ -325,7 +326,8 @@ a future version.</p></dd>
 <dt id="arg-hide-for-crowd-if-valid-n-below">hide_for_crowd_if_valid_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-valid-n-below"></a></dt>
 <dd><p><em>Hide variable if variable has &lt; n observations</em></p>
 <p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
-<p>Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).</p>
+<p>Whether to hide a variable for a crowd if variable contains fewer than n observations (always ignoring NA).
+The default hides nothing; see the section <em>Choosing thresholds</em>.</p>
 <p>Like the other <code>hide_for_crowd_if_*</code> thresholds, it can differ between
 variables: give whole numbers named by variable, and at most one value
 without a name for the variables not named, e.g.
@@ -350,6 +352,8 @@ Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> ca
 <p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
 <p>Whether to hide a variable for a crowd if variable contains a category with less than n observations (ignoring NA)
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Does not apply to a numeric variable, which has no categories, except in
+<code>type = "chr_table_html"</code> and <code>"chr_table_docx"</code>, which list its values.
 Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
@@ -358,6 +362,8 @@ Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> ca
 <p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
 <p>Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Does not apply to a numeric <code>dep</code>, as for
+<code>hide_for_crowd_if_category_n_below</code>.
 Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>
 
 
@@ -1186,6 +1192,45 @@ take the first half, rounded up, and the last the rest.</p></li>
 question and sorts them by the difference.</p>
     </div>
     <div class="section level2">
+    <h2 id="choosing-thresholds">Choosing thresholds<a class="anchor" aria-label="anchor" href="#choosing-thresholds"></a></h2>
+
+
+<p>With the defaults, only a question to which everyone in the crowd gave the
+same answer is hidden, and no group is too small to show. What is safe to
+publish depends on the survey and its readers, so the thresholds are for
+the owner of the data to choose. For a public report on groups, these are
+suggested, set once for the document:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/global_settings_set.html">global_settings_set</a></span><span class="op">(</span></span>
+<span>  new <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    hide_for_crowd_if_valid_n_below <span class="op">=</span> <span class="fl">10</span>,</span>
+<span>    hide_for_crowd_if_cell_n_below <span class="op">=</span> <span class="fl">3</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  fn_name <span class="op">=</span> <span class="st">"makeme"</span></span>
+<span><span class="op">)</span></span></code></pre><p></p></div>
+<p>Statistical offices, archives and school authorities share these rules:</p><table class="table table"><tr><td>Output</td><td>Common rule</td></tr><tr><td>Frequencies for a group</td><td>at least 10 respondents; not all in one category; no cells of 1 or 2</td></tr><tr><td>Cross table by a background variable</td><td>at least 10 respondents in each background group; cells of at least 3; no group with all, or 90 % or more, in one category</td></tr><tr><td>Mean</td><td>at least 10 respondents behind each value</td></tr><tr><td>Median</td><td>at least 20 respondents</td></tr><tr><td>Minimum, maximum, outliers</td><td>not shown</td></tr><tr><td>Groups that overlap</td><td>hide a second group, or the total, too</td></tr></table><p>The numbers are conventions. Three is the lowest with a statistical basis
+(Ritchie 2022, <a href="http://www.tdp.cat/issues21/abs.a445a21.php" class="external-link">http://www.tdp.cat/issues21/abs.a445a21.php</a>), and 10 is the
+rule of thumb of the European guidelines for output checking (Bond, Brandt
+and de Wolf 2015,
+<a href="https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf" class="external-link">https://cros.ec.europa.eu/system/files/2024-02/Output-checking-guidelines.pdf</a>).</p><ul><li><p>Leave <code>hide_for_crowd_if_category_k_below</code> at 2: a number of respondents
+does not protect a group in which everyone gave the same answer.</p></li>
+<li><p><code>hide_for_crowd_if_category_n_below</code> hides a whole question for one rare
+answer, in a group of any size. Use 3 for small groups and sensitive
+questions.</p></li>
+<li><p><code>hide_for_crowd_if_valid_prop_below</code> and the rules for units guard
+against answers that do not represent the group. They do not protect
+the respondents: the more of a group that answered, the easier it is to
+know who is behind a result.</p></li>
+</ul><p>The rules do not cover the whole table.
+<code>hide_for_crowd_if_valid_n_below</code> counts the crowd, not each category of
+<code>indep</code>, so an <code>indep</code> category with one respondent still has a mean, and
+no rule looks for an <code>indep</code> category in which everyone gave the same
+answer. The interval outputs show minimum, maximum, median and outliers
+whatever the number of respondents. The rules see one call: they do not
+stop a reader from subtracting the results of one report from another's.
+The article <a href="https://nifu-no.github.io/saros/dev/articles/crowds.html"><em>Reporting on one group</em></a> has the
+sources.</p>
+    </div>
+    <div class="section level2">
     <h2 id="hide-log">Hide log<a class="anchor" aria-label="anchor" href="#hide-log"></a></h2>
 
 
@@ -1208,16 +1253,29 @@ several rules gets the first of them, in the order of the arguments.</p></li>
 value observed, such as the number of valid answers. Both are empty
 for the last three rules.</p></li>
 <li><p>the columns of <code>hide_log_columns</code>.</p></li>
-</ul><p>The first call of a render replaces the document's file, so a document
+</ul><p>The settings of the rules go to <code>&lt;hide_log&gt;/&lt;document&gt;.hide-settings.csv</code>,
+also when nothing is hidden, so that the log shows which thresholds a
+report was made with: those in the call, those set with
+<code><a href="global_settings_set.html">global_settings_set()</a></code> and the defaults. It has a row for each call, or
+one for several calls in a chunk with the same settings, with <code>document</code>,
+<code>chunk</code>, <code>type</code>, <code>mesos_var</code>, <code>mesos_group</code> and <code>crowd</code>, a column for each
+<code>hide_for_crowd_if_*</code> threshold, and the columns
+<code>hide_for_all_crowds_if_hidden_for_crowd</code>, <code>categories_treated_as_na</code>,
+<code>hide_prop_numerator</code>, <code>hide_prop_denominator</code>, <code>hide_coverage_unit_var</code>,
+<code>hide_coverage_units</code> and <code>hide_coverage_unit_min_n</code>, and those of
+<code>hide_log_columns</code>. A threshold that differs between variables is written
+as in the call, <code>b_1 = 100, 10</code>, and a data frame as <code>data frame</code>.
+<code>read_hide_log(what = "settings")</code> reads it.</p>
+<p>The first call of a render replaces the document's files, so a document
 rendered again does not add its rows twice, and documents rendered at the
 same time write to files of their own. A document that is not rendered
-again, such as one Quarto takes from its freeze, keeps its file.</p>
+again, such as one Quarto takes from its freeze, keeps its files.</p>
 <p>A relative <code>hide_log</code> is taken from the folder of the Quarto project, so
 that every document writes to the same folder. It is an error if the
 folder is inside the output folder of the project (<code>_site</code> for a website,
 <code>_book</code> for a book, or the <code>output-dir</code> of <code>_quarto.yml</code>): the values in
 the log are what the rules keep from the readers.</p>
-<p>The file is UTF-8 with a byte order mark, for spreadsheets. Its separator
+<p>The files are UTF-8 with a byte order mark, for spreadsheets. Their separator
 is <code>;</code> when <code>data_label_decimal_symbol</code> is <code>","</code>, as spreadsheets expect
 where the decimal mark is a comma, and <code>,</code> otherwise.</p>
     </div>
@@ -1586,12 +1644,27 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="read_hide_log.html">read_hide_log</a></span><span class="op">(</span><span class="va">log_folder</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="read_hide_log.html">read_hide_log</a></span><span class="op">(</span><span class="va">log_folder</span>, what <span class="op">=</span> <span class="st">"settings"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">log_folder</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   document chunk variable                                    label mesos_var</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 document  &lt;NA&gt;      b_1 How much do you like living in - Beijing     f_uni</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   mesos_group  crowd                            rule threshold value</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1    Uni of A target hide_for_crowd_if_valid_n_below       100    66</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   document chunk           type mesos_var mesos_group  crowd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 document  &lt;NA&gt; cat_table_html     f_uni    Uni of A target</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_valid_n_below hide_for_crowd_if_category_k_below</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                   b_1 = 100, 10                                  2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_category_n_below hide_for_crowd_if_cell_n_below</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                  0                              0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_valid_prop_below hide_for_crowd_if_units_below</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                  0                             0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_unit_coverage_below hide_for_all_crowds_if_hidden_for_crowd</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                     0                                    &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   categories_treated_as_na hide_prop_numerator hide_prop_denominator</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                     &lt;NA&gt;               valid                 asked</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_coverage_unit_var hide_coverage_units hide_coverage_unit_min_n</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                   &lt;NA&gt;                &lt;NA&gt;                        1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A survey design as data: weighted proportions, and N the number of</span></span></span>
 <span class="r-in"><span><span class="co"># respondents</span></span></span>

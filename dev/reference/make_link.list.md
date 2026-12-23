@@ -123,5 +123,5 @@ make_link(
   folder = tempdir(),
   separator_list_items = " | "
 )
-#> [1] "[download figure data](/tmp/Rtmp27qIul/eb75e4f9935506d843031d463fcb1494.csv) | [download figure data](/tmp/Rtmp27qIul/b5ebffb6be7b7793cbf57e5b46e7d382.csv)"
+#> [1] "[download figure data](/tmp/Rtmpm8W9uB/eb75e4f9935506d843031d463fcb1494.csv) | [download figure data](/tmp/Rtmpm8W9uB/b5ebffb6be7b7793cbf57e5b46e7d382.csv)"
 ```
