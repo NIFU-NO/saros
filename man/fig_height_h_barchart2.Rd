@@ -99,7 +99,10 @@ fig_height_h_barchart2.default(plot_obj, ...)
 \item{multiplier_hide_axis_single_var}{Numeric. Multiplier to reduce panel height when hiding axis text for single variable (default 0.6).}
 }
 \value{
-Numeric value representing the estimated height of the figure.
+Numeric value representing the estimated height of the figure. When
+knitr renders to PowerPoint, it is at most the \code{fig-height} in the YAML of
+the document, as a taller figure does not fit a slide. \code{\link[=girafe]{girafe()}} divides
+a chart that needs more over several slides.
 }
 \description{
 Taking an object from \code{makeme()}, this function estimates the height of a

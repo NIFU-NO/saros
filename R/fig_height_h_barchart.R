@@ -184,7 +184,10 @@ combine_figure_heights <- function(
 #'      primarily useful when obtaining these settings from the global environment,
 #'      avoiding the need to compute this for each figure chunk.
 #'
-#' @return Numeric value representing the estimated height of the figure.
+#' @return Numeric value representing the estimated height of the figure. When
+#'   knitr renders to PowerPoint, it is at most the `fig-height` in the YAML of
+#'   the document, as a taller figure does not fit a slide. [girafe()] divides
+#'   a chart that needs more over several slides.
 #' @export
 #'
 #' @examples
@@ -474,7 +477,7 @@ fig_height_h_barchart <- # Returns a numeric value
       na.rm = TRUE
     )
     # plot_height <- plot_height / 2.54
-    round(plot_height, digits = 2)
+    cap_to_slide(round(plot_height, digits = 2))
   }
 
 #' Estimate figure height for a horizontal bar chart

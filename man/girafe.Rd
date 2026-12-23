@@ -62,6 +62,18 @@ colours.
 \description{
 This function extends \link[ggiraph:girafe]{ggiraph::girafe} by allowing colour palettes to be globally specified.
 }
+\section{PowerPoint}{
+
+When knitr renders to PowerPoint, a chart with horizontal bars or boxes that
+is too tall for a slide is divided over several figures, which are printed
+one after the other, with the same legend and the same axis. The questions
+are kept whole: a question is only divided when its groups do not fit a slide
+alone. The height of a slide is that of \code{fig-height} in the YAML of the
+document. In this case \code{girafe()} returns a list of ggplot2-objects of class
+\code{saros_slide_pages}. The Quarto format \code{saros-pptx}, which saros.base 2.x
+adds to a project, sets the size of the figures and gives each a slide.
+}
+
 \examples{
 plot <- makeme(data = ex_survey, dep = b_1)
 girafe(plot)
