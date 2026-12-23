@@ -365,8 +365,10 @@ Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> ca
 <dt id="arg-hide-for-crowd-if-cell-n-below">hide_for_crowd_if_cell_n_below<a class="anchor" aria-label="anchor" href="#arg-hide-for-crowd-if-cell-n-below"></a></dt>
 <dd><p><em>Hide variable if having a cell with &lt; n</em></p>
 <p><code>scalar&lt;integer&gt;</code> or <code>vector&lt;integer&gt;</code> named by variable // <em>default:</em> <code>0</code></p>
-<p>Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA).
+<p>Whether to hide a variable for a crowd if the combination of dep-indep results in a cell with less than n observations (ignoring NA in <code>dep</code>).
 Cells with a 0 count is not considered as these are usually not a problem for anonymity.
+Respondents without a value of <code>indep</code> count as a category when the output
+shows them as one.
 Does not apply to a numeric <code>dep</code>, as for
 <code>hide_for_crowd_if_category_n_below</code>.
 Can differ between variables, as <code>hide_for_crowd_if_valid_n_below</code> can.</p></dd>

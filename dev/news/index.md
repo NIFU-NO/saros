@@ -377,6 +377,17 @@ behave differently is listed here as it lands.
   [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
   give the output of 1.x. `table_columns` that names `"min"` and `"max"`
   still shows them.
+- `hide_for_crowd_if_cell_n_below` counts the respondents without a
+  value of `indep` where the output shows them
+  ([\#785](https://github.com/NIFU-NO/saros/issues/785)). With
+  `showNA = "ifany"`, the default, or `"always"`, they are a row or a
+  bar of their own, and the rule let a single respondent there through.
+  They are not counted with `showNA = "never"`. The two new rules
+  `hide_for_crowd_if_indep_n_below` and
+  `hide_for_crowd_if_other_answers_n_below` do the same. **What changes
+  for code written for 1.x:** a call that sets this threshold can hide
+  more questions. Set `showNA = "never"` to leave these respondents out
+  of both the output and the rule.
 
 ### New Features
 
