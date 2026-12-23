@@ -40,6 +40,7 @@ makeme(
   hide_coverage_units = NULL,
   hide_coverage_unit_min_n = 1,
   hide_for_all_crowds_if_hidden_for_crowd = NULL,
+  hide_against_subtraction = "no",
   hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
   add_n_to_dep_label = FALSE,
   add_n_to_indep_label = FALSE,
@@ -102,24 +103,29 @@ makeme(
     "Not shown, as too few have answered or the answers vary too little.",
     hidden_note_some_prefix =
     "Not shown, as too few have answered or the answers vary too little: ",
-    hidden_note_some_suffix = ".", tooltip_category = "Category", tooltip_dependent =
-    "Dependent", tooltip_independent = "Independent group(s)", tooltip_percentage =
-    "Percentage", tooltip_n_cell = "n (cell)", tooltip_n_indep_group =
-    "N (per independent var; valid)", 
-     tooltip_n_dep = "N (total; valid)",
-    onclick_dep_name = "Dependent variable name", onclick_indep_name =
-    "Independent variable name", int_plot_label = "Median: %.*f", int_plot_label_mean =
-    "Mean: %.*f", int_plot_tooltip =
+    hidden_note_some_suffix = ".", hidden_note_subtraction =
+    "Not shown, as the result of a small group could be worked out from it.",
+    hidden_note_subtraction_some_prefix =
+    "Not shown, as the result of a small group could be worked out from them: ", 
+    
+    tooltip_category = "Category", tooltip_dependent = "Dependent", tooltip_independent =
+    "Independent group(s)", tooltip_percentage = "Percentage", tooltip_n_cell =
+    "n (cell)", tooltip_n_indep_group = "N (per independent var; valid)", tooltip_n_dep =
+    "N (total; valid)", onclick_dep_name = "Dependent variable name", onclick_indep_name
+    = "Independent variable name", int_plot_label = "Median: %.*f", int_plot_label_mean
+    = "Mean: %.*f", int_plot_tooltip =
     "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
-    table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
-    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean", 
-   
-     table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
-    = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min =
-    "Min", table_heading_max = "Max", table_heading_theme = "Theme", table_heading_share
-    = "Share (%)", side_heading_mean = "Mean", side_heading_share_na =
-    "Don't know (%)", side_heading_mean_crowd = "Mean, %s", side_heading_change =
-    "Change", side_heading_change_pp = "Change (pp)", totals_name = "Total"),
+    
+     table_heading_variable = NA_character_, table_heading_n = "N",
+    table_heading_n_valid = "N_valid", table_heading_n_missing = "N_missing",
+    table_heading_mean = "Mean", table_heading_mean_se = "Mean_SE", table_heading_median
+    = "Median", table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr =
+    "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
+    "Theme", table_heading_share = "Share (%)", side_heading_mean = "Mean",
+    side_heading_share_na = "Don't know (%)", 
+     side_heading_mean_crowd =
+    "Mean, %s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
+    totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -547,6 +553,38 @@ makeme(
   in the target-group answered them. The others-output follows the
   target-output in this respect even when this argument is `NULL`; see
   `crowd`.
+
+- hide_against_subtraction:
+
+  *Protect hidden groups from being worked out*
+
+  `scalar<character>` // *default:* `"no"` (`optional`)
+
+  When a question is hidden in the report of one group of `mesos_var`,
+  its result can often be worked out from the reports of the others:
+  everyone minus the groups that are shown. This hides more, where it is
+  needed:
+
+  - `"no"`: nothing more is hidden.
+
+  - `"next_group"`: the question is hidden also for the smallest group
+    that still shows it, and for more groups if needed. The other
+    reports keep their comparison.
+
+  - `"comparison"`: the question is hidden for the others, the parent
+    and everyone, in the reports of all groups. Each group that is large
+    enough keeps its own result.
+
+  It is needed when the hidden groups, taken together, do not pass the
+  `hide_for_crowd_if_*` rules, those for the share who answered and for
+  units aside. With `mesos_parent_var`, the hidden groups of each parent
+  must pass them too.
+
+  Each call works this out from the groups in `data`, so all the reports
+  must be made from the same data, with the same thresholds, and `data`
+  must hold all the groups. Set it once for the whole project, with
+  `mesos_var` and `mesos_group`, also for the calls that show only
+  everyone. Does nothing without `mesos_var`.
 
 - hide_indep_cat_for_all_crowds_if_hidden_for_crowd:
 
@@ -1253,8 +1291,9 @@ makeme(
   translation. See the examples. The list only needs the entries you
   want to change: an entry you leave out keeps its value from
   [`global_settings_set()`](https://nifu-no.github.io/saros/dev/reference/global_settings_set.md),
-  or else its default. `hidden_note`, `hidden_note_some_prefix` and
-  `hidden_note_some_suffix` are the texts of
+  or else its default. `hidden_note`, `hidden_note_some_prefix`,
+  `hidden_note_some_suffix`, `hidden_note_subtraction` and
+  `hidden_note_subtraction_some_prefix` are the texts of
   [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md).
 
   The entries starting with `tooltip_` are the headings of the tooltip
@@ -1579,8 +1618,9 @@ basis (Ritchie 2022, <http://www.tdp.cat/issues21/abs.a445a21.php>), and
 For the median, and for the minimum, maximum and outliers, the defaults
 of `hide_median_if_n_below` and `show_extremes` follow the table. In the
 box plots, though, the coloured shape still ends at the smallest and the
-largest answer. The rules see one call: they do not stop a reader from
-subtracting the results of one report from another's. The article
+largest answer. When there is a report for each group, set
+`hide_against_subtraction` too: without it, a reader can subtract the
+results of the other reports from those of everyone. The article
 [*Reporting on one
 group*](https://nifu-no.github.io/saros/dev/articles/crowds.html) has
 the sources.
@@ -1604,13 +1644,13 @@ its extension. Calls at the console write nothing. The columns are
   `"hide_for_crowd_if_valid_n_below"`; `"no_valid_answers"` when the
   crowd has no valid answers to it; `"others_follow_target"` or
   `"parent_follows_target"` when the others or the parent leave out what
-  the target leaves out; or `"hide_for_all_crowds_if_hidden_for_crowd"`.
-  A question that fails several rules gets the first of them, in the
-  order of the arguments.
+  the target leaves out; `"hide_against_subtraction"`; or
+  `"hide_for_all_crowds_if_hidden_for_crowd"`. A question that fails
+  several rules gets the first of them, in the order of the arguments.
 
 - `threshold`, `value`: the threshold of the rule for the question and
   the value observed, such as the number of valid answers. Both are
-  empty for the last three rules.
+  empty for the last four rules.
 
 - the columns of `hide_log_columns`.
 
@@ -2029,12 +2069,14 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> 1                               0                                       0
 #>   hide_for_crowd_if_valid_prop_below hide_for_crowd_if_units_below
 #> 1                                  0                             0
-#>   hide_for_crowd_if_unit_coverage_below hide_for_all_crowds_if_hidden_for_crowd
-#> 1                                     0                                    <NA>
-#>   categories_treated_as_na hide_prop_numerator hide_prop_denominator
-#> 1                     <NA>               valid                 asked
-#>   hide_coverage_unit_var hide_coverage_units hide_coverage_unit_min_n
-#> 1                   <NA>                <NA>                        1
+#>   hide_for_crowd_if_unit_coverage_below hide_against_subtraction
+#> 1                                     0                       no
+#>   hide_for_all_crowds_if_hidden_for_crowd categories_treated_as_na
+#> 1                                    <NA>                     <NA>
+#>   hide_prop_numerator hide_prop_denominator hide_coverage_unit_var
+#> 1               valid                 asked                   <NA>
+#>   hide_coverage_units hide_coverage_unit_min_n
+#> 1                <NA>                        1
 
 # A survey design as data: weighted proportions, and N the number of
 # respondents

@@ -46,6 +46,11 @@ A string:
 
 - `""` when every question is shown.
 
+Questions that only `hide_against_subtraction` hides have their own
+texts, `translations$hidden_note_subtraction` and
+`translations$hidden_note_subtraction_some_prefix`. With questions of
+both kinds, the note has a sentence for each.
+
 The texts are those in effect for the call of
 [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md),
 from its `translations` or from

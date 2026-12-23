@@ -292,7 +292,7 @@ which is `0.10`, or 10 percentage points.
 txt_from_cat_mesos_plots(plots)
 #> character(0)
 txt_from_cat_mesos_plots(plots, min_prop_diff = 0.05)
-#> [1] "The statement Beijing shows A lot responses are less common in the target group (0.03) compared to others (0.11)."
+#> [1] "For Beijing, the target group has a lower proportion of respondents (0.03) than all others (0.11) who answered A lot."
 ```
 
 No variable differs by 10 percentage points here, so the first call
@@ -528,6 +528,83 @@ with saros.base, the [display
 rules](https://nifu-no.github.io/saros.base/dev/reference/read_display_rules.html)
 of a report take thresholds by question in the same way.
 
+### Results that can be found by subtraction
+
+When every group has its own report, a question hidden in one of them
+can often be worked out from the others: everyone, minus the groups that
+are shown, is the group that is hidden. Hiding only the total does not
+help, since a group and all the others make up everyone.
+
+Here only five respondents are from Uni of A, too few for a limit of 10:
+
+``` r
+
+few_at_a <- ex_survey[!(ex_survey$f_uni == "Uni of A" & seq_len(300) > 40), ]
+
+shown_for <- function(uni, ...) {
+  tbls <- makeme(
+    data = few_at_a,
+    dep = a_1:a_2,
+    type = "cat_table_html",
+    crowd = c("target", "others", "all"),
+    mesos_var = "f_uni",
+    mesos_group = uni,
+    hide_for_crowd_if_valid_n_below = 10,
+    ...
+  )
+  toString(names(tbls))
+}
+unis <- c("Uni of A", "Uni of B", "Uni of C", "Uni of D", "Uni of E")
+
+data.frame(
+  report = unis,
+  no = sapply(unis, shown_for),
+  next_group = sapply(unis, shown_for, hide_against_subtraction = "next_group"),
+  comparison = sapply(unis, shown_for, hide_against_subtraction = "comparison"),
+  row.names = NULL
+) |>
+  knitr::kable()
+```
+
+| report   | no                  | next_group          | comparison |
+|:---------|:--------------------|:--------------------|:-----------|
+| Uni of A | All                 | All                 |            |
+| Uni of B | Target, Others, All | All                 | Target     |
+| Uni of C | Target, Others, All | Target, Others, All | Target     |
+| Uni of D | Target, Others, All | Target, Others, All | Target     |
+| Uni of E | Target, Others, All | Target, Others, All | Target     |
+
+`hide_against_subtraction` has three values, the three columns:
+
+- `"no"`, the default, hides nothing more. The reports of the other four
+  give the answers at Uni of A away.
+- `"next_group"` also hides the question for the smallest group that
+  still shows it. The rest keep their comparison. Statistical offices do
+  the same.
+- `"comparison"` hides the others and everyone in all the reports. No
+  other group loses its own result, but one small group removes the
+  comparison for all.
+
+More is hidden only where it is needed: when the hidden groups, taken
+together, do not pass the rules themselves. Two hidden groups of 5 and 6
+respondents are 11 together, which passes a limit of 10. With
+`mesos_parent_var`, the hidden groups of each parent must pass too.
+
+For public reports, set it once for the whole project:
+
+``` r
+
+global_settings_set(
+  new = list(hide_against_subtraction = "next_group"),
+  fn_name = "makeme"
+)
+```
+
+Every call works out what the other reports hide from its own data. So
+all the reports must be made from the same data, holding all the groups,
+and with the same thresholds. Calls that show only everyone need
+`mesos_var` and `mesos_group` too.
+
 ### What the rules do not cover
 
 - The interval outputs leave out the minimum, the maximum and the
@@ -535,9 +612,13 @@ of a report take thresholds by question in the same way.
   fewer than 20 answers (`hide_median_if_n_below = 20`). But the
   coloured shape in a box plot still ends at the smallest and the
   largest answer. Use `int_table_html` when those must not be seen.
-- The rules see one call. When a group is hidden in its own report, but
-  counted among everyone in all the reports, readers with several
-  reports may find its result by subtraction.
+- `hide_against_subtraction` covers the reports of the groups of one
+  `mesos_var`. It does not know of reports by another grouping of the
+  same respondents, of earlier versions of a report, or of other
+  publications from the survey.
+- Respondents without a value of `mesos_var` are counted among everyone,
+  but in no group. Their result is everyone minus the target and the
+  others.
 
 ### Keeping a record
 

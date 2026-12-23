@@ -35,5 +35,8 @@ A list with
 
 - `hidden`: per crowd identifier, the dependent variables not shown
 
-- `note`, `note_some_prefix`, `note_some_suffix`: the texts from
-  `translations`
+- `subtraction`: per crowd identifier, those of them that only
+  `hide_against_subtraction` hides
+
+- `note`, `note_some_prefix`, `note_some_suffix`, `note_subtraction`,
+  `note_subtraction_some_prefix`: the texts from `translations`

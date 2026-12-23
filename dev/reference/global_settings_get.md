@@ -112,6 +112,9 @@ global_settings_get()
 #> $hide_for_all_crowds_if_hidden_for_crowd
 #> NULL
 #> 
+#> $hide_against_subtraction
+#> [1] "no"
+#> 
 #> $hide_indep_cat_for_all_crowds_if_hidden_for_crowd
 #> [1] FALSE
 #> 
@@ -322,6 +325,12 @@ global_settings_get()
 #> 
 #> $translations$hidden_note_some_suffix
 #> [1] "."
+#> 
+#> $translations$hidden_note_subtraction
+#> [1] "Not shown, as the result of a small group could be worked out from it."
+#> 
+#> $translations$hidden_note_subtraction_some_prefix
+#> [1] "Not shown, as the result of a small group could be worked out from them: "
 #> 
 #> $translations$tooltip_category
 #> [1] "Category"

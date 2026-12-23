@@ -100,7 +100,11 @@ the note is about the questions that no crowd of the call shows.</p></dd>
 shown, and <code>translations$hidden_note_some_suffix</code>, when some are shown
 and some are not;</p></li>
 <li><p><code>""</code> when every question is shown.</p></li>
-</ul><p>The texts are those in effect for the call of <code><a href="makeme.html">makeme()</a></code>, from its
+</ul><p>Questions that only <code>hide_against_subtraction</code> hides have their own texts,
+<code>translations$hidden_note_subtraction</code> and
+<code>translations$hidden_note_subtraction_some_prefix</code>. With questions of both
+kinds, the note has a sentence for each.</p>
+<p>The texts are those in effect for the call of <code><a href="makeme.html">makeme()</a></code>, from its
 <code>translations</code> or from <code><a href="global_settings_set.html">global_settings_set()</a></code>. A label is given as the
 output shows it: the part after <code>label_separator</code>. The note never states
 a number of answers.</p>

@@ -391,6 +391,24 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- `makeme(hide_against_subtraction = )` keeps readers from working out a
+  hidden result from the reports of other groups
+  ([\#779](https://github.com/NIFU-NO/saros/issues/779)). When a
+  question is hidden in the report of one group, everyone minus the
+  groups that are shown gives its result. `"next_group"` also hides the
+  question for the smallest group that still shows it, and for more
+  groups if needed; `"comparison"` hides the others, the parent and
+  everyone in all the reports instead. `"no"`, the default, hides
+  nothing more. More is hidden only where the hidden groups, taken
+  together, do not pass the `hide_for_crowd_if_*` rules, with
+  `mesos_parent_var` also within each parent. Each call works it out
+  from its data, so all the reports must have the same data and
+  thresholds.
+  [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md)
+  has a text of its own for these questions, `hidden_note_subtraction`
+  and `hidden_note_subtraction_some_prefix` in `translations`, and the
+  hide log records the rule and the setting. The article *Reporting on
+  one group* has an example.
 - [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
   has two new hide rules that also look at each category of `indep`.
   Both are off by default. `hide_for_crowd_if_indep_n_below` hides a

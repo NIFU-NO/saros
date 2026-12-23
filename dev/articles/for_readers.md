@@ -106,6 +106,11 @@ A question that is left out for the group is left out for the others
 too, even when many of them answered. Otherwise the group’s result could
 be worked out from the others and everyone.
 
+For the same reason, a question that is left out for a small group can
+be left out for a larger group too, or the comparison with the others
+can be left out in every report. Otherwise the small group’s result
+could be worked out from the reports of the other groups.
+
 ## The Word and PDF versions
 
 The figures in a Word or PDF report are pictures without the features of

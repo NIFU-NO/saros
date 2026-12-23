@@ -93,6 +93,7 @@
 <span>  hide_coverage_units <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  hide_coverage_unit_min_n <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  hide_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  hide_against_subtraction <span class="op">=</span> <span class="st">"no"</span>,</span>
 <span>  hide_indep_cat_for_all_crowds_if_hidden_for_crowd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_n_to_dep_label <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  add_n_to_indep_label <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -155,24 +156,29 @@
 <span>    <span class="st">"Not shown, as too few have answered or the answers vary too little."</span>,</span>
 <span>    hidden_note_some_prefix <span class="op">=</span></span>
 <span>    <span class="st">"Not shown, as too few have answered or the answers vary too little: "</span>,</span>
-<span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span>, tooltip_category <span class="op">=</span> <span class="st">"Category"</span>, tooltip_dependent <span class="op">=</span></span>
-<span>    <span class="st">"Dependent"</span>, tooltip_independent <span class="op">=</span> <span class="st">"Independent group(s)"</span>, tooltip_percentage <span class="op">=</span></span>
-<span>    <span class="st">"Percentage"</span>, tooltip_n_cell <span class="op">=</span> <span class="st">"n (cell)"</span>, tooltip_n_indep_group <span class="op">=</span></span>
-<span>    <span class="st">"N (per independent var; valid)"</span>, </span>
-<span>     tooltip_n_dep <span class="op">=</span> <span class="st">"N (total; valid)"</span>,</span>
-<span>    onclick_dep_name <span class="op">=</span> <span class="st">"Dependent variable name"</span>, onclick_indep_name <span class="op">=</span></span>
-<span>    <span class="st">"Independent variable name"</span>, int_plot_label <span class="op">=</span> <span class="st">"Median: %.*f"</span>, int_plot_label_mean <span class="op">=</span></span>
-<span>    <span class="st">"Mean: %.*f"</span>, int_plot_tooltip <span class="op">=</span></span>
+<span>    hidden_note_some_suffix <span class="op">=</span> <span class="st">"."</span>, hidden_note_subtraction <span class="op">=</span></span>
+<span>    <span class="st">"Not shown, as the result of a small group could be worked out from it."</span>,</span>
+<span>    hidden_note_subtraction_some_prefix <span class="op">=</span></span>
+<span>    <span class="st">"Not shown, as the result of a small group could be worked out from them: "</span>, </span>
+<span>    </span>
+<span>    tooltip_category <span class="op">=</span> <span class="st">"Category"</span>, tooltip_dependent <span class="op">=</span> <span class="st">"Dependent"</span>, tooltip_independent <span class="op">=</span></span>
+<span>    <span class="st">"Independent group(s)"</span>, tooltip_percentage <span class="op">=</span> <span class="st">"Percentage"</span>, tooltip_n_cell <span class="op">=</span></span>
+<span>    <span class="st">"n (cell)"</span>, tooltip_n_indep_group <span class="op">=</span> <span class="st">"N (per independent var; valid)"</span>, tooltip_n_dep <span class="op">=</span></span>
+<span>    <span class="st">"N (total; valid)"</span>, onclick_dep_name <span class="op">=</span> <span class="st">"Dependent variable name"</span>, onclick_indep_name</span>
+<span>    <span class="op">=</span> <span class="st">"Independent variable name"</span>, int_plot_label <span class="op">=</span> <span class="st">"Median: %.*f"</span>, int_plot_label_mean</span>
+<span>    <span class="op">=</span> <span class="st">"Mean: %.*f"</span>, int_plot_tooltip <span class="op">=</span></span>
 <span>    <span class="st">"M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f"</span>,</span>
-<span>    table_heading_variable <span class="op">=</span> <span class="cn">NA_character_</span>, table_heading_n <span class="op">=</span> <span class="st">"N"</span>, table_heading_n_valid</span>
-<span>    <span class="op">=</span> <span class="st">"N_valid"</span>, table_heading_n_missing <span class="op">=</span> <span class="st">"N_missing"</span>, table_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>, </span>
-<span>   </span>
-<span>     table_heading_mean_se <span class="op">=</span> <span class="st">"Mean_SE"</span>, table_heading_median <span class="op">=</span> <span class="st">"Median"</span>, table_heading_sd</span>
-<span>    <span class="op">=</span> <span class="st">"SD"</span>, table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span> <span class="st">"IQR"</span>, table_heading_min <span class="op">=</span></span>
-<span>    <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, table_heading_theme <span class="op">=</span> <span class="st">"Theme"</span>, table_heading_share</span>
-<span>    <span class="op">=</span> <span class="st">"Share (%)"</span>, side_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>, side_heading_share_na <span class="op">=</span></span>
-<span>    <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span> <span class="st">"Mean, %s"</span>, side_heading_change <span class="op">=</span></span>
-<span>    <span class="st">"Change"</span>, side_heading_change_pp <span class="op">=</span> <span class="st">"Change (pp)"</span>, totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>    </span>
+<span>     table_heading_variable <span class="op">=</span> <span class="cn">NA_character_</span>, table_heading_n <span class="op">=</span> <span class="st">"N"</span>,</span>
+<span>    table_heading_n_valid <span class="op">=</span> <span class="st">"N_valid"</span>, table_heading_n_missing <span class="op">=</span> <span class="st">"N_missing"</span>,</span>
+<span>    table_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>, table_heading_mean_se <span class="op">=</span> <span class="st">"Mean_SE"</span>, table_heading_median</span>
+<span>    <span class="op">=</span> <span class="st">"Median"</span>, table_heading_sd <span class="op">=</span> <span class="st">"SD"</span>, table_heading_mad <span class="op">=</span> <span class="st">"MAD"</span>, table_heading_iqr <span class="op">=</span></span>
+<span>    <span class="st">"IQR"</span>, table_heading_min <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, table_heading_theme <span class="op">=</span></span>
+<span>    <span class="st">"Theme"</span>, table_heading_share <span class="op">=</span> <span class="st">"Share (%)"</span>, side_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>,</span>
+<span>    side_heading_share_na <span class="op">=</span> <span class="st">"Don't know (%)"</span>, </span>
+<span>     side_heading_mean_crowd <span class="op">=</span></span>
+<span>    <span class="st">"Mean, %s"</span>, side_heading_change <span class="op">=</span> <span class="st">"Change"</span>, side_heading_change_pp <span class="op">=</span> <span class="st">"Change (pp)"</span>,</span>
+<span>    totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -500,6 +506,29 @@ For instance, say:</p>
 the target-group answered them. The others-output follows the
 target-output in this respect even when this argument is <code>NULL</code>; see
 <code>crowd</code>.</p></dd>
+
+
+<dt id="arg-hide-against-subtraction">hide_against_subtraction<a class="anchor" aria-label="anchor" href="#arg-hide-against-subtraction"></a></dt>
+<dd><p><em>Protect hidden groups from being worked out</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"no"</code> (<code>optional</code>)</p>
+<p>When a question is hidden in the report of one group of <code>mesos_var</code>, its
+result can often be worked out from the reports of the others: everyone
+minus the groups that are shown. This hides more, where it is needed:</p><ul><li><p><code>"no"</code>: nothing more is hidden.</p></li>
+<li><p><code>"next_group"</code>: the question is hidden also for the smallest group that
+still shows it, and for more groups if needed. The other reports keep
+their comparison.</p></li>
+<li><p><code>"comparison"</code>: the question is hidden for the others, the parent and
+everyone, in the reports of all groups. Each group that is large enough
+keeps its own result.</p></li>
+</ul><p>It is needed when the hidden groups, taken together, do not pass the
+<code>hide_for_crowd_if_*</code> rules, those for the share who answered and for
+units aside. With <code>mesos_parent_var</code>, the hidden groups of each parent
+must pass them too.</p>
+<p>Each call works this out from the groups in <code>data</code>, so all the reports
+must be made from the same data, with the same thresholds, and <code>data</code> must
+hold all the groups. Set it once for the whole project, with <code>mesos_var</code>
+and <code>mesos_group</code>, also for the calls that show only everyone. Does nothing
+without <code>mesos_var</code>.</p></dd>
 
 
 <dt id="arg-hide-indep-cat-for-all-crowds-if-hidden-for-crowd">hide_indep_cat_for_all_crowds_if_hidden_for_crowd<a class="anchor" aria-label="anchor" href="#arg-hide-indep-cat-for-all-crowds-if-hidden-for-crowd"></a></dt>
@@ -1042,8 +1071,9 @@ which otherwise gains a set of columns per category of <code>indep</code>.</p></
 <p>A list of translations where the name is the code and the value is the translation. See the examples.
 The list only needs the entries you want to change: an entry you leave out
 keeps its value from <code><a href="global_settings_set.html">global_settings_set()</a></code>, or else its default.
-<code>hidden_note</code>, <code>hidden_note_some_prefix</code> and <code>hidden_note_some_suffix</code>
-are the texts of <code><a href="hidden_note.html">hidden_note()</a></code>.</p>
+<code>hidden_note</code>, <code>hidden_note_some_prefix</code>, <code>hidden_note_some_suffix</code>,
+<code>hidden_note_subtraction</code> and <code>hidden_note_subtraction_some_prefix</code> are
+the texts of <code><a href="hidden_note.html">hidden_note()</a></code>.</p>
 <p>The entries starting with <code>tooltip_</code> are the headings of the tooltip of
 <code>cat_plot_html</code>, and <code>onclick_dep_name</code> and <code>onclick_indep_name</code> two
 more headings of the text shown on click. <code>int_plot_label</code>,
@@ -1297,8 +1327,9 @@ know who is behind a result.</p></li>
 </ul><p>For the median, and for the minimum, maximum and outliers, the defaults of
 <code>hide_median_if_n_below</code> and <code>show_extremes</code> follow the table. In the box
 plots, though, the coloured shape still ends at the smallest and the largest
-answer. The rules see one call: they do not stop a reader from subtracting
-the results of one report from another's. The article <a href="https://nifu-no.github.io/saros/dev/articles/crowds.html"><em>Reporting on one group</em></a> has the
+answer. When there is a report for each group, set
+<code>hide_against_subtraction</code> too: without it, a reader can subtract the results
+of the other reports from those of everyone. The article <a href="https://nifu-no.github.io/saros/dev/articles/crowds.html"><em>Reporting on one group</em></a> has the
 sources.</p>
     </div>
     <div class="section level2">
@@ -1317,12 +1348,12 @@ label of the code chunk.</p></li>
 <code>"hide_for_crowd_if_valid_n_below"</code>; <code>"no_valid_answers"</code> when the crowd
 has no valid answers to it; <code>"others_follow_target"</code> or
 <code>"parent_follows_target"</code> when the others or the parent leave out what
-the target leaves out; or
+the target leaves out; <code>"hide_against_subtraction"</code>; or
 <code>"hide_for_all_crowds_if_hidden_for_crowd"</code>. A question that fails
 several rules gets the first of them, in the order of the arguments.</p></li>
 <li><p><code>threshold</code>, <code>value</code>: the threshold of the rule for the question and the
 value observed, such as the number of valid answers. Both are empty
-for the last three rules.</p></li>
+for the last four rules.</p></li>
 <li><p>the columns of <code>hide_log_columns</code>.</p></li>
 </ul><p>The settings of the rules go to <code>&lt;hide_log&gt;/&lt;document&gt;.hide-settings.csv</code>,
 also when nothing is hidden, so that the log shows which thresholds a
@@ -1731,12 +1762,14 @@ where the decimal mark is a comma, and <code>,</code> otherwise.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                               0                                       0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_valid_prop_below hide_for_crowd_if_units_below</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                  0                             0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_unit_coverage_below hide_for_all_crowds_if_hidden_for_crowd</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                     0                                    &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   categories_treated_as_na hide_prop_numerator hide_prop_denominator</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                     &lt;NA&gt;               valid                 asked</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_coverage_unit_var hide_coverage_units hide_coverage_unit_min_n</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1                   &lt;NA&gt;                &lt;NA&gt;                        1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_crowd_if_unit_coverage_below hide_against_subtraction</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                     0                       no</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_for_all_crowds_if_hidden_for_crowd categories_treated_as_na</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                    &lt;NA&gt;                     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_prop_numerator hide_prop_denominator hide_coverage_unit_var</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               valid                 asked                   &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   hide_coverage_units hide_coverage_unit_min_n</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                &lt;NA&gt;                        1</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># A survey design as data: weighted proportions, and N the number of</span></span></span>
 <span class="r-in"><span><span class="co"># respondents</span></span></span>
