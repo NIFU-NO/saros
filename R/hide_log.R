@@ -27,6 +27,7 @@ hide_log_standard_columns <- c(
 hide_log_setting_args <- function() {
   c(
     threshold_args(),
+    "hide_against_subtraction",
     "hide_for_all_crowds_if_hidden_for_crowd",
     "categories_treated_as_na",
     "hide_prop_numerator",

@@ -12,6 +12,7 @@ keep_cols <- function(
   hide_for_crowd_if_indep_n_below = 0, # 10
   hide_for_crowd_if_other_answers_n_below = 0, # 11
   hide_for_all_crowds_if_hidden_for_crowd_vars = NULL, # 6
+  subtraction_vars = NULL, # 12
   categories_treated_as_na = NULL,
   hide_for_crowd_if_valid_prop_below = 0, # 7
   hide_prop_numerator = "valid",
@@ -204,6 +205,9 @@ keep_cols <- function(
 
     keep_6 <- !d %in% hide_for_all_crowds_if_hidden_for_crowd_vars
 
+    # Hidden so that a hidden group cannot be found by subtraction (#779)
+    keep_12 <- !d %in% subtraction_vars
+
     # The share who answered, compared as it is, without rounding (#663).
     # With nobody who could have answered there is no share; a variable
     # without answers is hidden by keep_1.
@@ -268,7 +272,7 @@ keep_cols <- function(
 
     if (
       keep_1 && keep_2 && keep_3 && keep_4 && keep_5 && keep_6 && keep_7 &&
-        keep_8 && keep_9 && keep_10 && keep_11
+        keep_8 && keep_9 && keep_10 && keep_11 && keep_12
     ) {
       kept_vars <- c(kept_vars, d)
     } else {
@@ -337,6 +341,8 @@ keep_cols <- function(
           unit_coverage_below,
           unit_coverage
         )
+      } else if (!keep_12) {
+        hidden_reasons(d, "hide_against_subtraction", NA, NA)
       } else {
         hidden_reasons(d, "hide_for_all_crowds_if_hidden_for_crowd_vars", NA, NA)
       }

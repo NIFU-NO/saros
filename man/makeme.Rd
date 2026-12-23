@@ -38,6 +38,7 @@ makeme(
   hide_coverage_units = NULL,
   hide_coverage_unit_min_n = 1,
   hide_for_all_crowds_if_hidden_for_crowd = NULL,
+  hide_against_subtraction = "no",
   hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,
   add_n_to_dep_label = FALSE,
   add_n_to_indep_label = FALSE,
@@ -100,24 +101,29 @@ makeme(
     "Not shown, as too few have answered or the answers vary too little.",
     hidden_note_some_prefix =
     "Not shown, as too few have answered or the answers vary too little: ",
-    hidden_note_some_suffix = ".", tooltip_category = "Category", tooltip_dependent =
-    "Dependent", tooltip_independent = "Independent group(s)", tooltip_percentage =
-    "Percentage", tooltip_n_cell = "n (cell)", tooltip_n_indep_group =
-    "N (per independent var; valid)", 
-     tooltip_n_dep = "N (total; valid)",
-    onclick_dep_name = "Dependent variable name", onclick_indep_name =
-    "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_label_mean =
-    "Mean: \%.*f", int_plot_tooltip =
+    hidden_note_some_suffix = ".", hidden_note_subtraction =
+    "Not shown, as the result of a small group could be worked out from it.",
+    hidden_note_subtraction_some_prefix =
+    "Not shown, as the result of a small group could be worked out from them: ", 
+    
+    tooltip_category = "Category", tooltip_dependent = "Dependent", tooltip_independent =
+    "Independent group(s)", tooltip_percentage = "Percentage", tooltip_n_cell =
+    "n (cell)", tooltip_n_indep_group = "N (per independent var; valid)", tooltip_n_dep =
+    "N (total; valid)", onclick_dep_name = "Dependent variable name", onclick_indep_name
+    = "Independent variable name", int_plot_label = "Median: \%.*f", int_plot_label_mean
+    = "Mean: \%.*f", int_plot_tooltip =
     "M = \%.*f, SD = \%.*f\\nMedian = \%.*f, MAD = \%.*f\\nIQR = \%.*f\\nN = \%d (valid), \%d (miss)\\nMin = \%.*f, Max = \%.*f",
-    table_heading_variable = NA_character_, table_heading_n = "N", table_heading_n_valid
-    = "N_valid", table_heading_n_missing = "N_missing", table_heading_mean = "Mean", 
-   
-     table_heading_mean_se = "Mean_SE", table_heading_median = "Median", table_heading_sd
-    = "SD", table_heading_mad = "MAD", table_heading_iqr = "IQR", table_heading_min =
-    "Min", table_heading_max = "Max", table_heading_theme = "Theme", table_heading_share
-    = "Share (\%)", side_heading_mean = "Mean", side_heading_share_na =
-    "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s", side_heading_change =
-    "Change", side_heading_change_pp = "Change (pp)", totals_name = "Total"),
+    
+     table_heading_variable = NA_character_, table_heading_n = "N",
+    table_heading_n_valid = "N_valid", table_heading_n_missing = "N_missing",
+    table_heading_mean = "Mean", table_heading_mean_se = "Mean_SE", table_heading_median
+    = "Median", table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr =
+    "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
+    "Theme", table_heading_share = "Share (\%)", side_heading_mean = "Mean",
+    side_heading_share_na = "Don't know (\%)", 
+     side_heading_mean_crowd =
+    "Mean, \%s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
+    totals_name = "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -452,6 +458,34 @@ will hide variables from the others- and all-outputs if fewer than 10 in
 the target-group answered them. The others-output follows the
 target-output in this respect even when this argument is \code{NULL}; see
 \code{crowd}.}
+
+\item{hide_against_subtraction}{\emph{Protect hidden groups from being worked out}
+
+\verb{scalar<character>} // \emph{default:} \code{"no"} (\code{optional})
+
+When a question is hidden in the report of one group of \code{mesos_var}, its
+result can often be worked out from the reports of the others: everyone
+minus the groups that are shown. This hides more, where it is needed:
+\itemize{
+\item \code{"no"}: nothing more is hidden.
+\item \code{"next_group"}: the question is hidden also for the smallest group that
+still shows it, and for more groups if needed. The other reports keep
+their comparison.
+\item \code{"comparison"}: the question is hidden for the others, the parent and
+everyone, in the reports of all groups. Each group that is large enough
+keeps its own result.
+}
+
+It is needed when the hidden groups, taken together, do not pass the
+\verb{hide_for_crowd_if_*} rules, those for the share who answered and for
+units aside. With \code{mesos_parent_var}, the hidden groups of each parent
+must pass them too.
+
+Each call works this out from the groups in \code{data}, so all the reports
+must be made from the same data, with the same thresholds, and \code{data} must
+hold all the groups. Set it once for the whole project, with \code{mesos_var}
+and \code{mesos_group}, also for the calls that show only everyone. Does nothing
+without \code{mesos_var}.}
 
 \item{hide_indep_cat_for_all_crowds_if_hidden_for_crowd}{\emph{Conditionally hide independent categories}
 
@@ -918,8 +952,9 @@ which otherwise gains a set of columns per category of \code{indep}.}
 A list of translations where the name is the code and the value is the translation. See the examples.
 The list only needs the entries you want to change: an entry you leave out
 keeps its value from \code{\link[=global_settings_set]{global_settings_set()}}, or else its default.
-\code{hidden_note}, \code{hidden_note_some_prefix} and \code{hidden_note_some_suffix}
-are the texts of \code{\link[=hidden_note]{hidden_note()}}.
+\code{hidden_note}, \code{hidden_note_some_prefix}, \code{hidden_note_some_suffix},
+\code{hidden_note_subtraction} and \code{hidden_note_subtraction_some_prefix} are
+the texts of \code{\link[=hidden_note]{hidden_note()}}.
 
 The entries starting with \code{tooltip_} are the headings of the tooltip of
 \code{cat_plot_html}, and \code{onclick_dep_name} and \code{onclick_indep_name} two
@@ -1202,8 +1237,9 @@ know who is behind a result.
 For the median, and for the minimum, maximum and outliers, the defaults of
 \code{hide_median_if_n_below} and \code{show_extremes} follow the table. In the box
 plots, though, the coloured shape still ends at the smallest and the largest
-answer. The rules see one call: they do not stop a reader from subtracting
-the results of one report from another's. The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the
+answer. When there is a report for each group, set
+\code{hide_against_subtraction} too: without it, a reader can subtract the results
+of the other reports from those of everyone. The article \href{https://nifu-no.github.io/saros/dev/articles/crowds.html}{\emph{Reporting on one group}} has the
 sources.
 }
 
@@ -1223,12 +1259,12 @@ label of the code chunk.
 \code{"hide_for_crowd_if_valid_n_below"}; \code{"no_valid_answers"} when the crowd
 has no valid answers to it; \code{"others_follow_target"} or
 \code{"parent_follows_target"} when the others or the parent leave out what
-the target leaves out; or
+the target leaves out; \code{"hide_against_subtraction"}; or
 \code{"hide_for_all_crowds_if_hidden_for_crowd"}. A question that fails
 several rules gets the first of them, in the order of the arguments.
 \item \code{threshold}, \code{value}: the threshold of the rule for the question and the
 value observed, such as the number of valid answers. Both are empty
-for the last three rules.
+for the last four rules.
 \item the columns of \code{hide_log_columns}.
 }
 

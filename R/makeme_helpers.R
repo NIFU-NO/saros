@@ -600,39 +600,21 @@ initialize_crowd_filtering <- function(crowd, args, call = rlang::caller_env()) 
     crowd
   )
 
+  # What to hide in addition, so that a hidden group cannot be worked out
+  # from the reports of the others (#779)
+  subtraction <- subtraction_vars(args, call = call)
+
   for (crwd in names(kept_cols_list)) {
-    kept_cols_tmp <-
-      keep_cols(
-        data = args$data,
-        dep = args$dep,
-        indep = args$indep,
-        crowd = crwd,
-        mesos_var = args$mesos_var,
-        mesos_group = args$mesos_group,
-        hide_for_crowd_if_valid_n_below = args$hide_for_crowd_if_valid_n_below,
-        hide_for_crowd_if_category_k_below = args$hide_for_crowd_if_category_k_below,
-        hide_for_crowd_if_category_n_below = args$hide_for_crowd_if_category_n_below,
-        hide_for_crowd_if_cell_n_below = args$hide_for_crowd_if_cell_n_below,
-        hide_for_crowd_if_indep_n_below = args$hide_for_crowd_if_indep_n_below,
-        hide_for_crowd_if_other_answers_n_below = args$hide_for_crowd_if_other_answers_n_below,
-        categories_treated_as_na = args$categories_treated_as_na,
-        hide_for_crowd_if_valid_prop_below = args$hide_for_crowd_if_valid_prop_below,
-        hide_prop_numerator = args$hide_prop_numerator,
-        hide_prop_denominator = args$hide_prop_denominator,
-        hide_for_crowd_if_units_below = args$hide_for_crowd_if_units_below,
-        hide_for_crowd_if_unit_coverage_below = args$hide_for_crowd_if_unit_coverage_below,
-        hide_coverage_unit_var = args$hide_coverage_unit_var,
-        hide_coverage_units = args$hide_coverage_units,
-        hide_coverage_unit_min_n = args$hide_coverage_unit_min_n,
-        mesos_parent_var = args$mesos_parent_var,
-        parent_includes_target = args$parent_includes_target,
-        # These types list the values one by one, numeric ones too (#516)
-        numeric_as_categories = any(
-          args[["type"]] %in% c("chr_table_html", "chr_table_docx")
-        ),
-        count_missing_indep = shows_missing_indep(args),
-        call = call
-      )
+    kept_cols_tmp <- rlang::exec(
+      keep_cols,
+      data = args$data,
+      dep = args$dep,
+      crowd = crwd,
+      mesos_group = args$mesos_group,
+      subtraction_vars = subtraction[[crwd]],
+      !!!keep_cols_args(args),
+      call = call
+    )
     omitted_cols_list[[crwd]] <- kept_cols_tmp[["omitted_vars"]]
     hidden_list[[crwd]] <- kept_cols_tmp[["hidden"]]
 
@@ -1388,8 +1370,10 @@ process_output_results <- function(out, args) {
 #'   - `dep`: the dependent variables asked for
 #'   - `label`: the label of each, as the output shows it, named by variable
 #'   - `hidden`: per crowd identifier, the dependent variables not shown
-#'   - `note`, `note_some_prefix`, `note_some_suffix`: the texts from
-#'     `translations`
+#'   - `subtraction`: per crowd identifier, those of them that only
+#'     `hide_against_subtraction` hides
+#'   - `note`, `note_some_prefix`, `note_some_suffix`, `note_subtraction`,
+#'     `note_subtraction_some_prefix`: the texts from `translations`
 #'
 #' @keywords internal
 hidden_record <- function(shown, args) {
@@ -1418,7 +1402,12 @@ hidden_record <- function(shown, args) {
     ),
     note = args$translations$hidden_note,
     note_some_prefix = args$translations$hidden_note_some_prefix,
-    note_some_suffix = args$translations$hidden_note_some_suffix
+    note_some_suffix = args$translations$hidden_note_some_suffix,
+    # Those hidden only by `hide_against_subtraction`, with a text of their
+    # own (#779)
+    subtraction = args$hidden_by_subtraction[crowd_ids],
+    note_subtraction = args$translations$hidden_note_subtraction,
+    note_subtraction_some_prefix = args$translations$hidden_note_subtraction_some_prefix
   )
 }
 

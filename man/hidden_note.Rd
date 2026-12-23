@@ -27,6 +27,11 @@ and some are not;
 \item \code{""} when every question is shown.
 }
 
+Questions that only \code{hide_against_subtraction} hides have their own texts,
+\code{translations$hidden_note_subtraction} and
+\code{translations$hidden_note_subtraction_some_prefix}. With questions of both
+kinds, the note has a sentence for each.
+
 The texts are those in effect for the call of \code{\link[=makeme]{makeme()}}, from its
 \code{translations} or from \code{\link[=global_settings_set]{global_settings_set()}}. A label is given as the
 output shows it: the part after \code{label_separator}. The note never states

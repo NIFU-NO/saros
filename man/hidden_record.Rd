@@ -19,8 +19,10 @@ A list with
 \item \code{dep}: the dependent variables asked for
 \item \code{label}: the label of each, as the output shows it, named by variable
 \item \code{hidden}: per crowd identifier, the dependent variables not shown
-\item \code{note}, \code{note_some_prefix}, \code{note_some_suffix}: the texts from
-\code{translations}
+\item \code{subtraction}: per crowd identifier, those of them that only
+\code{hide_against_subtraction} hides
+\item \code{note}, \code{note_some_prefix}, \code{note_some_suffix}, \code{note_subtraction},
+\code{note_subtraction_some_prefix}: the texts from \code{translations}
 }
 }
 \description{
