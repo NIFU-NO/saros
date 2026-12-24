@@ -119,9 +119,10 @@ makeme(
     table_heading_mean = "Mean", table_heading_mean_se = "Mean_SE", table_heading_median
     = "Median", table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr =
     "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
-    "Theme", table_heading_share = "Share (\%)", side_heading_mean = "Mean",
-    side_heading_share_na = "Don't know (\%)", 
-     side_heading_mean_crowd =
+    "Theme", table_heading_share = "Share (\%)", table_heading_key_figure = "Key figure",
+    key_figures_none = "There are no key figures to show.", 
+     side_heading_mean =
+    "Mean", side_heading_share_na = "Don't know (\%)", side_heading_mean_crowd =
     "Mean, \%s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
     totals_name = "Total"),
   plot_height = 15,
@@ -979,7 +980,9 @@ both where it is not the main question
 then keeps its internal name, such as \code{.variable_label}.
 \code{theme_table_html} is headed by
 \code{table_heading_theme}, \code{table_heading_mean} or \code{table_heading_share},
-and \code{table_heading_n}. \code{side_heading_mean}, \code{side_heading_share_na},
+and \code{table_heading_n}. \code{table_heading_key_figure} and
+\code{key_figures_none} are the heading and a text of \code{\link[=key_figures]{key_figures()}}.
+\code{side_heading_mean}, \code{side_heading_share_na},
 \code{side_heading_mean_crowd}, \code{side_heading_change} and
 \code{side_heading_change_pp} head the columns of \code{side_columns};
 \code{side_heading_mean_crowd} is a template for \code{\link[=sprintf]{sprintf()}}, where \verb{\%s} is
