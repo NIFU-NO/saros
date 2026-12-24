@@ -93,7 +93,8 @@ testthat::test_that("a group without figures gives a warning and one cell for th
 })
 
 testthat::test_that("the texts are the settings in effect", {
-  withr::defer(global_settings_reset(quiet = TRUE))
+  # The language also sets the texts of other functions, such as make_link()
+  withr::local_options(saros = getOption("saros"))
   global_settings_set_language("nb", quiet = TRUE)
   testthat::expect_named(
     key_figures(figures, "f_uni", "A", total = TRUE),
