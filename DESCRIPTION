@@ -43,6 +43,7 @@ Imports:
     ggplot2,
     glue,
     grDevices,
+    grid,
     mschart,
     officer,
     rlang,

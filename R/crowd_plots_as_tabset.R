@@ -222,12 +222,12 @@ crowd_plots_as_tabset <- function(
 
       # Determine figure height
       if (!is.null(fig_height)) {
-        height_code <- sprintf("fig.height = %s", fig_height)
+        height_code <- sprintf("fig.height = %s", cap_to_slide(fig_height))
       } else if (plot_type == "cat_plot_html") {
         height_code <- "fig.height = saros::fig_height_h_barchart2(plot_list[[.i]])"
       } else {
         # int_plot_html or other types use simple default
-        height_code <- sprintf("fig.height = %s", fig_height_int_default)
+        height_code <- sprintf("fig.height = %s", cap_to_slide(fig_height_int_default))
       }
 
       # Caption generation code

@@ -101,7 +101,10 @@ avoiding the need to compute this for each figure chunk.}
 \item{showNA}{String, one of "ifany", "always" or "never". Not yet in use.}
 }
 \value{
-Numeric value representing the estimated height of the figure.
+Numeric value representing the estimated height of the figure. When
+knitr renders to PowerPoint, it is at most the \code{fig-height} in the YAML of
+the document, as a taller figure does not fit a slide. \code{\link[=girafe]{girafe()}} divides
+a chart that needs more over several slides.
 }
 \description{
 This function estimates the height of a figure for a horizontal bar chart
