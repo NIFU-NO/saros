@@ -85,7 +85,7 @@ makeme(
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
-  table_main_question_as_header = FALSE,
+  table_main_question_as_header = TRUE,
   table_columns = NULL,
   show_extremes = FALSE,
   hide_median_if_n_below = 20,
@@ -1221,9 +1221,15 @@ makeme(
 
   *Table main question as header*
 
-  `scalar<logical>` // *default:* `FALSE` (`optional`)
+  `scalar<logical>` // *default:* `TRUE` (`optional`)
 
-  Whether to include the main question as a header in the table.
+  Whether the column of the questions has the main question as its
+  heading, such as "How much do you like living in" above "Beijing" and
+  "Brussels". In `chr_table_html`, whether the headings are the labels
+  of the variables and not their names. The main question is not used
+  where the rows have several, or where another column has the same
+  heading. The heading is then `table_heading_variable` of
+  `translations`, as with `FALSE`.
 
 - table_columns:
 
@@ -1327,11 +1333,13 @@ makeme(
   tables: `table_heading_N` and `table_heading_data_label` those of
   `cat_table_*`, the others those of `int_table_html`, and
   `table_heading_variable` the heading of the column of the questions in
-  both; with its default, `NA`, that column keeps its internal name,
-  such as `.variable_label`. `theme_table_html` is headed by
-  `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
-  and `table_heading_n`. `table_heading_key_figure` and
-  `key_figures_none` are the heading and a text of
+  both where it is not the main question
+  (`table_main_question_as_header`); with its default, `NA`, that column
+  then keeps its internal name, such as `.variable_label`.
+  `theme_table_html` is headed by `table_heading_theme`,
+  `table_heading_mean` or `table_heading_share`, and `table_heading_n`.
+  `table_heading_key_figure` and `key_figures_none` are the heading and
+  a text of
   [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md).
   `index_note` and `index_note_numbers` are the texts of
   [`index_note()`](https://nifu-no.github.io/saros/dev/reference/add_index.md),
@@ -1829,16 +1837,19 @@ makeme(
   type = "cat_table_html"
 )
 #> # A tibble: 8 × 8
-#>   .variable_label `Is respondent human?` `Strongly disagree (%)`
-#>   <ord>           <fct>                  <chr>                  
-#> 1 Red Party       Robot?                 19                     
-#> 2 Red Party       Definitely humanoid    17                     
-#> 3 Green Party     Robot?                 25                     
-#> 4 Green Party     Definitely humanoid    14                     
-#> 5 Yellow Party    Robot?                 16                     
-#> 6 Yellow Party    Definitely humanoid    21                     
-#> 7 Blue Party      Robot?                 26                     
-#> 8 Blue Party      Definitely humanoid    19                     
+#>   To what extent do you agree or…¹ `Is respondent human?` Strongly disagree (%…²
+#>   <ord>                            <fct>                  <chr>                 
+#> 1 Red Party                        Robot?                 19                    
+#> 2 Red Party                        Definitely humanoid    17                    
+#> 3 Green Party                      Robot?                 25                    
+#> 4 Green Party                      Definitely humanoid    14                    
+#> 5 Yellow Party                     Robot?                 16                    
+#> 6 Yellow Party                     Definitely humanoid    21                    
+#> 7 Blue Party                       Robot?                 26                    
+#> 8 Blue Party                       Definitely humanoid    19                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`
 #> # ℹ 5 more variables: `Somewhat disagree (%)` <chr>,
 #> #   `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>, `NA (%)` <chr>,
 #> #   `Total (N)` <int>
@@ -1848,12 +1859,14 @@ makeme(
   type = "int_table_html"
 )
 #> # A tibble: 4 × 10
-#>   .variable_label Gender      N N_valid N_missing  Mean    SD Median   MAD   IQR
-#>   <fct>           <fct>   <int>   <int>     <int> <dbl> <dbl>  <dbl> <dbl> <dbl>
-#> 1 Company A       Males     151     151         0    21     5     20     5     6
-#> 2 Company A       Females   149     149         0    20     5     21     5     7
-#> 3 Company B       Males     151     151         0    20     5     20     5     6
-#> 4 Company B       Females   149     149         0    20     5     20     4     7
+#>   How many years of ex…¹ Gender     N N_valid N_missing  Mean    SD Median   MAD
+#>   <fct>                  <fct>  <int>   <int>     <int> <dbl> <dbl>  <dbl> <dbl>
+#> 1 Company A              Males    151     151         0    21     5     20     5
+#> 2 Company A              Femal…   149     149         0    20     5     21     5
+#> 3 Company B              Males    151     151         0    20     5     20     5
+#> 4 Company B              Femal…   149     149         0    20     5     20     4
+#> # ℹ abbreviated name: ¹​`How many years of experience do you have in`
+#> # ℹ 1 more variable: IQR <dbl>
 makeme(
   data = ex_survey,
   dep = b_1:b_2,
@@ -1875,11 +1888,12 @@ makeme(
   translations = list(table_heading_N = "N")
 )
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)`     N
-#>   <ord>           <chr>            <chr>       <chr>       <int>
-#> 1 Beijing         43               48          9             300
-#> 2 Brussels        48               42          10            300
-#> 3 Budapest        46               46          8             300
+#>   How much do you like living i…¹ `Not at all (%)` `A bit (%)` `A lot (%)`     N
+#>   <ord>                           <chr>            <chr>       <chr>       <int>
+#> 1 Beijing                         43               48          9             300
+#> 2 Brussels                        48               42          10            300
+#> 3 Budapest                        46               46          8             300
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 
 # \donttest{
 # Columns beside the bars: the mean of Uni of A and the mean of everyone.
@@ -1913,15 +1927,18 @@ makeme(
   cycle_comparable = c("p_1", "p_2", "p_3") # p_4 was worded differently
 )
 #> # A tibble: 7 × 8
-#>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <ord>           <fct> <chr>                   <chr>                  
-#> 1 Red Party       2025  19                      25                     
-#> 2 Red Party       2023  17                      25                     
-#> 3 Green Party     2025  22                      24                     
-#> 4 Green Party     2023  17                      22                     
-#> 5 Yellow Party    2025  20                      18                     
-#> 6 Yellow Party    2023  17                      23                     
-#> 7 Blue Party      2025  23                      13                     
+#>   To what extent do you ag…¹ year  Strongly disagree (%…² Somewhat disagree (%…³
+#>   <ord>                      <fct> <chr>                  <chr>                 
+#> 1 Red Party                  2025  19                     25                    
+#> 2 Red Party                  2023  17                     25                    
+#> 3 Green Party                2025  22                     24                    
+#> 4 Green Party                2023  17                     22                    
+#> 5 Yellow Party               2025  20                     18                    
+#> 6 Yellow Party               2023  17                     23                    
+#> 7 Blue Party                 2025  23                     13                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 4 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `NA (%)` <chr>, `Total (N)` <int>
 # In a figure, with the change in the mean beside the bars
@@ -1975,11 +1992,11 @@ makeme(
   dep_first_n = 3
 )
 #> # A tibble: 3 × 5
-#>   .variable_label `No (%)` `Yes (%)` `NA (%)` `Total (N)`
-#>   <fct>           <chr>    <chr>     <chr>          <int>
-#> 1 Agreement #4    42       49        8                300
-#> 2 Agreement #6    45       46        9                300
-#> 3 Agreement #2    42       46        12               300
+#>   `Do you consent to the following?` `No (%)` `Yes (%)` `NA (%)` `Total (N)`
+#>   <fct>                              <chr>    <chr>     <chr>          <int>
+#> 1 Agreement #4                       42       49        8                300
+#> 2 Agreement #6                       45       46        9                300
+#> 3 Agreement #2                       42       46        12               300
 # The two questions where Uni of A differs most from everyone
 makeme(
   data = ex_survey,
@@ -1995,19 +2012,25 @@ makeme(
 )
 #> $Target
 #> # A tibble: 2 × 6
-#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <fct>           <chr>                   <chr>                  
-#> 1 Green Party     21                      33                     
-#> 2 Red Party       21                      32                     
+#>   To what extent do you agree or…¹ Strongly disagree (%…² Somewhat disagree (%…³
+#>   <fct>                            <chr>                  <chr>                 
+#> 1 Green Party                      21                     33                    
+#> 2 Red Party                        21                     32                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 #> 
 #> $All
 #> # A tibble: 2 × 6
-#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <fct>           <chr>                   <chr>                  
-#> 1 Green Party     20                      23                     
-#> 2 Red Party       18                      25                     
+#>   To what extent do you agree or…¹ Strongly disagree (%…² Somewhat disagree (%…³
+#>   <fct>                            <chr>                  <chr>                 
+#> 1 Green Party                      20                     23                    
+#> 2 Red Party                        18                     25                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 #> 
@@ -2031,10 +2054,11 @@ makeme(
   hide_for_crowd_if_units_below = 2
 )
 #> # A tibble: 2 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         48               48          3                    66
-#> 2 Brussels        47               45          8                    66
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   48               48          3                    66
+#> 2 Brussels                  47               45          8                    66
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 # Or from too small a share of the units, counting the programmes
 # without respondents: Uni of A has five
 n_programmes <- data.frame(
@@ -2053,10 +2077,11 @@ makeme(
   hide_for_crowd_if_unit_coverage_below = 0.5
 )
 #> # A tibble: 2 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         48               48          3                    66
-#> 2 Brussels        47               45          8                    66
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   48               48          3                    66
+#> 2 Brussels                  47               45          8                    66
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 
 # A log of the questions that the hide rules hide, here b_1, which needs
 # 100 answers (the others 10) and has 66 at Uni of A. The log is written
@@ -2116,13 +2141,15 @@ if (requireNamespace("srvyr", quietly = TRUE)) {
   )
 }
 #> # A tibble: 6 × 6
-#>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         Males   45               44          11                  151
-#> 2 Beijing         Females 42               50          8                   149
-#> 3 Brussels        Males   52               39          10                  151
-#> 4 Brussels        Females 46               46          8                   149
-#> 5 Budapest        Males   48               47          5                   151
-#> 6 Budapest        Females 44               48          8                   149
+#>   How much do you like living …¹ Gender `Not at all (%)` `A bit (%)` `A lot (%)`
+#>   <ord>                          <fct>  <chr>            <chr>       <chr>      
+#> 1 Beijing                        Males  45               44          11         
+#> 2 Beijing                        Femal… 42               50          8          
+#> 3 Brussels                       Males  52               39          10         
+#> 4 Brussels                       Femal… 46               46          8          
+#> 5 Budapest                       Males  48               47          5          
+#> 6 Budapest                       Femal… 44               48          8          
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
+#> # ℹ 1 more variable: `Total (N)` <int>
 # }
 ```

@@ -37,14 +37,16 @@ makeme(
   type = "cat_table_html"
 )
 #> # A tibble: 6 × 6
-#>   .variable_label Gender  `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <fct>   <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         Males   42               48          11                  151
-#> 2 Beijing         Females 44               48          8                   149
-#> 3 Brussels        Males   51               38          11                  151
-#> 4 Brussels        Females 45               46          9                   149
-#> 5 Budapest        Males   48               44          8                   151
-#> 6 Budapest        Females 45               48          7                   149
+#>   How much do you like living …¹ Gender `Not at all (%)` `A bit (%)` `A lot (%)`
+#>   <ord>                          <fct>  <chr>            <chr>       <chr>      
+#> 1 Beijing                        Males  42               48          11         
+#> 2 Beijing                        Femal… 44               48          8          
+#> 3 Brussels                       Males  51               38          11         
+#> 4 Brussels                       Femal… 45               46          9          
+#> 5 Budapest                       Males  48               44          8          
+#> 6 Budapest                       Femal… 45               48          7          
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
+#> # ℹ 1 more variable: `Total (N)` <int>
 ```
 
 goes through five steps.

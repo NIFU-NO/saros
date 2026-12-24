@@ -72,19 +72,21 @@ tbls <- makeme(
 tbls
 #> $Target
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         48               48          3                    66
-#> 2 Brussels        47               45          8                    66
-#> 3 Budapest        42               48          9                    66
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   48               48          3                    66
+#> 2 Brussels                  47               45          8                    66
+#> 3 Budapest                  42               48          9                    66
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 #> 
 #> $Others
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         41               47          11                  234
-#> 2 Brussels        48               41          11                  234
-#> 3 Budapest        47               45          7                   234
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   41               47          11                  234
+#> 2 Brussels                  48               41          11                  234
+#> 3 Budapest                  47               45          7                   234
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 ```
 
 A call for several crowds returns a named list with one output per
@@ -125,11 +127,12 @@ call after that only says which crowds it wants:
 
 makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html", crowd = "target")
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         48               48          3                    66
-#> 2 Brussels        47               45          8                    66
-#> 3 Budapest        42               48          9                    66
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   48               48          3                    66
+#> 2 Brussels                  47               45          8                    66
+#> 3 Budapest                  42               48          9                    66
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 ```
 
 The group is usually a parameter of the document, so that the same file
@@ -368,25 +371,28 @@ tbls <- makeme(
 tbls
 #> $Target
 #> # A tibble: 2 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Brussels        47               45          8                    66
-#> 2 Budapest        42               48          9                    66
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Brussels                  47               45          8                    66
+#> 2 Budapest                  42               48          9                    66
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 #> 
 #> $Others
 #> # A tibble: 2 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Brussels        48               41          11                  234
-#> 2 Budapest        47               45          7                   234
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Brussels                  48               41          11                  234
+#> 2 Budapest                  47               45          7                   234
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 #> 
 #> $All
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Beijing         43               48          9                   300
-#> 2 Brussels        48               42          10                  300
-#> 3 Budapest        46               46          8                   300
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Beijing                   43               48          9                   300
+#> 2 Brussels                  48               42          10                  300
+#> 3 Budapest                  46               46          8                   300
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 ```
 
 Beijing is gone for the others as well, although 26 of them answered “A
@@ -408,10 +414,11 @@ tbls <- makeme(
 )
 tbls$All
 #> # A tibble: 2 × 5
-#>   .variable_label `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
-#>   <ord>           <chr>            <chr>       <chr>             <int>
-#> 1 Brussels        48               42          10                  300
-#> 2 Budapest        46               46          8                   300
+#>   How much do you like li…¹ `Not at all (%)` `A bit (%)` `A lot (%)` `Total (N)`
+#>   <ord>                     <chr>            <chr>       <chr>             <int>
+#> 1 Brussels                  48               42          10                  300
+#> 2 Budapest                  46               46          8                   300
+#> # ℹ abbreviated name: ¹​`How much do you like living in`
 ```
 
 The same idea extends to the categories of `indep`. With `indep` as

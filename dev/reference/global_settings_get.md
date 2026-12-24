@@ -245,7 +245,7 @@ global_settings_get()
 #> [1] TRUE
 #> 
 #> $table_main_question_as_header
-#> [1] FALSE
+#> [1] TRUE
 #> 
 #> $table_columns
 #> NULL

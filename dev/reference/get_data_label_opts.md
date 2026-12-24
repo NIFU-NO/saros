@@ -27,9 +27,9 @@ makeme(
   data_label = "count"
 )
 #> # A tibble: 3 × 5
-#>   .variable_label `Not at all` `A bit` `A lot` `Total (N)`
-#>   <ord>           <chr>        <chr>   <chr>         <int>
-#> 1 Beijing         129          143     28              300
-#> 2 Brussels        144          126     30              300
-#> 3 Budapest        139          138     23              300
+#>   `How much do you like living in` `Not at all` `A bit` `A lot` `Total (N)`
+#>   <ord>                            <chr>        <chr>   <chr>         <int>
+#> 1 Beijing                          129          143     28              300
+#> 2 Brussels                         144          126     30              300
+#> 3 Budapest                         139          138     23              300
 ```

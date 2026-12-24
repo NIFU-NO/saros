@@ -403,6 +403,27 @@ behave differently is listed here as it lands.
   are rendered again. Plots without an `indep` give the same text as
   before. Plot data made by hand with the proportions of several groups
   needs the column `.count`; without it there is a warning and no text.
+- Tables now have the question as the heading of the column of the
+  questions, such as “How much do you like living in” above “Beijing”
+  and “Brussels” (NIFU-NO/saros.base#209). The default of
+  `table_main_question_as_header` in
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md)
+  is now `TRUE`. With `FALSE`, a report that did not set
+  `table_heading_variable` of `translations` showed its readers the
+  internal name `.variable_label`. This applies to `cat_table_html`,
+  `cat_table_docx` and `int_table_html`. `chr_table_html` and
+  `chr_table_docx` are headed by the labels of the variables, and not by
+  their names. **What changes for code written for 1.x:** code that
+  finds the column by its name, as in `table$.variable_label`, must use
+  the question, or `table[[1]]`, and so must code that reads the CSV
+  file from `make_link(data = table)`.
+  `global_settings_set(list(table_main_question_as_header = FALSE), fn_name = "makeme")`
+  gives the old headings, and a `table_heading_variable` of your own is
+  used only with `FALSE`, as before. A table with several questions does
+  not get them joined into one heading, and a question with the text of
+  another heading, such as the label of `indep`, no longer stops
+  `cat_table_html` with “Names must be unique”: the heading is then as
+  with `FALSE`.
 - `int_plot_html` and `int_plot_docx` no longer title an axis
   `.variable_label` or `.value`, the names of internal columns. Such an
   axis now has no title. Axes titled by the label of a variable are

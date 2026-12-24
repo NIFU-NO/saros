@@ -146,12 +146,15 @@ tbls <- makeme(
 )
 tbls$Parent
 #> # A tibble: 4 × 6
-#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <ord>           <chr>                   <chr>                  
-#> 1 Red Party       16                      19                     
-#> 2 Green Party     20                      21                     
-#> 3 Yellow Party    19                      15                     
-#> 4 Blue Party      27                      16                     
+#>   To what extent do you agree or…¹ Strongly disagree (%…² Somewhat disagree (%…³
+#>   <ord>                            <chr>                  <chr>                 
+#> 1 Red Party                        16                     19                    
+#> 2 Green Party                      20                     21                    
+#> 3 Yellow Party                     19                     15                    
+#> 4 Blue Party                       27                     16                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 ```
@@ -187,11 +190,11 @@ makeme(
   dep_first_n = 3
 )
 #> # A tibble: 3 × 4
-#>   .variable_label `No (%)` `Yes (%)` `Total (N)`
-#>   <fct>           <chr>    <chr>           <int>
-#> 1 Agreement #4    46       54                275
-#> 2 Agreement #2    48       52                264
-#> 3 Agreement #6    49       51                274
+#>   `Do you consent to the following?` `No (%)` `Yes (%)` `Total (N)`
+#>   <fct>                              <chr>    <chr>           <int>
+#> 1 Agreement #4                       46       54                275
+#> 2 Agreement #2                       48       52                264
+#> 3 Agreement #6                       49       51                274
 makeme(
   data = survey,
   dep = a_1:a_9,
@@ -201,11 +204,11 @@ makeme(
   dep_last_n = 3
 )
 #> # A tibble: 3 × 4
-#>   .variable_label `No (%)` `Yes (%)` `Total (N)`
-#>   <fct>           <chr>    <chr>           <int>
-#> 1 Agreement #9    54       46                269
-#> 2 Agreement #7    55       45                270
-#> 3 Agreement #1    60       40                275
+#>   `Do you consent to the following?` `No (%)` `Yes (%)` `Total (N)`
+#>   <fct>                              <chr>    <chr>           <int>
+#> 1 Agreement #9                       54       46                269
+#> 2 Agreement #7                       55       45                270
+#> 3 Agreement #1                       60       40                275
 ```
 
 - Exactly *n* questions are kept. Questions with the same result keep
@@ -243,19 +246,25 @@ makeme(
 )
 #> $Target
 #> # A tibble: 2 × 6
-#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <fct>           <chr>                   <chr>                  
-#> 1 Green Party     21                      33                     
-#> 2 Red Party       21                      32                     
+#>   To what extent do you agree or…¹ Strongly disagree (%…² Somewhat disagree (%…³
+#>   <fct>                            <chr>                  <chr>                 
+#> 1 Green Party                      21                     33                    
+#> 2 Red Party                        21                     32                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 #> 
 #> $All
 #> # A tibble: 2 × 6
-#>   .variable_label `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <fct>           <chr>                   <chr>                  
-#> 1 Green Party     20                      23                     
-#> 2 Red Party       18                      25                     
+#>   To what extent do you agree or…¹ Strongly disagree (%…² Somewhat disagree (%…³
+#>   <fct>                            <chr>                  <chr>                 
+#> 1 Green Party                      20                     23                    
+#> 2 Red Party                        18                     25                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 ```
@@ -285,16 +294,19 @@ makeme(
   cycle_previous = 2023
 )
 #> # A tibble: 8 × 7
-#>   .variable_label year  `Strongly disagree (%)` `Somewhat disagree (%)`
-#>   <ord>           <fct> <chr>                   <chr>                  
-#> 1 Red Party       2025  19                      25                     
-#> 2 Red Party       2023  17                      25                     
-#> 3 Green Party     2025  22                      24                     
-#> 4 Green Party     2023  17                      22                     
-#> 5 Yellow Party    2025  20                      18                     
-#> 6 Yellow Party    2023  17                      23                     
-#> 7 Blue Party      2025  27                      16                     
-#> 8 Blue Party      2023  25                      21                     
+#>   To what extent do you ag…¹ year  Strongly disagree (%…² Somewhat disagree (%…³
+#>   <ord>                      <fct> <chr>                  <chr>                 
+#> 1 Red Party                  2025  19                     25                    
+#> 2 Red Party                  2023  17                     25                    
+#> 3 Green Party                2025  22                     24                    
+#> 4 Green Party                2023  17                     22                    
+#> 5 Yellow Party               2025  20                     18                    
+#> 6 Yellow Party               2023  17                     23                    
+#> 7 Blue Party                 2025  27                     16                    
+#> 8 Blue Party                 2023  25                     21                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`, ³​`Somewhat disagree (%)`
 #> # ℹ 3 more variables: `Somewhat agree (%)` <chr>, `Strongly agree (%)` <chr>,
 #> #   `Total (N)` <int>
 ```
@@ -344,15 +356,18 @@ tbl <- makeme(
 )
 tbl[1:3]
 #> # A tibble: 7 × 3
-#>   .variable_label year  `Strongly disagree (%)`
-#>   <ord>           <fct> <chr>                  
-#> 1 Red Party       2025  19                     
-#> 2 Red Party       2023  17                     
-#> 3 Green Party     2025  22                     
-#> 4 Green Party     2023  17                     
-#> 5 Yellow Party    2025  20                     
-#> 6 Yellow Party    2023  17                     
-#> 7 Blue Party      2025  27
+#>   To what extent do you agree or disagree to the …¹ year  Strongly disagree (%…²
+#>   <ord>                                             <fct> <chr>                 
+#> 1 Red Party                                         2025  19                    
+#> 2 Red Party                                         2023  17                    
+#> 3 Green Party                                       2025  22                    
+#> 4 Green Party                                       2023  17                    
+#> 5 Yellow Party                                      2025  20                    
+#> 6 Yellow Party                                      2023  17                    
+#> 7 Blue Party                                        2025  27                    
+#> # ℹ abbreviated names:
+#> #   ¹​`To what extent do you agree or disagree to the following policies`,
+#> #   ²​`Strongly disagree (%)`
 ```
 
 The hide rules are applied to each cycle on its own. A question hidden

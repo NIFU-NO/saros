@@ -165,17 +165,17 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 #> ##### Target
 #> 
 #> 
-#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
-#> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Beijing         |48             |48        |3         |        66|
-#> |Brussels        |47             |45        |8         |        66|
-#> |Budapest        |42             |48        |9         |        66|
+#> |How much do you like living in |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
+#> |:------------------------------|:--------------|:---------|:---------|---------:|
+#> |Beijing                        |48             |48        |3         |        66|
+#> |Brussels                       |47             |45        |8         |        66|
+#> |Budapest                       |42             |48        |9         |        66|
 #> ##### Others
 #> 
 #> 
-#> |.variable_label |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
-#> |:---------------|:--------------|:---------|:---------|---------:|
-#> |Beijing         |41             |47        |11        |       234|
-#> |Brussels        |48             |41        |11        |       234|
-#> |Budapest        |47             |45        |7         |       234|
+#> |How much do you like living in |Not at all (%) |A bit (%) |A lot (%) | Total (N)|
+#> |:------------------------------|:--------------|:---------|:---------|---------:|
+#> |Beijing                        |41             |47        |11        |       234|
+#> |Brussels                       |48             |41        |11        |       234|
+#> |Budapest                       |47             |45        |7         |       234|
 ```
