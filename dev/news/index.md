@@ -406,6 +406,20 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- Figures fit the slides when a report is rendered to PowerPoint
+  ([\#294](https://github.com/NIFU-NO/saros/issues/294)).
+  [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md),
+  [`fig_height_h_barchart2()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart2.md)
+  and
+  [`crowd_plots_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_plots_as_tabset.md)
+  give at most the height of a slide, which is `fig-height` in the YAML
+  of the document, and
+  [`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+  divides a chart that needs more over several figures, with the same
+  legend and axis. A question stays whole, with all its groups, when it
+  fits a slide. The chunks need no change. Render with the Quarto format
+  `saros-pptx`, which saros.base 2.x adds to a project, to give each
+  figure a slide of its own with a title. Other formats are unchanged.
 - `makeme(hide_against_subtraction = )` keeps readers from working out a
   hidden result from the reports of other groups
   ([\#779](https://github.com/NIFU-NO/saros/issues/779)). When a

@@ -199,7 +199,10 @@ figure for a horizontal bar chart. Works with both ggplot2 and mschart objects.<
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Numeric value representing the estimated height of the figure.</p>
+    <p>Numeric value representing the estimated height of the figure. When
+knitr renders to PowerPoint, it is at most the <code>fig-height</code> in the YAML of
+the document, as a taller figure does not fit a slide. <code><a href="girafe.html">girafe()</a></code> divides
+a chart that needs more over several slides.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

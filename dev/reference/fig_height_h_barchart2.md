@@ -149,7 +149,11 @@ fig_height_h_barchart2.default(plot_obj, ...)
 
 ## Value
 
-Numeric value representing the estimated height of the figure.
+Numeric value representing the estimated height of the figure. When
+knitr renders to PowerPoint, it is at most the `fig-height` in the YAML
+of the document, as a taller figure does not fit a slide.
+[`girafe()`](https://nifu-no.github.io/saros/dev/reference/girafe.md)
+divides a chart that needs more over several slides.
 
 ## Details
 

@@ -143,6 +143,19 @@ cases the colours of the categories are set when the plot has a fill
 mapping; a plot without one, such as that of <code>theme_plot_html</code>, keeps its
 colours.</p>
     </div>
+    <div class="section level2">
+    <h2 id="powerpoint">PowerPoint<a class="anchor" aria-label="anchor" href="#powerpoint"></a></h2>
+
+
+<p>When knitr renders to PowerPoint, a chart with horizontal bars or boxes that
+is too tall for a slide is divided over several figures, which are printed
+one after the other, with the same legend and the same axis. The questions
+are kept whole: a question is only divided when its groups do not fit a slide
+alone. The height of a slide is that of <code>fig-height</code> in the YAML of the
+document. In this case <code>girafe()</code> returns a list of ggplot2-objects of class
+<code>saros_slide_pages</code>. The Quarto format <code>saros-pptx</code>, which saros.base 2.x
+adds to a project, sets the size of the figures and gives each a slide.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
