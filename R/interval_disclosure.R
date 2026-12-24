@@ -8,7 +8,8 @@ interval_limits <- function(dots) {
   list(
     # [[ ]], as `$` would match partially (#756)
     show_extremes = isTRUE(dots[["show_extremes"]]),
-    median_min_n = dots[["hide_median_if_n_below"]] %||% 20
+    median_min_n = dots[["hide_median_if_n_below"]] %||% 20,
+    label = dots[["interval_label"]][1] %||% "median"
   )
 }
 

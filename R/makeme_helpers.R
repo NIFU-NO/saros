@@ -156,6 +156,7 @@ normalize_makeme_arguments <- function(args, data = NULL) {
   args$data_label_position <- args$data_label_position[1]
   args$sort_dep_difference <- args$sort_dep_difference[1]
   args$theme_score <- args$theme_score[1]
+  args$interval_label <- args$interval_label[1]
   args$cycle_display <- args$cycle_display[1]
 
   # Handle type - auto-detect if "auto"
@@ -1459,6 +1460,16 @@ merge_translations <- function(translations, global = NULL, default = list()) {
     }
   }
   out
+}
+
+# The translations in effect outside a call of makeme(): the settings, or else
+# the defaults
+makeme_translations <- function() {
+  merge_translations(
+    list(),
+    global = global_settings_get(fn_name = "makeme")$translations,
+    default = eval(formals(makeme)$translations)
+  )
 }
 
 #' Thresholds of the Hide Rules for Each Variable
