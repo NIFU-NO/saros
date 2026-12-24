@@ -386,6 +386,7 @@ test_that("setup_and_validate_makeme_args performs complete setup", {
     hide_coverage_unit_min_n = 1,
     show_extremes = FALSE,
     hide_median_if_n_below = 20,
+    interval_label = "median",
     hide_against_subtraction = "no",
     hide_for_all_crowds_if_hidden_for_crowd = NULL,
     hide_indep_cat_for_all_crowds_if_hidden_for_crowd = FALSE,

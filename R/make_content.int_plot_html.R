@@ -5,7 +5,8 @@ add_label_tooltip <- function(
   tooltip_glue_exp = "M = %.*f, SD = %.*f\nMedian = %.*f, MAD = %.*f\nIQR = %.*f\nN = %d (valid), %d (miss)\nMin = %.*f, Max = %.*f",
   label_mean_glue_exp = "Mean: %.*f",
   show_extremes = FALSE,
-  median_min_n = 20
+  median_min_n = 20,
+  label_statistic = "median"
 ) {
   stats <- as.data.frame(desc_tbl)[c(
     "mean",
@@ -32,16 +33,17 @@ add_label_tooltip <- function(
   hidden[, c("min", "max")] <- !show_extremes
 
   # A small group is a label with its mean, at the mean (#778)
+  label_mean <- small | identical(label_statistic, "mean")
   desc_tbl |>
     dplyr::mutate(
       .tooltip = fill_stat_template(tooltip_glue_exp, stats, hidden, digits),
       .label = dplyr::if_else(
-        small,
+        label_mean,
         sprintf(label_mean_glue_exp, digits, .data$mean),
         sprintf(label_glue_exp, digits, .data$median)
       ),
       .label_y = dplyr::if_else(
-        small,
+        label_mean,
         as.numeric(.data$mean),
         as.numeric(.data$median)
       )
@@ -188,7 +190,8 @@ make_content.int_plot_html <-
         label_mean_glue_exp = dots$translations[["int_plot_label_mean"]] %||%
           "Mean: %.*f",
         show_extremes = limits$show_extremes,
-        median_min_n = limits$median_min_n
+        median_min_n = limits$median_min_n,
+        label_statistic = limits$label
       )
 
     # Apply same label wrapping to desc_tbl
@@ -310,6 +313,15 @@ make_content.int_plot_html <-
     out <- out +
       ggplot2::guides(fill = "none") +
       ggplot2::theme(legend.position = "none")
+
+    # Without a title, an axis would be titled by the name of its internal
+    # column
+    if (startsWith(x_axis_var, ".variable_")) {
+      out <- out + ggplot2::labs(x = NULL)
+    }
+    if (is.null(attr(p_data[[".value"]], "label", exact = TRUE))) {
+      out <- out + ggplot2::labs(y = NULL)
+    }
 
     if (length(facet_var) > 0) {
       out <- out +

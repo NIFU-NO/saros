@@ -87,6 +87,7 @@ makeme(
   table_columns = NULL,
   show_extremes = FALSE,
   hide_median_if_n_below = 20,
+  interval_label = c("median", "mean"),
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "\%", add_n_to_dep_label_prefix = " (N = ",
@@ -121,10 +122,12 @@ makeme(
     "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
     "Theme", table_heading_share = "Share (\%)", table_heading_key_figure = "Key figure",
     key_figures_none = "There are no key figures to show.", 
-     side_heading_mean =
-    "Mean", side_heading_share_na = "Don't know (\%)", side_heading_mean_crowd =
-    "Mean, \%s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
-    totals_name = "Total"),
+     index_note =
+    "Average of \%1$d questions, from \%2$d (\%3$s) to \%4$d (\%5$s).",
+    index_note_numbers = "Average of \%d questions.", side_heading_mean = "Mean",
+    side_heading_share_na = "Don't know (\%)", side_heading_mean_crowd = "Mean, \%s",
+    side_heading_change = "Change", side_heading_change_pp = "Change (pp)", totals_name =
+    "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -937,6 +940,17 @@ single respondents. They are \code{NA} in \code{int_table_html}. The box plots h
 label with the mean for such a group, without a box and a violin. \code{0}
 shows them for every group.}
 
+\item{interval_label}{\emph{The statistic on the box plots}
+
+\verb{scalar<character>} // \emph{default:} \code{"median"} (\code{optional})
+
+Whether the label on each box plot of \code{int_plot_html} and \code{int_plot_docx}
+is the \code{"median"} or the \code{"mean"}. The label is placed at its value. The
+mean suits an index of few questions, see \code{\link[=add_index]{add_index()}}, whose median
+has few possible values and can be the same for groups that differ. A
+group whose median \code{hide_median_if_n_below} hides always has the mean.
+The tooltips have both.}
+
 \item{n_categories_limit}{\emph{Limit for table wide format}
 
 \verb{scalar<integer>} // \emph{default:} \code{12} (\code{optional})
@@ -975,6 +989,8 @@ as \code{.variable_label}. \code{theme_table_html} is headed by
 \code{table_heading_theme}, \code{table_heading_mean} or \code{table_heading_share},
 and \code{table_heading_n}. \code{table_heading_key_figure} and
 \code{key_figures_none} are the heading and a text of \code{\link[=key_figures]{key_figures()}}.
+\code{index_note} and \code{index_note_numbers} are the texts of \code{\link[=index_note]{index_note()}}, as
+templates for \code{\link[=sprintf]{sprintf()}}.
 \code{side_heading_mean}, \code{side_heading_share_na},
 \code{side_heading_mean_crowd}, \code{side_heading_change} and
 \code{side_heading_change_pp} head the columns of \code{side_columns};

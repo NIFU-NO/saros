@@ -32,8 +32,8 @@ language has no English text from saros left (#666):
 \itemize{
 \item \code{\link[=makeme]{makeme()}}: \code{translations} (crowd names, table headings, the tooltip
 of \code{cat_plot_html} and the text shown on click, the label and tooltip
-of \code{int_plot_html}, the notes of \code{\link[=hidden_note]{hidden_note()}}, the texts of \code{\link[=key_figures]{key_figures()}}, the name of
-the total group) and \code{data_label_decimal_symbol}.
+of \code{int_plot_html}, the notes of \code{\link[=hidden_note]{hidden_note()}}, the texts of \code{\link[=key_figures]{key_figures()}} and
+\code{\link[=index_note]{index_note()}}, the name of the total group) and \code{data_label_decimal_symbol}.
 \item 
 \item \code{\link[=txt_from_cat_mesos_plots]{txt_from_cat_mesos_plots()}}: \code{glue_str_pos}, \code{glue_str_neg} and
 \code{selected_categories_last_split}.
