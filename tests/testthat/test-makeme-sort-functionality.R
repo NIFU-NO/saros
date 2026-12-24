@@ -6,6 +6,7 @@ testthat::test_that("sort_dep_by default/.variable_position + NULL + descend", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     descend = FALSE,
     showNA = "never"
   )
@@ -21,6 +22,7 @@ testthat::test_that("sort_dep_by default/.variable_position + NULL + descend", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = NULL,
     showNA = "never"
   )
@@ -28,6 +30,7 @@ testthat::test_that("sort_dep_by default/.variable_position + NULL + descend", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_position",
     showNA = "never"
   )
@@ -41,6 +44,7 @@ testthat::test_that("sort_dep_by default/.variable_position + NULL + descend", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_position",
     descend = TRUE,
     showNA = "never"
@@ -55,6 +59,7 @@ test_that("sort_dep_by = .variable_label sorts alphabetically", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     showNA = "never",
     descend = FALSE
   )
@@ -63,6 +68,7 @@ test_that("sort_dep_by = .variable_label sorts alphabetically", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_label",
     showNA = "never",
     descend = FALSE
@@ -83,6 +89,7 @@ test_that("sort_dep_by = .variable_name sorts by column names", {
     data = saros::ex_survey,
     dep = tidyselect::all_of(c("p_4", "p_1", "p_3", "p_2")), # Mixed order input
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_name",
     showNA = "never"
   )
@@ -91,6 +98,7 @@ test_that("sort_dep_by = .variable_name sorts by column names", {
     data = saros::ex_survey,
     dep = tidyselect::all_of(c("p_1", "p_2", "p_3", "p_4")), # Ordered input
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_name",
     showNA = "never"
   )
@@ -111,6 +119,7 @@ test_that("legacy sort_by parameter shows deprecation warning", {
       data = saros::ex_survey,
       dep = b_1:b_2,
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       sort_by = ".variable_position"
     ),
     "The 'sort_by' parameter is deprecated"
@@ -131,6 +140,7 @@ test_that("sort_indep_by parameter controls independent variable category order"
     dep = b_1,
     indep = x1_sex, # Should have "Male" and "Female" categories
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_indep_by = NULL,
     showNA = "never"
   )
@@ -144,6 +154,7 @@ test_that("sort_indep_by parameter controls independent variable category order"
     dep = b_1,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_indep_by = ".upper",
     showNA = "never"
   )
@@ -160,6 +171,7 @@ test_that("sort_dep_by and sort_indep_by work together", {
     dep = b_1:b_2,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_label",
     sort_indep_by = ".upper",
     showNA = "never"
@@ -179,6 +191,7 @@ test_that("sort_dep_by = .upper sorts by highest category proportion", {
     data = saros::ex_survey,
     dep = b_1:b_3,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".upper",
     showNA = "never"
   )
@@ -199,6 +212,7 @@ test_that("parameter precedence: sort_dep_by overrides legacy sort_by", {
       data = saros::ex_survey,
       dep = p_1:p_4,
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       sort_by = ".upper", # legacy parameter
       sort_dep_by = ".variable_position", # should override
       showNA = "never"
@@ -244,6 +258,7 @@ test_that("descend parameter works with .variable_position sorting", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_position",
     descend = FALSE,
     showNA = "never"
@@ -253,6 +268,7 @@ test_that("descend parameter works with .variable_position sorting", {
     data = saros::ex_survey,
     dep = p_1:p_4,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".variable_position",
     descend = TRUE,
     showNA = "never"
@@ -283,6 +299,7 @@ test_that("independent category-based sorting works (single and multiple categor
     dep = b_1,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_indep_by = "Not at all",
     showNA = "never"
   )
@@ -304,6 +321,7 @@ test_that("independent category-based sorting works (single and multiple categor
     dep = b_1,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_indep_by = c("A bit", "A lot"),
     showNA = "never"
   )
@@ -340,6 +358,7 @@ test_that("dependent sorting handles ties without error", {
     dep = c(v1, v2),
     indep = grp,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".upper",
     showNA = "never"
   )
@@ -362,6 +381,7 @@ test_that("single-category dependent variable works", {
     dep = single,
     indep = grp,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     showNA = "never",
     hide_for_crowd_if_category_k_below = 0
   )
@@ -377,6 +397,7 @@ test_that("dependent sorting by multiple categories reverses with descend", {
     data = saros::ex_survey,
     dep = b_1:b_3,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = c("A bit", "A lot"),
     descend = FALSE,
     showNA = "never"
@@ -385,6 +406,7 @@ test_that("dependent sorting by multiple categories reverses with descend", {
     data = saros::ex_survey,
     dep = b_1:b_3,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = c("A bit", "A lot"),
     descend = TRUE,
     showNA = "never"
@@ -442,6 +464,7 @@ test_that("NA values in dependent data do not break sorting", {
     dep = dep,
     indep = indep,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".upper",
     descend = FALSE,
     showNA = "never"
@@ -451,6 +474,7 @@ test_that("NA values in dependent data do not break sorting", {
     dep = dep,
     indep = indep,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = ".upper",
     descend = TRUE,
     showNA = "never"

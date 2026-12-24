@@ -4,7 +4,7 @@
 # same list set with global_settings_set() was merged into the defaults (#637).
 
 uni_table <- function(...) {
-  makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html", ...)
+  makeme(data = ex_survey, dep = b_1:b_3, type = "cat_table_html", table_main_question_as_header = FALSE, ...)
 }
 
 testthat::test_that("a partial list changes only the entries it names", {
@@ -59,6 +59,7 @@ testthat::test_that("totals keep their default name", {
     dep = b_1,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     totals = TRUE,
     translations = list(crowd_target = "Uni of A")
   )
@@ -104,6 +105,7 @@ testthat::test_that("an entry that is not among the defaults is passed on", {
     dep = c_1:c_2,
     indep = x1_sex,
     type = "int_table_html",
+    table_main_question_as_header = FALSE,
     totals = TRUE,
     translations = list(totals_name = "Sum")
   )
@@ -123,6 +125,7 @@ testthat::test_that("the call is merged onto the global setting, entry by entry"
       dep = b_1,
       indep = x1_sex,
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       totals = TRUE,
       ...
     )

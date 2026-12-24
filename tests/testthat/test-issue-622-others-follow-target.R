@@ -17,6 +17,7 @@ crowd_tables <- function(data, ..., mesos_group = "Uni of A") {
   makeme(
     data = data,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     mesos_var = "f_uni",
     mesos_group = mesos_group,
     simplify_output = FALSE,

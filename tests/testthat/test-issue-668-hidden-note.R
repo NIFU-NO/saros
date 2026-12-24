@@ -49,7 +49,7 @@ test_that("a note when nothing is shown", {
 })
 
 test_that("a line naming the questions not shown, when some are", {
-  out <- suppressWarnings(mesos(data = b_1_missing(), record_hidden = TRUE))
+  out <- suppressWarnings(mesos(data = b_1_missing(), record_hidden = TRUE, table_main_question_as_header = FALSE))
   # Positive control: both crowds are shown, without Beijing (b_1).
   expect_named(out, c("Target", "Others"))
   expect_false(any(grepl("Beijing", out$Target$.variable_label)))

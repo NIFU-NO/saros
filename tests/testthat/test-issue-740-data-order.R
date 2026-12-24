@@ -15,11 +15,11 @@ chart_order_740 <- function(p) {
 table_order_740 <- function(t) unique(as.character(t$.variable_label))
 
 test_that("the questions come in the order of the data by default (#740)", {
-  t <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html")
+  t <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", table_main_question_as_header = FALSE)
   expect_equal(table_order_740(t), data_order_740)
   p <- makeme(ex_survey, dep = b_1:b_3)
   expect_equal(chart_order_740(p), data_order_740)
-  t <- makeme(ex_survey, dep = b_1:b_3, indep = x1_sex, type = "cat_table_html")
+  t <- makeme(ex_survey, dep = b_1:b_3, indep = x1_sex, type = "cat_table_html", table_main_question_as_header = FALSE)
   expect_equal(table_order_740(t), data_order_740)
 })
 
@@ -36,23 +36,24 @@ test_that("the top of the chart is the first row of the table, and descend rever
   for (s in settings) {
     t <- do.call(
       makeme,
-      c(list(data = ex_survey, dep = quote(b_1:b_3), type = "cat_table_html"), s)
+      c(list(data = ex_survey, dep = quote(b_1:b_3), type = "cat_table_html", table_main_question_as_header = FALSE), s)
     )
     p <- do.call(makeme, c(list(data = ex_survey, dep = quote(b_1:b_3)), s))
     expect_equal(chart_order_740(p), table_order_740(t), info = deparse(s))
   }
-  default <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html")
-  reversed <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", descend = TRUE)
+  default <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", table_main_question_as_header = FALSE)
+  reversed <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", table_main_question_as_header = FALSE, descend = TRUE)
   expect_equal(table_order_740(reversed), rev(table_order_740(default)))
 })
 
 test_that("a sort by a value still puts the largest first by default (#740)", {
   for (s in list(".top", ".upper", ".mean", c("A lot", "A bit"))) {
-    default <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", sort_dep_by = s)
+    default <- makeme(ex_survey, dep = b_1:b_3, type = "cat_table_html", table_main_question_as_header = FALSE, sort_dep_by = s)
     largest_first <- makeme(
       ex_survey,
       dep = b_1:b_3,
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       sort_dep_by = s,
       descend = TRUE
     )
@@ -68,6 +69,7 @@ test_that("descend_indep does not set the direction of the questions (#740)", {
     dep = b_1:b_3,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     descend_indep = TRUE
   )
   expect_equal(table_order_740(t), data_order_740)

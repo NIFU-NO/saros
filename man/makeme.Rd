@@ -83,7 +83,7 @@ makeme(
   labels_always_at_top = NULL,
   labels_always_at_bottom = NULL,
   table_wide = TRUE,
-  table_main_question_as_header = FALSE,
+  table_main_question_as_header = TRUE,
   table_columns = NULL,
   show_extremes = FALSE,
   hide_median_if_n_below = 20,
@@ -895,9 +895,14 @@ Whether to pivot table wider.}
 
 \item{table_main_question_as_header}{\emph{Table main question as header}
 
-\verb{scalar<logical>} // \emph{default:} \code{FALSE} (\code{optional})
+\verb{scalar<logical>} // \emph{default:} \code{TRUE} (\code{optional})
 
-Whether to include the main question as a header in the table.}
+Whether the column of the questions has the main question as its heading,
+such as "How much do you like living in" above "Beijing" and "Brussels".
+In \code{chr_table_html}, whether the headings are the labels of the variables
+and not their names. The main question is not used where the rows have
+several, or where another column has the same heading. The heading is then
+\code{table_heading_variable} of \code{translations}, as with \code{FALSE}.}
 
 \item{table_columns}{\emph{The columns of \code{int_table_html}}
 
@@ -984,8 +989,10 @@ The entries starting with \code{table_heading_} are the column headings of
 the tables: \code{table_heading_N} and \code{table_heading_data_label} those of
 \verb{cat_table_*}, the others those of \code{int_table_html}, and
 \code{table_heading_variable} the heading of the column of the questions in
-both; with its default, \code{NA}, that column keeps its internal name, such
-as \code{.variable_label}. \code{theme_table_html} is headed by
+both where it is not the main question
+(\code{table_main_question_as_header}); with its default, \code{NA}, that column
+then keeps its internal name, such as \code{.variable_label}.
+\code{theme_table_html} is headed by
 \code{table_heading_theme}, \code{table_heading_mean} or \code{table_heading_share},
 and \code{table_heading_n}. \code{table_heading_key_figure} and
 \code{key_figures_none} are the heading and a text of \code{\link[=key_figures]{key_figures()}}.

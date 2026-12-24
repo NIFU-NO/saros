@@ -18,6 +18,7 @@ crowd_tables <- function(data, crowd, ...) {
     data = data,
     dep = b_1:b_3,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     crowd = crowd,
     mesos_var = "f_uni",
     mesos_group = "Uni of A",

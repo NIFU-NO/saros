@@ -365,7 +365,8 @@ test_that("makeme hide arguments default values work as expected", {
   result_defaults <- makeme(
     data = ex_survey,
     dep = c(a_1, a_2, a_3),
-    type = "cat_table_html"
+    type = "cat_table_html",
+    table_main_question_as_header = FALSE
     # Using all default values for hide_for_crowd_if_* parameters
   )
 

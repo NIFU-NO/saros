@@ -29,6 +29,7 @@ results_table <- function(...) {
     data = scale_data(),
     dep = c(q1, q2),
     type = "int_table_html",
+    table_main_question_as_header = FALSE,
     categories_treated_as_na = na_cats,
     hide_for_crowd_if_category_k_below = 0,
     digits = 3,
@@ -79,6 +80,7 @@ testthat::test_that("table_columns chooses the columns and their order", {
     data = ex_survey,
     dep = c_1:c_2,
     type = "int_table_html",
+    table_main_question_as_header = FALSE,
     table_columns = c("n_valid", "median", "categories_treated_as_na")
   )
   testthat::expect_equal(names(out), c(".variable_label", "N_valid", "Median"))
@@ -108,6 +110,7 @@ testthat::test_that("without categories_treated_as_na, an ordered factor is summ
     data = scale_data(),
     dep = c(q1, q2),
     type = "int_table_html",
+    table_main_question_as_header = FALSE,
     digits = 3,
     show_extremes = TRUE
   )
@@ -127,6 +130,7 @@ testthat::test_that("numeric output is as before, with show_extremes = TRUE", {
     data = ex_survey,
     dep = c_1:c_2,
     type = "int_table_html",
+    table_main_question_as_header = FALSE,
     show_extremes = TRUE
   )
   testthat::expect_equal(
@@ -137,7 +141,7 @@ testthat::test_that("numeric output is as before, with show_extremes = TRUE", {
 
 testthat::test_that("a factor that is not ordered gives an error with a hint", {
   testthat::expect_error(
-    makeme(data = ex_survey, dep = b_1:b_2, type = "int_table_html"),
+    makeme(data = ex_survey, dep = b_1:b_2, type = "int_table_html", table_main_question_as_header = FALSE),
     "ordered factor"
   )
   # int_plot_html still takes numbers only
