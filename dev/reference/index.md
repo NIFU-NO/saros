@@ -95,6 +95,12 @@ specified.
 - [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
   : Convert List of Tables to Quarto Tabset
 
+## Make an index of related questions
+
+- [`add_index()`](https://nifu-no.github.io/saros/dev/reference/add_index.md)
+  [`index_note()`](https://nifu-no.github.io/saros/dev/reference/add_index.md)
+  : Add an Index: the Average of Related Questions
+
 ## Show the key figures of a mesos group
 
 - [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md)

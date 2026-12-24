@@ -403,9 +403,27 @@ behave differently is listed here as it lands.
   are rendered again. Plots without an `indep` give the same text as
   before. Plot data made by hand with the proportions of several groups
   needs the column `.count`; without it there is a warning and no text.
+- `int_plot_html` and `int_plot_docx` no longer title an axis
+  `.variable_label` or `.value`, the names of internal columns. Such an
+  axis now has no title. Axes titled by the label of a variable are
+  unchanged.
 
 ### New Features
 
+- [`add_index()`](https://nifu-no.github.io/saros/dev/reference/add_index.md)
+  adds an index to the data: the average of a set of questions for each
+  respondent, by the rules of the theme scores, with `reverse` for
+  questions worded in the opposite direction. The index is a numeric
+  variable for
+  [`makeme()`](https://nifu-no.github.io/saros/dev/reference/makeme.md).
+  [`index_note()`](https://nifu-no.github.io/saros/dev/reference/add_index.md)
+  gives a sentence for the caption with the number of questions and what
+  the ends of the scale mean, in Norwegian after
+  `global_settings_set_language("nb")`.
+- `makeme(interval_label = "mean")` puts the mean on the box plots of
+  `int_plot_html` and `int_plot_docx` in place of the median. Of an
+  index of few questions the median has few possible values, so groups
+  that differ can have the same.
 - [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md)
   gives a table with the key figures of a mesos group, such as the
   number invited and the response rate, for the first page of its report

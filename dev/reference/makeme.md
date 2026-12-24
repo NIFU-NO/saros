@@ -89,6 +89,7 @@ makeme(
   table_columns = NULL,
   show_extremes = FALSE,
   hide_median_if_n_below = 20,
+  interval_label = c("median", "mean"),
   n_categories_limit = 12,
   translations = list(last_sep = " and ", table_heading_N = "Total (N)",
     table_heading_data_label = "%", add_n_to_dep_label_prefix = " (N = ",
@@ -123,10 +124,12 @@ makeme(
     "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
     "Theme", table_heading_share = "Share (%)", table_heading_key_figure = "Key figure",
     key_figures_none = "There are no key figures to show.", 
-     side_heading_mean =
-    "Mean", side_heading_share_na = "Don't know (%)", side_heading_mean_crowd =
-    "Mean, %s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
-    totals_name = "Total"),
+     index_note =
+    "Average of %1$d questions, from %2$d (%3$s) to %4$d (%5$s).",
+    index_note_numbers = "Average of %d questions.", side_heading_mean = "Mean",
+    side_heading_share_na = "Don't know (%)", side_heading_mean_crowd = "Mean, %s",
+    side_heading_change = "Change", side_heading_change_pp = "Change (pp)", totals_name =
+    "Total"),
   plot_height = 15,
   colour_palette = NULL,
   colour_2nd_binary_cat = "#ffffff",
@@ -1270,6 +1273,20 @@ makeme(
   plots have a label with the mean for such a group, without a box and a
   violin. `0` shows them for every group.
 
+- interval_label:
+
+  *The statistic on the box plots*
+
+  `scalar<character>` // *default:* `"median"` (`optional`)
+
+  Whether the label on each box plot of `int_plot_html` and
+  `int_plot_docx` is the `"median"` or the `"mean"`. The label is placed
+  at its value. The mean suits an index of few questions, see
+  [`add_index()`](https://nifu-no.github.io/saros/dev/reference/add_index.md),
+  whose median has few possible values and can be the same for groups
+  that differ. A group whose median `hide_median_if_n_below` hides
+  always has the mean. The tooltips have both.
+
 - n_categories_limit:
 
   *Limit for table wide format*
@@ -1316,6 +1333,9 @@ makeme(
   and `table_heading_n`. `table_heading_key_figure` and
   `key_figures_none` are the heading and a text of
   [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md).
+  `index_note` and `index_note_numbers` are the texts of
+  [`index_note()`](https://nifu-no.github.io/saros/dev/reference/add_index.md),
+  as templates for [`sprintf()`](https://rdrr.io/r/base/sprintf.html).
   `side_heading_mean`, `side_heading_share_na`,
   `side_heading_mean_crowd`, `side_heading_change` and
   `side_heading_change_pp` head the columns of `side_columns`;

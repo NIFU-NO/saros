@@ -142,6 +142,7 @@
 <span>  table_columns <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_extremes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  hide_median_if_n_below <span class="op">=</span> <span class="fl">20</span>,</span>
+<span>  interval_label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"median"</span>, <span class="st">"mean"</span><span class="op">)</span>,</span>
 <span>  n_categories_limit <span class="op">=</span> <span class="fl">12</span>,</span>
 <span>  translations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>last_sep <span class="op">=</span> <span class="st">" and "</span>, table_heading_N <span class="op">=</span> <span class="st">"Total (N)"</span>,</span>
 <span>    table_heading_data_label <span class="op">=</span> <span class="st">"%"</span>, add_n_to_dep_label_prefix <span class="op">=</span> <span class="st">" (N = "</span>,</span>
@@ -176,10 +177,12 @@
 <span>    <span class="st">"IQR"</span>, table_heading_min <span class="op">=</span> <span class="st">"Min"</span>, table_heading_max <span class="op">=</span> <span class="st">"Max"</span>, table_heading_theme <span class="op">=</span></span>
 <span>    <span class="st">"Theme"</span>, table_heading_share <span class="op">=</span> <span class="st">"Share (%)"</span>, table_heading_key_figure <span class="op">=</span> <span class="st">"Key figure"</span>,</span>
 <span>    key_figures_none <span class="op">=</span> <span class="st">"There are no key figures to show."</span>, </span>
-<span>     side_heading_mean <span class="op">=</span></span>
-<span>    <span class="st">"Mean"</span>, side_heading_share_na <span class="op">=</span> <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span></span>
-<span>    <span class="st">"Mean, %s"</span>, side_heading_change <span class="op">=</span> <span class="st">"Change"</span>, side_heading_change_pp <span class="op">=</span> <span class="st">"Change (pp)"</span>,</span>
-<span>    totals_name <span class="op">=</span> <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>     index_note <span class="op">=</span></span>
+<span>    <span class="st">"Average of %1$d questions, from %2$d (%3$s) to %4$d (%5$s)."</span>,</span>
+<span>    index_note_numbers <span class="op">=</span> <span class="st">"Average of %d questions."</span>, side_heading_mean <span class="op">=</span> <span class="st">"Mean"</span>,</span>
+<span>    side_heading_share_na <span class="op">=</span> <span class="st">"Don't know (%)"</span>, side_heading_mean_crowd <span class="op">=</span> <span class="st">"Mean, %s"</span>,</span>
+<span>    side_heading_change <span class="op">=</span> <span class="st">"Change"</span>, side_heading_change_pp <span class="op">=</span> <span class="st">"Change (pp)"</span>, totals_name <span class="op">=</span></span>
+<span>    <span class="st">"Total"</span><span class="op">)</span>,</span>
 <span>  plot_height <span class="op">=</span> <span class="fl">15</span>,</span>
 <span>  colour_palette <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  colour_2nd_binary_cat <span class="op">=</span> <span class="st">"#ffffff"</span>,</span>
@@ -1057,6 +1060,17 @@ label with the mean for such a group, without a box and a violin. <code>0</code>
 shows them for every group.</p></dd>
 
 
+<dt id="arg-interval-label">interval_label<a class="anchor" aria-label="anchor" href="#arg-interval-label"></a></dt>
+<dd><p><em>The statistic on the box plots</em></p>
+<p><code>scalar&lt;character&gt;</code> // <em>default:</em> <code>"median"</code> (<code>optional</code>)</p>
+<p>Whether the label on each box plot of <code>int_plot_html</code> and <code>int_plot_docx</code>
+is the <code>"median"</code> or the <code>"mean"</code>. The label is placed at its value. The
+mean suits an index of few questions, see <code><a href="add_index.html">add_index()</a></code>, whose median
+has few possible values and can be the same for groups that differ. A
+group whose median <code>hide_median_if_n_below</code> hides always has the mean.
+The tooltips have both.</p></dd>
+
+
 <dt id="arg-n-categories-limit">n_categories_limit<a class="anchor" aria-label="anchor" href="#arg-n-categories-limit"></a></dt>
 <dd><p><em>Limit for table wide format</em></p>
 <p><code>scalar&lt;integer&gt;</code> // <em>default:</em> <code>12</code> (<code>optional</code>)</p>
@@ -1093,6 +1107,8 @@ as <code>.variable_label</code>. <code>theme_table_html</code> is headed by
 <code>table_heading_theme</code>, <code>table_heading_mean</code> or <code>table_heading_share</code>,
 and <code>table_heading_n</code>. <code>table_heading_key_figure</code> and
 <code>key_figures_none</code> are the heading and a text of <code><a href="key_figures.html">key_figures()</a></code>.
+<code>index_note</code> and <code>index_note_numbers</code> are the texts of <code><a href="add_index.html">index_note()</a></code>, as
+templates for <code><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf()</a></code>.
 <code>side_heading_mean</code>, <code>side_heading_share_na</code>,
 <code>side_heading_mean_crowd</code>, <code>side_heading_change</code> and
 <code>side_heading_change_pp</code> head the columns of <code>side_columns</code>;

@@ -256,6 +256,9 @@ global_settings_get()
 #> $hide_median_if_n_below
 #> [1] 20
 #> 
+#> $interval_label
+#> [1] "median" "mean"  
+#> 
 #> $n_categories_limit
 #> [1] 12
 #> 
@@ -415,6 +418,12 @@ global_settings_get()
 #> 
 #> $translations$key_figures_none
 #> [1] "There are no key figures to show."
+#> 
+#> $translations$index_note
+#> [1] "Average of %1$d questions, from %2$d (%3$s) to %4$d (%5$s)."
+#> 
+#> $translations$index_note_numbers
+#> [1] "Average of %d questions."
 #> 
 #> $translations$side_heading_mean
 #> [1] "Mean"
