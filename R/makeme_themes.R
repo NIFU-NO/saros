@@ -331,11 +331,9 @@ summarize_theme_data <- function(
       ),
       nrow = nrow(data)
     )
-    answered <- rowSums(!is.na(values))
-    # Scored when the respondent has answered enough of the questions; the
-    # small tolerance keeps a share such as 0.5 of 2 questions exact
-    scored <- answered > 0 & answered >= min_answered * length(questions) - 1e-9
-    person <- rowMeans(values[scored, , drop = FALSE], na.rm = TRUE)
+    person <- score_respondents(values, min_answered)
+    scored <- !is.na(person)
+    person <- person[scored]
     w <- if (is.null(weights)) rep(1, sum(scored)) else weights[scored]
     data.frame(
       .theme = theme,

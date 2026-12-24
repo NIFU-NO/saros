@@ -6,8 +6,8 @@
 #'
 #' - [makeme()]: `translations` (crowd names, table headings, the tooltip
 #'   of `cat_plot_html` and the text shown on click, the label and tooltip
-#'   of `int_plot_html`, the notes of [hidden_note()], the texts of [key_figures()], the name of
-#'   the total group) and `data_label_decimal_symbol`.
+#'   of `int_plot_html`, the notes of [hidden_note()], the texts of [key_figures()] and
+#'   [index_note()], the name of the total group) and `data_label_decimal_symbol`.
 #' - [make_link()]: `link_prefix`.
 #' - [txt_from_cat_mesos_plots()]: `glue_str_pos`, `glue_str_neg` and
 #'   `selected_categories_last_split`.
@@ -126,6 +126,8 @@ language_settings_nb <- function() {
         table_heading_share = "Andel (%)",
         table_heading_key_figure = "N\u00f8kkeltall",
         key_figures_none = "Det finnes ingen n\u00f8kkeltall \u00e5 vise.",
+        index_note = "Gjennomsnitt av %1$d sp\u00f8rsm\u00e5l, fra %2$d (%3$s) til %4$d (%5$s).",
+        index_note_numbers = "Gjennomsnitt av %d sp\u00f8rsm\u00e5l.",
         side_heading_mean = "Snitt",
         side_heading_share_na = "Vet ikke (%)",
         side_heading_mean_crowd = "Snitt, %s",

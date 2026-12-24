@@ -92,11 +92,7 @@ key_figures <- function(
     )
   }
 
-  translations <- merge_translations(
-    list(),
-    global = global_settings_get(fn_name = "makeme")$translations,
-    default = eval(formals(makeme)$translations)
-  )
+  translations <- makeme_translations()
   # Text in every column, also from a file where a column was read as numbers
   data <- as.data.frame(lapply(as.list(data)[cols], as.character))
 

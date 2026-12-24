@@ -51,6 +51,10 @@ reference:
   - crowd_plots_as_officer
   - crowd_plots_as_docx
   - crowd_tables_as_tabset
+- title: Make an index of related questions
+  contents:
+  - add_index
+  - index_note
 - title: Show the key figures of a mesos group
   contents:
   - key_figures

@@ -487,6 +487,8 @@
 #'   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
 #'   and `table_heading_n`. `table_heading_key_figure` and
 #'   `key_figures_none` are the heading and a text of [key_figures()].
+#'   `index_note` and `index_note_numbers` are the texts of [index_note()], as
+#'   templates for [sprintf()].
 #'   `side_heading_mean`, `side_heading_share_na`,
 #'   `side_heading_mean_crowd`, `side_heading_change` and
 #'   `side_heading_change_pp` head the columns of `side_columns`;
@@ -858,6 +860,17 @@
 #'   single respondents. They are `NA` in `int_table_html`. The box plots have a
 #'   label with the mean for such a group, without a box and a violin. `0`
 #'   shows them for every group.
+#'
+#' @param interval_label *The statistic on the box plots*
+#'
+#'   `scalar<character>` // *default:* `"median"` (`optional`)
+#'
+#'   Whether the label on each box plot of `int_plot_html` and `int_plot_docx`
+#'   is the `"median"` or the `"mean"`. The label is placed at its value. The
+#'   mean suits an index of few questions, see [add_index()], whose median
+#'   has few possible values and can be the same for groups that differ. A
+#'   group whose median `hide_median_if_n_below` hides always has the mean.
+#'   The tooltips have both.
 #'
 #' @param n_categories_limit *Limit for table wide format*
 #'
@@ -1446,6 +1459,7 @@ makeme <-
     table_columns = NULL,
     show_extremes = FALSE,
     hide_median_if_n_below = 20,
+    interval_label = c("median", "mean"),
     n_categories_limit = 12,
     translations = list(
       last_sep = " and ", # Not in use
@@ -1507,6 +1521,10 @@ makeme <-
       # The heading and the text of key_figures() (#796)
       table_heading_key_figure = "Key figure",
       key_figures_none = "There are no key figures to show.",
+      # The texts of index_note(): the number of questions, and the lowest and
+      # the highest value, each with its category
+      index_note = "Average of %1$d questions, from %2$d (%3$s) to %4$d (%5$s).",
+      index_note_numbers = "Average of %d questions.",
       # The headings of the side columns of cat_plot_html (#657).
       # side_heading_mean_crowd is a template for sprintf(): %s is the crowd.
       side_heading_mean = "Mean",
