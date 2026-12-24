@@ -406,6 +406,17 @@ behave differently is listed here as it lands.
 
 ### New Features
 
+- [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md)
+  gives a table with the key figures of a mesos group, such as the
+  number invited and the response rate, for the first page of its report
+  ([\#796](https://github.com/NIFU-NO/saros/issues/796)). It takes one
+  data frame with the figures of all groups and finds those of
+  `mesos_group`, with the total beside them if `total = TRUE`. Without
+  `mesos_group`, as in a national report, it gives the total. A group
+  without figures gives a warning, and a sentence for the reader in
+  place of the table. The new `translations` entries are
+  `table_heading_key_figure` and `key_figures_none`, with Norwegian
+  texts in `global_settings_set_language("nb")`.
 - Figures fit the slides when a report is rendered to PowerPoint
   ([\#294](https://github.com/NIFU-NO/saros/issues/294)).
   [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md),

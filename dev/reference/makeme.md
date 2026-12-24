@@ -121,9 +121,10 @@ makeme(
     table_heading_mean = "Mean", table_heading_mean_se = "Mean_SE", table_heading_median
     = "Median", table_heading_sd = "SD", table_heading_mad = "MAD", table_heading_iqr =
     "IQR", table_heading_min = "Min", table_heading_max = "Max", table_heading_theme =
-    "Theme", table_heading_share = "Share (%)", side_heading_mean = "Mean",
-    side_heading_share_na = "Don't know (%)", 
-     side_heading_mean_crowd =
+    "Theme", table_heading_share = "Share (%)", table_heading_key_figure = "Key figure",
+    key_figures_none = "There are no key figures to show.", 
+     side_heading_mean =
+    "Mean", side_heading_share_na = "Don't know (%)", side_heading_mean_crowd =
     "Mean, %s", side_heading_change = "Change", side_heading_change_pp = "Change (pp)",
     totals_name = "Total"),
   plot_height = 15,
@@ -1312,7 +1313,10 @@ makeme(
   both; with its default, `NA`, that column keeps its internal name,
   such as `.variable_label`. `theme_table_html` is headed by
   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
-  and `table_heading_n`. `side_heading_mean`, `side_heading_share_na`,
+  and `table_heading_n`. `table_heading_key_figure` and
+  `key_figures_none` are the heading and a text of
+  [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md).
+  `side_heading_mean`, `side_heading_share_na`,
   `side_heading_mean_crowd`, `side_heading_change` and
   `side_heading_change_pp` head the columns of `side_columns`;
   `side_heading_mean_crowd` is a template for

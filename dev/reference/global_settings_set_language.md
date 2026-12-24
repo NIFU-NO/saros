@@ -43,6 +43,8 @@ function, named as in
   `cat_plot_html` and the text shown on click, the label and tooltip of
   `int_plot_html`, the notes of
   [`hidden_note()`](https://nifu-no.github.io/saros/dev/reference/hidden_note.md),
+  the texts of
+  [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md),
   the name of the total group) and `data_label_decimal_symbol`.
 
 - 

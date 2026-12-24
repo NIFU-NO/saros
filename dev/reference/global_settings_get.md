@@ -410,6 +410,12 @@ global_settings_get()
 #> $translations$table_heading_share
 #> [1] "Share (%)"
 #> 
+#> $translations$table_heading_key_figure
+#> [1] "Key figure"
+#> 
+#> $translations$key_figures_none
+#> [1] "There are no key figures to show."
+#> 
 #> $translations$side_heading_mean
 #> [1] "Mean"
 #> 

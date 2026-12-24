@@ -95,6 +95,11 @@ specified.
 - [`crowd_tables_as_tabset()`](https://nifu-no.github.io/saros/dev/reference/crowd_tables_as_tabset.md)
   : Convert List of Tables to Quarto Tabset
 
+## Show the key figures of a mesos group
+
+- [`key_figures()`](https://nifu-no.github.io/saros/dev/reference/key_figures.md)
+  : Table with the Key Figures of a Mesos Group
+
 ## Compute optimal figure heights for the built-in cat_plot
 
 - [`fig_height_h_barchart()`](https://nifu-no.github.io/saros/dev/reference/fig_height_h_barchart.md)
