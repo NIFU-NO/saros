@@ -51,6 +51,9 @@ reference:
   - crowd_plots_as_officer
   - crowd_plots_as_docx
   - crowd_tables_as_tabset
+- title: Show the key figures of a mesos group
+  contents:
+  - key_figures
 - title: Compute optimal figure heights for the built-in cat_plot
   contents:
   - fig_height_h_barchart

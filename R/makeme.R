@@ -483,7 +483,9 @@
 #'   both; with its default, `NA`, that column keeps its internal name, such
 #'   as `.variable_label`. `theme_table_html` is headed by
 #'   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
-#'   and `table_heading_n`. `side_heading_mean`, `side_heading_share_na`,
+#'   and `table_heading_n`. `table_heading_key_figure` and
+#'   `key_figures_none` are the heading and a text of [key_figures()].
+#'   `side_heading_mean`, `side_heading_share_na`,
 #'   `side_heading_mean_crowd`, `side_heading_change` and
 #'   `side_heading_change_pp` head the columns of `side_columns`;
 #'   `side_heading_mean_crowd` is a template for [sprintf()], where `%s` is
@@ -1495,6 +1497,9 @@ makeme <-
       # The headings of theme_table_html (#660)
       table_heading_theme = "Theme",
       table_heading_share = "Share (%)",
+      # The heading and the text of key_figures() (#796)
+      table_heading_key_figure = "Key figure",
+      key_figures_none = "There are no key figures to show.",
       # The headings of the side columns of cat_plot_html (#657).
       # side_heading_mean_crowd is a template for sprintf(): %s is the crowd.
       side_heading_mean = "Mean",
