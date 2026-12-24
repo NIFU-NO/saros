@@ -120,9 +120,11 @@ make_content.cat_table_html <-
 
     # Handle main question as header
     if (
-      isTRUE(dots$table_main_question_as_header) &&
-        rlang::is_string(dots$main_question) &&
-        stringi::stri_length(dots$main_question) > 0
+      main_question_can_be_header(
+        dots$main_question,
+        dots,
+        other_headings = setdiff(colnames(data_out), col_basis)
+      )
     ) {
       data_out <- dplyr::rename_with(
         data_out,

@@ -8,7 +8,7 @@ testthat::test_that("make_content.int_table_html works with no indep", {
 
   testthat::expect_s3_class(result, "data.frame")
   testthat::expect_equal(nrow(result), 2) # Two dependent variables
-  testthat::expect_true(".variable_label" %in% colnames(result))
+  testthat::expect_true("How many years of experience do you have in" %in% colnames(result))
   testthat::expect_true("Mean" %in% colnames(result))
   testthat::expect_true("SD" %in% colnames(result))
   testthat::expect_true("Median" %in% colnames(result))
@@ -26,7 +26,7 @@ testthat::test_that("make_content.int_table_html works with indep", {
 
   testthat::expect_s3_class(result, "data.frame")
   testthat::expect_equal(nrow(result), 4) # 2 variables × 2 sex categories
-  testthat::expect_true(".variable_label" %in% colnames(result))
+  testthat::expect_true("How many years of experience do you have in" %in% colnames(result))
   testthat::expect_true("Gender" %in% colnames(result)) # x1_sex gets labeled as "Gender"
   testthat::expect_true("Mean" %in% colnames(result))
   testthat::expect_true("SD" %in% colnames(result))
@@ -101,7 +101,7 @@ testthat::test_that("make_content.int_table_html column ordering is logical", {
   col_names <- colnames(result)
 
   # Variable should be first
-  testthat::expect_equal(col_names[1], ".variable_label")
+  testthat::expect_equal(col_names[1], "How many years of experience do you have in")
   # Independent variable should be second (labeled as "Gender")
   testthat::expect_equal(col_names[2], "Gender")
   # Statistical measures should follow in logical order
@@ -147,7 +147,7 @@ testthat::test_that("make_content.int_table_html handles character indep without
 
   testthat::expect_s3_class(result, "data.frame")
   testthat::expect_true(nrow(result) > 0) # Should have multiple rows for different universities
-  testthat::expect_true(".variable_label" %in% colnames(result))
+  testthat::expect_true("How many years of experience do you have in" %in% colnames(result))
 })
 
 testthat::test_that("make_content.int_table_html handles table_main_question_as_header with variable suffixes", {

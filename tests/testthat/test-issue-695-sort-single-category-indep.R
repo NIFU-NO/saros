@@ -26,6 +26,7 @@ order_of <- function(..., indep = NULL) {
     dep = tidyselect::all_of(c("q1", "q2", "q3")),
     indep = {{ indep }},
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = "Yes",
     ...
   )

@@ -58,7 +58,8 @@ make_content.chr_table_html <-
           var_label <- attr(filtered_data[[ind_var]], "label")
           if (
             rlang::is_string(var_label) &&
-              isTRUE(dots$table_main_question_as_header)
+              isTRUE(dots$table_main_question_as_header) &&
+              !var_label %in% colnames(result)
           ) {
             colnames(result)[which(
               colnames(result) == ind_var

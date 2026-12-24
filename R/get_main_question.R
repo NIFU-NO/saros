@@ -1,9 +1,11 @@
-# Helper function to extract main question from the data
+# Helper function to extract main question from the data. Several questions are
+# joined with `collapse`; `NULL` returns each of them.
 get_main_question <-
   function(
     x,
     label_separator,
     warn_multiple = TRUE,
+    collapse = "\n",
     call = rlang::caller_env()
   ) {
     x <- x[!is.na(x)]
@@ -46,8 +48,8 @@ get_main_question <-
         call = call
       )
     }
-    x <- if (length(x) > 0) {
-      stringi::stri_c(ignore_null = TRUE, x, collapse = "\n")
+    if (is.null(collapse)) {
+      return(as.character(x))
     }
-    x
+    stringi::stri_c(ignore_null = TRUE, x, collapse = collapse)
   }

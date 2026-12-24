@@ -42,7 +42,7 @@ testthat::test_that("the table has no minimum and maximum unless asked for", {
   testthat::expect_equal(out$Max[out$Group == "large"], 99)
   testthat::expect_equal(utils::tail(names(out), 2), c("Min", "Max"))
 
-  out <- int_out("int_table_html", table_columns = c("n_valid", "max"))
+  out <- int_out("int_table_html", table_columns = c("n_valid", "max"), table_main_question_as_header = FALSE)
   testthat::expect_equal(names(out), c(".variable_label", "Group", "N_valid", "Max"))
 })
 

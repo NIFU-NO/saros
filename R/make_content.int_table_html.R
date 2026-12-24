@@ -28,6 +28,14 @@ make_content.int_table_html <-
     )
     out <- processing_result$data
     main_question <- processing_result$main_question
+    use_header <- main_question_can_be_header(
+      main_question,
+      dots,
+      other_headings = c(
+        table_heading_mappings(translations_or_default(dots$translations)),
+        dots$categories_treated_as_na
+      )
+    )
     col_as_basis <- processing_result$col_basis
 
     # The statistics to show, in their order (#656)
@@ -49,7 +57,7 @@ make_content.int_table_html <-
         indep_vars = dots$indep,
         indep_label = indep_label,
         main_question = main_question,
-        use_header = dots$table_main_question_as_header,
+        use_header = use_header,
         translations = dots$translations,
         stat_columns = stat_columns
       )
@@ -83,7 +91,7 @@ make_content.int_table_html <-
         indep_vars = dots$indep,
         indep_label = indep_label,
         main_question = main_question,
-        use_header = dots$table_main_question_as_header,
+        use_header = use_header,
         translations = dots$translations,
         stat_columns = stat_columns
       )

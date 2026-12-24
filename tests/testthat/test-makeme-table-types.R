@@ -67,7 +67,7 @@ test_that("makeme cat_table_html with multiple variables", {
   )
 
   expect_true(is.data.frame(result))
-  expect_equal(ncol(result), 5) # .variable_label + No (%) + Yes (%) + NA (%) + Total (N)
+  expect_equal(ncol(result), 5) # the question + No (%) + Yes (%) + NA (%) + Total (N)
   expect_equal(nrow(result), 2) # Two variables: a_1 and a_2
   expect_true(all(result$`Total (N)` == 300))
 
@@ -92,7 +92,7 @@ test_that("makeme int_table_html basic functionality", {
   expect_true(is.data.frame(result))
   expect_equal(ncol(result), 11)
   expect_equal(nrow(result), 1)
-  expect_equal(as.character(result$.variable_label), "Company A")
+  expect_equal(as.character(result[["How many years of experience do you have in"]]), "Company A")
   expect_equal(result$N, 300)
   expect_equal(result$N_valid, 300)
   expect_equal(result$N_missing, 0)

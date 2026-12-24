@@ -50,6 +50,7 @@ table_of <- function(
     data = data,
     dep = {{ dep }},
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     sort_dep_by = sort_dep_by,
     ...
   )
@@ -242,6 +243,7 @@ testthat::test_that("an independent variable is averaged over its groups", {
     dep = tidyselect::starts_with("q"),
     indep = sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     # The highest category, "Yes": one category with indep fails (#695)
     sort_dep_by = ".top",
     dep_first_n = 2
@@ -272,6 +274,7 @@ testthat::test_that("survey data are chosen from, weighted", {
       data = design,
       dep = tidyselect::starts_with("q"),
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       sort_dep_by = "Yes",
       dep_first_n = 2
     )),

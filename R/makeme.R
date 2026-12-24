@@ -480,8 +480,10 @@
 #'   the tables: `table_heading_N` and `table_heading_data_label` those of
 #'   `cat_table_*`, the others those of `int_table_html`, and
 #'   `table_heading_variable` the heading of the column of the questions in
-#'   both; with its default, `NA`, that column keeps its internal name, such
-#'   as `.variable_label`. `theme_table_html` is headed by
+#'   both where it is not the main question
+#'   (`table_main_question_as_header`); with its default, `NA`, that column
+#'   then keeps its internal name, such as `.variable_label`.
+#'   `theme_table_html` is headed by
 #'   `table_heading_theme`, `table_heading_mean` or `table_heading_share`,
 #'   and `table_heading_n`. `side_heading_mean`, `side_heading_share_na`,
 #'   `side_heading_mean_crowd`, `side_heading_change` and
@@ -799,9 +801,14 @@
 #'
 #' @param table_main_question_as_header *Table main question as header*
 #'
-#'   `scalar<logical>` // *default:* `FALSE` (`optional`)
+#'   `scalar<logical>` // *default:* `TRUE` (`optional`)
 #'
-#'   Whether to include the main question as a header in the table.
+#'   Whether the column of the questions has the main question as its heading,
+#'   such as "How much do you like living in" above "Beijing" and "Brussels".
+#'   In `chr_table_html`, whether the headings are the labels of the variables
+#'   and not their names. The main question is not used where the rows have
+#'   several, or where another column has the same heading. The heading is then
+#'   `table_heading_variable` of `translations`, as with `FALSE`.
 #'
 #' @param table_wide *Pivot table wider*
 #'
@@ -1433,7 +1440,7 @@ makeme <-
     labels_always_at_bottom = NULL,
     # For tables
     table_wide = TRUE,
-    table_main_question_as_header = FALSE,
+    table_main_question_as_header = TRUE,
     table_columns = NULL,
     show_extremes = FALSE,
     hide_median_if_n_below = 20,

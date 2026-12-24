@@ -37,10 +37,10 @@ testthat::test_that("the defaults are the English texts as before", {
   tab <- makeme(ex_survey, dep = c_1:c_2, indep = x1_sex, type = "int_table_html", show_extremes = TRUE)
   testthat::expect_equal(
     names(tab),
-    c(".variable_label", "Gender", "N", "N_valid", "N_missing", "Mean", "SD", "Median", "MAD", "IQR", "Min", "Max")
+    c("How many years of experience do you have in", "Gender", "N", "N_valid", "N_missing", "Mean", "SD", "Median", "MAD", "IQR", "Min", "Max")
   )
   cat_tab <- makeme(ex_survey, dep = b_1:b_2, type = "cat_table_html")
-  testthat::expect_equal(names(cat_tab)[1], ".variable_label")
+  testthat::expect_equal(names(cat_tab)[1], "How much do you like living in")
 
   pi <- makeme(ex_survey, dep = c_1:c_2, type = "int_plot_html")
   testthat::expect_true(all(startsWith(layer_labels(pi), "Median: ")))
@@ -89,6 +89,7 @@ testthat::test_that("translations change the headings of the tables", {
     type = "int_table_html",
     show_extremes = TRUE,
     digits = 1,
+    table_main_question_as_header = FALSE,
     translations = list(
       table_heading_variable = "Sp\u00f8rsm\u00e5l",
       table_heading_n_valid = "N gyldige",
@@ -109,16 +110,16 @@ testthat::test_that("translations change the headings of the tables", {
     dep = b_1:b_2,
     indep = x1_sex,
     type = "cat_table_html",
+    table_main_question_as_header = FALSE,
     translations = list(table_heading_variable = "Sp\u00f8rsm\u00e5l")
   )
   testthat::expect_equal(names(cat_tab)[1], "Sp\u00f8rsm\u00e5l")
 
-  # The main question as header still wins
+  # The main question as header, the default, still wins
   cat_tab <- makeme(
     ex_survey,
     dep = b_1:b_2,
     type = "cat_table_html",
-    table_main_question_as_header = TRUE,
     translations = list(table_heading_variable = "Sp\u00f8rsm\u00e5l")
   )
   testthat::expect_false("Sp\u00f8rsm\u00e5l" %in% names(cat_tab))
@@ -173,7 +174,14 @@ testthat::test_that("global_settings_set_language() sets every text, and \"en\" 
     testthat::expect_false(any(grepl(heading, p$data$.tooltip, fixed = TRUE)))
   }
   testthat::expect_false(any(grepl("Dependent|Independent", p$data$.onclick)))
-  tab <- makeme(ex_survey, dep = c_1:c_2, indep = x1_sex, type = "int_table_html", totals = TRUE)
+  tab <- makeme(
+    ex_survey,
+    dep = c_1:c_2,
+    indep = x1_sex,
+    type = "int_table_html",
+    totals = TRUE,
+    table_main_question_as_header = FALSE
+  )
   testthat::expect_equal(names(tab)[1], "Sp\u00f8rsm\u00e5l")
   testthat::expect_false(any(c("N_valid", "N_missing", "Mean", "Mean_SE", "SD", "Max") %in% names(tab)))
   testthat::expect_true("Totalt" %in% as.character(tab$Gender))

@@ -163,6 +163,30 @@ process_main_question_and_suffixes <- function(data, dots, col_basis) {
   )
 }
 
+# Whether the main question can head the column of the questions: all rows share
+# it, and no other column has that heading. gt and dplyr stop at two columns
+# with the same name (NIFU-NO/saros.base#209).
+main_question_can_be_header <- function(main_question, dots, other_headings) {
+  if (
+    !isTRUE(dots$table_main_question_as_header) ||
+      !rlang::is_string(main_question) ||
+      !isTRUE(nzchar(main_question)) ||
+      main_question %in% other_headings
+  ) {
+    return(FALSE)
+  }
+  # `main_question` holds several questions joined into one text, so they are
+  # counted from the labels of the variables in the table
+  shown <- unique(as.character(dots$data_summary[[".variable_name"]]))
+  questions <- get_main_question(
+    get_raw_labels(dots$data, col_pos = intersect(shown, colnames(dots$data))),
+    label_separator = dots$label_separator,
+    warn_multiple = FALSE,
+    collapse = NULL
+  )
+  length(questions) <= 1
+}
+
 #' Get standard column renaming function
 #'
 #' Standardized column renaming logic for table functions

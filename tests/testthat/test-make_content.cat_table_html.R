@@ -4,6 +4,7 @@ testthat::test_that("make_content.cat_table_html works", {
       data = saros::ex_survey,
       dep = p_1:p_4, # indep = x2_human,
       type = "cat_table_html",
+      table_main_question_as_header = FALSE,
       showNA = "never",
       add_n_to_dep_label = TRUE,
       descend = FALSE
